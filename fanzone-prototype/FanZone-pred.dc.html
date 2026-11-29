@@ -560,7 +560,7 @@
           <div style="height:58px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 16px;">
             <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
               <span style="font-size:12px;color:#8C959E;letter-spacing:.2px;">Bundesliga</span>
-              <h2 style="margin:0;font-size:16px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">Who wins the league title?</h2>
+              <h2 style="margin:0;font-size:16px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">Who is the most clinical finisher?</h2>
             </div>
             <button onClick="{{ pollToggleCollapse }}" aria-label="{{ pollCollapseLabel }}" style="width:44px;height:44px;flex-shrink:0;border:0;padding:0;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;">
               <svg width="28" height="28" viewBox="0 0 17.408 17.408" fill="none" aria-hidden="true" style="transform:rotate({{ pollChevronRot }}deg);transition:transform .25s ease;"><path d="M0 8.704C0 3.89691 3.89691 0 8.704 0V0C13.5111 0 17.408 3.89691 17.408 8.704V8.704C17.408 13.5111 13.5111 17.408 8.704 17.408V17.408C3.89691 17.408 0 13.5111 0 8.704V8.704Z" fill="#F9FAFA" fill-opacity="0.12"></path><path d="M8.73828 5.74889L13.7383 10.7489L12.2361 12.2511L8.73828 8.75332L5.24049 12.2511L3.73828 10.7489L8.73828 5.74889Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"></path></svg>
@@ -6724,9 +6724,9 @@ class Component extends DCLogic {
     const total = (counts.fcb + counts.bvb + counts.b04) || 1;
     const pcts = s.pollPcts || [46, 31, 23];
     const raw = [
-      { id: "fcb", name: "FC Bayern München", logo: "assets/vec/tiles/poll-logo-fcb.svg", ring: "rgba(220,5,45,0.28)" },
-      { id: "bvb", name: "Borussia Dortmund", logo: "assets/poll/logo-bvb.png", ring: "rgba(253,225,0,0.22)" },
-      { id: "b04", name: "Bayer 04 Leverkusen", logo: "assets/poll/logo-b04.png", ring: "rgba(255,255,255,0.12)" }
+      { id: "fcb", name: "Harry Kane", logo: "assets/poll80/kane.png", ring: "rgba(220,5,45,0.28)" },
+      { id: "bvb", name: "Kylian Mbappé", logo: "assets/poll80/mbappe.png", ring: "rgba(253,225,0,0.22)" },
+      { id: "b04", name: "Erling Haaland", logo: "assets/poll80/haaland.png", ring: "rgba(255,255,255,0.12)" }
     ];
     // post the screen + poll state to the prototype shell so it can enable its Poll button
     const report = (s.screen === "fanzone" ? "fanzone" : "other") + "|" + (on && !s.pollClosing ? "on" : "off") + "|" + (s.qzPhase ? "quiz" : "-") + "|" + (s.pinOn ? "pin" : "-") + "|" + (s.fbPhase ? "battle" : "-");
