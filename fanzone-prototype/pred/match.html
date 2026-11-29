@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=375, initial-scale=1">
-<title>Predictions · Match page</title>
-<!-- The standalone match page from the FanZone Prototype (Quiz → Standalone), copied into match/, with the Predictions widget
+<title>Predictions · Fixture page</title>
+<!-- The standalone fixture page from the FanZone Prototype (Quiz → Standalone), copied into match/, with the Predictions widget
      in place of its placeholder card. The widget's "More" opens Predictions as a FanZone-style bottom sheet,
      at the second question of Bayern v Dortmund with the widget's pick already in the strip. -->
 <style>
@@ -34,7 +34,7 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
 </style>
 </head>
 <body data-fz-root>
-<iframe class="app" title="Match page" id="app" src="../FanZone-pred.dc.html?embed=1&amp;fixture=1&amp;slot=Predictions&amp;lite=1"></iframe>
+<iframe class="app" title="Fixture page" id="app" src="../FanZone-pred.dc.html?embed=1&amp;fixture=1&amp;slot=Predictions&amp;lite=1"></iframe>
 <script>if (/[?&]eng=1/.test(location.search)) document.getElementById("app").src += "&eng=1";</script>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Predictions">

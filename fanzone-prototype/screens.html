@@ -4,7 +4,7 @@
 <style>
 /* Screens built in code from Figma FanZone 80-20, for the feature pages (sharp at any size).
    ?v=browser   In-app browser, Current (Figma 1:41036): the browser sheet under the video.
-   ?v=pollfix   Poll 80-20 Standalone (Figma 96:122316): the poll card on the match page.
+   ?v=pollfix   Poll 80-20 Standalone: compact poll card on the fixture page (Figma 96:119572); the full poll (96:122316) opens in a drawer.
    ?v=scores    Scores, odds off (Figma 56:211394): the live match tile shows how many fans are in the FanZone, with Join. */
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
@@ -240,6 +240,49 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .fzl .fly { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .fzl .fly img { position: absolute; bottom: -6px; width: 24px; height: 24px; animation: lfly 1.6s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes lfly { 0% { transform: translateY(0) scale(.4); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -58px) scale(.9) rotate(var(--r)); opacity: 0; } }
+
+/* Fixture page: the poll as a compact card (Figma 96:119572); tap it and the full poll opens in a drawer over a scrim */
+.fmini { all: unset; box-sizing: border-box; display: block; width: calc(100% - 16px); margin: 11px 8px 0; padding: 12px; border: 2px solid rgba(249,250,250,.1); border-radius: 8px; background: #0C161C; color: #F9FAFA; cursor: pointer; transition: transform .15s ease; }
+.fmini:active { transform: scale(.985); }
+.fmini:focus-visible { outline: 2px solid #FFFA00; outline-offset: 2px; }
+.fmini .hd { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.fmini .hd img { width: 24px; height: 24px; display: block; }
+.fmini .hd em { margin-left: auto; font-style: normal; font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; }
+.fmini .q { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+.fmini .q div { flex: 1; min-width: 0; }
+.fmini .q small { display: block; font-size: 12px; color: #8D9295; }
+.fmini .q b { display: block; margin-top: 4px; font-size: 16px; line-height: 1.2; }
+.fmini .lbl { flex: none; padding: 4px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; }
+.fmini .opts { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.fmini .ofc { display: flex; flex: none; }
+.fmini .ofc img { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: 0 0 0 2px #0C161C; margin-left: -6px; }
+.fmini .ofc img:first-child { margin-left: 0; }
+.fmini .otx { min-width: 0; font-size: 13px; color: #8D9295; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fmini .mine { display: none; position: relative; overflow: hidden; align-items: center; gap: 8px; margin-top: 10px; height: 36px; padding: 0 10px 0 4px; border-radius: 10px; background: rgba(249,250,250,.08); }
+.fmini .mine i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.fmini .mine img, .fmini .mine span, .fmini .mine b { position: relative; }
+.fmini .mine img { width: 28px; height: 28px; border-radius: 50%; display: block; }
+.fmini .mine span { flex: 1; font-size: 14px; }
+.fmini .mine span small { display: block; font-size: 11px; color: #8D9295; }
+.fmini.voted .opts { display: none; }
+.fmini.voted .mine { display: flex; }
+.fmini .ft { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(249,250,250,.1); display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C5C7CA; }
+.fmini .ft img { width: 32px; height: 16px; display: block; }
+.fmini .ft #fCnt { flex: 1; }
+.fmini .go { height: 30px; padding: 0 12px; border-radius: 999px; background: #F9FAFA; color: #0C161C; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 4px; }
+.fmini .go svg { width: 12px; height: 12px; }
+.fmini.voted .go { background: transparent; color: #F9FAFA; box-shadow: inset 0 0 0 1.5px rgba(249,250,250,.35); }
+.fscrim { position: absolute; inset: 0; z-index: 8; background: rgba(8,14,18,.6); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.fsheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; background: #1B2326; border-radius: 16px 16px 0 0; padding: 0 16px 34px; transform: translateY(100%); transition: transform .42s cubic-bezier(.22,1,.36,1); }
+#pollfix.open .fscrim { opacity: 1; pointer-events: auto; }
+#pollfix.open .fsheet { transform: none; }
+.fsheet .grab { height: 16px; display: flex; justify-content: center; padding-top: 5px; }
+.fsheet .grab i { width: 36px; height: 5px; border-radius: 3px; background: rgba(249,250,250,.3); }
+.fsheet .x { all: unset; position: absolute; right: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.2); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
+.fsheet .x svg { width: 16px; height: 16px; display: block; }
+.fsheet .p8 { margin: 0; border: 0; background: transparent; padding: 8px 0 0; }
+.fsheet .p8 .hd { padding-right: 44px; cursor: default; }
+.fsheet .p8 .hd .cv { display: none; }
 </style></head>
 <body>
 <div class="scr" id="browser" data-fz-root="1" hidden>
@@ -300,6 +343,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     <div class="comp"><div class="l"><span><img src="assets/vec/bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
     <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
     <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
+    <button type="button" class="fmini" id="fMini" aria-label="Open the poll: Who is the most clinical finisher?"><div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll is open<em id="fTm">15m 00s</em></div><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="opts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div><div class="mine"><i id="fFill"></i><img id="fAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="fNm">Harry Kane</span></span><b id="fPc">36%</b></div><div class="ft"><img src="assets/poll80/fans.png" alt=""><span id="fCnt">5.7K fans Voted</span><span class="go" id="fGo">Vote<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></button>
     <section class="p8" id="p8Card" aria-label="Poll">
       <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><img src="assets/poll80/icon.svg" alt="">Poll is open</span><span class="r"><span class="tm" id="p8Tm">15m 00s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
       <div class="bd"><div class="ans">
@@ -317,6 +361,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
       <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div><b>Hamburg vs Hoffenheim</b><small>Bundesliga</small></div>
     </div></div>
   </div>
+  <div class="fscrim" id="fScrim"></div>
+  <section class="fsheet" id="fSheet" aria-label="Poll vote"><div class="grab"><i></i></div><button type="button" class="x" id="fX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"/></svg></button></section>
   <div class="home-ind"></div>
 </div>
 <script>
@@ -362,6 +408,15 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { scrim.hidden = true; pr.innerHTML = "Who will score first?<span>Predict</span>"; } });
   }
   if (v === "pollfix") {
+    // the full poll lives in the drawer; the page shows the compact card
+    $("fSheet").appendChild($("p8Card"));
+    var PN = ["Harry Kane", "Lautaro Martínez", "Kylian Mbappé", "Erling Haaland"], PK = ["kane", "martinez", "mbappe", "haaland"];
+    function fOpen() { $("pollfix").classList.add("open"); }
+    function fClose() { $("pollfix").classList.remove("open"); }
+    $("fMini").addEventListener("click", fOpen); $("fX").addEventListener("click", fClose); $("fScrim").addEventListener("click", fClose);
+    function fReset() { fClose(); $("fMini").classList.remove("voted"); $("fGo").firstChild.textContent = "Vote"; $("fCnt").textContent = "5.7K fans Voted"; $("fFill").style.width = "0"; }
+    setInterval(function () { $("fTm").textContent = $("p8Tm").textContent; }, 500);
+    window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") fReset(); });
     var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 900, T = null;
     var BASE = [38, 22, 25, 15];
     function two(n) { return (n < 10 ? "0" : "") + n; }
@@ -377,6 +432,10 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
       if (pc.classList.contains("done")) return;
       var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
       o.classList.add("mine"); pc.classList.add("done"); show(p); $("p8Fans").textContent = "5.8K fans Voted";
+      setTimeout(function () {
+        fClose(); $("fMini").classList.add("voted"); $("fAv").src = "assets/poll80/" + PK[i] + ".png"; $("fNm").textContent = PN[i]; $("fPc").textContent = p[i] + "%";
+        $("fCnt").textContent = "5.8K fans Voted"; $("fGo").firstChild.textContent = "Results"; $("fFill").style.width = "0"; setTimeout(function () { $("fFill").style.width = p[i] + "%"; }, 350);
+      }, 1400);
     }); });
     hd.addEventListener("click", function () { var shut = pc.classList.toggle("shut"); hd.setAttribute("aria-label", shut ? "Expand poll" : "Collapse poll"); });
     reset();
