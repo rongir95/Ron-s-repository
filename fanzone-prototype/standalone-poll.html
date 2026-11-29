@@ -142,6 +142,21 @@ button { font-family: inherit; }
 @keyframes armIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .ar-body { margin-top: 20px; font-size: 16px; line-height: 1.6; }
 .ar-body p { margin: 0 0 14px; }
+
+/* compact poll layout v2: count up beside OPEN; Vote beside the options */
+.arm .hd .cnt { flex: none; margin-left: auto; font-size: 12px; font-weight: 400; color: rgba(12,22,28,.6); white-space: nowrap; }
+.arm .hd .cnt b { color: #0C161C; }
+.arm .hd .lbl { margin-left: 6px; }
+.arm .row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.arm .row .opts, .arm .row .mine { flex: 1; min-width: 0; margin-top: 0; }
+.arm .go { flex: none; }
+.arm .row .otx { font-size: 12px; letter-spacing: -.1px; }
+.arm .row { gap: 8px; }
+.arm .row .opts { gap: 6px; }
+.arm .row .go { padding: 0 12px; }
+.arm .row .ofc img { width: 20px; height: 20px; margin-left: -8px; }
+.arm .row .ofc img:first-child { margin-left: 0; }
+.arm .mine span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style></head>
 <body>
 
@@ -193,11 +208,9 @@ button { font-family: inherit; }
     <div class="ar-meta"><img src="assets/article/source.svg" alt=""><span>Source</span><i></i><span>Published By Jan Frank</span><span class="sp"></span><span>2m ago</span><i></i><span>3m read</span></div>
     <img class="ar-hero" src="assets/article/hero.jpg" alt="">
     <button type="button" class="arm" id="arm" aria-label="Open the poll: Who is the most clinical finisher?">
-      <div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll is open <em>· <span id="armTm">01:30</span> left</em><span class="lbl">Open</span></div>
+      <div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll <em>· <span id="armTm">01:30</span> left</em><span class="cnt"><b id="armCnt">5.7K</b> voted</span><span class="lbl">Open</span></div>
       <div class="qq">Who is the most clinical finisher?</div>
-      <div class="opts" id="armOpts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div>
-      <div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div>
-      <div class="ft"><span class="faces"><img src="assets/poll80/fans.png" alt="" style="width:32px;height:16px;border-radius:0;box-shadow:none"></span><span class="cnt"><b id="armCnt">5.7K</b> fans voted</span><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="row"><div class="opts" id="armOpts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div><div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </button>
     <div class="ar-body">
       <p>Bayern Munich have been dealt a late blow ahead of Saturday's Klassiker, with Michael Olise ruled out after picking up a muscle injury in training on Thursday.</p>

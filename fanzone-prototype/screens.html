@@ -283,6 +283,19 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .fsheet .p8 { margin: 0; border: 0; background: transparent; padding: 8px 0 0; }
 .fsheet .p8 .hd { padding-right: 44px; cursor: default; }
 .fsheet .p8 .hd .cv { display: none; }
+
+.fmini .hd .tmx { margin-left: 2px; font-style: normal; font-weight: 400; font-size: 12px; color: #8D9295; font-variant-numeric: tabular-nums; }
+.fmini .hd .cnt { margin-left: auto; font-size: 12px; font-weight: 400; color: #8D9295; white-space: nowrap; }
+.fmini .hd .cnt b { color: #F9FAFA; }
+.fmini .hd .lbl { margin-left: 6px; padding: 4px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-size: 12px; line-height: 1; text-transform: uppercase; }
+.fmini .q { margin-top: 8px; }
+.fmini .row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.fmini .row .opts, .fmini .row .mine { flex: 1; min-width: 0; margin-top: 0; }
+.fmini .row .go { flex: none; }
+.fmini .row .otx { font-size: 12px; }
+.fmini .row .ofc img { width: 20px; height: 20px; margin-left: -7px; }
+.fmini .row .ofc img:first-child { margin-left: 0; }
+.fmini .mine span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style></head>
 <body>
 <div class="scr" id="browser" data-fz-root="1" hidden>
@@ -343,7 +356,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     <div class="comp"><div class="l"><span><img src="assets/vec/bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
     <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
     <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
-    <button type="button" class="fmini" id="fMini" aria-label="Open the poll: Who is the most clinical finisher?"><div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll is open<em id="fTm">15m 00s</em></div><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="opts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div><div class="mine"><i id="fFill"></i><img id="fAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="fNm">Harry Kane</span></span><b id="fPc">36%</b></div><div class="ft"><img src="assets/poll80/fans.png" alt=""><span id="fCnt">5.7K fans Voted</span><span class="go" id="fGo">Vote<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></button>
+    <button type="button" class="fmini" id="fMini" aria-label="Open the poll: Who is the most clinical finisher?"><div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll<em class="tmx">· <span id="fTm">15m 00s</span></em><span class="cnt"><b id="fCnt">5.7K</b> voted</span><span class="lbl">Open</span></div><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div></div><div class="row"><div class="opts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div><div class="mine"><i id="fFill"></i><img id="fAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="fNm">Harry Kane</span></span><b id="fPc">36%</b></div><span class="go" id="fGo">Vote<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></button>
     <section class="p8" id="p8Card" aria-label="Poll">
       <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><img src="assets/poll80/icon.svg" alt="">Poll is open</span><span class="r"><span class="tm" id="p8Tm">15m 00s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
       <div class="bd"><div class="ans">
@@ -414,7 +427,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     function fOpen() { $("pollfix").classList.add("open"); }
     function fClose() { $("pollfix").classList.remove("open"); }
     $("fMini").addEventListener("click", fOpen); $("fX").addEventListener("click", fClose); $("fScrim").addEventListener("click", fClose);
-    function fReset() { fClose(); $("fMini").classList.remove("voted"); $("fGo").firstChild.textContent = "Vote"; $("fCnt").textContent = "5.7K fans Voted"; $("fFill").style.width = "0"; }
+    function fReset() { fClose(); $("fMini").classList.remove("voted"); $("fGo").firstChild.textContent = "Vote"; $("fCnt").textContent = "5.7K"; $("fFill").style.width = "0"; }
     setInterval(function () { $("fTm").textContent = $("p8Tm").textContent; }, 500);
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") fReset(); });
     var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 900, T = null;
@@ -434,7 +447,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
       o.classList.add("mine"); pc.classList.add("done"); show(p); $("p8Fans").textContent = "5.8K fans Voted";
       setTimeout(function () {
         fClose(); $("fMini").classList.add("voted"); $("fAv").src = "assets/poll80/" + PK[i] + ".png"; $("fNm").textContent = PN[i]; $("fPc").textContent = p[i] + "%";
-        $("fCnt").textContent = "5.8K fans Voted"; $("fGo").firstChild.textContent = "Results"; $("fFill").style.width = "0"; setTimeout(function () { $("fFill").style.width = p[i] + "%"; }, 350);
+        $("fCnt").textContent = "5.8K"; $("fGo").firstChild.textContent = "Results"; $("fFill").style.width = "0"; setTimeout(function () { $("fFill").style.width = p[i] + "%"; }, 350);
       }, 1400);
     }); });
     hd.addEventListener("click", function () { var shut = pc.classList.toggle("shut"); hd.setAttribute("aria-label", shut ? "Expand poll" : "Collapse poll"); });
