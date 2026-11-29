@@ -11,7 +11,7 @@
 html, body { margin: 0; height: 100%; background: #080E12; }
 body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
 .status { position: absolute; left: 0; top: 0; width: 375px; display: block; }
-.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
 .panel { position: absolute; left: 0; right: 0; top: 282px; bottom: 0; display: flex; flex-direction: column; }
 .head { flex: none; position: relative; height: 48px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2), 0 1px 0 rgba(249,250,250,.06); }
 .head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
@@ -22,7 +22,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
 
 /* current: black video with the red progress line, empty panel, spinner */
-.v-current .video { background: #000; border-bottom: 3px solid #E5484D; box-sizing: border-box; }
+.v-current .video { background: #000; }
 .v-current .panel { background: #11161A; }
 .v-current .head { background: #11161A; }
 .spin { position: absolute; left: 50%; top: 36%; width: 48px; height: 48px; margin: -24px 0 0 -24px; animation: rot .9s linear infinite; }
@@ -32,7 +32,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .cbar .rx { width: 32px; height: 32px; display: block; flex: none; }
 
 /* new: grey video placeholder, FanZone header, skeleton */
-.v-new .video { background: #B4B8BA; }
+
 .v-new .panel { background: #080E12; }
 /* the rows sit at the bottom, just above the message bar (Figma 754:33329: justify-end, 16px above the bar) */
 .sk { position: absolute; left: 0; right: 0; top: 14px; bottom: 110px; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; }
@@ -60,7 +60,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
-<div class="video"></div>
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
 <div class="panel" data-fz-root>
   <div class="head">
     <div class="l">
