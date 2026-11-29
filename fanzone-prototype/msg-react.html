@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>React to a message</title>
+<!-- React to a message in FanZone, the way X does it in its live chat: long-press a message, a reactions pill pops up
+     right above it, tap one and it lands under the message as a small chip (tap the chip to take it back).
+     Reactions: FanZone 80-20 "Reactions tooltip" (Figma 105:130969): like, happy, cheering, mind blown, angry, sad.
+     The page plays the flow on its own with a finger; touching the phone stops the demo and lets you do it yourself. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+.chat { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 0 8px 12px; -webkit-mask-image: linear-gradient(transparent 0, #000 36px); mask-image: linear-gradient(transparent 0, #000 36px); }
+.msg { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 8px; border-radius: 12px; transition: background-color .2s ease, opacity .2s ease, transform .2s ease; }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transform: scale(1.23); }
+.msg .nm { font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+/* while a message is held: it lifts a little, the rest of the chat steps back */
+.chat.holding .msg { opacity: .35; }
+.chat.holding .msg.on { opacity: 1; background: #1B2326; transform: scale(1.02); }
+/* the reaction chip under a message */
+.chips { display: flex; gap: 6px; margin-top: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; box-sizing: border-box; padding: 0 8px 0 4px; border-radius: 13px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; animation: chipIn .45s cubic-bezier(.2,1.6,.4,1); }
+.chip.mine { background: rgba(255,250,0,.12); box-shadow: inset 0 0 0 1px rgba(255,250,0,.6); }
+.chip img { width: 20px; height: 20px; display: block; }
+.chip.bump { animation: bump .35s cubic-bezier(.2,1.6,.4,1); }
+@keyframes chipIn { from { transform: scale(0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bump { 50% { transform: scale(1.18); } }
+/* the reactions pill (Figma 105:130969): 280 x 52, six 48px reactions 44px apart */
+.pill { position: absolute; left: 50%; width: 280px; height: 52px; margin-left: -140px; box-sizing: border-box; border-radius: 9999px; background: rgba(36,45,51,.96); border: 1px solid rgba(249,250,250,.2); box-shadow: 0 12px 32px rgba(0,0,0,.45); z-index: 5; transform-origin: 50% 100%; opacity: 0; transform: scale(.6) translateY(10px); pointer-events: none; transition: opacity .18s ease, transform .25s cubic-bezier(.2,1.4,.4,1); }
+.pill.open { opacity: 1; transform: none; pointer-events: auto; }
+.pill button { position: absolute; top: 1px; width: 48px; height: 48px; border: 0; padding: 0; background: transparent; cursor: pointer; transform: scale(0); transition: transform .2s ease; }
+.pill.open button { transform: scale(1); transition: transform .35s cubic-bezier(.2,1.6,.4,1) var(--d); }
+.pill.open button.hot { transform: translateY(-10px) scale(1.3); transition-delay: 0s; }
+.pill button img { width: 48px; height: 48px; display: block; pointer-events: none; }
+/* the emoji that flies from the pill to the chip */
+.fly { position: absolute; width: 48px; height: 48px; z-index: 6; pointer-events: none; }
+/* the demo finger */
+.finger { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.28); box-shadow: 0 0 0 2px rgba(249,250,250,.7); z-index: 8; pointer-events: none; opacity: 0; transition: left .6s cubic-bezier(.4,0,.2,1), top .6s cubic-bezier(.4,0,.2,1), opacity .25s ease, transform .2s ease; }
+.finger.on { opacity: 1; }
+.finger.press { transform: scale(.8); }
+.finger i { position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #FFFA00; clip-path: inset(0 0 0 0); opacity: 0; }
+.finger.hold i { opacity: 1; animation: ring .55s linear forwards; }
+@keyframes ring { from { clip-path: polygon(50% 50%, 50% 0, 50% 0, 50% 0, 50% 0, 50% 0); } 25% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 50%, 100% 50%, 100% 50%); } 50% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 50% 100%, 50% 100%); } 75% { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 50%); } to { clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 100%, 0 100%, 0 0); } }
+.bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 16px 34px; }
+.bar .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #E5484D; padding: 2px; flex: none; }
+.bar .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.bar .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; padding: 0 16px; font-size: 16px; color: #8D9295; }
+.bar .rx { width: 34px; height: 34px; display: block; flex: none; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; z-index: 9; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="panel" data-fz-root>
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki</div><div class="tx">Absolutely! If they keep this up, it could be a thrilling finish.</div><div class="chips"></div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div><div class="chips"></div></div></div>
+    <div class="msg" id="target" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Riku</div><div class="tx">Neuer rushing off his line every time, he's giving me a heart attack</div><div class="chips"></div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Emi</div><div class="tx">still 0-0 and my nerves are gone</div><div class="chips"></div></div></div>
+    <div class="pill" id="pill" role="menu" aria-label="React to this message"></div>
+  </div>
+  <div class="bar"><span class="me"><img src="assets/avatars/me.png" alt=""></span><div class="in">Message</div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
+</div>
+<div class="finger" id="finger"><i></i></div>
+<div class="home"></div>
+<script>
+(function () {
+  var RX = [["like", "Like"], ["happy", "Happy"], ["cheer", "Cheering"], ["wow", "Mind blown"], ["angry", "Angry"], ["sad", "Sad"]];
+  var chat = document.getElementById("chat"), pill = document.getElementById("pill"), finger = document.getElementById("finger");
+  pill.innerHTML = RX.map(function (r, i) { return '<button type="button" role="menuitem" data-rx="' + r[0] + '" aria-label="' + r[1] + '" style="left:' + (5 + i * 44) + 'px;--d:' + (i * 35) + 'ms"><img src="assets/reactions/' + r[0] + '.png" alt=""></button>'; }).join("");
+  var held = null, demo = true, T = [];
+  function later(fn, ms) { T.push(setTimeout(fn, ms)); }
+  function clearAll() { T.forEach(clearTimeout); T = []; }
+  function rel(el) { var a = el.getBoundingClientRect(), b = document.body.getBoundingClientRect(); return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height }; }
+
+  // open the pill right above the held message
+  function openOn(msg) {
+    held = msg; chat.classList.add("holding");
+    chat.querySelectorAll(".msg").forEach(function (m) { m.classList.toggle("on", m === msg); });
+    var c = rel(chat), m = rel(msg);
+    pill.style.top = Math.max(4, m.y - c.y - 60) + "px";
+    pill.classList.add("open");
+  }
+  function close() { held = null; pill.classList.remove("open"); chat.classList.remove("holding"); chat.querySelectorAll(".msg.on").forEach(function (m) { m.classList.remove("on"); }); pill.querySelectorAll(".hot").forEach(function (b) { b.classList.remove("hot"); }); }
+
+  // a reaction lands under the message: the emoji flies from the pill to its chip
+  function react(msg, id, fromBtn, mine) {
+    var chips = msg.querySelector(".chips"), chip = chips.querySelector('[data-rx="' + id + '"]');
+    if (!chip) {
+      chip = document.createElement("span"); chip.className = "chip"; chip.setAttribute("data-rx", id); chip.setAttribute("data-n", "0");
+      chip.innerHTML = '<img src="assets/reactions/' + id + '.png" alt=""><b>0</b>';
+      chip.style.visibility = "hidden"; chips.appendChild(chip);
+    }
+    var n = +chip.getAttribute("data-n") + 1;
+    if (mine) chip.classList.add("mine");
+    var land = function () {
+      chip.style.visibility = ""; chip.setAttribute("data-n", n); chip.querySelector("b").textContent = n;
+      chip.classList.remove("bump"); void chip.offsetWidth; if (n > 1) chip.classList.add("bump");
+    };
+    if (!fromBtn) { land(); return; }
+    var a = rel(fromBtn), t = rel(chip.querySelector("img")), f = document.createElement("img");
+    f.className = "fly"; f.src = "assets/reactions/" + id + ".png"; f.style.left = a.x + "px"; f.style.top = a.y + "px";
+    document.body.appendChild(f);
+    f.animate([{ transform: "none" }, { transform: "translate(" + (t.x - a.x - 14) * .5 + "px," + ((t.y - a.y - 14) * .5 - 40) + "px) scale(.8)" }, { transform: "translate(" + (t.x - a.x - 14) + "px," + (t.y - a.y - 14) + "px) scale(.42)" }], { duration: 520, easing: "cubic-bezier(.4,0,.2,1)" }).onfinish = function () { f.remove(); land(); };
+  }
+
+  // ---- the demo: hold a message, pick a heart, then another fan adds one
+  function at(el, dx, dy) { var r = rel(el); finger.style.left = (r.x + (dx == null ? r.w / 2 : dx)) + "px"; finger.style.top = (r.y + (dy == null ? r.h / 2 : dy)) + "px"; }
+  function play() {
+    clearAll(); close();
+    chat.querySelectorAll(".chips").forEach(function (c) { c.innerHTML = ""; });
+    var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
+    finger.className = "finger"; at(target, 210, 30);
+    later(function () { finger.classList.add("on"); }, 500);
+    later(function () { finger.classList.add("press", "hold"); }, 1000);
+    later(function () { openOn(target); }, 1550);
+    later(function () { finger.classList.remove("press", "hold"); }, 1700);
+    later(function () { at(heart); }, 2200);
+    later(function () { heart.classList.add("hot"); }, 2800);
+    later(function () { finger.classList.add("press"); }, 3300);
+    later(function () { finger.classList.remove("press"); react(target, "like", heart, true); close(); }, 3500);
+    later(function () { finger.classList.remove("on"); }, 3900);
+    later(function () { react(target, "like", null, false); }, 5000);
+    later(function () { react(target, "cheer", null, false); }, 5900);
+    later(play, 9000);
+  }
+
+  // ---- by hand: touching the phone ends the demo
+  var holdT = null;
+  function stopDemo() { if (!demo) return; demo = false; clearAll(); finger.className = "finger"; close(); }
+  chat.addEventListener("pointerdown", function (e) {
+    stopDemo();
+    var b = e.target.closest(".pill button");
+    if (b) return;
+    var m = e.target.closest(".msg");
+    if (held && !m) { close(); return; }
+    if (!m) return;
+    holdT = setTimeout(function () { openOn(m); }, 380);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (k) { chat.addEventListener(k, function () { clearTimeout(holdT); }); });
+  pill.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || !held) return;
+    var msg = held; react(msg, b.getAttribute("data-rx"), b, true); close();
+  });
+  // tap your own chip to take it back
+  chat.addEventListener("click", function (e) {
+    var c = e.target.closest(".chip.mine"); if (!c || demo) return;
+    var n = +c.getAttribute("data-n") - 1;
+    if (n <= 0) c.remove(); else { c.setAttribute("data-n", n); c.querySelector("b").textContent = n; c.classList.remove("mine"); }
+  });
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { demo = true; play(); } });
+  play();
+})();
+</script>
+</body>
+</html>

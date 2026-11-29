@@ -25,7 +25,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .v-current .video { background: #000; border-bottom: 3px solid #E5484D; box-sizing: border-box; }
 .v-current .panel { background: #11161A; }
 .v-current .head { background: #11161A; }
-.spin { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; animation: rot .9s linear infinite; }
+.spin { position: absolute; left: 50%; top: 36%; width: 48px; height: 48px; margin: -24px 0 0 -24px; animation: rot .9s linear infinite; }
 @keyframes rot { to { transform: rotate(360deg); } }
 .cbar { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 0 26px 10px; border-top: 1px solid rgba(249,250,250,.06); overflow: hidden; }
 .cbar .in { flex: none; width: 126px; height: 40px; border-radius: 14px; background: #1E262B; box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 12px; box-sizing: border-box; font-size: 14px; color: #C5C7CA; }
@@ -35,7 +35,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .v-new .video { background: #B4B8BA; }
 .v-new .panel { background: #080E12; }
 /* the rows sit at the bottom, just above the message bar (Figma 754:33329: justify-end, 16px above the bar) */
-.sk { position: absolute; left: 0; right: 0; bottom: 110px; padding: 0 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; }
+.sk { position: absolute; left: 0; right: 0; top: 14px; bottom: 110px; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; }
 .row { display: flex; gap: 10px; }
 .dot { flex: none; width: 24px; height: 24px; border-radius: 50%; }
 .lines { flex: 1; display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }
@@ -91,7 +91,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   document.getElementById("logo").hidden = cur; document.getElementById("coins").hidden = cur;
   document.getElementById("sk").hidden = cur; document.getElementById("nbar").hidden = cur;
   // skeleton rows (Figma widths: name bar + text bars)
-  var ROWS = [[46, [118]], [110, [230]], [64, [208]], [54, [184, 258, 110]], [118, [274]]];
+  var ROWS = [[72, [196, 140]], [58, [232]], [96, [168]], [46, [118]], [110, [230]], [64, [208]], [54, [184, 258, 110]], [118, [274]]];
   document.getElementById("sk").innerHTML = ROWS.map(function (r) {
     return '<div class="row"><span class="dot"></span><div class="lines"><span class="ln" style="width:' + r[0] + 'px"></span>' +
       r[1].map(function (w) { return '<span class="ln" style="width:' + w + 'px"></span>'; }).join("") + '</div></div>';
