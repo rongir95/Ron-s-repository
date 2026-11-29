@@ -289,8 +289,8 @@
   .lu-field { display: block; width: 100%; height: auto; animation: luFieldIn .35s ease both; }
   .lu-shot { stroke-dashoffset: 0; animation: luShot 1s ease .2s both; }
   .lu-ball { position: absolute; pointer-events: none; display: block; filter: drop-shadow(0 12px 24px rgba(0,0,0,.45)); }
-  .lu-over .lu-ball { right: 40px; bottom: 140px; width: 150px; height: 150px; animation: luBallIn .9s cubic-bezier(.2,.9,.25,1.1) .4s both; }
-  .lu-row .lu-ball { z-index: 2; right: 18px; top: 0; width: 40px; height: 40px; animation: luBallMini .6s cubic-bezier(.2,.9,.25,1.2) .15s both; }
+  .lu-over .lu-ball { right: 40px; bottom: 140px; width: 150px; height: 150px; animation: luBallIn .7s cubic-bezier(.2,.9,.25,1.15) .45s both; }
+  .lu-row .lu-ball { z-index: 2; right: 18px; top: 0; width: 40px; height: 40px; animation: luBallMini .5s cubic-bezier(.2,.9,.25,1.2) .15s both; }
   @keyframes luBallIn { from { opacity: 0; transform: translate(180px,-160px) rotate(-240deg) scale(.6); } to { opacity: 1; transform: none; } }
   @keyframes luBallMini { from { opacity: 0; transform: translate(20px,-14px) rotate(-180deg); } to { opacity: 1; transform: none; } }
   @keyframes luFieldIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
@@ -4681,7 +4681,7 @@ class Component extends DCLogic {
     window.addEventListener("message", (e) => {
       if (e.data && this.P.autoPoll && (e.data.fz === "sync" || (e.data.fz === "shown" && this._pollSynced))) this.pollSync();
       if (e.data && e.data.fz === "shown" && new URLSearchParams(location.search).get("moment") === "focus") { this.focusStart(); return; }
-      if (e.data && e.data.fz === "shown" && new URLSearchParams(location.search).get("moment") === "liveupdate") { this.luReset(); this.luSoon(1800); return; }
+      if (e.data && new URLSearchParams(location.search).get("moment") === "liveupdate" && (e.data.fz === "sync" || e.data.fz === "shown")) { if (!window.innerWidth) return; const now = Date.now(); if (this._luAt && now - this._luAt < 1500) return; this._luAt = now; this.luReset(); this.luSoon(1800); return; }
       if (!e.data || e.data.fz !== "shown" || new URLSearchParams(location.search).get("moment") !== "eb") return;
       this.setState({ ebOn: false }); this.ebSoon(4000);
     });
@@ -4693,7 +4693,7 @@ class Component extends DCLogic {
         if (this.state.screen !== "fanzone") return;
         if (m === "leaderboard") this.openLeaderboard(false);
         else if (m === "eb") this.ebSoon(4000);
-        else if (m === "liveupdate") this.luSoon(1800);
+        else if (m === "liveupdate") { if (!new URLSearchParams(location.search).get("fp")) this.luSoon(1800); /* in the deck: starts on the deck's "sync" */ }
         else if (m === "focus") this.focusStart();
         else if (m === "typing") this.fzTypeOn();
         else if (m === "blocked") this.setState({ fzBlocked: true });
@@ -5454,7 +5454,6 @@ class Component extends DCLogic {
         this.setState({ luOut: true });
         this._luT3 = setTimeout(() => {
           this.setState(st => ({ luOver: false, luOut: false, atBottom: true, feed: st.feed.concat({ id: "lu" + Date.now(), lu: true, kind: this.luKind() }).slice(-40) }));
-          if (this.luKind() === "goal") { const id = this.state.feed.length; clearTimeout(this._luT4); this._luT4 = setTimeout(() => this.setState(st => ({ feed: st.feed.map(x => x.lu && !x.opened ? Object.assign({}, x, { open: true, opened: true }) : x) })), 2600); }
           this.luSoon(16000);
         }, 380);
       }, 4200);
