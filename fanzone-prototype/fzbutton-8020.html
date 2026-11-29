@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>FanZone Live Card</title>
+<style>
+/* FanZone button on fixture · 80-20: a live card that always shows what is happening in FanZone right now.
+   Same footprint as today's card (343 x 76). The lower row changes with FanZone:
+   chat (avatars + a live ticker of messages) -> poll (question, countdown, Vote) -> goal (reactions burst) -> fan battle (tug of war).
+   ?s=chat|poll|goal|battle pins one state; default cycles. Tap opens FanZone at that moment. */
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #080E12; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; height: 62px; display: block; background: #080E12; z-index: 3; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.body { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; overflow: hidden; }
+.comp { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.comp .l { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.comp .l span { width: 32px; height: 32px; border-radius: 50%; background: #F9FAFA; display: flex; align-items: center; justify-content: center; }
+.comp .l img { width: 24px; height: 24px; display: block; }
+.pill { height: 32px; padding: 0 12px; border-radius: 9999px; background: #242D33; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; letter-spacing: .12px; flex: none; }
+.comp .pill { font-size: 14px; }
+.meta { padding: 8px 16px; }
+.meta h1 { margin: 0; font-size: 20px; line-height: 1.32; font-weight: 700; }
+.meta p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #B3B9BB; }
+.acts { display: flex; gap: 8px; padding: 6px 0 6px 16px; overflow: hidden; }
+.acts img { width: 24px; height: 24px; display: block; }
+.tabs { display: flex; margin-top: 12px; padding-left: 16px; border-bottom: 1px solid #3D4549; white-space: nowrap; }
+.tabs span { height: 40px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.tabs span.on { color: #F9FAFA; box-shadow: inset 0 -2px 0 #FFFA00; }
+.rail h2 { margin: 0; padding: 16px; font-size: 20px; line-height: 1.32; }
+.tiles { display: flex; gap: 16px; padding: 0 16px; }
+.tl { width: 284px; flex: none; }
+.tl .cr { position: relative; height: 160px; border-radius: 10px; overflow: hidden; display: flex; }
+.tl .cr i { flex: 1; display: flex; align-items: center; justify-content: center; }
+.tl .cr i img { width: 68px; height: 68px; object-fit: contain; }
+.tl .cr em { position: absolute; left: 11px; top: 11px; height: 16px; padding: 0 7px; border-radius: 4px; background: rgba(255,255,255,.88); color: #242D33; font-style: normal; font-weight: 700; font-size: 11px; display: flex; align-items: center; }
+.home-ind { position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: #F9FAFA; z-index: 5; }
+
+/* ---------- the live card ---------- */
+.fzw { position: relative; padding: 16px 16px 4px; }
+.fzc { all: unset; position: relative; display: block; width: 343px; height: 76px; border-radius: 18px; background: #0C161C; cursor: pointer; transition: transform .18s ease, background .5s ease; -webkit-tap-highlight-color: transparent; }
+.fzc:active { transform: scale(.975); }
+.fzc:focus-visible { outline: 2px solid #FFFA00; outline-offset: 3px; }
+/* border: quiet grey; a yellow light runs round it while something is live (poll, battle) */
+.fzc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: #3D4549; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.fzc.hot::before { background: conic-gradient(from var(--a), #3D4549 0 62%, rgba(255,250,0,.15) 70%, #FFFA00 82%, rgba(255,250,0,.15) 92%, #3D4549 100%); animation: spin 2.6s linear infinite; }
+.fzc.goal::before { background: conic-gradient(from var(--a), #3D4549 0 55%, #FFFA00 75%, #FFFFFF 80%, #FFFA00 85%, #3D4549 100%); animation: spin 1.2s linear infinite; }
+@keyframes spin { to { --a: 360deg; } }
+.fzc .glow { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.fzc .glow i { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.fzc .glow .gp { background: radial-gradient(120px 60px at 92% 70%, rgba(255,250,0,.13), transparent 70%); }
+.fzc .glow .gg { background: radial-gradient(200px 80px at 20% 80%, rgba(255,250,0,.2), transparent 70%); }
+.fzc .glow .gb { background: linear-gradient(90deg, rgba(220,5,45,.22), transparent 45%, transparent 55%, rgba(253,225,0,.16)); }
+.fzc[data-s="poll"] .glow .gp, .fzc[data-s="goal"] .glow .gg, .fzc[data-s="battle"] .glow .gb { opacity: 1; }
+
+.fzc .top { position: absolute; left: 12px; right: 12px; top: 8px; height: 24px; display: flex; align-items: center; gap: 4px; }
+.fzc .top img { width: 24px; height: 24px; display: block; }
+.fzc .top b { font-size: 14px; line-height: 20px; }
+.live { margin-left: auto; display: flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px 0 7px; border-radius: 9999px; background: rgba(249,250,250,.08); font-size: 11px; line-height: 1; color: #B3B9BB; white-space: nowrap; }
+.live i { width: 6px; height: 6px; border-radius: 50%; background: #FF3B4E; box-shadow: 0 0 0 0 rgba(255,59,78,.6); animation: pulse 1.6s ease-out infinite; }
+.live b { color: #F9FAFA; font-size: 11px; font-variant-numeric: tabular-nums; display: inline-block; min-width: 26px; text-align: right; }
+.live b.tick { animation: tick .45s ease; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,78,.55); } 80%, 100% { box-shadow: 0 0 0 6px rgba(255,59,78,0); } }
+@keyframes tick { 0% { transform: translateY(5px); opacity: .2; } 100% { transform: none; opacity: 1; } }
+
+/* the changing row */
+.row { position: absolute; left: 12px; right: 12px; top: 38px; height: 30px; }
+.ly { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .35s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+.ly.on { opacity: 1; transform: none; transition-delay: .12s; }
+.ly.off { opacity: 0; transform: translateY(-14px); transition-delay: 0s; }
+.cta { flex: none; height: 26px; padding: 0 12px; border-radius: 9999px; background: #F9FAFA; color: #0C161C; font-weight: 700; font-size: 12px; display: flex; align-items: center; }
+.cta.y { background: #FFFA00; }
+.ly.on .cta { animation: ctaIn .5s cubic-bezier(.3,1.6,.5,1) .3s both; }
+@keyframes ctaIn { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* chat: avatars + typing bubble + ticker */
+.avs { position: relative; flex: none; width: 58px; height: 26px; }
+.avs img { position: absolute; top: 0; width: 26px; height: 26px; border-radius: 50%; box-shadow: 0 0 0 2px #0C161C; display: block; transition: left .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+.bub { position: absolute; right: -8px; top: -9px; width: 20px; height: 15px; display: block; }
+.bub circle { animation: dot 1.2s ease-in-out infinite; }
+.bub circle:nth-of-type(2) { animation-delay: .15s; }
+.bub circle:nth-of-type(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-1px); } }
+.tk { flex: 1; min-width: 0; height: 18px; overflow: hidden; position: relative; }
+.tk div { position: absolute; left: 0; right: 0; top: 0; height: 18px; line-height: 18px; font-size: 12px; color: #C5C7CA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+.tk b { color: #F9FAFA; }
+.rxs { flex: none; display: flex; margin-right: -6px; }
+.rxs img { width: 30px; height: 30px; display: block; object-fit: contain; margin-left: -6px; animation: bob 2.4s ease-in-out infinite; }
+.rxs img:nth-child(2) { animation-delay: .3s; }
+.rxs img:nth-child(3) { animation-delay: .6s; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-6deg); } }
+
+/* poll */
+.pi { flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(249,250,250,.12); display: flex; align-items: center; justify-content: center; }
+.pi rect { transform-box: fill-box; transform-origin: left center; animation: bar 1.8s cubic-bezier(.22,1,.36,1) infinite; }
+.pi rect:nth-child(2) { animation-delay: .15s; }
+.pi rect:nth-child(3) { animation-delay: .3s; }
+@keyframes bar { 0% { transform: scaleX(.2); } 45%, 100% { transform: scaleX(1); } }
+.pt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; }
+.pt small { font-size: 11px; color: #B3B9BB; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.pt small em { font-style: normal; color: #FFFA00; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pt b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbar { position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px; border-radius: 2px; background: rgba(249,250,250,.08); overflow: hidden; opacity: 0; transition: opacity .4s ease; }
+.pbar i { display: block; height: 100%; width: 100%; background: #FFFA00; transform-origin: left; transition: transform 1s linear; }
+.fzc[data-s="poll"] .pbar { opacity: 1; }
+
+/* goal */
+.gl { flex: none; height: 24px; padding: 0 8px; border-radius: 6px; background: #FFFA00; color: #0C161C; font-weight: 700; font-size: 13px; letter-spacing: .06em; display: flex; align-items: center; }
+.ly.on .gl { animation: gIn .6s cubic-bezier(.3,1.7,.5,1) .15s both; }
+@keyframes gIn { from { transform: scale(.3) rotate(-8deg); } to { transform: none; } }
+.gt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.2; white-space: nowrap; }
+.gt b { font-size: 13px; }
+.gt small { font-size: 11px; color: #B3B9BB; }
+.gt small em { font-style: normal; color: #F9FAFA; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fly { position: absolute; left: 16px; right: 16px; top: 16px; height: 76px; pointer-events: none; z-index: 2; overflow: visible; }
+.fly img { position: absolute; width: 30px; height: 30px; animation: fly 1.9s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 12% { opacity: 1; transform: translate(0, -10px) scale(1.05); } 100% { transform: translate(var(--dx), -120px) scale(.85) rotate(var(--r)); opacity: 0; } }
+
+/* fan battle */
+.bt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bt .hd { display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 1; color: #B3B9BB; white-space: nowrap; }
+.bt .hd b { color: #F9FAFA; font-size: 12px; }
+.bt .hd span { display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.bt .hd img { width: 14px; height: 14px; display: block; }
+.tug { position: relative; height: 8px; border-radius: 9999px; background: #FDE100; overflow: hidden; }
+.tug i { position: absolute; left: 0; top: 0; bottom: 0; width: 54%; background: #DC052D; border-radius: 9999px 0 0 9999px; transition: width .9s cubic-bezier(.22,1,.36,1); }
+.tug i::after { content: ""; position: absolute; right: -1px; top: -2px; bottom: -2px; width: 2px; background: #F9FAFA; box-shadow: 0 0 6px #F9FAFA; }
+</style></head>
+<body>
+<img class="status" src="assets/icons/status-941.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="body">
+  <div class="comp"><div class="l"><span><img src="assets/vec/tiles/fixture-crest-bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
+  <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
+  <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
+
+  <div class="fzw">
+    <button type="button" class="fzc" id="fzc" data-s="chat" aria-label="Open FanZone">
+      <span class="glow"><i class="gp"></i><i class="gg"></i><i class="gb"></i></span>
+      <span class="top"><img src="assets/icons/fanzone-mark.svg" alt=""><b>FanZone</b><span class="live"><i></i><b id="cnt">5.7K</b>fans live</span></span>
+      <span class="row">
+        <span class="ly" data-l="chat">
+          <span class="avs" id="avs"></span>
+          <span class="tk" id="tk"></span>
+          <span class="rxs"><img src="assets/img/reaction1.png" alt=""><img src="assets/img/reaction2.png" alt=""><img src="assets/img/reaction3.png" alt=""></span>
+        </span>
+        <span class="ly" data-l="poll">
+          <span class="pi"><svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span>
+          <span class="pt"><small>Poll is open · <em id="ptm">01:24</em></small><b>Who is the most clinical finisher?</b></span>
+          <span class="cta y">Vote</span>
+        </span>
+        <span class="ly" data-l="goal">
+          <span class="gl">GOAL</span>
+          <span class="gt"><b>Kane 1-0 · 54'</b><small><em id="gcn">1,240</em> fans reacting</small></span>
+          <span class="cta">React</span>
+        </span>
+        <span class="ly" data-l="battle">
+          <span class="bt"><span class="hd"><span><img src="assets/vec/bayern.svg" alt=""><b id="bpa">54%</b></span>Fan battle<span><b id="bpb">46%</b><img src="assets/poll/logo-bvb.png" alt=""></span></span><span class="tug"><i id="tug"></i></span></span>
+          <span class="cta">Join</span>
+        </span>
+      </span>
+      <span class="pbar"><i id="pbar"></i></span>
+    </button>
+    <div class="fly" id="fly" aria-hidden="true"></div>
+  </div>
+
+  <div class="tabs"><span class="on">Related</span><span>Stats</span><span>Lineups</span><span>Live updates</span><span>Formations</span></div>
+  <div class="rail"><h2>Live and Coming Up</h2><div class="tiles">
+    <div class="tl"><div class="cr"><i style="background:#DC052D"><img src="assets/vec/bayern.svg" alt=""></i><i style="background:#FDE100"><img src="assets/poll/logo-bvb.png" alt=""></i><em>14 SEP</em></div></div>
+    <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div></div>
+  </div></div>
+</div>
+<div class="home-ind"></div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var card = $("fzc");
+  var pin = new URLSearchParams(location.search).get("s");
+  var SEQ = [["chat", 7000], ["poll", 8000], ["chat", 5000], ["goal", 6500], ["battle", 8000]];
+  var MSGS = [["Mia", "Neuer with the save of the season"], ["Kenji", "Musiala is cooking tonight"], ["Lena", "BVB pressing so high, risky"], ["Omar", "That pass from Kimmich though"], ["Sofia", "Need a goal before half time"], ["Ravi", "Yellow wall is LOUD today"]];
+  var AV = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return "assets/avatars/avatar" + n + ".png"; });
+  var timers = [], step = 0, cur = null;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function every(fn, ms) { timers.push(setInterval(fn, ms)); }
+  function clearAll() { timers.forEach(function (t) { clearTimeout(t); clearInterval(t); }); timers = []; }
+
+  // fans live counter: creeps up, ticks
+  var fans = 5700;
+  function fmt(n) { return (n / 1000).toFixed(1) + "K"; }
+  setInterval(function () { var n = fans + 20 + Math.floor(Math.random() * 60); if (fmt(n) !== fmt(fans)) { var b = $("cnt"); b.textContent = fmt(n); b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); } fans = n; }, 1800);
+
+  // chat: three avatars, a new one slides in from the left; ticker rolls up
+  var avIdx = 3, faces = [];
+  function buildAvs() {
+    var box = $("avs"); box.innerHTML = ""; faces = [];
+    for (var i = 0; i < 3; i++) { var im = document.createElement("img"); im.src = AV[i]; im.alt = ""; im.style.left = (i * 16) + "px"; im.style.zIndex = 3 - i; box.appendChild(im); faces.push(im); }
+    box.insertAdjacentHTML("beforeend", '<svg class="bub" viewBox="0 0 20 16" aria-hidden="true"><path d="M5 1.5h10a3.5 3.5 0 0 1 3.5 3.5v2.5a3.5 3.5 0 0 1-3.5 3.5H8.2L4.6 14.2c-.4.3-1 0-.9-.5l.4-2.8A3.5 3.5 0 0 1 1.5 7.5V5A3.5 3.5 0 0 1 5 1.5z" fill="#F9FAFA" stroke="#0C161C" stroke-width="1.5"/><circle cx="6.6" cy="6.3" r="1.25" fill="#0C161C"/><circle cx="10" cy="6.3" r="1.25" fill="#0C161C"/><circle cx="13.4" cy="6.3" r="1.25" fill="#0C161C"/></svg>');
+  }
+  function rotateAvs() {
+    var box = $("avs"), last = faces.pop();
+    last.style.opacity = "0"; last.style.transform = "scale(.5)";
+    setTimeout(function () { last.remove(); }, 450);
+    faces.forEach(function (f, i) { f.style.left = ((i + 1) * 16) + "px"; f.style.zIndex = 2 - i; });
+    var im = document.createElement("img"); im.src = AV[avIdx++ % AV.length]; im.alt = ""; im.style.left = "0px"; im.style.zIndex = 3; im.style.opacity = "0"; im.style.transform = "scale(.5)";
+    box.insertBefore(im, box.firstChild); faces.unshift(im);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { im.style.opacity = "1"; im.style.transform = "none"; }); });
+  }
+  var msgIdx = 0;
+  function tickMsg(first) {
+    var tk = $("tk"), old = tk.querySelector("div:not(.out)");
+    var m = MSGS[msgIdx++ % MSGS.length], d = document.createElement("div");
+    var b = document.createElement("b"); b.textContent = m[0];
+    d.appendChild(b); d.appendChild(document.createTextNode(" " + m[1]));
+    if (!first) { d.style.transform = "translateY(18px)"; d.style.opacity = "0"; }
+    tk.appendChild(d);
+    if (old) { old.classList.add("out"); old.style.transform = "translateY(-18px)"; old.style.opacity = "0"; setTimeout(function () { old.remove(); }, 600); }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.style.transform = "none"; d.style.opacity = "1"; }); });
+  }
+
+  // poll countdown
+  var pollLeft = 84;
+  function pollTick() { pollLeft = pollLeft <= 0 ? 90 : pollLeft - 1; $("ptm").textContent = "0" + Math.floor(pollLeft / 60) + ":" + String(pollLeft % 60).padStart(2, "0"); $("pbar").style.transform = "scaleX(" + (pollLeft / 90) + ")"; }
+
+  // goal: reactions burst out of the card
+  var RX = [1, 2, 3, 4, 5].map(function (n) { return "assets/img/reaction" + n + ".png"; });
+  function burst(n) {
+    var fly = $("fly");
+    for (var i = 0; i < n; i++) (function (k) {
+      setTimeout(function () {
+        var im = document.createElement("img"); im.src = RX[Math.floor(Math.random() * RX.length)]; im.alt = "";
+        im.style.left = (120 + Math.random() * 120) + "px"; im.style.top = (-6 + Math.random() * 10) + "px";
+        im.style.setProperty("--dx", (Math.random() * 60 - 30) + "px"); im.style.setProperty("--r", (Math.random() * 40 - 20) + "deg");
+        fly.appendChild(im); setTimeout(function () { im.remove(); }, 2000);
+      }, k * 140);
+    })(i);
+  }
+  var gcn = 1240;
+
+  // battle: the split swings as gifts land
+  var split = 54;
+  function battleTick() { split = Math.max(38, Math.min(66, split + (Math.random() * 10 - 4.5))); var a = Math.round(split); $("tug").style.width = a + "%"; $("bpa").textContent = a + "%"; $("bpb").textContent = (100 - a) + "%"; }
+
+  function show(s) {
+    clearAll();
+    cur = s; card.dataset.s = s;
+    card.classList.toggle("hot", s === "poll" || s === "battle");
+    card.classList.toggle("goal", s === "goal");
+    [].forEach.call(card.querySelectorAll(".ly"), function (l) {
+      if (l.dataset.l === s) { l.classList.remove("off"); l.classList.add("on"); }
+      else if (l.classList.contains("on")) { l.classList.remove("on"); l.classList.add("off"); setTimeout(function () { l.classList.remove("off"); }, 600); }
+    });
+    card.setAttribute("aria-label", { chat: "Open FanZone, fans are chatting", poll: "Open FanZone and vote in the poll", goal: "Open FanZone and react to the goal", battle: "Open FanZone and join the fan battle" }[s]);
+    if (s === "chat") { every(rotateAvs, 2200); every(function () { tickMsg(false); }, 2600); }
+    if (s === "poll") { pollTick(); every(pollTick, 1000); }
+    if (s === "goal") { gcn = 1240; $("gcn").textContent = "1,240"; burst(12); later(function () { burst(8); }, 2600); every(function () { gcn += 37 + Math.floor(Math.random() * 90); $("gcn").textContent = gcn.toLocaleString("en-US"); }, 350); }
+    if (s === "battle") { battleTick(); every(battleTick, 1100); }
+    if (!pin) later(next, SEQ[step % SEQ.length][1]);
+  }
+  function next() { step++; show(SEQ[step % SEQ.length][0]); }
+  function start() { step = 0; buildAvs(); $("tk").innerHTML = ""; tickMsg(true); show(pin || SEQ[0][0]); }
+
+  card.addEventListener("click", function () {
+    var q = { chat: "", poll: "&poll=v3", goal: "", battle: "&moment=battle" }[cur] || "";
+    location.href = "FanZone.dc.html?start=fanzone&lite=1&team=bayern" + q;
+  });
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    if (e.data.fz === "state" && e.data.id) { pin = e.data.id === "auto" ? null : e.data.id; show(pin || SEQ[step % SEQ.length][0]); }
+    else if (e.data.fz === "shown") start();
+  });
+  start();
+})();
+</script>
+</body></html>
