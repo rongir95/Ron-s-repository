@@ -974,7 +974,7 @@
                 <span style="flex-shrink:0;width:24px;height:24px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block;transform:rotate({{ cpChevRot }}deg);transition:transform .25s ease;"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.7071 13.2929L15.2929 14.7072L12 11.4143L8.70709 14.7072L7.29288 13.2929L12 8.58583L16.7071 13.2929Z" fill="#F9FAFA"/></svg></span>
               </button>
               <div style="display:flex;flex-direction:column;gap:12px;padding:0 12px;">
-                <div onClick="{{ cpToggle }}" style="font-weight:700;font-size:18px;line-height:1.38;color:#F9FAFA;cursor:pointer;">Who will win the Champions League this season?</div>
+                <div onClick="{{ cpToggle }}" style="font-weight:700;font-size:18px;line-height:1.38;color:#F9FAFA;cursor:pointer;">Who is the most clinical finisher?</div>
                 <sc-if value="{{ cpOpen }}" hint-placeholder-val="{{ true }}">
                 <div style="display:flex;flex-direction:column;gap:8px;">
                   <sc-for list="{{ cpOptions }}" as="o" hint-placeholder-count="4">
@@ -5333,7 +5333,7 @@ class Component extends DCLogic {
       segs.push("rgba(" + col + "," + a + ")");
     }
     const pcts = s.cpPcts || [41, 17, 21, 21];
-    const P = [["arsenal", "Arsenal"], ["realmadrid", "Real Madrid"], ["bayern", "Bayern Munich"], ["barcelona", "Barcelona"]];
+    const P = [["kane", "Harry Kane"], ["martinez", "Lautaro Martínez"], ["mbappe", "Kylian Mbappé"], ["haaland", "Erling Haaland"]];
     return {
       cpOn: true,
       cpH: collapsed ? 129 : 357, cpOpen: !collapsed,
