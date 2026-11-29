@@ -58,7 +58,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .dsi { display: inline-block; flex: none; width: var(--sz, 20px); height: var(--sz, 20px); background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 /* ---- ?v=current: today's blockers (Figma FanZone 80-20 14:60275) ---- */
 .cur { display: none; }
-.v-current .card, .v-current .lock, .v-current #cMine, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
+.v-current .card, .v-current .lock, .v-current .tostrip, .v-current #cMine, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
 .v-current .cur.on { display: flex; }
 .cdel { display: none; gap: 12px; align-items: flex-start; }
 .v-current .cdel.on { display: flex; }
@@ -75,6 +75,14 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .cblk .tm em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 12px/1 "DAZN Oscine", sans-serif; font-style: normal; font-variant-numeric: tabular-nums; }
 
 /* ---- 80-20 v2: the state lives where it happens ---- */
+/* time-out strip, over the message field */
+.tostrip { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 10px 14px 12px; border-radius: 12px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); animation: tagIn .4s cubic-bezier(.22,1,.36,1) both; }
+.tostrip .t { flex: 1; min-width: 0; }
+.tostrip .t b { display: block; font-size: 14px; line-height: 1.3; }
+.tostrip .t em { font-style: normal; color: #FFFA00; font-variant-numeric: tabular-nums; }
+.tostrip .t span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: #8D9295; }
+.tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
+.tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #FFFA00; transition: width 1s linear; }
 /* removed: your message stays, dimmed, with an inline tag under it */
 #cMine .tx { color: rgba(225,227,228,.55); }
 .rmtag { display: block; text-align: left; margin-top: 6px; font-size: 12px; line-height: 16px; color: #FD7777; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
@@ -143,12 +151,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
     <div class="cur cblk" id="cTemp"><span class="badge" style="box-shadow:inset 0 0 0 4px #FFFA00;color:#FFFA00;">!</span><div class="t"><b style="color:#FFFA00;">You've been temporarily blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div><span class="tm"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="4"/><circle id="cArc" cx="26" cy="26" r="23" fill="none" stroke="#FFFA00" stroke-width="4" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><em id="cTm">02:30</em></span></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
-    <div class="lock" id="nMuted" hidden>
-      <div class="cap">You can still read the chat and react. <button class="why" type="button">Why?</button></div>
-      <div class="row"><span class="me"><img src="assets/avatars/me.png" alt=""></span>
-        <div class="pill"><span class="fill" id="nFill"></span><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:18px;color:#FFFA00;" aria-hidden="true"></span><span class="lbl">Chat paused · <b id="nLeft">2:30</b></span></div>
-        <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt="">
-      </div>
+    <!-- time-out (option B): a strip sits where the message field was and hides it; the yellow line runs down with the time -->
+    <div class="tostrip" id="nMuted" hidden>
+      <span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:20px;color:#FFFA00;" aria-hidden="true"></span>
+      <div class="t"><b>Time-out · <em id="nLeft">2:30</em></b><span>You can still read the chat and react.</span></div>
+      <button class="why" type="button">Why?</button>
+      <span class="pr" id="nFill"></span>
     </div>
     <div class="lock" id="nBlocked" hidden>
       <div class="cap">You can still watch the match and read along.</div>
