@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>Standalone Poll</title>
+<style>
+/* Poll 80-20 · Standalone, built in code from Figma FanZone 80-20.
+   ?v=match    Match page (the card under the action bar, screens.html?v=pollfix).
+   ?v=moment   Moments feed with the poll vote sheet (Figma 119:134260). Vote pill opens it, X / scrim closes it.
+   ?v=article  Article page with the poll card inline (Figma 119:134609).
+   In the deck the Standalone phone switches between these with {fz:"state", id}.
+   Same answers, same results as the other polls: 38/22/25/15 before your vote, +2 to your pick after it. */
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #080E12; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.scr { position: absolute; inset: 0; overflow: hidden; }
+.scr[hidden] { display: none; }
+button { font-family: inherit; }
+
+/* ---------- Poll block (shared) ---------- */
+.pl { display: flex; flex-direction: column; gap: 12px; }
+.pl .q { display: flex; align-items: center; gap: 8px; }
+.pl .q div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pl .q small { font-size: 12px; letter-spacing: .12px; line-height: 1.25; color: #8D9295; }
+.pl .q b { font-size: 16px; line-height: 1.3; }
+.pl .lbl { flex: none; min-height: 20px; padding: 4px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; display: flex; align-items: center; }
+.pl .op { position: relative; display: flex; align-items: center; gap: 8px; height: 48px; width: 100%; padding: 0 8px; border: 0; border-radius: 12px; background: rgba(249,250,250,.12); overflow: hidden; cursor: pointer; text-align: left; color: #F9FAFA; }
+.pl .op .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.pl .op .av { position: relative; width: 36px; height: 36px; border-radius: 50%; display: block; flex: none; }
+.pl .op .nm { position: relative; flex: 1; min-width: 0; font-size: 16px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl .op .me, .pl .op .pc { display: none; position: relative; flex: none; }
+.pl .op .me { width: 24px; height: 24px; }
+.pl .op .pc { min-width: 32px; font-weight: 700; font-size: 16px; line-height: 1; text-align: right; }
+.pl.done .op { cursor: default; }
+.pl.done .op .pc { display: block; animation: plIn .3s ease; }
+.pl.done .op.mine .me { display: block; animation: plIn .3s ease; }
+@keyframes plIn { from { opacity: 0; } to { opacity: 1; } }
+.pl .ft { border-top: 1px solid rgba(249,250,250,.1); padding-top: 8px; height: 32px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.5; color: #C5C7CA; }
+.pl .ft img { width: 32px; height: 16px; display: block; }
+
+/* ---------- Moments (119:134260) ---------- */
+#moment { background: #080E12; }
+.mo-bg { position: absolute; left: 0; top: 0; width: 375px; height: 726px; object-fit: cover; display: block; }
+.mo-status { position: absolute; left: 0; top: 0; width: 375px; height: 54px; display: block; z-index: 2; }
+.mo-tabs { position: absolute; left: 0; right: 0; top: 54px; height: 40px; display: flex; justify-content: center; gap: 16px; z-index: 2; font-weight: 700; font-size: 16px; line-height: 40px; text-shadow: 0 2px 8px rgba(8,14,18,.24); }
+.mo-tabs span { color: rgba(249,250,250,.6); }
+.mo-tabs span.on { color: #F9FAFA; }
+.mo-low { position: absolute; left: 0; right: 0; top: 520px; height: 206px; padding: 0 16px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; background: linear-gradient(180deg, rgba(8,14,18,0) 0%, rgba(8,14,18,.36) 50%); }
+.mo-vote { all: unset; position: absolute; left: 16px; top: 41px; height: 32px; padding: 4px 8px; border-radius: 8px; background: rgba(249,250,250,.3); display: flex; align-items: center; gap: 4px; color: #F9FAFA; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.mo-vote > img { width: 24px; height: 24px; display: block; }
+.mo-vote b { font-size: 12px; letter-spacing: .12px; margin-right: 4px; }
+.mo-vote .fans { display: flex; align-items: center; }
+.mo-vote .fans i { width: 18px; height: 18px; border-radius: 50%; margin-right: -6.75px; background-size: cover; background-position: center; display: block; box-shadow: 0 0 0 1px rgba(8,14,18,.4); }
+.mo-vote .fans i:last-child { margin-right: 0; background: #3D4549; font-style: normal; font-weight: 700; font-size: 7px; display: flex; align-items: center; justify-content: center; }
+.mo-vote em { font-style: normal; font-size: 12px; margin-left: 4px; }
+.mo-row { display: flex; align-items: flex-end; gap: 24px; }
+.mo-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; color: #F9FAFA; text-shadow: 0 2px 8px rgba(8,14,18,.24); }
+.mo-txt .top { display: flex; align-items: center; gap: 10px; }
+.mo-txt .top b { flex: 1; font-size: 14px; line-height: 1.5; }
+.mo-txt .top span { min-height: 32px; padding: 4px 12px; border-radius: 9999px; background: rgba(249,250,250,.24); font-weight: 700; font-size: 12px; letter-spacing: .12px; display: flex; align-items: center; text-shadow: none; }
+.mo-txt p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(249,250,250,.9); }
+.mo-acts { width: 48px; flex: none; display: flex; flex-direction: column; gap: 10px; align-items: center; color: rgba(249,250,250,.9); font-size: 14px; line-height: 1.5; text-shadow: 0 2px 8px rgba(8,14,18,.24); }
+.mo-acts div { display: flex; flex-direction: column; align-items: center; }
+.mo-acts svg { width: 24px; height: 24px; display: block; }
+.mo-scrub { height: 4px; border-radius: 99px; background: rgba(249,250,250,.3); overflow: hidden; }
+.mo-scrub i { display: block; height: 100%; width: 24%; background: #F9FAFA; border-radius: 99px; }
+.nav { position: absolute; left: 0; right: 0; top: 726px; height: 86px; background: #0C161C; padding: 8px 24px 0; display: flex; justify-content: space-between; }
+.nav span { width: 65px; height: 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; line-height: 1; color: #8D9295; font-weight: 700; }
+.nav span img { width: 24px; height: 24px; display: block; opacity: .6; }
+.nav span.on { color: #F9FAFA; }
+.nav span.on img { opacity: 1; }
+.home-ind { position: absolute; left: 50%; bottom: 8px; width: 144px; height: 5px; margin-left: -72px; border-radius: 100px; background: #F9FAFA; z-index: 9; }
+.scrim { position: absolute; inset: 0; background: rgba(8,14,18,.6); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 5; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: #1B2326; border-radius: 16px 16px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.08); transform: translateY(100%); transition: transform .42s cubic-bezier(.22,1,.36,1); padding: 0 16px 40px; color: #F9FAFA; }
+#moment.open .scrim { opacity: 1; pointer-events: auto; }
+#moment.open .sheet { transform: none; }
+.sheet .grab { height: 16px; display: flex; justify-content: center; padding-top: 5px; }
+.sheet .grab i { width: 36px; height: 5px; border-radius: 3px; background: rgba(249,250,250,.3); }
+.sheet .hd { height: 44px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sheet .hd span { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 16px; margin-left: -7px; }
+.sheet .hd span img { width: 24px; height: 24px; display: block; }
+.sheet .x { all: unset; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.2); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.sheet .x svg { width: 16px; height: 16px; display: block; }
+
+/* ---------- Article (119:134609) ---------- */
+#article { background: #F9FAFA; color: rgba(12,22,28,.9); }
+.ar-top { position: absolute; left: 0; right: 0; top: 0; height: 106px; background: #080E12; z-index: 3; }
+.ar-top .st { width: 375px; height: 54px; display: block; }
+.ar-top .bk { position: absolute; left: 16px; top: 62px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.ar-top .bk img { width: 24px; height: 24px; display: block; }
+.ar-top .pr { position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: #FFFA00; transition: width .1s linear; }
+.ar-sc { position: absolute; left: 0; right: 0; top: 106px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 16px 16px 40px; }
+.ar-sc::-webkit-scrollbar { display: none; }
+.ar-cat { font-size: 12px; letter-spacing: .12px; text-transform: uppercase; color: rgba(12,22,28,.55); line-height: 1; }
+.ar-kick { margin-top: 10px; font-weight: 700; font-size: 14px; line-height: 1.3; }
+.ar-h { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color: #0C161C; }
+.ar-sub { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+.ar-meta { margin-top: 12px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1; color: rgba(12,22,28,.9); }
+.ar-meta img { width: 18px; height: 18px; display: block; }
+.ar-meta i { width: 3px; height: 3px; border-radius: 50%; background: rgba(12,22,28,.55); display: block; }
+.ar-meta .sp { flex: 1; }
+.ar-hero { margin-top: 18px; width: 343px; height: 193px; border-radius: 12px; display: block; object-fit: cover; }
+.ar-pl { margin-top: 16px; padding: 12px 12px 4px; border-radius: 12px; background: #EEF0F4; }
+.ar-pl.pl .q small { color: rgba(12,22,28,.55); }
+.ar-pl.pl .q b { color: #0C161C; }
+.ar-pl.pl .lbl { background: #1E8A4C; color: #F9FAFA; }
+.ar-pl.pl .op { background: rgba(12,22,28,.1); color: #0C161C; }
+.ar-pl.pl .op .fl { background: rgba(12,22,28,.08); }
+.ar-pl.pl .ft { border-top-color: rgba(12,22,28,.1); color: rgba(12,22,28,.7); }
+.ar-body { margin-top: 20px; font-size: 16px; line-height: 1.6; }
+.ar-body p { margin: 0 0 14px; }
+</style></head>
+<body>
+
+<div class="scr" id="match" hidden><iframe id="mtF" title="Match page" style="border:0;width:375px;height:812px;display:block"></iframe></div>
+
+<!-- Moments + poll vote sheet -->
+<div class="scr" id="moment" hidden>
+  <img class="mo-bg" src="assets/moment/kane.jpg" alt="">
+  <img class="mo-status" src="assets/icons/status-1545.svg" alt="">
+  <div class="mo-tabs"><span>News</span><span class="on">Moments</span></div>
+  <div class="mo-low">
+    <button type="button" class="mo-vote" id="moVote" aria-label="Open the poll"><img src="assets/poll80/icon.svg" alt=""><b>Vote</b><span class="fans"><i style="background-image:url(uploads/14.png)"></i><i style="background-image:url(uploads/12.png)"></i><i>+2K</i></span><em>responded</em></button>
+    <div class="mo-row">
+      <div class="mo-txt"><div class="top"><b>Bundesliga</b><span>Following</span></div><p>Watch FC Bayern's Top 10 Goals vs. Borussia Dortmund from last season</p></div>
+      <div class="mo-acts">
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"/></svg>74.6k</div>
+        <div><svg viewBox="0 0 24 24" fill="none"><path d="M14 5l7 6.5-7 6.5v-4c-5 0-8.5 1.5-11 5 .8-5.5 4-10 11-11V5Z" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"/></svg>233</div>
+      </div>
+    </div>
+    <div class="mo-scrub"><i></i></div>
+  </div>
+  <nav class="nav">
+    <span><img src="assets/icons/nav-home.svg" alt="">Home</span>
+    <span><img src="assets/icons/nav-scores.svg" alt="">Scores</span>
+    <span class="on"><img src="assets/icons/nav-foryou.svg" alt="">For you</span>
+    <span><img src="assets/icons/nav-schedule.svg" alt="">Schedule</span>
+  </nav>
+  <div class="scrim" id="moScrim"></div>
+  <section class="sheet" aria-label="Poll vote">
+    <div class="grab"><i></i></div>
+    <div class="hd"><span><img src="assets/poll80/icon.svg" alt="">Poll vote</span><button type="button" class="x" id="moX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="pl" data-poll>
+      <div class="q"><div><small>Bundesliga · Finish in 3h</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
+      <div class="ans"></div>
+      <div class="ft"><img src="assets/poll80/fans.png" alt=""><span class="fc">5.7K fans Voted</span></div>
+    </div>
+  </section>
+  <div class="home-ind"></div>
+</div>
+
+<!-- Article with the poll inline -->
+<div class="scr" id="article" hidden>
+  <div class="ar-top"><img class="st" src="assets/icons/status-941.svg" alt=""><span class="bk"><img src="assets/icons/chevron-left.svg" alt=""></span><i class="pr" id="arPr"></i></div>
+  <div class="ar-sc" id="arSc">
+    <div class="ar-cat">Miscellaneous</div>
+    <div class="ar-kick">Bayern suffer late injury</div>
+    <h1 class="ar-h">Bayern suffer late injury blow ahead of Klassiker</h1>
+    <p class="ar-sub">Michael Olise ruled out of Der Klassiker after suffering a muscle injury in training.</p>
+    <div class="ar-meta"><img src="assets/article/source.svg" alt=""><span>Source</span><i></i><span>Published By Jan Frank</span><span class="sp"></span><span>2m ago</span><i></i><span>3m read</span></div>
+    <img class="ar-hero" src="assets/article/hero.jpg" alt="">
+    <div class="pl ar-pl" data-poll>
+      <div class="q"><div><small>Bundesliga · Finish in 3h</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
+      <div class="ans"></div>
+      <div class="ft"><img src="assets/poll80/fans.png" alt=""><span class="fc">5.7K fans Voted</span></div>
+    </div>
+    <div class="ar-body">
+      <p>Bayern Munich have been dealt a late blow ahead of Saturday's Klassiker, with Michael Olise ruled out after picking up a muscle injury in training on Thursday.</p>
+      <p>The winger, who has been one of the Bundesliga's standout performers this season, will now face a race against time to be fit for next week, leaving Vincent Kompany to face Borussia Dortmund without one of his most dangerous attacking options.</p>
+      <p>Serge Gnabry and Leroy Sané are both in contention to start on the right, with Kompany expected to name his side on Friday.</p>
+    </div>
+  </div>
+  <div class="home-ind" style="background:#0C161C"></div>
+</div>
+
+<script>
+(function () {
+  var v = new URLSearchParams(location.search).get("v") || "moment";
+  var $ = function (id) { return document.getElementById(id); };
+  var BASE = [38, 22, 25, 15];
+  var O = [["Harry Kane", "kane"], ["Lautaro Martínez", "martinez"], ["Kylian Mbappé", "mbappe"], ["Erling Haaland", "haaland"]];
+
+  function build(pl) {
+    var ans = pl.querySelector(".ans");
+    ans.innerHTML = "";
+    ans.style.cssText = "display:flex;flex-direction:column;gap:12px";
+    pl.classList.remove("done");
+    pl.querySelector(".fc").textContent = "5.7K fans Voted";
+    var ops = O.map(function (o, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "op";
+      b.innerHTML = '<span class="fl"></span><img class="av" src="assets/poll80/' + o[1] + '.png" alt=""><span class="nm"></span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span>';
+      b.querySelector(".nm").textContent = o[0];
+      b.addEventListener("click", function () {
+        if (pl.classList.contains("done")) return;
+        var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
+        b.classList.add("mine"); pl.classList.add("done");
+        ops.forEach(function (x, k) { x.querySelector(".pc").textContent = p[k] + "%"; x.querySelector(".fl").style.width = p[k] + "%"; });
+        pl.querySelector(".fc").textContent = "5.8K fans Voted";
+      });
+      ans.appendChild(b);
+      return b;
+    });
+  }
+  function reset() {
+    [].forEach.call(document.querySelectorAll("#" + v + " [data-poll]"), build);
+    if (v === "moment") { $("moment").classList.remove("open"); setTimeout(function () { $("moment").classList.add("open"); }, 500); }
+    if (v === "article") { $("arSc").scrollTop = 0; $("arPr").style.width = "0"; }
+  }
+
+  function show(id) {
+    v = id === "article" || id === "match" ? id : "moment";
+    ["match", "moment", "article"].forEach(function (k) { $(k).hidden = k !== v; });
+    if (v === "match") $("mtF").src = "screens.html?v=pollfix&fp=" + Date.now();
+    else $("mtF").removeAttribute("src");
+  }
+  show(v);
+
+  $("moVote").addEventListener("click", function () { $("moment").classList.add("open"); });
+  $("moX").addEventListener("click", function () { $("moment").classList.remove("open"); });
+  $("moScrim").addEventListener("click", function () { $("moment").classList.remove("open"); });
+  $("arSc").addEventListener("scroll", function () { var s = $("arSc"); $("arPr").style.width = (100 * s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)) + "%"; });
+
+  reset();
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    if (e.data.fz === "state" && e.data.id) { show(e.data.id); reset(); }
+    else if (e.data.fz === "shown") { if (v === "match") show("match"); reset(); }
+  });
+})();
+</script>
+</body></html>
