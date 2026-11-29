@@ -20,12 +20,14 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
 .head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
 /* chat */
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
 .chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; }
 .msg { display: flex; gap: 12px; align-items: flex-start; }
 .msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; }
 .msg .av { overflow: hidden; }
 .msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.msg .av img[src^="uploads/"] { transform: scale(1.23); }
+
 .chat { -webkit-mask-image: linear-gradient(transparent 0, #000 40px); mask-image: linear-gradient(transparent 0, #000 40px); }
 .msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
 .msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
@@ -272,6 +274,37 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     if (e.target.closest("[data-why]")) $("rmSheet").hidden = false;
     else if (e.target.closest("[data-close]")) $("rmSheet").hidden = true;
   });
+  // the chat keeps running in every state
+  (function () {
+    var POOL = [
+      ["Leon_09","uploads/12.png","#7CC4FF","Come on Bayern, one more push!"],
+      ["Marta","uploads/14.png","#FFFA00","That save was unreal 😱"],
+      ["Jonas","uploads/17.png","#C04BD9","Musiala is everywhere tonight"],
+      ["Sven_BVB","uploads/19.png","#E5484D","Dortmund still in this, don't count us out"],
+      ["Aiko","uploads/8.png","#7CC4FF","The noise in the stadium right now 🔊"],
+      ["Misaki","uploads/11.png","#C04BD9","What a pass from Kimmich!"],
+      ["Hina","uploads/13.png","#7CC4FF","Corner! Big chance here"],
+      ["Daniel432","uploads/18.png","#E5484D","Ref needs to check that one"],
+      ["Futcrunch","assets/pinned/host-avatar.png","#FFFA00","Who's scoring next? Drop your picks 👇",1],
+      ["Leon_09","uploads/12.png","#7CC4FF","Kane has to shoot from there"],
+      ["Marta","uploads/14.png","#FFFA00","Nervous times, 10 minutes left"],
+      ["Jonas","uploads/17.png","#C04BD9","Klassiker never disappoints 🔥"]
+    ];
+    var i = 0, chat = $("chat");
+    function add() {
+      var m = POOL[i++ % POOL.length], el = document.createElement("div");
+      el.className = "msg live"; el.style.setProperty("--ring", m[2]);
+      el.innerHTML = '<span class="av"><img alt=""></span><div><div class="nm"></div><div class="tx"></div></div>';
+      el.querySelector("img").src = m[1];
+      var nm = el.querySelector(".nm"); nm.textContent = m[0];
+      if (m[4]) { var h = document.createElement("span"); h.className = "host"; h.textContent = "HOST"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(h); }
+      el.querySelector(".tx").textContent = m[3];
+      chat.insertBefore(el, $("cDel"));
+      var all = chat.querySelectorAll(".msg:not(.cdel):not(.rmmsg)");
+      if (all.length > 16) all[0].remove();
+    }
+    setInterval(add, 2400);
+  })();
   var q = new URLSearchParams(location.search).get("s");
   set(/^(removed|muted|blocked|disabled)$/.test(q) ? q : "removed");
   window.addEventListener("message", function (e) {

@@ -95,7 +95,7 @@ button { font: inherit; }
   const ROWS = [["4","Mariposa","uploads/11.png",10],["5","Bravewale","uploads/12.png",9],["6","Briana","uploads/13.png",9],["7","Carla","uploads/14.png",8],["8","Michaelb","uploads/17.png",8],["9","Americanx","uploads/18.png",8],["10","Rojumi","uploads/19.png",7]];
   const ME = { rank: "4,568", name: "Charlie", av: "assets/mycard/avatar-charlie.png", score: 1 };
   // uploads/<n> avatars carry a white margin: scale them so the photo fills the circle
-  const fill = src => /(^|\/)uploads\/\d/.test(src) ? "transform:scale(1.23);" : "";
+  const fill = () => "";
   const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" fill="#72EE9B"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8" fill="none" stroke="#0C161C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const pts = n => `<span class="pts" aria-label="${n} correct">${CHECK}${n}</span>`;
   const MEDAL = {

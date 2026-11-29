@@ -4152,7 +4152,7 @@ const AV_MAP = {}; AVATARS.forEach(a => AV_MAP[a.id] = a);
 // ---------- avatar crop: every avatar photo fills its circle exactly, whatever the source image ----------
 // measured source geometry (photo radius / half the image): assets/avatars, assets/comments, assets/poll = .75 (ring + gap drawn into the image);
 // uploads/<n> = .8286 (Avatar library "profile avatar": photo inset 8.57% each side for the ring); everything else (others/, img/av*, img/na*, mycard/) = 1 (full bleed). +2% bleed hides the anti-aliased edge.
-function avK(src) { src = String(src || ""); if (/assets\/(avatars|comments|poll)\//.test(src)) return .75; if (/(^|\/)uploads\/\d/.test(src)) return .8286; return 1; }
+function avK(src) { src = String(src || ""); if (/assets\/(avatars|comments|poll)\//.test(src)) return .75; return 1; }
 function avCrop(src) { const s = 1.02 / avK(src); return "transform:scale(" + s.toFixed(3) + ");clip-path:circle(" + (50 / s).toFixed(2) + "%);"; }
 // Avatar 3.0 "Avatar kits" (OhKRI8tjOBKgpWBGjb04T3 13074:6898): For you, Bundesliga, UFC, La Liga, Premier League, Serie A as sideways rows,
 // then General as a 4-column grid; the initial avatar always comes first (For you and General)
