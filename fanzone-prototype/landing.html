@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>FanZone Landing Pages</title>
+<style>
+/* FanZone landing pages on dazn.com in mobile Safari, Current (Figma FanZone 80-20):
+   ?v=match  "Join FanZone" for one match (118:132504)
+   ?v=list   "Select the event you're watching" (118:132426) */
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "DAZN Trim"; src: url("uploads/DAZNTrimCondensedDisplay-Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+@font-face { font-family: "DAZN Oscine"; src: url("pred/fonts/DAZN_Oscine_XBd.ttf") format("truetype"); font-weight: 800; font-display: block; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #fff; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* Safari chrome */
+.sb { position: absolute; left: 0; right: 0; top: 0; height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 32px; font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; font-weight: 600; font-size: 15px; color: #000; }
+.sb .ic { display: flex; align-items: center; gap: 5px; }
+.notch { position: absolute; left: 50%; top: 0; width: 166px; height: 30px; margin-left: -83px; background: #000; border-radius: 0 0 20px 20px; }
+.url { position: absolute; left: 10px; right: 10px; top: 46px; height: 36px; border-radius: 12px; background: #EEEEF0; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 14px; font-family: -apple-system, system-ui, sans-serif; font-size: 16px; color: #3C3C43; white-space: nowrap; overflow: hidden; }
+.url span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.page { position: absolute; left: 0; right: 0; top: 92px; bottom: 82px; overflow: hidden; background: #111518; color: #F9FAFA; }
+.tools { position: absolute; left: 0; right: 0; bottom: 0; height: 82px; background: #F7F7F8; border-top: 1px solid #DADADD; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 12px; }
+.tools svg { display: block; }
+.tools .tabs { width: 22px; height: 22px; border: 1.6px solid #8E8E93; border-radius: 5px; font: 500 12px/19px -apple-system, system-ui, sans-serif; color: #8E8E93; text-align: center; }
+.tools .plus { width: 36px; height: 36px; margin-top: -6px; border-radius: 50%; background: #E3E3E6; display: flex; align-items: center; justify-content: center; }
+.home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #000; }
+/* the page background: big faint DAZN letters and a goal net */
+.bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bg .wm { position: absolute; left: -40px; top: -30px; font-family: "DAZN Trim", "DAZN Oscine", sans-serif; font-weight: 700; font-size: 260px; line-height: .8; letter-spacing: -.02em; color: rgba(249,250,250,.06); transform: rotate(-90deg) translate(-60%, 0); transform-origin: left top; white-space: nowrap; }
+.bg .wm2 { left: 150px; top: 120px; transform: rotate(90deg); transform-origin: left top; }
+.bg .net { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; background:
+  repeating-linear-gradient(60deg, transparent 0 22px, rgba(249,250,250,.05) 22px 24px),
+  repeating-linear-gradient(-60deg, transparent 0 22px, rgba(249,250,250,.05) 22px 24px);
+  -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+/* yellow CTA */
+.cta { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 2px; background: #F7FF1A; color: #0C161C; font-weight: 800; font-size: 14px; letter-spacing: .01em; text-transform: uppercase; cursor: pointer; transition: transform .12s ease, filter .12s ease; }
+.cta:active { transform: scale(.97); filter: brightness(.92); }
+.cta svg { width: 18px; height: 18px; display: block; }
+/* ?v=match */
+.one { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.one .logo { margin-top: 22px; width: 46px; height: 46px; display: block; }
+.one h1 { margin: 76px 0 0; font-family: "DAZN Trim", "DAZN Oscine", sans-serif; font-style: italic; font-weight: 700; font-size: 60px; line-height: 1; letter-spacing: .01em; }
+.one .fz { margin-top: 10px; width: 142px; height: 112px; display: block; }
+.one .ev { margin-top: 18px; font-weight: 800; font-size: 16px; letter-spacing: .02em; text-transform: uppercase; }
+.one .cta { margin-top: 112px; width: 246px; }
+/* ?v=list */
+.list { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding: 112px 20px 24px; }
+.list .evc .top img { width: 38px; height: 30px; }
+.list .live { height: 24px; font-size: 14px; padding: 0 7px; }
+.list::-webkit-scrollbar { display: none; }
+.list h2 { margin: 0 0 18px; font-size: 16px; font-weight: 800; }
+.evc { position: relative; border: 1px solid rgba(249,250,250,.2); border-radius: 4px; background: #0C161C; padding: 12px 12px 12px; margin-bottom: 20px; }
+.evc .top { display: flex; align-items: center; gap: 10px; }
+.live { height: 22px; padding: 0 6px; border-radius: 2px; background: #D12424; font-weight: 700; font-size: 13px; letter-spacing: .04em; display: flex; align-items: center; }
+.evc .top img { width: 32px; height: 24px; display: block; filter: grayscale(1) brightness(2); }
+.evc h3 { margin: 20px 0 34px; font-size: 18px; line-height: 1.3; font-weight: 800; }
+.evc .cta { width: 100%; height: 36px; }
+</style></head>
+<body>
+<div class="sb"><span>9:41</span><span class="ic">
+  <svg width="18" height="11" viewBox="0 0 18 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+  <svg width="16" height="11" viewBox="0 0 16 11" aria-hidden="true"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .5 10.2 10.2 0 0 0 .8 3.4L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.3c1.4 0 2.7.5 3.6 1.4l1.2-1.2A6.8 6.8 0 0 0 8 3.8a6.8 6.8 0 0 0-4.8 1.9l1.2 1.2A5.1 5.1 0 0 1 8 5.5zm0 3.3c.5 0 .9.2 1.2.5L8 10.5 6.8 9.3c.3-.3.7-.5 1.2-.5z"/></svg>
+  <svg width="27" height="13" viewBox="0 0 27 13" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2"/><path d="M24 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".4"/></svg>
+</span></div>
+<div class="notch"></div>
+<div class="url"><svg width="11" height="14" viewBox="0 0 11 14" aria-hidden="true"><rect x="0" y="6" width="11" height="8" rx="2" fill="#3C3C43"/><path d="M2.5 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="#3C3C43" stroke-width="1.6"/></svg><span>https://www.dazn.com/en-IL/home/fanzone</span><svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#8E8E93" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V1.5M4 5l4-4 4 4"/><path d="M5 8H2.5A1.5 1.5 0 0 0 1 9.5v8A1.5 1.5 0 0 0 2.5 19h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 13.5 8H11"/></svg></div>
+
+<main class="page" data-fz-root>
+  <div class="bg" aria-hidden="true"><div class="wm">DAZN DAZN</div><div class="wm wm2">DAZN DAZN</div><div class="net"></div></div>
+
+  <section class="one" id="vMatch" hidden>
+    <img class="logo" src="assets/icons/dazn-logo.svg" alt="DAZN">
+    <h1>JOIN</h1>
+    <svg class="fz" role="img" aria-label="FanZone" viewBox="0 0 71 56" fill="none" ><path d="M61.17 17.76C63.92 18.88 65.29 20.18 65.29 21.67C64.77 24.37 53.75 29.70 31.56 29.21C31.37 29.21 31.22 29.06 31.22 28.88C31.22 28.41 31.22 26.01 31.22 25.35C31.22 24.89 30.83 24.52 30.34 24.52C16.29 24.45 5.27 22.20 5.10 19.910C5.10 17.09 20.10 14.73 34.68 14.65C35.06 14.65 35.37 14.36 35.37 14.00C35.37 13.99 35.37 13.98 35.37 13.98C35.37 13.61 35.06 13.32 34.67 13.32C24.54 13.38 0.05 14.68 0.05 20.39C0.05 20.46 2.74 43.06 2.74 43.06C4.06 46.79 16.80 51.24 30.93 51.31C31.12 51.31 31.28 51.46 31.28 51.64C31.28 52.19 31.28 54.19 31.28 54.98C31.28 55.44 31.68 55.81 32.18 55.81C46.27 55.81 64.81 51.89 67.73 46.71L70.73 22.29C70.82 21.00 68.29 18.50 61.75 16.41C61.37 16.28 60.95 16.45 60.79 16.79C60.79 16.80 60.79 16.80 60.78 16.81C60.61 17.17 60.79 17.60 61.17 17.76L61.17 17.76Z" fill="#F7FF1A"/><path d="M28.15 47.36C26.75 47.29 26.04 47.23 24.87 47.13C24.83 47.13 24.79 47.10 24.78 47.07C24.38 45.40 22.98 40.43 22.44 38.48C22.41 38.38 22.24 38.40 22.25 38.50C22.33 40.53 22.54 45.71 22.59 46.80C22.59 46.86 22.54 46.90 22.48 46.89C21.96 46.82 20.66 46.72 19.82 46.52C19.78 46.51 19.75 46.48 19.74 46.44C19.59 43.77 19.42 40.73 19.25 37.59C19.07 34.44 18.89 30.91 18.72 27.970C18.72 27.92 18.77 27.87 18.82 27.88C20.00 28.00 20.54 28.05 22.00 28.15C22.05 28.15 22.08 28.18 22.09 28.21C22.65 30.61 23.85 35.32 24.33 37.06C24.35 37.16 24.52 37.14 24.51 37.04L24.34 28.38C24.34 28.33 24.39 28.29 24.45 28.29C24.86 28.32 26.52 28.35 27.63 28.40C27.68 28.40 27.72 28.44 27.72 28.49C27.82 31.55 28.17 44.55 28.26 47.27C28.26 47.32 28.21 47.36 28.15 47.36V47.36Z" fill="#080E12"/><path d="M7.87 43.01C7.88 43.10 7.78 43.16 7.70 43.12C6.81 42.67 6.00 42.25 5.52 41.81C5.36 41.67 5.27 41.47 5.24 41.27C4.88 37.56 3.99 26.69 3.85 24.98C3.84 24.87 3.95 24.80 4.04 24.83C5.08 25.29 8.04 26.26 9.26 26.54C9.31 26.55 9.34 26.60 9.34 26.65L9.36 29.26C9.36 29.33 9.28 29.39 9.21 29.37L6.76 28.65L7.07 32.79L9.39 33.65C9.43 33.67 9.46 33.71 9.46 33.75L9.50 36.35C9.50 36.43 9.41 36.48 9.33 36.45L7.30 35.64L7.31 35.79C7.32 35.84 7.69 40.98 7.87 43.01L7.87 43.01Z" fill="#080E12"/><path d="M17.83 46.16C17.11 46.01 16.30 45.86 15.46 45.63C15.34 45.60 15.26 45.50 15.25 45.39C15.19 44.76 15.13 43.67 15.07 42.81C15.01 41.81 14.94 40.78 14.87 40.13L14.86 40.07L14.79 40.05C14.51 39.98 13.98 39.86 13.56 39.75L13.44 39.73L13.42 40.87C13.42 41.73 13.42 43.88 13.42 44.80C13.42 44.98 13.23 45.11 13.05 45.06C12.31 44.84 11.81 44.76 11.09 44.46C10.99 44.42 10.92 44.33 10.92 44.23C10.88 43.78 10.77 40.83 10.73 40.35C10.73 40.34 10.73 40.33 10.73 40.32C10.76 38.24 10.78 36.12 10.81 33.97C10.84 31.73 10.87 29.41 10.90 27.09C10.90 26.92 11.07 26.80 11.24 26.83C12.82 27.12 14.17 27.31 15.46 27.51C15.58 27.53 15.68 27.62 15.70 27.74C16.15 30.61 16.61 33.52 17.06 36.33C17.38 38.33 17.69 40.31 18.01 42.27C18.01 42.28 18.01 42.29 18.01 42.30C18.04 42.78 18.07 43.51 18.11 44.21C18.13 44.75 18.16 45.44 18.18 45.88C18.19 46.06 18.01 46.20 17.83 46.16ZM13.40 30.78C13.40 30.83 13.34 35.23 13.37 37.07V37.14L13.44 37.16C13.82 37.25 14.02 37.29 14.40 37.38L14.54 37.41L14.52 37.28C14.27 35.18 13.74 30.86 13.73 30.82L13.73 30.76L13.40 30.66V30.78L13.40 30.78Z" fill="#080E12"/><path d="M34.39 51.60C34.39 50.97 34.40 49.72 34.39 49.02C34.39 49.00 34.39 48.98 34.40 48.95C34.99 46.89 35.94 43.53 36.63 41.07L37.91 36.51L37.79 36.52C37.01 36.55 35.32 36.60 34.57 36.62C34.41 36.62 34.28 36.51 34.28 36.36C34.27 35.72 34.26 34.11 34.25 33.41C34.25 33.26 34.38 33.14 34.53 33.14C37.16 33.13 39.67 33.10 41.46 32.95C41.63 32.94 41.77 33.06 41.76 33.22C41.75 34.00 41.70 35.89 41.70 36.16C41.70 36.18 41.69 36.20 41.69 36.22C41.51 36.83 39.50 43.64 38.74 46.27L38.01 48.79L38.14 48.78C38.79 48.72 40.35 48.59 41.10 48.53C41.26 48.52 41.41 48.64 41.40 48.80L41.34 51.18C41.34 51.30 41.24 51.42 41.10 51.43C39.08 51.64 36.97 51.79 34.69 51.87C34.53 51.87 34.40 51.75 34.40 51.60H34.39Z" fill="#080E12"/><path d="M51.32 49.81C51.63 44.67 52.28 33.19 52.36 31.80C52.37 31.76 52.40 31.72 52.44 31.72C53.23 31.61 54.45 31.31 55.27 31.14C55.32 31.13 55.37 31.16 55.38 31.21C55.68 33.06 56.22 36.71 56.46 38.28C56.47 38.39 56.63 38.38 56.64 38.28C56.80 36.48 57.18 32.00 57.29 30.72C57.29 30.69 57.32 30.66 57.35 30.65C57.99 30.51 58.86 30.23 59.80 29.90C59.86 29.88 59.92 29.93 59.92 30.00C59.62 33.10 59.33 36.45 59.05 39.49C58.77 42.47 58.48 45.50 58.22 48.17C58.22 48.20 58.20 48.23 58.17 48.24C57.56 48.45 56.29 48.79 55.81 48.92C55.75 48.93 55.70 48.90 55.69 48.85C55.57 48.04 54.79 43.14 54.48 41.19C54.46 41.08 54.30 41.09 54.29 41.19C54.16 43.25 53.83 48.49 53.78 49.32C53.78 49.36 53.75 49.39 53.71 49.40C53.11 49.58 52.18 49.75 51.43 49.90C51.37 49.91 51.31 49.87 51.32 49.81L51.32 49.81Z" fill="#080E12"/><path d="M45.65 50.83C45.26 50.83 44.91 50.77 44.60 50.66C44.11 50.48 43.74 50.25 43.49 49.97C43.24 49.69 43.10 49.48 43.05 49.32C43.10 47.08 43.15 44.85 43.20 42.57C43.26 40.17 43.32 37.71 43.37 35.13C43.43 34.94 43.60 34.64 43.88 34.26C44.17 33.87 44.60 33.50 45.15 33.14C45.70 32.80 46.35 32.57 47.10 32.47C47.34 32.44 47.56 32.43 47.77 32.43C48.24 32.43 48.65 32.50 49.00 32.65C49.51 32.87 49.90 33.14 50.15 33.44C50.40 33.73 50.54 33.97 50.58 34.15C50.44 36.71 50.30 39.17 50.16 41.54C50.03 43.85 49.90 46.04 49.78 48.28C49.72 48.45 49.56 48.72 49.29 49.06C49.02 49.42 48.62 49.77 48.13 50.10C47.63 50.44 47.03 50.67 46.34 50.77C46.10 50.81 45.86 50.83 45.64 50.83L45.65 50.83ZM47.05 35.48C47.01 35.48 46.98 35.49 46.94 35.49C46.75 35.52 46.60 35.59 46.50 35.71C46.40 35.82 46.32 35.96 46.28 36.12L46.28 36.13L45.87 47.52V47.53C45.90 47.68 45.96 47.79 46.06 47.88C46.14 47.94 46.24 47.98 46.36 47.98C46.40 47.98 46.44 47.97 46.49 47.97C46.66 47.94 46.80 47.87 46.90 47.76C47.00 47.66 47.07 47.53 47.11 47.38L47.11 47.37L47.58 35.99V35.98C47.55 35.82 47.49 35.70 47.39 35.60C47.30 35.53 47.19 35.49 47.05 35.49L47.05 35.48Z" fill="#080E12"/><path d="M65.46 42.14C65.47 42.07 65.38 42.02 65.31 42.06C64.61 42.47 63.20 43.19 62.83 43.42C62.74 43.48 62.62 43.41 62.64 43.32C62.69 42.86 62.78 42.15 62.87 41.34L63.13 38.93L63.18 38.91C63.94 38.58 65.36 37.75 65.86 37.32C65.91 37.00 66.11 34.33 66.11 34.33C65.36 34.88 64.05 35.69 63.49 35.93C63.49 35.83 63.98 31.78 63.98 31.78C63.98 31.78 65.60 31.10 66.55 30.25L66.82 27.16C66.83 27.04 66.70 26.96 66.59 27.03C64.91 28.17 63.26 28.73 61.52 29.40C61.52 29.40 59.91 45.72 59.73 47.56C59.72 47.63 59.80 47.69 59.88 47.66C61.83 47.00 63.62 46.20 65.00 45.36C65.11 45.29 65.19 45.18 65.21 45.05L65.46 42.14L65.46 42.14Z" fill="#080E12"/><path d="M56.99 14.65L51.63 15.71C50.88 15.86 50.29 16.45 50.15 17.20L49.09 22.57C48.96 23.24 48.01 23.24 47.88 22.57L46.82 17.20C46.67 16.45 46.08 15.86 45.34 15.71L39.97 14.65C39.31 14.52 39.31 13.57 39.97 13.44L45.34 12.38C46.08 12.23 46.67 11.64 46.82 10.89L47.88 5.52C48.01 4.86 48.96 4.86 49.09 5.52L50.15 10.89C50.30 11.64 50.88 12.23 51.63 12.38L56.99 13.44C57.66 13.57 57.66 14.52 56.99 14.65Z" fill="#FFFFFF"/><path d="M41.86 5.52L39.31 5.86C38.77 5.93 38.35 6.35 38.27 6.90L37.94 9.45C37.86 10.03 37.02 10.03 36.95 9.45L36.61 6.90C36.54 6.35 36.11 5.93 35.57 5.86L33.02 5.52C32.44 5.44 32.44 4.60 33.02 4.53L35.57 4.19C36.11 4.12 36.54 3.69 36.61 3.15L36.95 0.60C37.02 0.02 37.86 0.02 37.94 0.60L38.27 3.15C38.35 3.69 38.77 4.12 39.31 4.19L41.86 4.53C42.44 4.60 42.44 5.44 41.86 5.52Z" fill="#FFFFFF"/></svg>
+    <div class="ev">Real Madrid vs. Sporting de Huelva</div>
+    <button type="button" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="9" height="16" rx="2"/><path d="M9 15h1"/><path d="M14 8l3-2v7l-3-2"/></svg>Join on the DAZN app</button>
+  </section>
+
+  <section class="list" id="vList" hidden>
+    <h2>Select the event you're watching</h2>
+    <div class="evc"><div class="top"><span class="live">LIVE</span><img src="assets/icons/fanzone-mark.svg" alt="FanZone"></div><h3>Crystal Palace - Nottingham Forest</h3><button type="button" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="9" height="16" rx="2"/><path d="M9 15h1"/><path d="M14 8l3-2v7l-3-2"/></svg>Join on the DAZN app</button></div>
+    <div class="evc"><div class="top"><span class="live">LIVE</span><img src="assets/icons/fanzone-mark.svg" alt="FanZone"></div><h3>Arsenal - Wolverhampton</h3><button type="button" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="9" height="16" rx="2"/><path d="M9 15h1"/><path d="M14 8l3-2v7l-3-2"/></svg>Join on the DAZN app</button></div>
+    <div class="evc"><div class="top"><span class="live">LIVE</span><img src="assets/icons/fanzone-mark.svg" alt="FanZone"></div><h3>Brentford - Manchester City</h3><button type="button" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="9" height="16" rx="2"/><path d="M9 15h1"/><path d="M14 8l3-2v7l-3-2"/></svg>Join on the DAZN app</button></div>
+    <div class="evc"><div class="top"><span class="live">LIVE</span><img src="assets/icons/fanzone-mark.svg" alt="FanZone"></div><h3>Liverpool - Newcastle United</h3><button type="button" class="cta"><svg viewBox="0 0 20 20" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="9" height="16" rx="2"/><path d="M9 15h1"/><path d="M14 8l3-2v7l-3-2"/></svg>Join on the DAZN app</button></div>
+  </section>
+</main>
+
+<nav class="tools" aria-hidden="true">
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11H3M9 4l-7 7 7 7"/></svg>
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#8E8E93" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h17M13 4l7 7-7 7"/></svg>
+  <span class="plus"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#8E8E93" stroke-width="2.2" stroke-linecap="round"><path d="M9 2v14M2 9h14"/></svg></span>
+  <span class="tabs">4</span>
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="#8E8E93"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></svg>
+</nav>
+<div class="home"></div>
+<script>
+(function () {
+  var v = new URLSearchParams(location.search).get("v") === "list" ? "list" : "match";
+  document.getElementById(v === "list" ? "vList" : "vMatch").hidden = false;
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { var l = document.getElementById("vList"); if (l) l.scrollTop = 0; } });
+})();
+</script>
+</body></html>
