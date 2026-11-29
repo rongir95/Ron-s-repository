@@ -1,0 +1,11 @@
+<!doctype html><html><body><div id="app"><div data-motion="content.message" id="m">hi</div></div>
+<script type="module">
+import { motion } from "./motion/motion-core.js";
+try {
+  await motion.init({ root: document.querySelector("#app"), style: "legacy", reducedMotion: "off" });
+  const el = document.createElement("div"); el.setAttribute("data-motion", "content.message"); el.textContent = "new";
+  document.querySelector("#app").appendChild(el);
+  await new Promise(r => setTimeout(r, 120));
+  document.title = "OK " + motion.version + " anims=" + el.getAnimations().length;
+} catch (e) { document.title = "ERR " + e.message; }
+</script></body></html>

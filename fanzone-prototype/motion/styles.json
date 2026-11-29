@@ -1,0 +1,793 @@
+{
+  "legacy": {
+    "about": "Reproduces the current FanZone prototype with its exact values (mostly one-offs). Durations come from the app's own stylesheet and script. Where the prototype uses several values for one role, the most common is used here and the rest are listed in the sandbox.",
+    "source": "FanZone Prototype artifact, version 1795693013-bc1f (stylesheet and script inventoried)",
+    "tokens": {
+      "easing": {
+        "standard": "cubic-bezier(.2,0,0,1)",
+        "emphasized": "cubic-bezier(.22,1,.36,1)",
+        "exit": "cubic-bezier(.4,0,1,1)",
+        "overshoot": "cubic-bezier(.34,1.56,.64,1)",
+        "overshootSoft": "cubic-bezier(.34,1.45,.64,1)",
+        "wash": "cubic-bezier(.4,0,.2,1)",
+        "flip": "cubic-bezier(.45,0,.2,1)",
+        "shimmer": "cubic-bezier(.4,0,.6,1)",
+        "linear": "linear",
+        "emphasizedStd": "cubic-bezier(.2,0,0,1)",
+        "exitPush": "cubic-bezier(.3,0,1,1)",
+        "ease": "ease",
+        "popBig": "cubic-bezier(.22,1.6,.36,1)"
+      }
+    },
+    "categories": {},
+    "roles": {
+      "surface.view": {
+        "state": {
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "surface.fanzone": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": 28
+          },
+          "duration": 380,
+          "easing": "easing.emphasized"
+        }
+      },
+      "surface.sheet": {
+        "enter": {
+          "from": {
+            "y": "100%"
+          },
+          "duration": 320,
+          "easing": "easing.emphasized"
+        },
+        "exit": {
+          "to": {
+            "y": "100%"
+          },
+          "duration": 280,
+          "easing": "easing.exit"
+        }
+      },
+      "surface.page": {
+        "variants": {
+          "push": {
+            "enter": {
+              "from": {
+                "x": "100%"
+              },
+              "duration": 320,
+              "easing": "easing.standard"
+            },
+            "exit": {
+              "to": {
+                "x": "100%"
+              },
+              "duration": 260,
+              "easing": "easing.exitPush"
+            }
+          }
+        }
+      },
+      "surface.overlay": {
+        "enter": {
+          "from": {
+            "opacity": 0
+          },
+          "duration": 200,
+          "easing": "easing.ease"
+        },
+        "exit": {
+          "to": {
+            "opacity": 0
+          },
+          "duration": 280,
+          "easing": "easing.ease"
+        }
+      },
+      "surface.popover": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.96
+          },
+          "duration": 180,
+          "easing": "easing.standard"
+        }
+      },
+      "surface.keyboard": {
+        "enter": {
+          "from": {
+            "y": "100%"
+          },
+          "duration": 280,
+          "easing": "easing.emphasized"
+        }
+      },
+      "surface.toast": {
+        "variants": {
+          "bottom": {
+            "enter": {
+              "from": {
+                "opacity": 0,
+                "y": 14
+              },
+              "duration": 300,
+              "easing": "easing.standard",
+              "_unverified": "duration set by script"
+            }
+          },
+          "top": {
+            "enter": {
+              "from": {
+                "opacity": 0,
+                "y": -14
+              },
+              "duration": 400,
+              "easing": "easing.emphasized"
+            }
+          }
+        }
+      },
+      "control.button": {
+        "press": {
+          "type": "cut"
+        },
+        "release": {
+          "type": "cut"
+        },
+        "state": {
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "control.tab": {
+        "press": {
+          "type": "cut"
+        },
+        "state": {
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "control.field": {
+        "state": {
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "control.chip": {
+        "press": {
+          "type": "cut"
+        },
+        "state": {
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "content.message": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": 16
+          },
+          "duration": 450,
+          "easing": "easing.emphasized"
+        }
+      },
+      "content.comment": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.7,
+            "y": 8
+          },
+          "duration": 300,
+          "easing": "easing.overshoot",
+          "_unverified": "duration set by script"
+        }
+      },
+      "content.list-item": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": 12
+          },
+          "duration": 450,
+          "easing": "easing.standard"
+        }
+      },
+      "content.avatar": {
+        "state": {
+          "changed": {
+            "keyframes": [
+              {
+                "scale": 0.9
+              },
+              {
+                "offset": 0.55,
+                "scale": 1.06
+              },
+              {
+                "scale": 1
+              }
+            ],
+            "duration": 500,
+            "easing": "easing.overshoot"
+          }
+        }
+      },
+      "content.skeleton": {
+        "loop": {
+          "keyframes": [
+            {
+              "backgroundPosition": "100% 0"
+            },
+            {
+              "backgroundPosition": "0% 0"
+            }
+          ],
+          "duration": 1400,
+          "easing": "easing.shimmer",
+          "iterations": "infinite"
+        },
+        "exit": {
+          "to": {
+            "opacity": 0
+          },
+          "duration": 250,
+          "easing": "easing.standard",
+          "_unverified": "duration set by script"
+        }
+      },
+      "content.spinner": {
+        "loop": {
+          "keyframes": [
+            {
+              "rotate": 0
+            },
+            {
+              "rotate": 360
+            }
+          ],
+          "duration": 800,
+          "easing": "easing.linear",
+          "iterations": "infinite"
+        }
+      },
+      "choreo.profile-reveal": {
+        "enter": {
+          "type": "cut",
+          "parts": {
+            "wash": {
+              "from": {
+                "opacity": 0
+              },
+              "duration": 900,
+              "easing": "easing.standard"
+            },
+            "avatar": {
+              "from": {
+                "opacity": 0,
+                "scale": 0.78
+              },
+              "duration": 600,
+              "delay": 50,
+              "easing": "easing.overshootSoft"
+            },
+            "glow": {
+              "from": {
+                "opacity": 0,
+                "scale": 0.55
+              },
+              "duration": 1000,
+              "delay": 450,
+              "easing": "easing.standard"
+            },
+            "name": {
+              "from": {
+                "opacity": 0,
+                "y": 12
+              },
+              "duration": 450,
+              "delay": 300,
+              "easing": "easing.standard"
+            },
+            "bubble": {
+              "from": {
+                "opacity": 0,
+                "x": -10,
+                "scale": 0.82
+              },
+              "duration": 500,
+              "delay": 550,
+              "easing": "easing.overshootSoft"
+            },
+            "team": {
+              "from": {
+                "opacity": 0,
+                "y": 12
+              },
+              "duration": 450,
+              "delay": 500,
+              "easing": "easing.standard"
+            },
+            "interests": {
+              "from": {
+                "opacity": 0,
+                "y": 12
+              },
+              "duration": 450,
+              "delay": 620,
+              "easing": "easing.standard"
+            },
+            "chips": {
+              "from": {
+                "opacity": 0,
+                "x": 28
+              },
+              "duration": 550,
+              "delay": 700,
+              "easing": "easing.standard"
+            },
+            "mwt": {
+              "from": {
+                "opacity": 0,
+                "y": 12
+              },
+              "duration": 450,
+              "delay": 740,
+              "easing": "easing.standard"
+            },
+            "rows": {
+              "from": {
+                "opacity": 0,
+                "y": 12
+              },
+              "duration": 450,
+              "delay": 800,
+              "stagger": 80,
+              "easing": "easing.standard"
+            },
+            "banner": {
+              "from": {
+                "opacity": 0,
+                "y": 12,
+                "scale": 0.97
+              },
+              "duration": 550,
+              "delay": 560,
+              "easing": "easing.standard"
+            },
+            "banner-logo": {
+              "from": {
+                "opacity": 0,
+                "scale": 0.6
+              },
+              "duration": 500,
+              "delay": 720,
+              "easing": "easing.overshootSoft"
+            },
+            "banner-button": {
+              "from": {
+                "opacity": 0,
+                "scale": 0.6
+              },
+              "duration": 450,
+              "delay": 800,
+              "easing": "easing.overshootSoft"
+            }
+          }
+        }
+      },
+      "choreo.tenure-badge": {
+        "enter": {
+          "type": "cut",
+          "parts": {
+            "icon": {
+              "keyframes": [
+                {
+                  "opacity": 0,
+                  "transform": "perspective(40px) translateY(-4px) scale(.6) rotateY(0deg)"
+                },
+                {
+                  "offset": 0.22,
+                  "opacity": 1,
+                  "transform": "perspective(40px) translateY(0) scale(1) rotateY(0deg)"
+                },
+                {
+                  "opacity": 1,
+                  "transform": "perspective(40px) translateY(0) scale(1) rotateY(360deg)"
+                }
+              ],
+              "duration": 1100,
+              "delay": 1350,
+              "easing": "easing.flip"
+            },
+            "text": {
+              "from": {
+                "opacity": 0,
+                "x": -4
+              },
+              "duration": 500,
+              "delay": 2250,
+              "easing": "easing.standard"
+            }
+          }
+        }
+      },
+      "live.poll": {
+        "enter": {
+          "from": {
+            "y": "-100%"
+          },
+          "duration": 600,
+          "easing": "easing.emphasized"
+        },
+        "exit": {
+          "to": {
+            "y": "-100%"
+          },
+          "duration": 400,
+          "easing": "easing.exit"
+        },
+        "state": {
+          "voted": {
+            "type": "cut",
+            "parts": {
+              "me": {
+                "from": {
+                  "opacity": 0,
+                  "scale": 0.3
+                },
+                "duration": 500,
+                "delay": 150,
+                "easing": "easing.overshoot"
+              }
+            }
+          },
+          "default": {
+            "type": "cut"
+          }
+        }
+      },
+      "live.quiz": {
+        "state": {
+          "answered": {
+            "type": "cut",
+            "parts": {
+              "tick": {
+                "keyframes": [
+                  {
+                    "opacity": 0.2,
+                    "scale": 1.25
+                  },
+                  {
+                    "offset": 0.25,
+                    "opacity": 1,
+                    "scale": 1
+                  },
+                  {
+                    "scale": 1
+                  }
+                ],
+                "duration": 600,
+                "easing": "easing.standard",
+                "_unverified": "duration set by script"
+              }
+            }
+          }
+        }
+      },
+      "live.pin": {
+        "enter": {
+          "from": {
+            "opacity": 0
+          },
+          "duration": 350,
+          "easing": "easing.emphasized"
+        }
+      },
+      "live.battle": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": "-100%"
+          },
+          "duration": 500,
+          "easing": "easing.emphasized"
+        },
+        "exit": {
+          "to": {
+            "opacity": 0,
+            "y": "-100%"
+          },
+          "duration": 450,
+          "easing": "easing.ease"
+        },
+        "state": {
+          "won": {
+            "type": "cut",
+            "parts": {
+              "crest": {
+                "from": {
+                  "opacity": 0,
+                  "scale": 0.3
+                },
+                "duration": 500,
+                "easing": "easing.overshoot",
+                "_unverified": "duration set by script"
+              },
+              "medal": {
+                "from": {
+                  "opacity": 0,
+                  "y": -30,
+                  "scale": 0.4
+                },
+                "duration": 600,
+                "delay": 150,
+                "easing": "easing.overshoot",
+                "_unverified": "duration set by script"
+              },
+              "row": {
+                "from": {
+                  "opacity": 0,
+                  "y": 12
+                },
+                "duration": 450,
+                "delay": 300,
+                "stagger": 60,
+                "easing": "easing.standard",
+                "_unverified": "duration set by script"
+              }
+            }
+          }
+        }
+      },
+      "fx.reaction-tray": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.6,
+            "y": 8
+          },
+          "duration": 220,
+          "easing": "easing.emphasized"
+        },
+        "state": {
+          "picked": {
+            "keyframes": [
+              {
+                "scale": 0.4
+              },
+              {
+                "scale": 1
+              }
+            ],
+            "duration": 280,
+            "easing": "easing.popBig"
+          }
+        }
+      },
+      "status.typing": {
+        "loop": {
+          "keyframes": [
+            {
+              "opacity": 1
+            },
+            {
+              "offset": 0.5,
+              "opacity": 0
+            },
+            {
+              "opacity": 0
+            }
+          ],
+          "duration": 1000,
+          "easing": "steps(1)",
+          "iterations": "infinite"
+        }
+      },
+      "content.badge": {
+        "enter": {
+          "keyframes": [
+            {
+              "scale": 0.4
+            },
+            {
+              "scale": 1
+            }
+          ],
+          "duration": 300,
+          "easing": "easing.popBig"
+        }
+      }
+    },
+    "reducedMotion": {
+      "enter": {
+        "from": {
+          "opacity": 0
+        },
+        "duration": 200,
+        "easing": "ease"
+      },
+      "default": {
+        "type": "cut"
+      }
+    }
+  },
+  "sketch": {
+    "about": "A placeholder second style that only sets category defaults. It exists to show style switching and the fallback chain working. Not a design proposal.",
+    "tokens": {
+      "duration": {
+        "fast": 180,
+        "base": 320,
+        "slow": 520
+      },
+      "easing": {
+        "standard": "cubic-bezier(.2,0,0,1)",
+        "emphasized": "cubic-bezier(.22,1,.36,1)",
+        "overshoot": "cubic-bezier(.34,1.56,.64,1)",
+        "exit": "cubic-bezier(.4,0,1,1)"
+      },
+      "spring": {
+        "soft": {
+          "stiffness": 220,
+          "damping": 18
+        }
+      },
+      "distance": {
+        "sm": 8,
+        "md": 16,
+        "lg": 32
+      }
+    },
+    "categories": {
+      "surface": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": "distance.lg"
+          },
+          "duration": "duration.base",
+          "easing": "easing.emphasized"
+        },
+        "exit": {
+          "to": {
+            "opacity": 0,
+            "y": "distance.lg"
+          },
+          "duration": "duration.fast",
+          "easing": "easing.exit"
+        }
+      },
+      "control": {
+        "press": {
+          "to": {
+            "scale": 0.94
+          },
+          "from": {
+            "scale": 1
+          },
+          "duration": "duration.fast",
+          "easing": "easing.standard"
+        },
+        "release": {
+          "from": {
+            "scale": 0.94
+          },
+          "spring": "spring.soft"
+        },
+        "state": {
+          "default": {
+            "keyframes": [
+              {
+                "scale": 0.96
+              },
+              {
+                "scale": 1
+              }
+            ],
+            "duration": "duration.fast",
+            "easing": "easing.overshoot"
+          }
+        }
+      },
+      "content": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "y": "distance.md"
+          },
+          "duration": "duration.base",
+          "easing": "easing.standard"
+        }
+      },
+      "choreo": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.96
+          },
+          "duration": "duration.slow",
+          "easing": "easing.emphasized"
+        }
+      },
+      "live": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.85
+          },
+          "spring": "spring.soft"
+        },
+        "exit": {
+          "to": {
+            "opacity": 0,
+            "scale": 0.9
+          },
+          "duration": "duration.fast",
+          "easing": "easing.exit"
+        },
+        "state": {
+          "default": {
+            "keyframes": [
+              {
+                "scale": 1
+              },
+              {
+                "offset": 0.4,
+                "scale": 1.04
+              },
+              {
+                "scale": 1
+              }
+            ],
+            "duration": "duration.base",
+            "easing": "easing.standard"
+          }
+        }
+      },
+      "fx": {
+        "enter": {
+          "from": {
+            "opacity": 0,
+            "scale": 0.4
+          },
+          "spring": "spring.soft"
+        }
+      },
+      "data": {
+        "value": {
+          "type": "behavior",
+          "name": "count",
+          "params": {
+            "duration": "duration.slow"
+          }
+        }
+      }
+    },
+    "roles": {},
+    "reducedMotion": {
+      "enter": {
+        "from": {
+          "opacity": 0
+        },
+        "duration": 150,
+        "easing": "ease"
+      },
+      "default": {
+        "type": "cut"
+      }
+    }
+  }
+}

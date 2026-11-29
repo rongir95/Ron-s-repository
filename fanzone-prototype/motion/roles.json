@@ -1,0 +1,464 @@
+{
+  "version": "0.2.0",
+  "about": "FanZone motion role registry. Roles name WHAT an element is in motion terms; styles decide HOW it moves, including an authored cut. Additive changes (new role, variant, part, state, param) are minor versions and never break existing modules.",
+  "markup": {
+    "role": "data-motion=\"<category>.<name>\"",
+    "variant": "data-motion-variant=\"<variant>\"   (optional, e.g. primary, incoming, drum)",
+    "part": "data-motion-part=\"<part>\"   (child elements inside a role element, for choreographies)",
+    "state": "data-state=\"<state>\"   (Motion Core plays the change, which may be a cut)",
+    "value": "data-value=\"<number>\"   (counters, progress)",
+    "params": "data-motion-params='{\"rise\":180}'   (per-instance numbers a role declares)",
+    "slot": "data-slot=\"<slot>\" on the module root (used by per-slot style overrides)"
+  },
+  "tagging_rule": "Every element that appears, disappears, changes state or responds to touch is tagged, including changes that are an instant cut today. Untagged changes are invisible to Motion Core and cannot be given motion later.",
+  "phases": [
+    "enter",
+    "exit",
+    "press",
+    "release",
+    "state",
+    "value",
+    "loop"
+  ],
+  "transition_types": {
+    "animate": "keyframes or springs built from tokens or one-off values",
+    "cut": "an authored instant change: { \"type\": \"cut\" }, optional delay or hold in ms",
+    "behavior": "a named custom behavior in Motion Core: { \"type\": \"behavior\", \"name\": \"\u2026\", \"params\": {\u2026} }"
+  },
+  "fallback_chain": [
+    "role + variant",
+    "role",
+    "category default",
+    "cut (global default: the system never adds motion nobody chose)"
+  ],
+  "cut_provenance": "The preview panel and motion.audit label every cut as 'authored' (a style chose it) or 'inherited' (nothing defined it yet).",
+  "unknown_roles": "A tag whose role is not in this registry is treated as status 'proposed' in the category named by its prefix: it plays that category's default and is flagged by motion.audit.",
+  "categories": {
+    "surface": "Screens, sheets, panels, in-place view swaps, overlays, popovers, keyboard, toasts",
+    "control": "Buttons, toggles, selectable options, chips, tabs, fields",
+    "content": "Messages, comments, list items, avatars, skeletons, spinners",
+    "choreo": "Multi-part sequences played as one moment",
+    "live": "Live moments arriving in FanZone: poll, quiz, pin, fan battle",
+    "fx": "Expressive effects: reactions, floating reactions, gifts, celebrations",
+    "data": "Changing numbers and progress",
+    "status": "System and connection states"
+  },
+  "roles": {
+    "surface.page": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "variants": [
+        "push",
+        "fade"
+      ],
+      "seen_in": "Pages and drawers pushed in from the right"
+    },
+    "surface.sheet": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "resized"
+      ],
+      "seen_in": "GIF and sticker drawer, Manage alerts, comment sheets"
+    },
+    "surface.fanzone": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "expanded",
+        "collapsed"
+      ],
+      "parts": [
+        "panel",
+        "video"
+      ],
+      "seen_in": "FanZone opening over the match page; expand shrinks the match video"
+    },
+    "surface.view": {
+      "phases": [
+        "state"
+      ],
+      "states": [
+        "<the view shown>"
+      ],
+      "seen_in": "Content swapped in place: GIF / sticker tabs, sponsored header, FanZone Light (cuts today)"
+    },
+    "surface.overlay": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "seen_in": "Scrims behind sheets and menus"
+    },
+    "surface.popover": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "params": [
+        "origin"
+      ],
+      "seen_in": "Following menu, long-press menus"
+    },
+    "surface.keyboard": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "seen_in": "Keyboard sliding up when typing"
+    },
+    "surface.toast": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "variants": [
+        "bottom",
+        "top"
+      ],
+      "seen_in": "Comment posted toast (bottom), quiz toast (top)"
+    },
+    "control.button": {
+      "phases": [
+        "press",
+        "release",
+        "state"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "icon",
+        "ghost"
+      ],
+      "states": [
+        "disabled",
+        "active"
+      ],
+      "seen_in": "All buttons, including gift buttons and Follow / Following"
+    },
+    "control.toggle": {
+      "phases": [
+        "state"
+      ],
+      "states": [
+        "on",
+        "off"
+      ],
+      "parts": [
+        "track",
+        "knob"
+      ],
+      "seen_in": "Alert switches, follow star, like heart"
+    },
+    "control.option": {
+      "phases": [
+        "press",
+        "state"
+      ],
+      "states": [
+        "idle",
+        "selected",
+        "disabled"
+      ],
+      "seen_in": "Poll options, quiz answers, pickers"
+    },
+    "control.chip": {
+      "phases": [
+        "press",
+        "state"
+      ],
+      "states": [
+        "selected"
+      ],
+      "seen_in": "GIF categories, interest chips"
+    },
+    "control.tab": {
+      "phases": [
+        "press",
+        "state"
+      ],
+      "states": [
+        "selected"
+      ],
+      "parts": [
+        "label",
+        "indicator"
+      ],
+      "seen_in": "Tabs and segmented controls (cuts today)"
+    },
+    "control.field": {
+      "phases": [
+        "state"
+      ],
+      "states": [
+        "focused",
+        "filled",
+        "error"
+      ],
+      "seen_in": "Message field, search field (cuts today)"
+    },
+    "content.message": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "variants": [
+        "incoming",
+        "outgoing",
+        "system"
+      ],
+      "seen_in": "Chat messages"
+    },
+    "content.comment": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "seen_in": "Comments and replies"
+    },
+    "content.list-item": {
+      "phases": [
+        "enter"
+      ],
+      "params": [
+        "index"
+      ],
+      "seen_in": "Profile rows, leaderboard, GIF grid"
+    },
+    "content.avatar": {
+      "phases": [
+        "enter",
+        "state"
+      ],
+      "states": [
+        "changed"
+      ],
+      "seen_in": "Avatar pop and swap"
+    },
+    "content.skeleton": {
+      "phases": [
+        "loop",
+        "exit"
+      ],
+      "seen_in": "Shimmer placeholders"
+    },
+    "content.spinner": {
+      "phases": [
+        "loop"
+      ],
+      "seen_in": "Loading spinners"
+    },
+    "content.badge": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "seen_in": "Small pop-ins: your-vote check, team check, Report button, quiz trophy, focus message",
+      "since": "0.2.0"
+    },
+    "choreo.profile-reveal": {
+      "phases": [
+        "enter"
+      ],
+      "parts": [
+        "wash",
+        "avatar",
+        "ring",
+        "glow",
+        "name",
+        "bubble",
+        "team",
+        "interests",
+        "chips",
+        "mwt",
+        "rows",
+        "banner",
+        "banner-logo",
+        "banner-button",
+        "tenure"
+      ],
+      "seen_in": "Fan Card and My Card build-up"
+    },
+    "choreo.tenure-badge": {
+      "phases": [
+        "enter"
+      ],
+      "parts": [
+        "icon",
+        "text"
+      ],
+      "seen_in": "Member label flip"
+    },
+    "live.poll": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "voted",
+        "closed",
+        "collapsed"
+      ],
+      "parts": [
+        "option",
+        "result",
+        "me"
+      ],
+      "seen_in": "Poll V1, V2, V3"
+    },
+    "live.quiz": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "answered",
+        "correct",
+        "wrong",
+        "finished"
+      ],
+      "parts": [
+        "countdown",
+        "tick",
+        "confetti",
+        "loader"
+      ],
+      "seen_in": "Quiz"
+    },
+    "live.pin": {
+      "phases": [
+        "enter",
+        "exit"
+      ],
+      "seen_in": "Pinned image"
+    },
+    "live.battle": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "live",
+        "won"
+      ],
+      "parts": [
+        "marquee",
+        "call",
+        "bar",
+        "beat",
+        "flash",
+        "row",
+        "crest",
+        "medal"
+      ],
+      "seen_in": "Fan battle"
+    },
+    "fx.reaction-tray": {
+      "phases": [
+        "enter",
+        "exit",
+        "state"
+      ],
+      "states": [
+        "picked"
+      ],
+      "parts": [
+        "item"
+      ],
+      "seen_in": "Long-press reaction tray"
+    },
+    "fx.reaction-float": {
+      "phases": [
+        "enter"
+      ],
+      "params": [
+        "rise",
+        "sway"
+      ],
+      "variants": [
+        "reaction",
+        "heart"
+      ],
+      "seen_in": "Floating reactions and hearts"
+    },
+    "fx.gift": {
+      "phases": [
+        "enter"
+      ],
+      "variants": [
+        "drum",
+        "finger",
+        "fireworks",
+        "flag",
+        "horn"
+      ],
+      "parts": [
+        "circle",
+        "icon",
+        "spark"
+      ],
+      "seen_in": "Gifts, each with its own motion"
+    },
+    "fx.celebration": {
+      "phases": [
+        "enter"
+      ],
+      "variants": [
+        "goal",
+        "battle-win",
+        "quiz-win"
+      ],
+      "seen_in": "New in the concept",
+      "status": "proposed"
+    },
+    "data.counter": {
+      "phases": [
+        "value"
+      ],
+      "seen_in": "Votes, scores, counts"
+    },
+    "data.progress": {
+      "phases": [
+        "value",
+        "loop"
+      ],
+      "variants": [
+        "bar",
+        "ring"
+      ],
+      "seen_in": "Countdowns, loading bars, timers"
+    },
+    "status.connection": {
+      "phases": [
+        "state"
+      ],
+      "states": [
+        "offline",
+        "online"
+      ],
+      "seen_in": "No Internet banner"
+    },
+    "status.typing": {
+      "phases": [
+        "loop"
+      ],
+      "seen_in": "Caret blink, typing indicator"
+    }
+  },
+  "defaults_for_every_role": {
+    "status": "stable",
+    "since": "0.1.0"
+  },
+  "aliases": {}
+}
