@@ -116,11 +116,11 @@ button { font-family: inherit; }
 .arm .hd em { font-style: normal; font-weight: 400; color: rgba(12,22,28,.6); font-variant-numeric: tabular-nums; }
 .arm .hd .lbl { margin-left: auto; min-height: 20px; padding: 4px 6px; border-radius: 8px; background: #1E8A4C; color: #F9FAFA; font-size: 12px; line-height: 1; text-transform: uppercase; display: flex; align-items: center; }
 .arm .qq { margin-top: 8px; font-size: 16px; line-height: 1.3; font-weight: 700; }
-.arm .opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
-.arm .opts span { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px 8px; border-radius: 10px; background: rgba(12,22,28,.06); transition: background-color .2s ease; }
-.arm:hover .opts span { background: rgba(12,22,28,.09); }
-.arm .opts img { width: 44px; height: 44px; border-radius: 50%; display: block; box-shadow: 0 2px 6px rgba(12,22,28,.18); }
-.arm .opts i { font-style: normal; font-size: 12px; line-height: 1; font-weight: 700; color: rgba(12,22,28,.8); white-space: nowrap; }
+.arm .opts { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.arm .ofc { display: flex; flex: none; }
+.arm .ofc img { width: 22px; height: 22px; border-radius: 50%; display: block; box-shadow: 0 0 0 2px #EEF0F4; margin-left: -6px; }
+.arm .ofc img:first-child { margin-left: 0; }
+.arm .otx { min-width: 0; font-size: 13px; color: rgba(12,22,28,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .arm.voted .opts { display: none; }
 .arm .ft { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(12,22,28,.1); display: flex; align-items: center; gap: 8px; }
 .arm .faces { display: flex; flex: none; }
@@ -195,7 +195,7 @@ button { font-family: inherit; }
     <button type="button" class="arm" id="arm" aria-label="Open the poll: Who is the most clinical finisher?">
       <div class="hd"><img src="assets/poll80/icon.svg" alt="">Poll is open <em>· <span id="armTm">01:30</span> left</em><span class="lbl">Open</span></div>
       <div class="qq">Who is the most clinical finisher?</div>
-      <div class="opts" id="armOpts"><span><img src="assets/poll80/kane.png" alt=""><i>Kane</i></span><span><img src="assets/poll80/martinez.png" alt=""><i>Martínez</i></span><span><img src="assets/poll80/mbappe.png" alt=""><i>Mbappé</i></span><span><img src="assets/poll80/haaland.png" alt=""><i>Haaland</i></span></div>
+      <div class="opts" id="armOpts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div>
       <div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div>
       <div class="ft"><span class="faces"><img src="assets/poll80/fans.png" alt="" style="width:32px;height:16px;border-radius:0;box-shadow:none"></span><span class="cnt"><b id="armCnt">5.7K</b> fans voted</span><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </button>
