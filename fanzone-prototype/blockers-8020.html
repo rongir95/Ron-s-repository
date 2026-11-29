@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>FanZone blockers · 80-20</title>
+<!-- 80-20 FanZone blockers. One card for every state, built on the DS Toast (Non-TV Core Components 4402:1208):
+     surface/container-3 #242D33, radius 8, padding 16, title 14 bold #F9FAFA, description 14/1.5 #C5C7CA,
+     tertiary button 12 bold. States: ?s=removed | muted | blocked (the shell switches them with postMessage {fz:"state", id}). -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+/* chat */
+.chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; }
+.msg .av { overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .av img[src^="uploads/"] { transform: scale(1.23); }
+.chat { -webkit-mask-image: linear-gradient(transparent 0, #000 40px); mask-image: linear-gradient(transparent 0, #000 40px); }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+/* the shared DS card */
+.card { box-sizing: border-box; border-radius: 8px; background: #242D33; padding: 16px; display: flex; flex-direction: column; gap: 12px; animation: in .25s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card .hd { display: flex; align-items: center; gap: 8px; }
+.card .ic { flex: none; width: 20px; height: 20px; display: block; }
+.card .tt { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; letter-spacing: .14px; line-height: 1.25; }
+.card .ds { margin: 6px 0 0; padding-right: 24px; font-size: 14px; line-height: 1.5; color: #C5C7CA; }
+.card .ds b { color: #F9FAFA; font-variant-numeric: tabular-nums; }
+.card .act { display: flex; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; box-sizing: border-box; padding: 6px 8px; margin-left: -8px; border: 0; border-radius: 8px; background: transparent; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; letter-spacing: .12px; cursor: pointer; }
+.btn svg { width: 18px; height: 18px; display: block; }
+.ring { flex: none; position: relative; width: 44px; height: 44px; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+/* the message bar */
+.bar { flex: none; padding: 8px 16px 34px; }
+.compose { display: flex; align-items: center; gap: 10px; }
+.compose .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #E5484D; padding: 2px; flex: none; }
+.compose .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.compose .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; padding: 0 16px; font-size: 16px; color: #8D9295; }
+.compose .rx { width: 34px; height: 34px; display: block; flex: none; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="panel" data-fz-root>
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Futcrunch <span class="host">HOST</span></div><div class="tx">The game is about to start! I'm excited!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki</div><div class="tx">Absolutely! If they keep this up, it could be a thrilling finish.</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div></div></div>
+    <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
+    <!-- removed: shows in the chat, where your message was -->
+    <div class="card" id="cRemoved" hidden>
+      <div>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 9l6 6M15 9l-6 6"/></svg>
+          <span class="tt">Your message was removed</span>
+        </div>
+        <p class="ds">A moderator took it down because it didn't follow our Community guidelines. Only you can see this.</p>
+      </div>
+      <div class="act"><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h6"/></svg>Community guidelines</button></div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="compose" id="compose">
+      <span class="me"><img src="assets/avatars/me.png" alt=""></span>
+      <div class="in">Message</div>
+      <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt="">
+    </div>
+    <!-- muted: replaces the message field, with a live countdown -->
+    <div class="card" id="cMuted" hidden>
+      <div>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FFFA00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+          <span class="tt">You're on a short time-out</span>
+          <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(249,250,250,.12)" stroke-width="3"/><circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#FFFA00" stroke-width="3" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><span id="ringT">2:30</span></span>
+        </div>
+        <p class="ds" style="margin-top:0;">You can chat again in <b id="left">2:30</b>. Until then you can still read the chat and react.</p>
+      </div>
+      <div class="act"><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h6"/></svg>Community guidelines</button></div>
+    </div>
+    <!-- blocked: replaces the message field -->
+    <div class="card" id="cBlocked" hidden>
+      <div>
+        <div class="hd">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#FD7777" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
+          <span class="tt">Chatting is turned off for you</span>
+        </div>
+        <p class="ds">Your account was blocked from FanZone chat for going against our Community guidelines. You can still watch the match and read along.</p>
+      </div>
+      <div class="act"><button class="btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h6"/></svg>Community guidelines</button><button class="btn" type="button">Get help</button></div>
+    </div>
+  </div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var T = null, secs = 150, state = "removed";
+  function fmt(n) { return Math.floor(n / 60) + ":" + ("0" + n % 60).slice(-2); }
+  function tick() { $("left").textContent = fmt(secs); $("ringT").textContent = fmt(secs); $("arc").setAttribute("stroke-dashoffset", (119.4 * (1 - secs / 150)).toFixed(1)); }
+  function set(s) {
+    state = s; clearInterval(T);
+    $("cRemoved").hidden = s !== "removed"; $("cMuted").hidden = s !== "muted"; $("cBlocked").hidden = s !== "blocked";
+    $("compose").hidden = s === "muted" || s === "blocked";
+    if (s === "muted") {
+      secs = 150; tick();
+      T = setInterval(function () { if (secs > 0) { secs--; tick(); } if (!secs) { clearInterval(T); $("cMuted").hidden = true; $("compose").hidden = false; } }, 1000);
+    }
+  }
+  var q = new URLSearchParams(location.search).get("s");
+  set(/^(removed|muted|blocked)$/.test(q) ? q : "removed");
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    if (e.data.fz === "state") set(e.data.id);
+    if (e.data.fz === "shown") set(state);
+  });
+})();
+</script>
+</body>
+</html>
