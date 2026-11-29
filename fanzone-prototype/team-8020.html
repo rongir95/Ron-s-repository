@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Team Aware FanZone</title>
+<!-- Choose your team · 80-20 (from Product Roadmap 2.0, UX fix 02 "Favorite team aware from kickoff"):
+     no "Choose your team" step. FanZone already knows your favourite team, so you land straight in the chat,
+     your ring is in team colours and the quick reactions are your team's. A toast points them out once. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+/* chat */
+.chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 40px); mask-image: linear-gradient(transparent 0, #000 40px); }
+.chat > * { flex-shrink: 0; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.msg .rxm { display: block; width: 40px; height: 40px; margin-top: 2px; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+/* the message bar: your ring and your quick reactions in team colours */
+.bar { flex: none; position: relative; padding: 8px 16px 34px; }
+.compose { display: flex; align-items: center; gap: 10px; }
+.compose .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #DC052D; padding: 2px; flex: none; }
+.compose .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.compose .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; font-size: 16px; color: #8D9295; }
+.compose .in img { width: 24px; height: 24px; display: block; }
+.trx { all: unset; flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; transition: transform .15s ease; }
+.trx img { width: 44px; height: 44px; display: block; object-fit: contain; }
+.trx:active { transform: scale(.88); }
+.trx.hi { animation: hi 1.6s ease-in-out .9s 2; }
+@keyframes hi { 0%, 100% { transform: none; } 20% { transform: translateY(-5px) rotate(-8deg) scale(1.1); } 40% { transform: none; } }
+/* the toast: once, when you arrive */
+.toast { position: absolute; left: 12px; right: 12px; bottom: 92px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; background: radial-gradient(130% 160% at 0% 0%, #F23A52 0%, #DC052D 42%, #A1001F 100%); box-shadow: 0 18px 36px -10px rgba(120,0,20,.65), 0 4px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.14); color: #fff; animation: tIn .7s cubic-bezier(.2,1.4,.4,1) .45s both, tFloat 3.2s ease-in-out 1.3s infinite; transition: opacity .35s ease, transform .35s ease; }
+.toast::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,0) 55%); pointer-events: none; }
+.toast::after { content: ""; position: absolute; right: 62px; bottom: -5px; width: 14px; height: 14px; background: #B3021F; transform: rotate(45deg); border-radius: 2px; }
+.toast i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.toast i img { width: 27px; height: 27px; display: block; }
+.toast b { flex: 1; min-width: 0; font-size: 13px; line-height: 1.25; font-weight: 700; }
+.toast.out { opacity: 0; transform: translateY(8px) scale(.96); animation: none; }
+@keyframes tIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes tFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* a reaction flies up from the bar */
+.fly { position: absolute; width: 44px; height: 44px; z-index: 4; pointer-events: none; animation: fly 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.8); opacity: 1; } 100% { transform: translate(var(--dx), -260px) scale(1.15) rotate(var(--r)); opacity: 0; } }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="panel" data-fz-root>
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Mai</div><div class="tx">I hope they keep it up like this!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">The defense is doing well too. They're not giving the opponent any chances.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Bessandro</div><div class="tx">Definitely. The defense is focused.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/8.png" alt=""></span><div><div class="nm">Chihiro</div><div class="tx">The midfielders are also playing well. Their passes are accurate.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Takumi <span class="host">HOST</span></div><div class="tx">Another good chance! Shoot!</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Mirai</div><div class="tx">Ah, so close! The goalkeeper stopped it.</div></div></div>
+  </div>
+  <div class="bar" id="bar">
+    <div class="toast" id="toast" role="status"><i><img src="assets/vec/bayern.svg" alt=""></i><b>React with emojis inspired by your favorite team</b></div>
+    <div class="compose">
+      <span class="me"><img src="assets/avatars/me.png" alt=""></span>
+      <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx hi" data-rx="assets/teamrx/flag.png" aria-label="React with the Bayern flag"><img src="assets/teamrx/flag.png" alt=""></button>
+      <button type="button" class="trx hi" data-rx="assets/teamrx/scarf.png" aria-label="React with the Bayern scarf"><img src="assets/teamrx/scarf.png" alt=""></button>
+    </div>
+  </div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var chat = $("chat"), toastT = null;
+  function msg(m, live) {
+    var el = document.createElement("div");
+    el.className = "msg" + (live ? " live" : ""); el.style.setProperty("--ring", m[2]);
+    el.innerHTML = '<span class="av"><img alt=""></span><div><div class="nm"></div></div>';
+    el.querySelector("img").src = m[1];
+    var nm = el.querySelector(".nm"); nm.textContent = m[0];
+    if (m[4]) { var h = document.createElement("span"); h.className = "host"; h.textContent = "HOST"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(h); }
+    var body = el.children[1];
+    if (m[5]) { var r = document.createElement("img"); r.className = "rxm"; r.src = m[5]; r.alt = ""; body.appendChild(r); }
+    else { var t = document.createElement("div"); t.className = "tx"; t.textContent = m[3]; body.appendChild(t); }
+    chat.appendChild(el);
+    var all = chat.querySelectorAll(".msg"); if (all.length > 16) all[0].remove();
+  }
+  // the chat keeps running; some fans react with the team stickers
+  var POOL = [
+    ["Leon_09", "uploads/12.png", "#DC052D", "", 0, "assets/teamrx/flag.png"],
+    ["Marta", "uploads/14.png", "#FFFA00", "Nervous times, 10 minutes left"],
+    ["Jonas", "uploads/14.png", "#DC052D", "Musiala is everywhere tonight"],
+    ["Misaki", "uploads/11.png", "#C04BD9", "What a pass from Kimmich!", 1],
+    ["Hina", "uploads/13.png", "#DC052D", "", 0, "assets/teamrx/scarf.png"],
+    ["Daniel432", "uploads/18.png", "#FFFA00", "Ref needs to check that one"],
+    ["Aiko", "uploads/8.png", "#7CC4FF", "The noise in the stadium right now"],
+    ["Takumi", "assets/pinned/host-avatar.png", "#FFFA00", "Who's scoring next? Drop your picks", 1]
+  ];
+  var i = 0;
+  setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
+  // tap a team reaction: it flies up and lands in the chat as yours
+  [].forEach.call(document.querySelectorAll("[data-rx]"), function (b) {
+    b.addEventListener("click", function () {
+      hideToast();
+      var r = b.getBoundingClientRect(), f = document.createElement("img");
+      f.className = "fly"; f.src = b.getAttribute("data-rx"); f.alt = "";
+      f.style.left = r.left + "px"; f.style.top = r.top + "px";
+      f.style.setProperty("--dx", (Math.random() * 60 - 40) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
+      document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
+      setTimeout(function () { msg(["Charlie", "assets/avatars/me.png", "#DC052D", "", 0, b.getAttribute("data-rx")], true); }, 500);
+    });
+  });
+  function hideToast() { $("toast").classList.add("out"); }
+  function reset() {
+    var t = $("toast"); t.classList.remove("out"); t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    [].forEach.call(document.querySelectorAll(".trx"), function (x) { x.classList.remove("hi"); void x.offsetWidth; x.classList.add("hi"); });
+    clearTimeout(toastT); toastT = setTimeout(hideToast, 7000);
+  }
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") reset(); });
+  reset();
+})();
+</script>
+</body>
+</html>
