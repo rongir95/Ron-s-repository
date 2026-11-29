@@ -88,7 +88,29 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .tostrip > .dsi { color: var(--c, #FFFA00); --sz: 28px !important; }
 .tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c, #FFFA00); transition: width 1s linear; }
-/* removed: not a block on you, a note on that one message: it stays, dimmed, in a soft frame with a red rail and a private line under it */
+/* removed (80-20): the message stays, dimmed, marked "only visible to you" (as Discord / Slack do), with a red chip; tapping it explains why */
+.rmcol { min-width: 0; }
+.rmmsg .only { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-size: 11px; font-weight: 400; color: #8D9295; vertical-align: 1px; }
+.rmmsg .tx { color: rgba(225,227,228,.45); }
+.rmrow { display: flex; align-items: center; gap: 10px; margin-top: 8px; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
+.rmchip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border: 0; border-radius: 13px; background: rgba(253,119,119,.14); color: #FD7777; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
+.rmwhy { border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rmsheet { position: absolute; inset: 0; z-index: 20; }
+.rmscrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); animation: fadeIn .25s ease both; }
+.rmcard { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 20px 34px; border-radius: 16px 16px 0 0; background: #1B2326; display: flex; flex-direction: column; align-items: center; text-align: center; animation: sheetUp .38s cubic-bezier(.22,1,.36,1) both; }
+.rmcard .grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(249,250,250,.25); margin-bottom: 18px; }
+.rmbadge { width: 52px; height: 52px; border-radius: 50%; background: rgba(253,119,119,.14); color: #FD7777; display: flex; align-items: center; justify-content: center; }
+.rmcard h3 { margin: 14px 0 6px; font-size: 18px; line-height: 1.3; }
+.rmcard p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: #C5C7CA; }
+.rmcard ul { list-style: none; margin: 0 0 18px; padding: 12px 14px; width: 100%; box-sizing: border-box; border-radius: 10px; background: rgba(249,250,250,.05); text-align: left; font-size: 13px; line-height: 1.4; color: #E1E3E4; }
+.rmcard li { position: relative; padding-left: 16px; }
+.rmcard li + li { margin-top: 6px; }
+.rmcard li::before { content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #FFFA00; }
+.rmprimary { width: 100%; height: 44px; border: 0; border-radius: 8px; background: #FFFA00; color: #080E12; font: 700 14px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
+.rmghost { margin-top: 8px; width: 100%; height: 40px; border: 0; background: none; color: #F9FAFA; font: 700 14px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* (old) removed: not a block on you, a note on that one message: it stays, dimmed, in a soft frame with a red rail and a private line under it */
 .rmbox { margin-top: 4px; padding: 8px 12px 10px; border-left: 2px solid #FD7777; border-radius: 0 8px 8px 0; background: linear-gradient(90deg, rgba(253,119,119,.10), rgba(253,119,119,.03)); animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
 .rmbox .tx { margin: 0; color: rgba(225,227,228,.5); }
 .rmmeta { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(253,119,119,.18); font-size: 12px; line-height: 16px; color: #FD7777; }
@@ -142,7 +164,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
     <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
-    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="rmbox" id="nRemoved"><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmmeta"><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:18px;" aria-hidden="true"></span><span>Removed by a moderator · Only you can see this</span></div><a class="gl" href="#" onclick="return false">Community guidelines</a></div><div class="rmtag" hidden><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
+    <div class="msg rmmsg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div class="rmcol" id="nRemoved"><div class="nm">Charlie <span class="only"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c5.5 0 9.5 5 10 7-.2.8-.9 2.1-2 3.4M6.3 6.3C3.9 7.8 2.4 10.3 2 12c.6 2.4 4.5 7 10 7 1.9 0 3.6-.5 5-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Only visible to you</span></div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmrow"><button class="rmchip" type="button" data-why><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Removed by a moderator</button><button class="rmwhy" type="button" data-why>Learn why</button></div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
@@ -199,6 +221,18 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
   </div>
 </div>
+<div class="rmsheet" id="rmSheet" hidden>
+  <div class="rmscrim" data-close></div>
+  <div class="rmcard" role="dialog" aria-label="Why was my message removed?">
+    <span class="grab"></span>
+    <span class="rmbadge"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
+    <h3>Your message was removed</h3>
+    <p>A moderator removed it because it broke our Community guidelines, for example insulting players, officials or other fans.</p>
+    <ul><li>Only you can still see it</li><li>You can keep chatting as usual</li><li>Repeated breaks can lead to a time-out</li></ul>
+    <button class="rmprimary" type="button">Read Community guidelines</button>
+    <button class="rmghost" type="button" data-close>Got it</button>
+  </div>
+</div>
 <div class="home"></div>
 <script>
 (function () {
@@ -211,7 +245,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   if (CUR) document.body.classList.add("v-current");
   function tickCur() { $("cTm").textContent = ("0" + Math.floor(secs / 60)).slice(-2) + ":" + ("0" + secs % 60).slice(-2); $("cArc").setAttribute("stroke-dashoffset", (144.5 * (1 - secs / 150)).toFixed(1)); }
   function set(s) {
-    state = s; clearInterval(T);
+    state = s; clearInterval(T); if ($("rmSheet")) $("rmSheet").hidden = true;
     if (CUR) {
       $("cDel").classList.toggle("on", s === "removed"); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked"); $("cDis").classList.toggle("on", s === "disabled");
       $("compose").hidden = s !== "removed";
@@ -227,12 +261,16 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     $("nBlkCap").textContent = s === "disabled" ? "From earlier activity" : "You can still read along";
     // replay the entrance on every switch
     ["cMine", "nRemoved", "nMuted", "nBlocked"].forEach(function (id) { var el = $(id); el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
-    var tag = document.querySelector(".rmtag"); tag.style.animation = "none"; tag.offsetWidth; tag.style.animation = "";
+    var tag = document.querySelector(".rmrow"); if (tag) { tag.style.animation = "none"; tag.offsetWidth; tag.style.animation = ""; }
     if (s === "muted") {
       secs = 150; tickNew(true);
       T = setInterval(function () { if (secs > 0) { secs--; tickNew(); } if (!secs) { clearInterval(T); $("nMuted").hidden = true; $("compose").hidden = false; } }, 1000);
     }
   }
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-why]")) $("rmSheet").hidden = false;
+    else if (e.target.closest("[data-close]")) $("rmSheet").hidden = true;
+  });
   var q = new URLSearchParams(location.search).get("s");
   set(/^(removed|muted|blocked|disabled)$/.test(q) ? q : "removed");
   window.addEventListener("message", function (e) {

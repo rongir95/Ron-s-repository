@@ -218,7 +218,17 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     sm.style.pointerEvents = "none";
     again = setTimeout(play, 4000);
   });
-  play();
+  sm.style.visibility = "hidden";
+  // in the deck, wait for the deck's "sync" (sent to every phone on the slide at once) so both screens start together;
+  // "shown" replays it when you come back to the slide. Opened on its own, it starts right away.
+  (function (start) {
+    if (window.parent === window) { start(); return; }
+    var synced = false, fb = setTimeout(function () { synced = true; start(); }, 3000);
+    window.addEventListener("message", function (e) {
+      var d = e.data; if (!d) return;
+      if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
+    });
+  })(function () { sm.style.visibility = ""; play(); });
 })();
 </script>
 
@@ -264,7 +274,8 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     ];
     lscAnims.forEach(function (a) { a.cancel(); });
     card.style.transformOrigin = "100% 100%";
-    lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
+    // +600ms so its first beat lands with the New screen's (both start at 0.9s)
+    lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2] + 600, duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
   box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(show, 3000); });
@@ -327,7 +338,18 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       big.animate([{ opacity: 0, transform: "scale(.3) rotate(-12deg)" }, { opacity: 1, transform: "scale(1.08) rotate(4deg)", offset: .35 }, { opacity: 1, transform: "scale(1) rotate(0)", offset: .7 }, { opacity: 0, transform: "scale(.9) translateY(-20px)" }], { duration: 1300, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = function () { big.remove(); };
     });
   });
-  setTimeout(show, v === "sharecur" ? 0 : 700);
+  if (v === "sharecur") {
+  // in the deck, wait for the deck's "sync" (sent to every phone on the slide at once) so both screens start together;
+  // "shown" replays it when you come back to the slide. Opened on its own, it starts right away.
+  (function (start) {
+    if (window.parent === window) { start(); return; }
+    var synced = false, fb = setTimeout(function () { synced = true; start(); }, 3000);
+    window.addEventListener("message", function (e) {
+      var d = e.data; if (!d) return;
+      if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
+    });
+  })(show);
+  } else setTimeout(show, 700);
 })();
 </script>
 </body></html>
