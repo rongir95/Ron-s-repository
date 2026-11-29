@@ -113,9 +113,12 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lsc-hd p { margin: 0; width: 153px; font-weight: 700; font-size: 14px; line-height: 16px; }
 .lsc-clip { position: absolute; left: 8px; top: 48px; width: 193px; height: 104.7px; box-sizing: border-box; border: 1.03px solid #3d4549; border-radius: 4.1px; overflow: hidden; }
 .lsc-clip video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-.lsc-btn { all: unset; position: relative; height: 32px; cursor: pointer; filter: drop-shadow(0 4px 4px rgba(0,0,0,.16)); }
+.lsc-btn { all: unset; position: relative; align-self: flex-end; width: 209px; height: 32px; cursor: pointer; filter: drop-shadow(0 4px 4px rgba(0,0,0,.16)); transform-origin: 100% 50%; }
+.lsc-lc { overflow: hidden; display: flex; max-width: 120px; }
+.lsc-lb { white-space: nowrap; }
+.lsc-btn > span > svg { flex: none; }
 /* Figma: the 2px yellow stroke sits outside the button and is clipped, so only its bottom edge shows */
-.lsc-btn span { position: absolute; left: 0; right: 0; top: 0; bottom: 3px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 2px 0 rgba(255,255,0,.7); display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; }
+.lsc-btn > span { position: absolute; left: 0; right: 0; top: 0; bottom: 3px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 2px 0 rgba(255,255,0,.7); display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; }
 </style></head>
 <body>
 <div class="stage">
@@ -150,7 +153,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   <div class="lc lsc" id="lsc" hidden>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
     <div class="lsc-card"><div class="lsc-hd"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M26.4078 11.372L18.5922 5.46509C18.1646 5.14204 17.5536 5.44833 17.5536 5.98593V8.40514C17.5536 8.55021 17.4491 8.67425 17.3067 8.69772C10.4715 9.82961 5.33325 14.6799 5.33325 20.4917C5.33325 22.7004 6.07535 24.77 7.37059 26.5495C7.55558 26.8037 7.94933 26.6071 7.86156 26.3039C7.68175 25.6822 7.58727 25.037 7.58727 24.3753C7.58727 20.0127 11.7003 16.3616 17.2107 15.433C17.3902 15.4028 17.5536 15.543 17.5536 15.7259V17.7989C17.5536 18.3362 18.1646 18.6427 18.5922 18.3197L26.4078 12.4128C26.7528 12.1522 26.7528 11.632 26.4078 11.3714V11.372Z" fill="#0C161C"/></svg><p dir="auto">Harry Kane’s goal | 28’</p></div><div class="lsc-clip"><video id="lscVid" src="assets/landscape/match-lite.mp4#t=12" muted loop playsinline preload="auto" aria-hidden="true"></video></div></div>
-    <button class="lsc-btn" type="button" aria-label="Share"><span>Share<svg class="lc-ic16" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.34001 13.5606C1.33001 7.14058 6.71001 5.44058 8.58001 5.05058V3.28293C8.58001 2.95532 8.76077 2.65443 9.05001 2.50058C9.34001 2.38058 9.67001 2.44058 9.89001 2.65058L14.3848 7.00314C14.543 7.15629 14.6407 7.36128 14.66 7.58058C14.66 7.79058 14.58 7.99058 14.44 8.14058L9.98076 12.692C9.74691 12.9306 9.39939 13.0188 9.08001 12.9206C8.79001 12.8006 8.60001 12.5206 8.59001 12.2106V10.2106C6.45001 10.4906 2.73001 11.4206 2.74001 13.5506H1.34001V13.5606ZM9.99001 8.68058V10.6806L13 7.61058L9.98001 4.69058V6.26058L9.35001 6.33058C9.13001 6.35058 4.95001 6.84058 3.35001 10.4206C5.62001 9.02058 9.02001 8.75058 9.23001 8.74058L9.98001 8.69058L9.99001 8.68058Z" fill="#F9FAFA"/></svg></span></button>
+    <button class="lsc-btn" id="lscBtn" type="button" aria-label="Share"><span><span class="lsc-lc" id="lscLc"><span class="lsc-lb" id="lscLb">Share</span></span><svg class="lc-ic16" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.34001 13.5606C1.33001 7.14058 6.71001 5.44058 8.58001 5.05058V3.28293C8.58001 2.95532 8.76077 2.65443 9.05001 2.50058C9.34001 2.38058 9.67001 2.44058 9.89001 2.65058L14.3848 7.00314C14.543 7.15629 14.6407 7.36128 14.66 7.58058C14.66 7.79058 14.58 7.99058 14.44 8.14058L9.98076 12.692C9.74691 12.9306 9.39939 13.0188 9.08001 12.9206C8.79001 12.8006 8.60001 12.5206 8.59001 12.2106V10.2106C6.45001 10.4906 2.73001 11.4206 2.74001 13.5506H1.34001V13.5606ZM9.99001 8.68058V10.6806L13 7.61058L9.98001 4.69058V6.26058L9.35001 6.33058C9.13001 6.35058 4.95001 6.84058 3.35001 10.4206C5.62001 9.02058 9.02001 8.75058 9.23001 8.74058L9.98001 8.69058L9.99001 8.68058Z" fill="#F9FAFA"/></svg></span></button>
   </div>
   <div class="share-moment" id="sm" hidden>
     <div class="card" id="card">
@@ -220,7 +223,34 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   if (!map[v]) return;
   var $ = function (id) { return document.getElementById(id); };
   var box = $(map[v]), again = 0;
-  function show() { box.hidden = false; box.classList.remove("lc-in"); void box.offsetWidth; box.classList.add("lc-in"); if (v === "poll") pollStart(); if (v === "team") teamStart(); if (v === "battle") battleStart(); if (v === "sharecur") { var mv = $("lscVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {} } }
+  function show() { box.hidden = false; box.classList.remove("lc-in"); void box.offsetWidth; if (v === "sharecur") lscEnter(); else box.classList.add("lc-in"); if (v === "poll") pollStart(); if (v === "team") teamStart(); if (v === "battle") battleStart(); if (v === "sharecur") { var mv = $("lscVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {} } }
+  var lscAnims = [];
+  function lscEnter() {
+    var OUT = "cubic-bezier(0.2, 0.8, 0.2, 1)", STD = "cubic-bezier(0.4, 0, 0.2, 1)";
+    function bounce(peak, d, b) {
+      var w = 2 * Math.PI / d, z = 1 - b, wd = w * Math.sqrt(1 - z * z), tPeak = Math.atan(wd / (z * w)) / wd;
+      var A = peak / (Math.exp(-z * w * tPeak) * Math.sin(wd * tPeak)), kf = [];
+      for (var i = 0; i <= 30; i++) { var t = i / 30 * .8; kf.push({ transform: "scale(" + (i === 30 ? 1 : 1 + A * Math.exp(-z * w * t) * Math.sin(wd * t)).toFixed(4) + ")", offset: i / 30 }); }
+      return kf;
+    }
+    var card = box.querySelector(".lsc-card"), x = box.querySelector(".lc-x");
+    var T = [
+      [$("lscBtn"), [{ opacity: 0 }, { opacity: 1 }], 900, 120, "linear"],
+      [$("lscBtn"), bounce(.25, .5, .6), 900, 800, "linear"],
+      [$("lscBtn"), [{ width: "32px" }, { width: "209px" }], 1900, 400, STD],
+      [$("lscLc"), [{ maxWidth: "0px" }, { maxWidth: "120px" }], 1900, 400, STD],
+      [$("lscLb"), [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "linear"],
+      [card, [{ opacity: 0 }, { opacity: 1 }], 2800, 240, "linear"],
+      [card, [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
+      [x, [{ opacity: 0 }, { opacity: 1 }], 2900, 240, "linear"],
+      [box.querySelector(".lsc-hd"), [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT],
+      [box.querySelector(".lsc-clip"), [{ opacity: 0 }, { opacity: 1 }], 2980, 260, "linear"],
+      [$("lscVid"), [{ transform: "scale(1.08)" }, { transform: "none" }], 2980, 360, OUT]
+    ];
+    lscAnims.forEach(function (a) { a.cancel(); });
+    card.style.transformOrigin = "100% 100%";
+    lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+  }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
   box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(show, 3000); });
   // poll: the same question and answers as the portrait poll
@@ -282,7 +312,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       big.animate([{ opacity: 0, transform: "scale(.3) rotate(-12deg)" }, { opacity: 1, transform: "scale(1.08) rotate(4deg)", offset: .35 }, { opacity: 1, transform: "scale(1) rotate(0)", offset: .7 }, { opacity: 0, transform: "scale(.9) translateY(-20px)" }], { duration: 1300, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = function () { big.remove(); };
     });
   });
-  setTimeout(show, 700);
+  setTimeout(show, v === "sharecur" ? 0 : 700);
 })();
 </script>
 </body></html>
