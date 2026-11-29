@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Stream error · 80-20</title>
+<!-- 80-20 fix for the stream error: the error lives inside the player as the DS Toast (Non-TV Core Components 4402:1208):
+     surface/container-3 #242D33, radius 8, padding 16, title button/md 14 bold, description caption/sm 14/1.5 #C5C7CA,
+     primary button #F9FAFA / #080E12, tertiary button white text, 12 bold. The rest of the page stays usable. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+/* the app page under the player: the same screenshot as Current */
+.page { position: absolute; inset: 0; background: url("assets/bugs/stream-error.jpg") center top / 375px 816px no-repeat; }
+/* the player: 61..274 */
+.player { position: absolute; left: 0; top: 61px; width: 375px; height: 213px; background: #000; overflow: hidden; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.player.playing video { opacity: 1; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(249,250,250,.2); }
+.bar i { display: block; width: 52%; height: 100%; background: #F9FAFA; opacity: .5; }
+/* DS toast, centred in the player */
+.toast { position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); box-sizing: border-box; padding: 16px; border-radius: 8px; background: #242D33; display: flex; flex-direction: column; gap: 12px; transition: opacity .2s ease; }
+.toast .hd { display: flex; align-items: center; gap: 8px; }
+.toast .hd svg { flex: none; display: block; }
+.toast .tt { font-weight: 700; font-size: 14px; letter-spacing: .14px; line-height: 1.2; }
+.toast .ds { margin: 6px 0 0; padding-right: 24px; font-size: 14px; line-height: 1.5; color: #C5C7CA; }
+.toast .act { display: flex; align-items: center; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; box-sizing: border-box; padding: 6px 8px; border: 0; border-radius: 8px; font: 700 12px/1 "DAZN Oscine", sans-serif; letter-spacing: .12px; cursor: pointer; background: transparent; color: #F9FAFA; }
+.btn.pri { background: #F9FAFA; color: #080E12; }
+.btn svg { width: 18px; height: 18px; display: block; }
+.code { margin-left: auto; font-size: 12px; color: #8D9295; letter-spacing: .12px; }
+.busy { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 14px; color: #C5C7CA; }
+.busy span { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(249,250,250,.15); border-top-color: #F9FAFA; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.player.loading .toast, .player.playing .toast { opacity: 0; pointer-events: none; }
+.player.loading .busy { display: flex; }
+.sb { position: absolute; left: 0; top: 0; width: 375px; height: 61px; background: #000; overflow: hidden; }
+.sb img { display: block; width: 375px; height: auto; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+</style>
+</head>
+<body>
+<div class="page" data-fz-root></div>
+<div class="sb"><img src="assets/img/status-bar.svg" alt=""></div>
+<div class="player" id="pl">
+  <video src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline preload="auto"></video>
+  <div class="toast" role="alert">
+    <div>
+      <div class="hd">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.8M14.8 10.2A10 10 0 0 1 19 12.9"/><path d="M1.4 9.3a15 15 0 0 1 4.3-2.8M10.7 5.1A15 15 0 0 1 22.6 9.3"/><path d="M12 20h.01"/></svg>
+        <span class="tt">We lost the stream for a moment</span>
+      </div>
+      <p class="ds">Check your internet connection, then try again. The match is still on.</p>
+    </div>
+    <div class="act">
+      <button class="btn pri" id="retry" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Try again</button>
+      <button class="btn" type="button">Get help</button>
+      <span class="code">Code 11-065-013</span>
+    </div>
+  </div>
+  <div class="busy" aria-live="polite"><span></span>Reconnecting…</div>
+  <div class="bar"><i></i></div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var pl = document.getElementById("pl"), v = pl.querySelector("video"), t;
+  function reset() { clearTimeout(t); pl.className = "player"; v.pause(); v.currentTime = 0; }
+  document.getElementById("retry").addEventListener("click", function () {
+    pl.className = "player loading";
+    t = setTimeout(function () { pl.className = "player playing"; v.play().catch(function () {}); }, 1600);
+  });
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") reset(); });
+})();
+</script>
+</body>
+</html>
