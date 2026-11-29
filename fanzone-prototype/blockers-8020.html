@@ -53,11 +53,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .compose .rx { width: 34px; height: 34px; display: block; flex: none; }
 .home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
 [hidden] { display: none !important; }
+#cMine + .card { margin-top: -4px; }
 /* icons from the DAZN icon library (assets/ds-icons) */
 .dsi { display: inline-block; flex: none; width: var(--sz, 20px); height: var(--sz, 20px); background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 /* ---- ?v=current: today's blockers (Figma FanZone 80-20 14:60275) ---- */
 .cur { display: none; }
-.v-current .card, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
+.v-current .card, .v-current #cMine, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
 .v-current .cur.on { display: flex; }
 .cdel { display: none; gap: 12px; align-items: flex-start; }
 .v-current .cdel.on { display: flex; }
@@ -91,14 +92,15 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div></div></div>
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
-    <!-- removed: shows in the chat, where your message was -->
+    <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
+    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
           <span class="dsi ic" style="--i:url(assets/ds-icons/comment.svg);--sz:20px;color:#C5C7CA;" aria-hidden="true"></span>
           <span class="tt">Your message was removed</span>
         </div>
-        <p class="ds">A moderator took it down because it didn't follow our Community guidelines. Only you can see this.</p>
+        <p class="ds">A moderator removed it because it didn't follow our Community guidelines. Only you can see it.</p>
       </div>
       <div class="act"><button class="btn" type="button"><span class="dsi" style="--i:url(assets/ds-icons/document.svg);--sz:18px;" aria-hidden="true"></span>Community guidelines</button></div>
     </div>
@@ -154,7 +156,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       if (s === "muted") { secs = 150; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
       return;
     }
-    $("cRemoved").hidden = s !== "removed"; $("cMuted").hidden = s !== "muted"; $("cBlocked").hidden = s !== "blocked";
+    $("cRemoved").hidden = s !== "removed"; $("cMine").hidden = s !== "removed"; $("cMuted").hidden = s !== "muted"; $("cBlocked").hidden = s !== "blocked";
     $("compose").hidden = s === "muted" || s === "blocked";
     if (s === "muted") {
       secs = 150; tick();
