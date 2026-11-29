@@ -3,24 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=375, initial-scale=1">
-<title>Stream error · 80-20</title>
-<!-- 80-20 fix for the stream error: the error lives inside the player as the DS Toast (Non-TV Core Components 4402:1208):
-     surface/container-3 #242D33, radius 8, padding 16, title button/md 14 bold, description caption/sm 14/1.5 #C5C7CA,
-     primary button #F9FAFA / #080E12, tertiary button white text, 12 bold. The rest of the page stays usable. -->
+<title>Stream error</title>
+<!-- Stream error on a DAZN Linear channel page, built in HTML (from the app screenshot).
+     ?v=current: today's banner over the top of the page (Close only).
+     default (80-20): the error stays inside the player as the DS Toast (Non-TV Core Components 4402:1208):
+     surface/container-3 #242D33, radius 8, padding 16, title 14 bold, description 14/1.5 #C5C7CA, buttons 12 bold. -->
 <style>
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
 html, body { margin: 0; height: 100%; background: #000; }
 body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
-/* the app page under the player: the same screenshot as Current */
-.page { position: absolute; inset: 0; background: url("assets/bugs/stream-error.jpg") center top / 375px 816px no-repeat; }
-/* the player: 61..274 */
-.player { position: absolute; left: 0; top: 61px; width: 375px; height: 213px; background: #000; overflow: hidden; }
+.sb { position: absolute; left: 0; top: 0; width: 375px; height: 62px; background: #000; overflow: hidden; z-index: 3; }
+.sb img { display: block; width: 375px; height: auto; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; z-index: 5; }
+
+/* ---- the channel page (DAZN Linear) ---- */
+.page { position: absolute; left: 0; right: 0; top: 269px; bottom: 0; background: #000; color: #C5C7CA; }
+.ch { display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 15px; border-bottom: 1px solid rgba(249,250,250,.1); font-size: 14px; color: #8D9295; }
+.ch b { font: italic 800 17px/1 "DAZN Oscine", sans-serif; letter-spacing: -.5px; color: #C5C7CA; }
+.ttl { margin: 13px 15px 0; font-weight: 700; font-size: 19px; color: #E1E3E4; }
+.acts { display: flex; gap: 9px; margin: 9px 15px 0; }
+.pill { height: 29px; border-radius: 15px; background: #1B2023; display: flex; align-items: center; gap: 8px; padding: 0 13px; font-weight: 700; font-size: 11px; color: #C5C7CA; }
+.pill svg { width: 17px; height: 17px; display: block; }
+.pill .div { width: 1px; height: 16px; background: rgba(249,250,250,.2); }
+.pill .ems { display: flex; }
+.pill .ems img { width: 17px; height: 17px; margin-left: -5px; display: block; }
+.liked { display: flex; align-items: center; gap: 8px; margin: 11px 15px 0; font-size: 11px; color: #8D9295; }
+.liked b { color: #C5C7CA; }
+.liked .avs { display: flex; }
+.liked .avs span { width: 16px; height: 16px; border-radius: 50%; margin-left: -5px; border: 1px solid #000; background: #5a3a3a center/cover; }
+.liked .avs span:first-child { margin-left: 0; }
+.fz { margin: 15px 12px 0; height: 68px; box-sizing: border-box; border-radius: 16px; border: 1px solid rgba(249,250,250,.14); background: #0C161C; padding: 8px 10px 0 11px; }
+.fz .t { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12px; color: #E1E3E4; }
+.fz .r { display: flex; align-items: center; gap: 15px; margin-top: 7px; }
+.fz .in { flex: 1; height: 21px; border-radius: 9px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); font-size: 10px; line-height: 21px; padding-left: 8px; color: #8D9295; }
+.fz .r img { width: 21px; height: 21px; display: block; }
+.tabs { margin-top: 26px; height: 33px; border-bottom: 1px solid rgba(249,250,250,.12); padding-left: 19px; }
+.tabs span { display: inline-block; height: 33px; box-sizing: border-box; border-bottom: 2px solid #FFFA00; font-weight: 700; font-size: 12px; color: #E1E3E4; padding: 0 0; width: 55px; }
+.chips { display: flex; gap: 10px; margin: 8px 0 0 15px; white-space: nowrap; }
+.chip { flex: none; height: 31px; border-radius: 6px; background: #1B2023; display: flex; align-items: center; gap: 10px; padding: 0 15px; font-size: 14px; color: #C5C7CA; }
+.chip.on { background: #3A3F42; color: #F9FAFA; }
+.chip svg { width: 15px; height: 15px; display: block; }
+.cols { display: flex; margin: 15px 0 0 18px; font-size: 11px; color: #C5C7CA; }
+.cols span:nth-child(1) { width: 85px; } .cols span:nth-child(2) { flex: 1; } .cols span:nth-child(3) { margin-right: 22px; }
+.rows { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.rw { display: flex; align-items: center; height: 59px; }
+.rw .lg { width: 97px; flex: none; display: flex; justify-content: center; }
+.tile { flex: none; width: 229px; height: 59px; box-sizing: border-box; border-radius: 4px; background: #1B2023; padding: 9px 11px 0; font-size: 11px; color: #C5C7CA; }
+.tile .n { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #C5C7CA; }
+.tile .m { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 10px; }
+.tile .p { flex: 1; height: 3px; border-radius: 2px; background: rgba(8,14,18,.2); }
+.tile .p i { display: block; width: 50%; height: 100%; border-radius: 2px; background: #B3222A; }
+.tile.on { background: #E1E3E4; color: #2A3237; } .tile.on .n { color: #080E12; }
+.tile.nx { width: 60px; margin-left: 8px; border-radius: 4px 0 0 4px; }
+.nfl { width: 22px; height: 26px; }
+.bball { font: italic 800 15px/1 "DAZN Oscine", sans-serif; color: #B3222A; letter-spacing: -.8px; transform: scaleY(1.2); }
+
+/* ---- the player ---- */
+.player { position: absolute; left: 0; top: 62px; width: 375px; height: 207px; background: #000; overflow: hidden; }
 .player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
 .player.playing video { opacity: 1; }
-.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(249,250,250,.2); }
-.bar i { display: block; width: 52%; height: 100%; background: #F9FAFA; opacity: .5; }
-/* DS toast, centred in the player */
+
+/* ---- current: banner over the top ---- */
+.v-current .sb { background: #2B3237; }
+.v-current .player { background: linear-gradient(#0E1621, #0A1018); }
+.v-current .page { filter: brightness(.82); }
+.banner { position: absolute; left: 0; top: 62px; width: 375px; height: 172px; background: #2B3237; padding: 10px 15px 0; box-sizing: border-box; z-index: 2; }
+.banner h4 { margin: 0; font-size: 14px; font-weight: 700; color: #F9FAFA; }
+.banner p { margin: 8px 0 0; font-size: 13px; line-height: 1.38; color: #F9FAFA; }
+.banner button { display: block; width: 100%; height: 42px; margin-top: 10px; border: 0; border-radius: 0; background: #F9FAFA; color: #080E12; font: 700 13px/1 "DAZN Oscine", sans-serif; letter-spacing: .02em; cursor: pointer; }
+
+/* ---- 80-20: DS toast in the player ---- */
 .toast { position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%); box-sizing: border-box; padding: 16px; border-radius: 8px; background: #242D33; display: flex; flex-direction: column; gap: 12px; transition: opacity .2s ease; }
 .toast .hd { display: flex; align-items: center; gap: 8px; }
 .toast .hd svg { flex: none; display: block; }
@@ -36,14 +89,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 @keyframes spin { to { transform: rotate(360deg); } }
 .player.loading .toast, .player.playing .toast { opacity: 0; pointer-events: none; }
 .player.loading .busy { display: flex; }
-.sb { position: absolute; left: 0; top: 0; width: 375px; height: 61px; background: #000; overflow: hidden; }
-.sb img { display: block; width: 375px; height: auto; }
-.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+.v-current .toast, .v-current .busy, .v-fix .banner { display: none !important; }
 </style>
 </head>
 <body>
-<div class="page" data-fz-root></div>
 <div class="sb"><img src="assets/img/status-bar.svg" alt=""></div>
+
 <div class="player" id="pl">
   <video src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline preload="auto"></video>
   <div class="toast" role="alert">
@@ -61,16 +112,57 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
   </div>
   <div class="busy" aria-live="polite"><span></span>Reconnecting…</div>
-  <div class="bar"><i></i></div>
+</div>
+
+<div class="banner" role="alert">
+  <h4>There's a problem playing this stream</h4>
+  <p>Make sure you're connected to the internet or try reloading DAZN. If the problem persists, scan the QR code or go to our help centre.<br>Error code: 11-065-013</p>
+  <button type="button">CLOSE</button>
+</div>
+
+<div class="page" data-fz-root>
+  <div class="ch"><b>'TN</b>DAZN Linear</div>
+  <div class="ttl">NFL Football</div>
+  <div class="acts">
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><span class="div"></span><span class="ems"><img src="assets/reactions-bar/r2.png" alt=""><img src="assets/reactions-bar/r3.png" alt=""><img src="assets/reactions-bar/r5.png" alt=""></span>1.5K</span>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20l1.2-4.8A8.5 8.5 0 1 1 21 11.5Z"/></svg>2.4K</span>
+    <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 6-7 6v-4c-5 0-8 1.5-11 5 1-5 4-9 11-10V5Z"/></svg>Share</span>
+  </div>
+  <div class="liked"><span class="avs"><span style="background-image:url(uploads/11.png)"></span><span style="background-image:url(uploads/18.png)"></span><span style="background:#2A3237;display:flex;align-items:center;justify-content:center;font-size:8px;color:#C5C7CA;">P</span></span>Liked by&nbsp;<b>test59020</b>&nbsp;and others</div>
+  <div class="fz">
+    <div class="t"><img src="assets/icons/fanzone-mark.svg" alt="" width="18" height="18">FanZone</div>
+    <div class="r"><span class="in">Join chat</span><img src="assets/reactions-bar/r1.png" alt=""><img src="assets/reactions-bar/r2.png" alt=""><img src="assets/reactions-bar/r4.png" alt=""></div>
+  </div>
+  <div class="tabs"><span>Channels</span></div>
+  <div class="chips">
+    <span class="chip on"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg>All sports</span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V5a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v6a4 4 0 0 1-4 4H9a5 5 0 0 1-5-5V9a1 1 0 0 1 1-1h2Zm0 0v4M7 15v6h9v-6"/></svg>Boxing</span>
+    <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 0-8 8"/><path d="M8 12h6M12 9v6M16 16l5 5"/></svg>American Football</span>
+  </div>
+  <div class="cols"><span>Channels</span><span>Now</span><span>Next</span></div>
+  <div class="rows">
+    <div class="rw">
+      <span class="lg"><svg class="nfl" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1 20 3v13c0 5-4.5 8-9 9.5C6.5 24 2 21 2 16V3Z" fill="#013369" stroke="#F9FAFA" stroke-width="1"/><path d="M2.5 13h17v3.5H2.5z" fill="#D50A0A"/><text x="11" y="16.2" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="5.5" fill="#F9FAFA">NFL</text></svg></span>
+      <div class="tile on"><div class="n">Kansas City Chiefs at Buffalo Bills : NFL</div><div class="m">10:00 - 13:00<span class="p"><i></i></span>01.26:22 left</div></div>
+      <div class="tile nx"><div class="n">Chica</div><div class="m">13:00 -</div></div>
+    </div>
+    <div class="rw">
+      <span class="lg"><span class="bball">BASKETBALL</span></span>
+      <div class="tile"><div class="n">Lithuania vs Puerto Rico - Final - FIBA</div><div class="m">10:59 - 12:43</div></div>
+      <div class="tile nx"><div class="n">Slove</div><div class="m">12:44 -</div></div>
+    </div>
+  </div>
 </div>
 <div class="home"></div>
 <script>
 (function () {
-  var pl = document.getElementById("pl"), v = pl.querySelector("video"), t;
-  function reset() { clearTimeout(t); pl.className = "player"; v.pause(); v.currentTime = 0; }
+  var v = new URLSearchParams(location.search).get("v") === "current" ? "current" : "fix";
+  document.body.className = "v-" + v;
+  var pl = document.getElementById("pl"), vid = pl.querySelector("video"), t;
+  function reset() { clearTimeout(t); pl.className = "player"; vid.pause(); vid.currentTime = 0; }
   document.getElementById("retry").addEventListener("click", function () {
     pl.className = "player loading";
-    t = setTimeout(function () { pl.className = "player playing"; v.play().catch(function () {}); }, 1600);
+    t = setTimeout(function () { pl.className = "player playing"; vid.play().catch(function () {}); }, 1600);
   });
   window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") reset(); });
 })();

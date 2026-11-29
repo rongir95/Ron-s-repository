@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>FanZone loading</title>
+<!-- FanZone loading, built in HTML (Figma 101:125858 current / 101:125860 new). ?v=current: spinner. ?v=new: skeleton with a shimmer. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #080E12; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; }
+.panel { position: absolute; left: 0; right: 0; top: 282px; bottom: 0; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2), 0 1px 0 rgba(249,250,250,.06); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+.coins { display: flex; align-items: center; gap: 6px; margin-right: 14px; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.body { flex: 1; min-height: 0; position: relative; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+
+/* current: black video with the red progress line, empty panel, spinner */
+.v-current .video { background: #000; border-bottom: 3px solid #E5484D; box-sizing: border-box; }
+.v-current .panel { background: #11161A; }
+.v-current .head { background: #11161A; }
+.spin { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -40px 0 0 -17px; animation: rot .9s linear infinite; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.cbar { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 0 26px 10px; border-top: 1px solid rgba(249,250,250,.06); overflow: hidden; }
+.cbar .in { flex: none; width: 126px; height: 40px; border-radius: 14px; background: #1E262B; box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 10px 0 12px; box-sizing: border-box; font-size: 14px; color: #C5C7CA; }
+.cbar .rx { width: 32px; height: 32px; display: block; flex: none; }
+
+/* new: grey video placeholder, FanZone header, skeleton */
+.v-new .video { background: #B4B8BA; }
+.v-new .panel { background: #080E12; }
+.sk { position: absolute; inset: 0; padding: 28px 16px 0; display: flex; flex-direction: column; gap: 26px; }
+.row { display: flex; gap: 10px; }
+.dot { flex: none; width: 24px; height: 24px; border-radius: 50%; }
+.lines { flex: 1; display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }
+.ln { height: 10px; border-radius: 1px; }
+.dot, .ln, .nin, .ncir { background: #2A3237; position: relative; overflow: hidden; }
+/* the shimmer: one band sweeping across the whole screen, so every block lights up in turn */
+.dot::after, .ln::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 375px; transform: translateX(var(--x, 0)); background: linear-gradient(90deg, transparent 0, rgba(249,250,250,.14) 50%, transparent 100%); background-size: 160px 100%; background-repeat: no-repeat; animation: shimmer 1.4s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: -200px 0; } to { background-position: 420px 0; } }
+.nbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 6px; padding: 0 0 38px 6px; }
+.nin { width: 160px; height: 38px; border-radius: 12px; background: transparent; box-shadow: inset 0 0 0 1.5px #3A4247; margin-right: 10px; }
+.ncir { width: 18px; height: 18px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px #3A4247; }
+[hidden], .v-new .spin { display: none !important; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<div class="video"></div>
+<div class="panel" data-fz-root>
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img id="logo" src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r">
+      <span class="coins" id="coins"><img src="assets/landscape/coin.svg" alt="" width="20" height="20">99,245</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      <span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20">
+    </div>
+  </div>
+  <div class="body">
+    <!-- current -->
+    <svg class="spin" id="spin" viewBox="0 0 34 34" aria-label="Loading"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(249,250,250,.18)" stroke-width="3"/><path d="M17 3a14 14 0 0 1 14 14" fill="none" stroke="#F9FAFA" stroke-width="3" stroke-linecap="round"/></svg>
+    <!-- new -->
+    <div class="sk" id="sk"></div>
+    <div class="nbar" id="nbar"><span class="nin"></span><span class="ncir"></span><span class="ncir"></span><span class="ncir"></span><span class="ncir"></span></div>
+  </div>
+  <div class="cbar" id="cbar">
+    <div class="in">Type here...<img src="assets/icons/face-sticker.svg" alt="" width="18" height="18"></div>
+    <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""><img class="rx" src="assets/reactions-bar/r3.png" alt=""><img class="rx" src="assets/reactions-bar/r4.png" alt="">
+  </div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var v = new URLSearchParams(location.search).get("v") === "new" ? "new" : "current";
+  document.body.className = "v-" + v;
+  var cur = v === "current";
+  document.getElementById("spin").hidden = !cur; document.getElementById("cbar").hidden = !cur;
+  document.getElementById("logo").hidden = cur; document.getElementById("coins").hidden = cur;
+  document.getElementById("sk").hidden = cur; document.getElementById("nbar").hidden = cur;
+  // skeleton rows (Figma widths: name bar + text bars)
+  var ROWS = [[46, [118]], [110, [230]], [64, [208]], [54, [184, 258, 110]], [118, [274]]];
+  document.getElementById("sk").innerHTML = ROWS.map(function (r) {
+    return '<div class="row"><span class="dot"></span><div class="lines"><span class="ln" style="width:' + r[0] + 'px"></span>' +
+      r[1].map(function (w) { return '<span class="ln" style="width:' + w + 'px"></span>'; }).join("") + '</div></div>';
+  }).join("");
+  // every block draws its slice of one band that sweeps across the screen
+  if (!cur) document.querySelectorAll(".dot, .ln").forEach(function (el) {
+    el.style.setProperty("--x", -el.getBoundingClientRect().left + "px");
+  });
+})();
+</script>
+</body>
+</html>
