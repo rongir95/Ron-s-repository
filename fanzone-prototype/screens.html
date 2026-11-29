@@ -4,6 +4,7 @@
 <style>
 /* Screens built in code from Figma FanZone 80-20, for the feature pages (sharp at any size).
    ?v=browser   In-app browser, Current (Figma 1:41036): the browser sheet under the video.
+   ?v=pollfix   Poll 80-20 Standalone (Figma 96:122316): the poll card on the match page.
    ?v=scores    Scores, odds off (Figma 56:211394): the live match tile shows how many fans are in the FanZone, with Join. */
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
@@ -146,6 +147,39 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .fx .pc.done .pq-opt .pct { display: block; }
 .fx .pc.done .pq-opt { cursor: default; gap: 3px; }
 .fx .pc .ft { border-top: 1px solid rgba(249,250,250,.1); padding: 8px 12px; }
+/* Poll 80-20 card (Figma 96:125229): 2px subtle border, radius 8, 12 padding */
+.p8 { margin: 11px 8px 0; box-sizing: border-box; border: 2px solid rgba(249,250,250,.1); border-radius: 8px; background: #0C161C; padding: 12px; display: flex; flex-direction: column; gap: 12px; color: #F9FAFA; }
+.p8 .hd { display: flex; align-items: center; justify-content: space-between; height: 24px; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; font-family: inherit; color: #F9FAFA; }
+.p8 .hd .t { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 1; }
+.p8 .hd .r { display: flex; align-items: center; gap: 4px; }
+.p8 .hd .tm { width: 57px; box-sizing: border-box; padding: 4px 6px; font-size: 12px; letter-spacing: .12px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: left; }
+.p8 .hd img { display: block; width: 24px; height: 24px; }
+.p8 .hd .cv { transition: transform .25s ease; }
+.p8.shut .hd .cv { transform: rotate(180deg); }
+.p8.shut .bd { display: none; }
+.p8 .bd { display: flex; flex-direction: column; gap: 4px; }
+.p8 .ans { display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+.p8 .q { display: flex; align-items: center; gap: 8px; }
+.p8 .q div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.p8 .q small { font-size: 12px; letter-spacing: .12px; color: #8D9295; line-height: 1.2; }
+.p8 .q b { font-size: 16px; line-height: 1.2; }
+.p8 .lbl { flex: none; min-height: 20px; box-sizing: border-box; padding: 4px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; display: flex; align-items: center; }
+.p8 .lbl.out { background: #3D4549; color: #F9FAFA; }
+.p8 .op { position: relative; display: flex; align-items: center; gap: 8px; height: 48px; width: 100%; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: 12px; background: rgba(249,250,250,.12); overflow: hidden; cursor: pointer; text-align: left; font-family: inherit; color: #F9FAFA; }
+.p8 .op .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.p8 .op .av { position: relative; width: 36px; height: 36px; border-radius: 50%; display: block; flex: none; }
+.p8 .op .nm { position: relative; flex: 1; min-width: 0; font-size: 16px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p8 .op .me, .p8 .op .pc8 { display: none; position: relative; flex: none; }
+.p8 .op .me { width: 24px; height: 24px; }
+.p8 .op .pc8 { width: 32px; font-weight: 700; font-size: 16px; line-height: 1; text-align: right; }
+.p8.done .op { cursor: default; }
+.p8.done .op .pc8 { display: block; animation: p8In .3s ease; }
+.p8.done .op.mine .me { display: block; animation: p8In .3s ease; }
+@keyframes p8In { from { opacity: 0; } to { opacity: 1; } }
+.p8 .ft { border-top: 1px solid rgba(249,250,250,.1); padding: 4px 0; }
+.p8 .ft div { height: 24px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.52; color: #C5C7CA; }
+.p8 .ft img { width: 32px; height: 16px; display: block; }
+.fx#pollfix .tabs { margin-top: 18px; }
 .fx .tabs { display: flex; margin-top: 26px; padding-left: 16px; border-bottom: 1px solid #3D4549; white-space: nowrap; }
 .fx .tabs span { height: 40px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #B3B9BB; }
 .fx .tabs span.on { color: #F9FAFA; box-shadow: inset 0 -2px 0 #FFFA00; }
@@ -211,6 +245,31 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   </div>
   <div class="home-ind"></div>
 </div>
+<div class="scr fx" id="pollfix" data-fz-root="1" hidden>
+  <img class="status" src="assets/img/status-bar.svg" alt="">
+  <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <div class="body">
+    <div class="comp"><div class="l"><span><img src="assets/vec/bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
+    <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
+    <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
+    <section class="p8" id="p8Card" aria-label="Poll">
+      <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><img src="assets/poll80/icon.svg" alt="">Poll is open</span><span class="r"><span class="tm" id="p8Tm">01m 30s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
+      <div class="bd"><div class="ans">
+        <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl" id="p8Lbl">Open</span></div>
+        <button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
+        <button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
+        <button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
+      </div>
+      <div class="ft"><div><img src="assets/poll80/fans.png" alt=""><span id="p8Fans">5.7K fans Voted</span></div></div></div>
+    </section>
+    <div class="tabs"><span class="on">Related</span><span>Stats</span><span>Lineups</span><span>Live updates</span><span>Formations</span></div>
+    <div class="rail"><h2>Live and Coming Up</h2><div class="tiles">
+      <div class="tl"><div class="cr"><i style="background:#DC052D"><img src="assets/vec/bayern.svg" alt=""></i><i style="background:#FDE100"><img src="assets/poll/logo-bvb.png" alt=""></i><em>14 SEP</em></div><b>FC Bayern München vs Borussia Dortmund</b><small>Bundesliga</small></div>
+      <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div><b>Hamburg vs Hoffenheim</b><small>Bundesliga</small></div>
+    </div></div>
+  </div>
+  <div class="home-ind"></div>
+</div>
 <script>
 (function () {
   var v = new URLSearchParams(location.search).get("v") || "browser";
@@ -252,6 +311,27 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     $("pqX").addEventListener("click", function () { scrim.hidden = true; });
     scrim.addEventListener("click", function (e) { if (e.target === scrim) scrim.hidden = true; });
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { scrim.hidden = true; pr.innerHTML = "Who will score first?<span>Predict</span>"; } });
+  }
+  if (v === "pollfix") {
+    var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 90, T = null;
+    var BASE = [45, 25, 30];
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() { tm.textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }
+    function reset() {
+      clearInterval(T); secs = 90; tick(); pc.className = "p8"; hd.setAttribute("aria-label", "Collapse poll");
+      var l = $("p8Lbl"); l.textContent = "Open"; l.classList.remove("out"); $("p8Fans").textContent = "5.7K fans Voted";
+      ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".fl").style.width = "0"; });
+      T = setInterval(function () { if (secs > 0) { secs--; tick(); } if (!secs) { clearInterval(T); var l = $("p8Lbl"); l.textContent = "Closed"; l.classList.add("out"); pc.classList.add("done"); show(BASE); } }, 1000);
+    }
+    function show(p) { ops.forEach(function (o, i) { o.querySelector(".pc8").textContent = p[i] + "%"; o.querySelector(".fl").style.width = p[i] + "%"; }); }
+    ops.forEach(function (o, i) { o.addEventListener("click", function () {
+      if (pc.classList.contains("done")) return;
+      var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
+      o.classList.add("mine"); pc.classList.add("done"); show(p); $("p8Fans").textContent = "5.8K fans Voted";
+    }); });
+    hd.addEventListener("click", function () { var shut = pc.classList.toggle("shut"); hd.setAttribute("aria-label", shut ? "Expand poll" : "Collapse poll"); });
+    reset();
+    window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") reset(); });
   }
   if (v === "predictfix") {
     var card = $("pfCard");
