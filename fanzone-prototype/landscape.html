@@ -44,12 +44,13 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lp { right: 98px; bottom: 28px; width: 204px; display: flex; flex-direction: column; gap: 8px; }
 .lp .lc-x { right: 0; top: -32px; }
 .lp-q { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 12px; background: rgba(0,0,0,.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(249,250,250,.1); }
-.lp-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: rgba(247,255,26,.5); border-right: 2px solid #f7ff1a; transform-origin: 0 50%; }
+/* Figma "loading btn": the yellow fill grows from the left as the poll runs */
+.lp-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(247,255,26,.5); border-right: 2px solid #f7ff1a; }
 .lp-q svg, .lp-q p { position: relative; }
 .lp-q svg { flex: none; display: block; }
 .lp-q p { margin: 0; font-weight: 700; font-size: 14px; line-height: 16px; width: 148px; }
 .lp-a { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
-.lp-a button { all: unset; position: relative; overflow: hidden; height: 56px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 4px 8px rgba(0,0,0,.25), 0 2px 0 rgba(247,255,26,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; text-align: center; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1; transition: box-shadow .2s ease; }
+.lp-a button { all: unset; position: relative; overflow: hidden; height: 56px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 4px 8px rgba(0,0,0,.25), 0 2px 0 rgba(247,255,26,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0 4px; text-align: center; cursor: pointer; font-weight: 700; font-size: 16px; line-height: 1; color: #f9fafa; transition: box-shadow .2s ease; }
 .lp-a button .f { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.12); transition: width .7s ease; }
 .lp-a button span { position: relative; }
 .lp-a button .pc { font-size: 12px; color: #c5c7ca; display: none; }
@@ -57,6 +58,21 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lp.voted .lp-a button { cursor: default; }
 .lp-a button.mine { box-shadow: inset 0 0 0 2px #FFFA00, 0 4px 8px rgba(0,0,0,.25); }
 .lp-a button.mine .f { background: rgba(255,250,0,.25); }
+/* choose your team (Figma 56:212932): video is 667 wide and centred, the card sits 24px in from its right and bottom */
+.lt { right: 96px; bottom: 24px; width: 204px; height: 112px; display: flex; flex-direction: column; gap: 8px; }
+.lt .lt-x { all: unset; position: absolute; right: 0; top: -33px; width: 24px; height: 24px; cursor: pointer; }
+.lt .lt-x svg { display: block; }
+.lt-q { position: relative; overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; background: rgba(0,0,0,.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(249,250,250,.1); }
+.lt-q .lp-bar { width: 1px; }
+.lt-q svg, .lt-q p { position: relative; }
+.lt-q svg { flex: none; display: block; }
+.lt-q p { margin: 0; font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: .14px; white-space: nowrap; }
+.lt-a { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.lt-a button { all: unset; flex: 1; min-width: 0; box-sizing: border-box; padding: 4px 8px; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 4px 8px rgba(0,0,0,.25), 0 2px 0 rgba(247,255,26,.5); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: box-shadow .2s ease, transform .15s ease; }
+.lt-a button:active { transform: scale(.97); }
+.lt-a button img { height: 100%; max-height: 40px; width: auto; display: block; object-fit: contain; }
+.lt-a button.mine { box-shadow: inset 0 0 0 2px #FFFA00, 0 4px 8px rgba(0,0,0,.25); }
+.lt.done .lt-a button:not(.mine) { opacity: .45; }
 /* fan battle */
 .lb { right: 100px; bottom: 28px; width: 204px; }
 .lb .lc-x { left: 180px; top: -32px; }
@@ -98,7 +114,8 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lsc-clip { position: absolute; left: 8px; top: 48px; width: 193px; height: 104.7px; box-sizing: border-box; border: 1.03px solid #3d4549; border-radius: 4.1px; overflow: hidden; }
 .lsc-clip video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
 .lsc-btn { all: unset; position: relative; height: 32px; cursor: pointer; filter: drop-shadow(0 4px 4px rgba(0,0,0,.16)); }
-.lsc-btn span { position: absolute; left: 0; right: 0; top: 0; bottom: 3px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); border: 2px solid rgba(255,255,0,.7); display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; }
+/* Figma: the 2px yellow stroke sits outside the button and is clipped, so only its bottom edge shows */
+.lsc-btn span { position: absolute; left: 0; right: 0; top: 0; bottom: 3px; box-sizing: border-box; border-radius: 8px; background: rgba(0,0,0,.8); box-shadow: 0 2px 0 rgba(255,255,0,.7); display: flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; font-size: 14px; }
 </style></head>
 <body>
 <div class="stage">
@@ -107,7 +124,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 
   <div class="lc lp" id="lp" hidden>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
-    <div class="lp-q"><span class="lp-bar" id="lpBar"></span><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="12.8" fill="#FFFA00"/><path d="M20.5714 6.66634C20.5714 5.92996 20.0598 5.33301 19.4286 5.33301H8.57143C8.25584 5.33301 8 5.63148 8 5.99967V9.99967C8 10.3679 8.25584 10.6663 8.57143 10.6663H19.4286C20.0598 10.6663 20.5714 10.0694 20.5714 9.33301V6.66634Z" fill="#0C161C"/><path d="M24 14.6663C24 13.93 23.4883 13.333 22.8571 13.333H8.57143C8.25584 13.333 8 13.6315 8 13.9997V17.9997C8 18.3679 8.25584 18.6663 8.57143 18.6663H22.8571C23.4883 18.6663 24 18.0694 24 17.333V14.6663Z" fill="#0C161C"/><path d="M14.8571 22.6663C14.8571 21.93 14.3455 21.333 13.7143 21.333H8.57143C8.25584 21.333 8 21.6315 8 21.9997V25.9997C8 26.3679 8.25584 26.6663 8.57143 26.6663H13.7143C14.3455 26.6663 14.8571 26.0694 14.8571 25.333V22.6663Z" fill="#0C161C"/></svg><p dir="auto">Who will win the Champions League this season?</p></div>
+    <div class="lp-q"><span class="lp-bar" id="lpBar"></span><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M20.5714 6.66634C20.5714 5.92996 20.0598 5.33301 19.4286 5.33301H8.57143C8.25584 5.33301 8 5.63148 8 5.99967V9.99967C8 10.3679 8.25584 10.6663 8.57143 10.6663H19.4286C20.0598 10.6663 20.5714 10.0694 20.5714 9.33301V6.66634Z" fill="#0C161C"/><path d="M24 14.6663C24 13.93 23.4883 13.333 22.8571 13.333H8.57143C8.25584 13.333 8 13.6315 8 13.9997V17.9997C8 18.3679 8.25584 18.6663 8.57143 18.6663H22.8571C23.4883 18.6663 24 18.0694 24 17.333V14.6663Z" fill="#0C161C"/><path d="M14.8571 22.6663C14.8571 21.93 14.3455 21.333 13.7143 21.333H8.57143C8.25584 21.333 8 21.6315 8 21.9997V25.9997C8 26.3679 8.25584 26.6663 8.57143 26.6663H13.7143C14.3455 26.6663 14.8571 26.0694 14.8571 25.333V22.6663Z" fill="#0C161C"/></svg><p dir="auto">Who&rsquo;s the best player?</p></div>
     <div class="lp-a" id="lpA"></div>
   </div>
   <div class="lc lb" id="lb" hidden>
@@ -125,9 +142,14 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
     <div class="lpin-ad" role="img" aria-label="Just Eat: Vote on next poll and get a chance to win a £10 gift card"><img class="je" src="assets/landscape/justeat.svg" alt="Just Eat"><p class="t">Vote on next poll and get a chance to win a £10 gift card</p><span class="v">Vote now</span><span class="k">&amp; Keep watching</span></div>
   </div>
+  <div class="lc lt" id="lt" hidden>
+    <button class="lc-x lt-x" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z" fill="black" fill-opacity="0.5"/><path d="M18.71 6.71004L17.29 5.29004L12 10.59L6.71004 5.29004L5.29004 6.71004L10.59 12L5.29004 17.29L6.71004 18.71L12 13.41L17.29 18.71L18.71 17.29L13.41 12L18.71 6.71004Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
+    <div class="lt-q"><span class="lp-bar" id="ltBar"></span><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 9.6C0 6.23969 0 4.55953 0.653961 3.27606C1.2292 2.14708 2.14708 1.2292 3.27606 0.653961C4.55953 0 6.23969 0 9.6 0H22.4C25.7603 0 27.4405 0 28.7239 0.653961C29.8529 1.2292 30.7708 2.14708 31.346 3.27606C32 4.55953 32 6.23969 32 9.6V22.4C32 25.7603 32 27.4405 31.346 28.7239C30.7708 29.8529 29.8529 30.7708 28.7239 31.346C27.4405 32 25.7603 32 22.4 32H9.6C6.23969 32 4.55953 32 3.27606 31.346C2.14708 30.7708 1.2292 29.8529 0.653961 28.7239C0 27.4405 0 25.7603 0 22.4V9.6Z" fill="#F9FAFA"/><path d="M15.5029 8.24219C15.6385 8.24219 15.748 8.3612 15.748 8.50879V8.5166C15.748 8.66281 15.64 8.78316 15.5068 8.7832C10.4579 8.81455 5.50977 9.77318 5.50977 10.9199C5.57041 11.8497 9.38392 12.7635 14.251 12.791C14.4201 12.7923 14.5574 12.9426 14.5576 13.1279C14.5564 13.3982 14.5566 14.9061 14.5566 15.0977C14.5566 15.1695 14.6079 15.2281 14.6738 15.2295C22.3611 15.4267 26.1753 12.7291 26.3584 11.6357C26.3584 11.0298 25.883 10.502 24.9326 10.0449H24.9287C24.7943 9.9796 24.7342 9.80772 24.793 9.66016C24.7942 9.65762 24.7969 9.65488 24.7969 9.65234C24.8534 9.51286 24.9972 9.44558 25.1279 9.49512C27.3926 10.348 28.0314 11.3613 27.999 11.8877L27.083 21.5039C26.0701 23.6054 20.682 25.6962 14.8867 25.6963C14.7164 25.6963 14.5773 25.548 14.5771 25.3613V23.4697C14.5771 23.3968 14.5228 23.3381 14.457 23.3379C9.56293 23.3092 5.25142 21.5613 4.79297 20.0488V20.0439C4.67679 18.7808 4.00295 11.1751 4 11.1133C4 8.79634 11.9972 8.26833 15.5029 8.24219ZM20.1377 5.18262C20.1896 4.89834 20.5369 4.89842 20.5889 5.18262L20.9072 6.9209C21.0197 7.5386 21.4346 8.02327 21.9639 8.1543L23.4541 8.52441C23.697 8.58485 23.697 8.99033 23.4541 9.05078L21.9639 9.4209C21.4346 9.55193 21.0209 10.0353 20.9072 10.6543L20.5889 12.3926C20.537 12.6769 20.1895 12.6769 20.1377 12.3926L19.8203 10.6543C19.7078 10.0366 19.293 9.55193 18.7637 9.4209L17.2734 9.05078C17.0301 8.99058 17.0301 8.5846 17.2734 8.52441L18.7637 8.1543C19.293 8.02327 19.7066 7.53994 19.8203 6.9209L20.1377 5.18262Z" fill="#0C161C"/></svg><p>Choose your team</p></div>
+    <div class="lt-a"><button type="button" data-team="fcb" aria-label="Bayern Munich"><img src="assets/poll/logo-fcb.png" alt=""></button><button type="button" data-team="bvb" aria-label="Borussia Dortmund"><img src="assets/poll/logo-bvb.png" alt=""></button></div>
+  </div>
   <div class="lc lsc" id="lsc" hidden>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
-    <div class="lsc-card"><div class="lsc-hd"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="12.8" fill="#FFFA00"/><path d="M26.4078 11.372L18.5922 5.46509C18.1646 5.14204 17.5536 5.44833 17.5536 5.98593V8.40514C17.5536 8.55021 17.4491 8.67425 17.3067 8.69772C10.4715 9.82961 5.33325 14.6799 5.33325 20.4917C5.33325 22.7004 6.07535 24.77 7.37059 26.5495C7.55558 26.8037 7.94933 26.6071 7.86156 26.3039C7.68175 25.6822 7.58727 25.037 7.58727 24.3753C7.58727 20.0127 11.7003 16.3616 17.2107 15.433C17.3902 15.4028 17.5536 15.543 17.5536 15.7259V17.7989C17.5536 18.3362 18.1646 18.6427 18.5922 18.3197L26.4078 12.4128C26.7528 12.1522 26.7528 11.632 26.4078 11.3714V11.372Z" fill="#0C161C"/></svg><p dir="auto">Harry Kane’s goal | 28’</p></div><div class="lsc-clip"><video id="lscVid" src="assets/landscape/match-lite.mp4#t=12" muted loop playsinline preload="auto" aria-hidden="true"></video></div></div>
+    <div class="lsc-card"><div class="lsc-hd"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M26.4078 11.372L18.5922 5.46509C18.1646 5.14204 17.5536 5.44833 17.5536 5.98593V8.40514C17.5536 8.55021 17.4491 8.67425 17.3067 8.69772C10.4715 9.82961 5.33325 14.6799 5.33325 20.4917C5.33325 22.7004 6.07535 24.77 7.37059 26.5495C7.55558 26.8037 7.94933 26.6071 7.86156 26.3039C7.68175 25.6822 7.58727 25.037 7.58727 24.3753C7.58727 20.0127 11.7003 16.3616 17.2107 15.433C17.3902 15.4028 17.5536 15.543 17.5536 15.7259V17.7989C17.5536 18.3362 18.1646 18.6427 18.5922 18.3197L26.4078 12.4128C26.7528 12.1522 26.7528 11.632 26.4078 11.3714V11.372Z" fill="#0C161C"/></svg><p dir="auto">Harry Kane’s goal | 28’</p></div><div class="lsc-clip"><video id="lscVid" src="assets/landscape/match-lite.mp4#t=12" muted loop playsinline preload="auto" aria-hidden="true"></video></div></div>
     <button class="lsc-btn" type="button" aria-label="Share"><span>Share<svg class="lc-ic16" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.34001 13.5606C1.33001 7.14058 6.71001 5.44058 8.58001 5.05058V3.28293C8.58001 2.95532 8.76077 2.65443 9.05001 2.50058C9.34001 2.38058 9.67001 2.44058 9.89001 2.65058L14.3848 7.00314C14.543 7.15629 14.6407 7.36128 14.66 7.58058C14.66 7.79058 14.58 7.99058 14.44 8.14058L9.98076 12.692C9.74691 12.9306 9.39939 13.0188 9.08001 12.9206C8.79001 12.8006 8.60001 12.5206 8.59001 12.2106V10.2106C6.45001 10.4906 2.73001 11.4206 2.74001 13.5506H1.34001V13.5606ZM9.99001 8.68058V10.6806L13 7.61058L9.98001 4.69058V6.26058L9.35001 6.33058C9.13001 6.35058 4.95001 6.84058 3.35001 10.4206C5.62001 9.02058 9.02001 8.75058 9.23001 8.74058L9.98001 8.69058L9.99001 8.68058Z" fill="#F9FAFA"/></svg></span></button>
   </div>
   <div class="share-moment" id="sm" hidden>
@@ -194,15 +216,15 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 <script>
 (function () {
   var v = new URLSearchParams(location.search).get("v") || "current";
-  var map = { poll: "lp", battle: "lb", pin: "lpin", sharecur: "lsc" };
+  var map = { poll: "lp", battle: "lb", pin: "lpin", sharecur: "lsc", team: "lt" };
   if (!map[v]) return;
   var $ = function (id) { return document.getElementById(id); };
   var box = $(map[v]), again = 0;
-  function show() { box.hidden = false; box.classList.remove("lc-in"); void box.offsetWidth; box.classList.add("lc-in"); if (v === "poll") pollStart(); if (v === "battle") battleStart(); if (v === "sharecur") { var mv = $("lscVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {} } }
+  function show() { box.hidden = false; box.classList.remove("lc-in"); void box.offsetWidth; box.classList.add("lc-in"); if (v === "poll") pollStart(); if (v === "team") teamStart(); if (v === "battle") battleStart(); if (v === "sharecur") { var mv = $("lscVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {} } }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
   box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(show, 3000); });
   // poll: the same question and answers as the portrait poll
-  var O = [["Bayern Munich", 56], ["Real Madrid", 44]], pT = 0;
+  var O = [["Harry Kane", 58], ["Guirassy", 42]], pT = 0;
   function pollStart() {
     var a = $("lpA"); box.classList.remove("voted"); a.innerHTML = "";
     O.forEach(function (o, i) {
@@ -218,8 +240,21 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       a.appendChild(b);
     });
     var bar = $("lpBar"); bar.getAnimations().forEach(function (x) { x.cancel(); });
-    bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: 30000, easing: "linear", fill: "forwards" });
+    bar.animate([{ width: "1px" }, { width: "100%" }], { duration: 30000, easing: "linear", fill: "forwards" });
   }
+  // choose your team: the bar fills while you choose; pick a crest, it holds, then the card goes and comes back
+  function teamStart() {
+    box.classList.remove("done"); [].forEach.call(box.querySelectorAll(".lt-a button"), function (b) { b.classList.remove("mine"); });
+    var bar = $("ltBar"); bar.getAnimations().forEach(function (x) { x.cancel(); });
+    bar.animate([{ width: "1px" }, { width: "100%" }], { duration: 20000, easing: "linear", fill: "forwards" });
+  }
+  [].forEach.call(document.querySelectorAll(".lt-a button"), function (b) {
+    b.addEventListener("click", function () {
+      if (box.classList.contains("done")) return;
+      b.classList.add("mine"); box.classList.add("done");
+      clearTimeout(again); again = setTimeout(function () { box.hidden = true; again = setTimeout(show, 2500); }, 1600);
+    });
+  });
   // fan battle: send gifts for Bayern; fans of both teams send theirs up the right side
   var coins = 34645, secs = 60, tick = 0, amb = 0, share = 50;
   function fmt(n) { return n.toLocaleString("en-US"); }

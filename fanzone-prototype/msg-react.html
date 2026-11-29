@@ -27,8 +27,19 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .msg .nm { font-weight: 700; font-size: 14px; line-height: 20px; }
 .msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
 /* while a message is held: it lifts a little, the rest of the chat steps back */
-.chat.holding .msg { opacity: .35; }
-.chat.holding .msg.on { opacity: 1; background: #1B2326; transform: scale(1.02); }
+.chat.holding .msg { opacity: .3; filter: blur(1.5px); transition: opacity .25s ease, filter .25s ease; }
+.chat.holding .msg.on { opacity: 1; filter: none; background: rgba(36,45,51,.95); border-radius: 8px; transform: scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+/* Report, under the held message (Figma 90:104486) */
+.rep { position: absolute; left: 50%; width: 150px; margin-left: -75px; height: 44px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; border: 0; border-radius: 8px; background: rgba(36,45,51,.96); box-shadow: 0 8px 24px rgba(0,0,0,.45); color: #FD7777; font: 400 14px/1 "DAZN Oscine", sans-serif; cursor: pointer; z-index: 6; opacity: 0; transform: translateY(-8px) scale(.96); pointer-events: none; transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1), background-color .15s ease; }
+.rep.open { opacity: 1; transform: none; pointer-events: auto; transition-delay: .08s; }
+.rep.hot { background: rgba(253,119,119,.16); }
+.rep svg { width: 18px; height: 18px; display: block; }
+/* "thanks" toast after a report */
+.toast { position: absolute; left: 16px; right: 16px; bottom: 76px; z-index: 7; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: #F9FAFA; color: #080E12; font-size: 14px; line-height: 1.35; box-shadow: 0 10px 30px rgba(0,0,0,.4); opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .35s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.toast.on { opacity: 1; transform: none; }
+.toast b { font-weight: 700; }
+.toast .ok { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #23A55A; display: flex; align-items: center; justify-content: center; }
+.msg.reported .tx { color: #8D9295; font-style: italic; }
 /* the reaction chip under a message */
 .chips { display: flex; gap: 6px; margin-top: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; box-sizing: border-box; padding: 0 8px 0 4px; border-radius: 13px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); font-weight: 700; font-size: 12px; font-variant-numeric: tabular-nums; cursor: pointer; animation: chipIn .45s cubic-bezier(.2,1.6,.4,1); }
@@ -73,20 +84,25 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
   </div>
   <div class="chat" id="chat">
+    <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Sven_BVB</div><div class="tx">Dortmund need to press higher, way too much space</div><div class="chips"></div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/8.png" alt=""></span><div><div class="nm">Aiko</div><div class="tx">Best atmosphere of the season so far!</div><div class="chips"></div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/17.png" alt=""></span><div><div class="nm">Jonas</div><div class="tx">Kane looks sharp today 👀</div><div class="chips"></div></div></div>
     <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki</div><div class="tx">Absolutely! If they keep this up, it could be a thrilling finish.</div><div class="chips"></div></div></div>
-    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div><div class="chips"></div></div></div>
+    <div class="msg" id="bad" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div><div class="chips"></div></div></div>
     <div class="msg" id="target" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Riku</div><div class="tx">Neuer rushing off his line every time, he's giving me a heart attack</div><div class="chips"></div></div></div>
     <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Emi</div><div class="tx">still 0-0 and my nerves are gone</div><div class="chips"></div></div></div>
     <div class="pill" id="pill" role="menu" aria-label="React to this message"></div>
+    <button class="rep" id="rep" type="button" role="menuitem">Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></button>
   </div>
   <div class="bar"><span class="me"><img src="assets/avatars/me.png" alt=""></span><div class="in">Message</div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
 </div>
+<div class="toast" id="toast"><span class="ok"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2 5 8.5l4.5-5"/></svg></span><span><b>Thanks for reporting.</b> Our moderators will take a look.</span></div>
 <div class="finger" id="finger"><i></i></div>
 <div class="home"></div>
 <script>
 (function () {
   var RX = [["like", "Like"], ["happy", "Happy"], ["cheer", "Cheering"], ["wow", "Mind blown"], ["angry", "Angry"], ["sad", "Sad"]];
-  var chat = document.getElementById("chat"), pill = document.getElementById("pill"), finger = document.getElementById("finger");
+  var chat = document.getElementById("chat"), pill = document.getElementById("pill"), finger = document.getElementById("finger"), rep = document.getElementById("rep"), toast = document.getElementById("toast");
   pill.innerHTML = RX.map(function (r, i) { return '<button type="button" role="menuitem" data-rx="' + r[0] + '" aria-label="' + r[1] + '" style="left:' + (5 + i * 44) + 'px;--d:' + (i * 35) + 'ms"><img src="assets/reactions/' + r[0] + '.png" alt=""></button>'; }).join("");
   var held = null, demo = true, T = [];
   function later(fn, ms) { T.push(setTimeout(fn, ms)); }
@@ -100,8 +116,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     var c = rel(chat), m = rel(msg);
     pill.style.top = Math.max(4, m.y - c.y - 60) + "px";
     pill.classList.add("open");
+    var below = m.y - c.y + m.h + 12;
+    rep.style.top = (below + 44 <= c.h - 8 ? below : Math.max(4, m.y - c.y - 60) - 54) + "px"; rep.classList.add("open");
   }
-  function close() { held = null; pill.classList.remove("open"); chat.classList.remove("holding"); chat.querySelectorAll(".msg.on").forEach(function (m) { m.classList.remove("on"); }); pill.querySelectorAll(".hot").forEach(function (b) { b.classList.remove("hot"); }); }
+  function close() { held = null; pill.classList.remove("open"); rep.classList.remove("open", "hot"); chat.classList.remove("holding"); chat.querySelectorAll(".msg.on").forEach(function (m) { m.classList.remove("on"); }); pill.querySelectorAll(".hot").forEach(function (b) { b.classList.remove("hot"); }); }
 
   // a reaction lands under the message: the emoji flies from the pill to its chip
   function react(msg, id, fromBtn, mine) {
@@ -129,6 +147,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function play() {
     clearAll(); close();
     chat.querySelectorAll(".chips").forEach(function (c) { c.innerHTML = ""; });
+    chat.querySelectorAll(".reported").forEach(function (m) { m.classList.remove("reported"); }); toast.classList.remove("on");
     var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
     finger.className = "finger"; at(target, 210, 30);
     later(function () { finger.classList.add("on"); }, 500);
@@ -142,15 +161,30 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     later(function () { finger.classList.remove("on"); }, 3900);
     later(function () { react(target, "like", null, false); }, 5000);
     later(function () { react(target, "cheer", null, false); }, 5900);
-    later(play, 9000);
+    // then: long-press another message and report it
+    var bad = document.getElementById("bad");
+    later(function () { at(bad, 200, 30); finger.classList.add("on"); }, 6800);
+    later(function () { finger.classList.add("press", "hold"); }, 7400);
+    later(function () { openOn(bad); }, 7950);
+    later(function () { finger.classList.remove("press", "hold"); }, 8100);
+    later(function () { at(rep); }, 8600);
+    later(function () { rep.classList.add("hot"); finger.classList.add("press"); }, 9300);
+    later(function () { finger.classList.remove("press"); reportIt(bad); }, 9500);
+    later(function () { finger.classList.remove("on"); }, 9900);
+    later(play, 14000);
   }
 
+  function reportIt(msg) {
+    close(); msg.classList.add("reported");
+    toast.classList.add("on"); later(function () { toast.classList.remove("on"); }, 3000);
+  }
+  rep.addEventListener("click", function () { if (held) reportIt(held); });
   // ---- by hand: touching the phone ends the demo
   var holdT = null;
   function stopDemo() { if (!demo) return; demo = false; clearAll(); finger.className = "finger"; close(); }
   chat.addEventListener("pointerdown", function (e) {
     stopDemo();
-    var b = e.target.closest(".pill button");
+    var b = e.target.closest(".pill button, .rep");
     if (b) return;
     var m = e.target.closest(".msg");
     if (held && !m) { close(); return; }
