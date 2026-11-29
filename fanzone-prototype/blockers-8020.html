@@ -88,7 +88,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .tostrip > .dsi { color: var(--c, #FFFA00); }
 .tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c, #FFFA00); transition: width 1s linear; }
-.tostrip.above { margin-bottom: 10px; }
+.tostrip.inmsg { margin-top: 8px; padding: 9px 12px 11px; }
 /* removed: your message stays, dimmed, with an inline tag under it */
 #cMine .tx { color: rgba(225,227,228,.55); }
 .rmtag { display: block; text-align: left; margin-top: 6px; font-size: 12px; line-height: 16px; color: #FD7777; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
@@ -138,7 +138,11 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
     <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
-    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmtag" hidden><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
+    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="tostrip inmsg" id="nRemoved" style="--c:#FD7777" hidden>
+      <span class="dsi" style="--i:url(assets/ds-icons/comment.svg);--sz:20px;" aria-hidden="true"></span>
+      <div class="t"><b>Your message was removed</b><span>Only you can see it · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
+      <span class="pr"></span>
+    </div><div class="rmtag" hidden><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
@@ -151,11 +155,6 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
   </div>
   <div class="bar">
-    <div class="tostrip above" id="nRemoved" style="--c:#FD7777" hidden>
-      <span class="dsi" style="--i:url(assets/ds-icons/comment.svg);--sz:20px;" aria-hidden="true"></span>
-      <div class="t"><b>Your message was removed</b><span>Only you can see it · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
-      <span class="pr"></span>
-    </div>
     <div class="compose" id="compose">
       <span class="me"><img src="assets/avatars/me.png" alt=""></span>
       <div class="in">Message</div>
