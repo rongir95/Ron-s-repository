@@ -259,6 +259,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
         <button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
         <button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
         <button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
+        <button type="button" class="op" data-k="3"><span class="fl"></span><img class="av" src="assets/poll80/haaland.png" alt=""><span class="nm">Erling Haaland</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
       </div>
       <div class="ft"><div><img src="assets/poll80/fans.png" alt=""><span id="p8Fans">5.7K fans Voted</span></div></div></div>
     </section>
@@ -314,7 +315,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   }
   if (v === "pollfix") {
     var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 900, T = null;
-    var BASE = [45, 25, 30];
+    var BASE = [38, 22, 25, 15];
     function two(n) { return (n < 10 ? "0" : "") + n; }
     function tick() { tm.textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }
     function reset() {
