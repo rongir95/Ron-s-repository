@@ -58,7 +58,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .dsi { display: inline-block; flex: none; width: var(--sz, 20px); height: var(--sz, 20px); background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
 /* ---- ?v=current: today's blockers (Figma FanZone 80-20 14:60275) ---- */
 .cur { display: none; }
-.v-current .card, .v-current #cMine, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
+.v-current .card, .v-current .lock, .v-current #cMine, .v-current #cRemoved, .v-current #cMuted, .v-current #cBlocked { display: none !important; }
 .v-current .cur.on { display: flex; }
 .cdel { display: none; gap: 12px; align-items: flex-start; }
 .v-current .cdel.on { display: flex; }
@@ -73,6 +73,31 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .cblk .tm { flex: none; position: relative; width: 52px; height: 52px; }
 .cblk .tm svg { position: absolute; inset: 0; transform: rotate(-90deg); }
 .cblk .tm em { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 12px/1 "DAZN Oscine", sans-serif; font-style: normal; font-variant-numeric: tabular-nums; }
+
+/* ---- 80-20 v2: the state lives where it happens ---- */
+/* removed: your message stays, dimmed, with an inline tag under it */
+#cMine .tx { color: rgba(225,227,228,.55); }
+.rmtag { display: block; text-align: left; margin-top: 6px; font-size: 12px; line-height: 16px; color: #FD7777; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
+.rmtag .dsi { color: #FD7777; vertical-align: -3px; margin-right: 6px; }
+.rmtag .dot { display: inline-block; vertical-align: middle; width: 3px; height: 3px; margin: 0 6px; border-radius: 50%; background: #FD7777; opacity: .6; }
+.rmtag a { margin-left: 8px; color: #FD7777; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+@keyframes tagIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* time-out / blocked: the message field becomes the state */
+.lock { display: flex; flex-direction: column; gap: 8px; animation: tagIn .4s cubic-bezier(.22,1,.36,1) both; }
+.lock .cap .why { margin-left: 4px; font-size: 12px; }
+.lock .cap { padding-left: 46px; font-size: 12px; line-height: 16px; color: #8D9295; }
+.lock .row { display: flex; align-items: center; gap: 10px; }
+.lock .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #E5484D; padding: 2px; flex: none; }
+.lock .me img { width: 100%; height: 100%; border-radius: 50%; display: block; filter: grayscale(1); opacity: .6; }
+.lock .pill { position: relative; flex: 1; min-width: 0; height: 44px; border-radius: 22px; overflow: hidden; background: #141B1F; box-shadow: inset 0 0 0 1px rgba(249,250,250,.1); display: flex; align-items: center; gap: 8px; padding: 0 14px; box-sizing: border-box; }
+.lock .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, rgba(255,250,0,.05), rgba(255,250,0,.16)); box-shadow: inset -2px 0 0 #FFFA00; transition: width 1s linear; }
+.lock .pill > :not(.fill) { position: relative; }
+.lock .lbl { flex: 1; min-width: 0; font-size: 14px; color: #C5C7CA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lock .lbl b { color: #FFFA00; font-variant-numeric: tabular-nums; }
+.lock .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
+.lock .rx { width: 34px; height: 34px; display: block; flex: none; }
+#nBlocked .pill { background: #141B1F; }
+#nBlocked .lbl { color: #8D9295; }
 </style>
 </head>
 <body>
@@ -87,13 +112,18 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
   </div>
   <div class="chat" id="chat">
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Who else is watching from the stadium? 🏟️</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/14.png" alt=""></span><div><div class="nm">Marta</div><div class="tx">That first half was intense, my heart can't take this</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/17.png" alt=""></span><div><div class="nm">Jonas</div><div class="tx">Kane looks sharp today, he's going to score</div></div></div>
+    <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Sven_BVB</div><div class="tx">Dortmund need to press higher, they're giving too much space</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/8.png" alt=""></span><div><div class="nm">Aiko</div><div class="tx">Best atmosphere of the season so far!</div></div></div>
     <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Futcrunch <span class="host">HOST</span></div><div class="tx">The game is about to start! I'm excited!</div></div></div>
     <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki</div><div class="tx">Absolutely! If they keep this up, it could be a thrilling finish.</div></div></div>
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div></div></div>
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
     <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
-    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div></div></div>
+    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmtag"><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Why?</a></div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
@@ -113,6 +143,19 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
     <div class="cur cblk" id="cTemp"><span class="badge" style="box-shadow:inset 0 0 0 4px #FFFA00;color:#FFFA00;">!</span><div class="t"><b style="color:#FFFA00;">You've been temporarily blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div><span class="tm"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="4"/><circle id="cArc" cx="26" cy="26" r="23" fill="none" stroke="#FFFA00" stroke-width="4" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><em id="cTm">02:30</em></span></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
+    <div class="lock" id="nMuted" hidden>
+      <div class="cap">You can still read the chat and react. <button class="why" type="button">Why?</button></div>
+      <div class="row"><span class="me"><img src="assets/avatars/me.png" alt=""></span>
+        <div class="pill"><span class="fill" id="nFill"></span><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:18px;color:#FFFA00;" aria-hidden="true"></span><span class="lbl">Chat paused · <b id="nLeft">2:30</b></span></div>
+        <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt="">
+      </div>
+    </div>
+    <div class="lock" id="nBlocked" hidden>
+      <div class="cap">You can still watch the match and read along.</div>
+      <div class="row"><span class="me"><img src="assets/avatars/me.png" alt=""></span>
+        <div class="pill"><span class="dsi" style="--i:url(assets/ds-icons/warning.svg);--sz:18px;color:#FD7777;" aria-hidden="true"></span><span class="lbl">Chat is turned off for you</span><button class="why" type="button">Learn why</button></div>
+      </div>
+    </div>
     <!-- muted: replaces the message field, with a live countdown -->
     <div class="card" id="cMuted" hidden>
       <div>
@@ -145,6 +188,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   var T = null, secs = 150, state = "removed";
   function fmt(n) { return Math.floor(n / 60) + ":" + ("0" + n % 60).slice(-2); }
   function tick() { $("left").textContent = fmt(secs); $("ringT").textContent = fmt(secs); $("arc").setAttribute("stroke-dashoffset", (119.4 * (1 - secs / 150)).toFixed(1)); }
+  function tickNew(jump) { var f = $("nFill"); if (jump) { f.style.transition = "none"; f.offsetWidth; } f.style.width = (100 * secs / 150).toFixed(2) + "%"; if (jump) { f.offsetWidth; f.style.transition = ""; } $("nLeft").textContent = fmt(secs); }
   var CUR = new URLSearchParams(location.search).get("v") === "current";
   if (CUR) document.body.classList.add("v-current");
   function tickCur() { $("cTm").textContent = ("0" + Math.floor(secs / 60)).slice(-2) + ":" + ("0" + secs % 60).slice(-2); $("cArc").setAttribute("stroke-dashoffset", (144.5 * (1 - secs / 150)).toFixed(1)); }
@@ -156,11 +200,14 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       if (s === "muted") { secs = 150; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
       return;
     }
-    $("cRemoved").hidden = s !== "removed"; $("cMine").hidden = s !== "removed"; $("cMuted").hidden = s !== "muted"; $("cBlocked").hidden = s !== "blocked";
+    $("cMine").hidden = s !== "removed"; $("nMuted").hidden = s !== "muted"; $("nBlocked").hidden = s !== "blocked";
     $("compose").hidden = s === "muted" || s === "blocked";
+    // replay the entrance on every switch
+    ["cMine", "nMuted", "nBlocked"].forEach(function (id) { var el = $(id); el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
+    var tag = document.querySelector(".rmtag"); tag.style.animation = "none"; tag.offsetWidth; tag.style.animation = "";
     if (s === "muted") {
-      secs = 150; tick();
-      T = setInterval(function () { if (secs > 0) { secs--; tick(); } if (!secs) { clearInterval(T); $("cMuted").hidden = true; $("compose").hidden = false; } }, 1000);
+      secs = 150; tickNew(true);
+      T = setInterval(function () { if (secs > 0) { secs--; tickNew(); } if (!secs) { clearInterval(T); $("nMuted").hidden = true; $("compose").hidden = false; } }, 1000);
     }
   }
   var q = new URLSearchParams(location.search).get("s");

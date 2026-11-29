@@ -5373,11 +5373,12 @@ class Component extends DCLogic {
     const voted = !!s.pollVote;
     const secs = Math.max(0, Math.round((s.pollTime ?? 100) / 100 * 90));
     const two = (n) => String(n).padStart(2, "0");
-    const base = (s.v3Pcts && s.v3Pcts.length === 3) ? s.v3Pcts : [45, 25, 30];
+    const base = (s.v3Pcts && s.v3Pcts.length === 4) ? s.v3Pcts : [38, 22, 25, 15];
     const O = [
       { id: "kane", name: "Harry Kane", img: "assets/poll80/kane.png" },
       { id: "martinez", name: "Lautaro Martínez", img: "assets/poll80/martinez.png" },
       { id: "mbappe", name: "Kylian Mbappé", img: "assets/poll80/mbappe.png" },
+      { id: "haaland", name: "Erling Haaland", img: "assets/poll80/haaland.png" },
     ];
     return {
       v3On: true, v3Open: !collapsed, v3PadStyle: collapsed ? "padding-bottom:12px;" : "",
@@ -5392,7 +5393,7 @@ class Component extends DCLogic {
           border: mine ? "box-shadow:inset 0 0 0 1.2px #FFFFFF;" : "",
           pick: () => this.setState(st => {
             if (st.pollVote) return null;
-            const p = (st.v3Pcts && st.v3Pcts.length === 3 ? st.v3Pcts : [45, 25, 30]).slice();
+            const p = (st.v3Pcts && st.v3Pcts.length === 4 ? st.v3Pcts : [38, 22, 25, 15]).slice();
             const j = p.indexOf(Math.max(...p.filter((_, k) => k !== i)));
             const amt = Math.min(2, p[j] - 5); p[i] += amt; p[j] -= amt;
             return { pollVote: o.id, v3Pcts: p };
@@ -6702,7 +6703,7 @@ class Component extends DCLogic {
     this.pollClear();
     clearTimeout(this._pollOutT);
     clearTimeout(this._cpFinT);
-    this.setState({ pollOn: true, pollClosing: false, pollCollapsed: false, pollKind: this._pollKind || "v2", cpFinished: false, pollVote: null, v3Pcts: [45, 25, 30], cpPcts: [41, 17, 21, 21], pollCounts: { fcb: 610, bvb: 420, b04: 317 }, pollPcts: [46, 31, 23], pollTime: 100 });
+    this.setState({ pollOn: true, pollClosing: false, pollCollapsed: false, pollKind: this._pollKind || "v2", cpFinished: false, pollVote: null, v3Pcts: [38, 22, 25, 15], cpPcts: [41, 17, 21, 21], pollCounts: { fcb: 610, bvb: 420, b04: 317 }, pollPcts: [46, 31, 23], pollTime: 100 });
     this._pollW = { fcb: 0.45, bvb: 0.33, b04: 0.22 };
     this._pollVotesT = setInterval(() => this.pollBumpVotes(), 1100);
     this._pollPctT = setInterval(() => this.pollShiftPcts(), 2000);

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Time-out options</title>
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; }
+@font-face { font-family: "Trim"; src: url("uploads/DAZNTrimCondensedDisplay-Bold.ttf") format("truetype"); font-weight: 700; }
+body { margin: 0; background: #EEF0F1; font-family: "DAZN Oscine", sans-serif; padding: 28px; }
+.grid { display: grid; grid-template-columns: repeat(4, 375px); gap: 28px; }
+.opt h2 { margin: 0 0 4px; font-size: 18px; color: #111; }
+.opt p { margin: 0 0 12px; font-size: 13px; line-height: 1.4; color: #555; min-height: 54px; }
+.ph { width: 375px; height: 300px; background: #080E12; border-radius: 0 0 36px 36px; position: relative; overflow: hidden; color: #F9FAFA; display: flex; flex-direction: column; justify-content: flex-end; }
+.chat { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 14px; }
+.msg { display: flex; gap: 12px; }
+.av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--r,#8D9295); padding: 2px; }
+.av img { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
+.nm { font-weight: 700; font-size: 14px; line-height: 20px; }
+.tx { font-size: 14px; line-height: 1.45; color: #E1E3E4; }
+.bar { padding: 8px 16px 30px; display: flex; align-items: center; gap: 10px; }
+.me { flex: none; width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #E5484D; padding: 2px; position: relative; }
+.me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; padding: 0 16px; font-size: 15px; color: #8D9295; box-sizing: border-box; gap: 8px; }
+.rx { width: 34px; height: 34px; flex: none; }
+.dsi { display: inline-block; flex: none; width: var(--sz,18px); height: var(--sz,18px); background: currentColor; -webkit-mask: var(--i) center/contain no-repeat; mask: var(--i) center/contain no-repeat; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 9px; background: #F9FAFA; }
+b.y { color: #FFFA00; font-variant-numeric: tabular-nums; }
+
+/* A: avatar ring */
+.A .me { border-color: transparent; }
+.A .me svg { position: absolute; inset: -4px; width: 44px; height: 44px; transform: rotate(-90deg); }
+.A .in { white-space: nowrap; font-size: 14px; color: #8D9295; }
+
+/* B: strip above */
+.B .strip { margin: 0 16px; padding: 12px 14px; border-radius: 12px; background: #1B2326; display: flex; align-items: center; gap: 10px; position: relative; overflow: hidden; }
+.B .strip .t { flex: 1; font-size: 14px; line-height: 1.3; }
+.B .strip .t span { display: block; font-size: 12px; color: #8D9295; }
+.B .strip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 72%; background: #FFFA00; }
+.B .strip .lnk { font-size: 12px; font-weight: 700; }
+.B .in { opacity: .45; }
+
+/* C: system message in chat */
+.C .sys { display: flex; gap: 12px; align-items: flex-start; }
+.C .sys .ic { flex: none; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,250,0,.12); color: #FFFA00; display: flex; align-items: center; justify-content: center; }
+.C .sys .tx span { color: #8D9295; }
+.C .pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 10px; border-radius: 999px; background: #1B2326; font-size: 12px; font-weight: 700; }
+.C .in { color: #5E6569; }
+
+/* D: shot clock */
+.D .clock { flex: 1; height: 44px; border-radius: 22px; background: #11181C; box-shadow: inset 0 0 0 1px rgba(255,250,0,.35); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.D .clock .dg { font: 700 26px/1 "Trim", sans-serif; letter-spacing: .02em; color: #FFFA00; font-variant-numeric: tabular-nums; }
+.D .clock .lb { font-size: 12px; line-height: 1.15; color: #C5C7CA; text-transform: uppercase; letter-spacing: .06em; }
+</style></head><body>
+<div class="grid">
+
+<div class="opt A"><h2>A · Ring on your avatar</h2><p>The field stays where it is, greyed, saying when you're back. A yellow ring around your avatar drains with the time. Quiet and familiar, like a story ring.</p>
+<div class="ph"><div class="chat">
+<div class="msg" style="--r:#7CC4FF"><span class="av"><img src="uploads/13.png"></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div></div></div>
+<div class="msg" style="--r:#E5484D"><span class="av"><img src="uploads/18.png"></span><div><div class="nm">Daniel432</div><div class="tx">They might just win it.</div></div></div></div>
+<div class="bar"><span class="me"><img src="assets/avatars/me.png"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="3"/><circle cx="22" cy="22" r="20" fill="none" stroke="#FFFA00" stroke-width="3" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="38"/></svg></span>
+<div class="in"><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:16px;color:#FFFA00"></span>Chat paused · back in <b class="y">2:25</b></div>
+<img class="rx" src="assets/reactions-bar/r1.png"><img class="rx" src="assets/reactions-bar/r2.png"></div><div class="home"></div></div></div>
+
+<div class="opt B"><h2>B · Strip above the field</h2><p>A slim card sits on top of the message bar with the reason and the time, and a yellow line that runs down. The field below is dimmed but still in place.</p>
+<div class="ph"><div class="chat">
+<div class="msg" style="--r:#E5484D"><span class="av"><img src="uploads/18.png"></span><div><div class="nm">Daniel432</div><div class="tx">They might just win it.</div></div></div></div>
+<div class="strip"><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:20px;color:#FFFA00"></span><div class="t"><b>Time-out · <b class="y">2:25</b></b><span>You can still read the chat and react.</span></div><span class="lnk">Why?</span><span class="pr"></span></div>
+<div class="bar"><span class="me"><img src="assets/avatars/me.png"></span><div class="in">Message</div><img class="rx" src="assets/reactions-bar/r1.png"><img class="rx" src="assets/reactions-bar/r2.png"></div><div class="home"></div></div></div>
+
+<div class="opt C"><h2>C · A note in the chat</h2><p>FanZone posts a private note in the chat, only you see it, with a live timer pill. The field just says it's paused. Feels like part of the conversation, not an error.</p>
+<div class="ph"><div class="chat">
+<div class="msg" style="--r:#E5484D"><span class="av"><img src="uploads/18.png"></span><div><div class="nm">Daniel432</div><div class="tx">They might just win it.</div></div></div>
+<div class="sys"><span class="ic"><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:16px"></span></span><div><div class="nm">FanZone <span style="font-weight:400;color:#8D9295;font-size:12px">· only you</span></div><div class="tx">You're on a short time-out. <span>You can still read and react.</span></div><span class="pill"><span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:13px;color:#FFFA00"></span><b class="y">2:25</b> left · Why?</span></div></div></div>
+<div class="bar"><span class="me"><img src="assets/avatars/me.png"></span><div class="in">Chat paused</div><img class="rx" src="assets/reactions-bar/r1.png"><img class="rx" src="assets/reactions-bar/r2.png"></div><div class="home"></div></div></div>
+
+<div class="opt D"><h2>D · Shot clock</h2><p>The field turns into a sports shot clock: big yellow DAZN Trim digits counting down. Bold and on-brand, and you can read it from across the room.</p>
+<div class="ph"><div class="chat">
+<div class="msg" style="--r:#7CC4FF"><span class="av"><img src="uploads/13.png"></span><div><div class="nm">Hina</div><div class="tx">Keeping this energy up is key for the second half.</div></div></div>
+<div class="msg" style="--r:#E5484D"><span class="av"><img src="uploads/18.png"></span><div><div class="nm">Daniel432</div><div class="tx">They might just win it.</div></div></div></div>
+<div class="bar"><span class="me"><img src="assets/avatars/me.png" style="filter:grayscale(1);opacity:.6"></span><div class="clock"><span class="dg">02:25</span><span class="lb">Back in<br>the chat</span></div><img class="rx" src="assets/reactions-bar/r1.png"><img class="rx" src="assets/reactions-bar/r2.png"></div><div class="home"></div></div></div>
+
+</div></body></html>
