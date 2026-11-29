@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>Article Reactions</title>
+<style>
+/* Reactions · Standalone (Figma FanZone 80-20 119:134558): reactions on an article.
+   A floating bar at the bottom: tap the heart to like, press and hold it for the reactions;
+   the summary shows the top reactions and the count; comments and share beside it. */
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #F9FAFA; font-family: "DAZN Oscine", system-ui, sans-serif; color: rgba(12,22,28,.9); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.top { position: absolute; left: 0; right: 0; top: 0; height: 106px; background: #080E12; z-index: 3; }
+.top .st { width: 375px; height: 54px; display: block; }
+.top .bk { position: absolute; left: 16px; top: 62px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.top .bk img { width: 24px; height: 24px; display: block; }
+.top .pr { position: absolute; left: 0; bottom: -3px; height: 3px; width: 100%; background: #FFFA00; transform-origin: left; transform: scaleX(0); }
+.sc { position: absolute; left: 0; right: 0; top: 106px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 16px 16px 120px; }
+.sc::-webkit-scrollbar { display: none; }
+.cat { font-size: 12px; letter-spacing: .12px; text-transform: uppercase; color: rgba(12,22,28,.55); line-height: 1; }
+.kick { margin-top: 10px; font-weight: 700; font-size: 14px; line-height: 1.3; }
+h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color: #0C161C; }
+.sub { margin: 8px 0 0; font-size: 14px; line-height: 1.6; }
+.meta { margin-top: 10px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1; }
+.meta img { width: 18px; height: 18px; display: block; }
+.meta i { width: 3px; height: 3px; border-radius: 50%; background: rgba(12,22,28,.55); display: block; }
+.meta .sp { flex: 1; }
+.hero { margin-top: 16px; width: 343px; height: 193px; border-radius: 12px; display: block; object-fit: cover; }
+.watch { all: unset; box-sizing: border-box; margin-top: 16px; width: 100%; height: 48px; padding: 0 16px; border-radius: 8px; border: 1px solid rgba(12,22,28,.12); background: #EEF0F4; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; color: #0C161C; cursor: pointer; }
+.watch .pl { width: 24px; height: 24px; border-radius: 50%; background: #0C161C; display: flex; align-items: center; justify-content: center; }
+.watch .pl img { width: 12px; height: 12px; display: block; }
+.watch > span:not(.pl) { flex: 1; }
+.watch .pl { flex: none; }
+.watch > img { width: 20px; height: 20px; display: block; }
+.lead { margin: 28px 0 0; font-size: 20px; line-height: 1.6; font-weight: 700; color: #0C161C; }
+.body p { margin: 16px 0 0; font-size: 16px; line-height: 1.6; }
+/* the floating reactions bar */
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(249,250,250,0), #F9FAFA 62%); pointer-events: none; z-index: 2; }
+.bar { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 4; display: flex; justify-content: center; gap: 8px; }
+.pill { all: unset; box-sizing: border-box; height: 36px; padding: 0 10px; border-radius: 9999px; background: #fff; box-shadow: 0 4px 14px rgba(12,22,28,.12), 0 0 0 1px rgba(12,22,28,.05); display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; color: #0C161C; cursor: pointer; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+.pill > img, .pill svg { width: 24px; height: 24px; display: block; }
+.rx { padding: 0 10px 0 8px; gap: 0; }
+.rx .me { position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+.rx .me img { width: 26px; height: 26px; display: block; transition: transform .2s ease; }
+.rx .me .hl { position: absolute; inset: 0; display: none; }
+.rx .sep { width: 1px; height: 18px; background: rgba(12,22,28,.15); margin: 0 10px 0 8px; }
+.rx .sum { display: flex; }
+.rx .sum img { width: 22px; height: 22px; display: block; margin-left: -8px; filter: drop-shadow(0 0 1px #fff); }
+.rx .sum img:first-child { margin-left: 0; }
+.rx .n { margin-left: 6px; }
+.rx.on .me img { animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
+@keyframes pop { 0% { transform: scale(.4); } 100% { transform: none; } }
+.n.tick { animation: tick .35s ease; }
+@keyframes tick { from { transform: translateY(5px); opacity: .3; } to { transform: none; opacity: 1; } }
+/* picker (press and hold) */
+.pick { position: absolute; left: 20px; bottom: 74px; z-index: 6; height: 54px; padding: 0 8px; border-radius: 9999px; background: #fff; box-shadow: 0 10px 30px rgba(12,22,28,.22), 0 0 0 1px rgba(12,22,28,.05); display: flex; align-items: center; gap: 4px; transform-origin: 20% 100%; transform: scale(.5) translateY(10px); opacity: 0; pointer-events: none; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .2s ease; }
+.pick.on { transform: none; opacity: 1; pointer-events: auto; }
+.pick button { all: unset; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s ease; }
+.pick button img { width: 36px; height: 36px; display: block; }
+.pick button:hover, .pick button:focus-visible { transform: translateY(-6px) scale(1.25); }
+.pick.on button { animation: pin .35s cubic-bezier(.3,1.6,.5,1) both; }
+.pick.on button:nth-child(2) { animation-delay: .03s; } .pick.on button:nth-child(3) { animation-delay: .06s; } .pick.on button:nth-child(4) { animation-delay: .09s; } .pick.on button:nth-child(5) { animation-delay: .12s; } .pick.on button:nth-child(6) { animation-delay: .15s; }
+@keyframes pin { from { transform: translateY(10px) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+.scrim { position: absolute; inset: 0; z-index: 5; display: none; }
+.scrim.on { display: block; }
+.fly { position: absolute; z-index: 7; width: 34px; height: 34px; pointer-events: none; animation: fly 1.3s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.6); opacity: 1; } 100% { transform: translate(var(--dx), -220px) scale(1.2) rotate(var(--r)); opacity: 0; } }
+.home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #0C161C; z-index: 5; }
+</style></head>
+<body>
+<div class="top"><img class="st" src="assets/icons/status-941.svg" alt=""><span class="bk"><img src="assets/icons/chevron-left.svg" alt=""></span><i class="pr" id="pr"></i></div>
+<main class="sc" id="sc" data-fz-root>
+  <div class="cat">Miscellaneous</div>
+  <div class="kick">Bayern suffer late injury</div>
+  <h1>Bayern suffer late injury blow ahead of Klassiker</h1>
+  <p class="sub">Bayern Munich have been dealt a major blow ahead of Der Klassiker, with Michael Olise ruled out after suffering a muscle injury in training.</p>
+  <div class="meta"><img src="assets/article/source.svg" alt=""><span>Source</span><i></i><span>Published By Jan Frank</span><span class="sp"></span><span>2m ago</span><i></i><span>3m read</span></div>
+  <img class="hero" src="assets/article/hero.jpg" alt="">
+  <button type="button" class="watch"><span class="pl"><img src="assets/article/play.svg" alt=""></span><span>Watch live on DAZN</span><img src="assets/article/arrow.svg" alt=""></button>
+  <p class="lead">The French winger picked up the injury during Bayern's final training session before the clash with Borussia Dortmund.</p>
+  <div class="body">
+    <p>Initial assessments suggest he will miss Saturday's game, and the club will confirm how long he is out after further tests on Friday.</p>
+    <p>Olise has been one of the Bundesliga's standout performers this season, with seven goals and nine assists, and his absence leaves Vincent Kompany without one of his most dangerous attacking options.</p>
+    <p>Serge Gnabry and Leroy Sané are both in contention to start on the right, with Kompany expected to name his side on Friday.</p>
+    <p>Dortmund travel to Munich three points behind the leaders, knowing a win would take them level at the top.</p>
+  </div>
+</main>
+<div class="fade"></div>
+<div class="scrim" id="scrim"></div>
+<div class="pick" id="pick" role="group" aria-label="Reactions">
+  <button type="button" data-r="like" aria-label="Love"><img src="assets/reactions/like.png" alt=""></button>
+  <button type="button" data-r="cheer" aria-label="Cheer"><img src="assets/reactions/cheer.png" alt=""></button>
+  <button type="button" data-r="happy" aria-label="Happy"><img src="assets/reactions/happy.png" alt=""></button>
+  <button type="button" data-r="wow" aria-label="Wow"><img src="assets/reactions/wow.png" alt=""></button>
+  <button type="button" data-r="sad" aria-label="Sad"><img src="assets/reactions/sad.png" alt=""></button>
+  <button type="button" data-r="angry" aria-label="Angry"><img src="assets/reactions/angry.png" alt=""></button>
+</div>
+<div class="bar">
+  <button type="button" class="pill rx" id="rx" aria-label="Love this article (press and hold for more reactions)">
+    <span class="me" id="me"><svg id="heartO" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" fill="#E5484D"/></svg><img id="meImg" src="assets/reactions/like.png" alt="" hidden></span>
+    <span class="sep"></span>
+    <span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/cheer.png" alt=""><img src="assets/reactions/happy.png" alt=""></span><span class="n" id="n">8.5k</span>
+  </button>
+  <button type="button" class="pill" aria-label="674 comments"><img src="assets/article/comment.svg" alt="">674</button>
+  <button type="button" class="pill" aria-label="Share"><img src="assets/article/share.svg" alt="">16.6k</button>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var rx = $("rx"), pick = $("pick"), mine = null, count = 8512, hold = 0, held = false;
+  function fmt(n) { return (n / 1000).toFixed(1) + "k"; }
+  function setCount(d) { count += d; var n = $("n"); n.textContent = fmt(count); n.classList.remove("tick"); void n.offsetWidth; n.classList.add("tick"); }
+  function fly(src) {
+    var r = rx.getBoundingClientRect();
+    for (var i = 0; i < 3; i++) (function (k) {
+      setTimeout(function () {
+        var f = document.createElement("img"); f.className = "fly"; f.src = src; f.alt = "";
+        f.style.left = (r.left + 8 + k * 6) + "px"; f.style.top = (r.top - 4) + "px";
+        f.style.setProperty("--dx", (Math.random() * 60 - 20) + "px"); f.style.setProperty("--r", (Math.random() * 40 - 20) + "deg");
+        document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1400);
+      }, k * 120);
+    })(i);
+  }
+  function react(r) {
+    var had = !!mine; mine = r;
+    $("heartO").style.display = r ? "none" : ""; $("meImg").hidden = !r;
+    if (r) { $("meImg").src = "assets/reactions/" + r + ".png"; rx.classList.remove("on"); void rx.offsetWidth; rx.classList.add("on"); fly("assets/reactions/" + r + ".png"); }
+    if (r && !had) setCount(1); if (!r && had) setCount(-1);
+  }
+  function openPick() { pick.classList.add("on"); $("scrim").classList.add("on"); }
+  function closePick() { pick.classList.remove("on"); $("scrim").classList.remove("on"); }
+  rx.addEventListener("pointerdown", function () { held = false; hold = setTimeout(function () { held = true; openPick(); }, 420); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { rx.addEventListener(ev, function () { clearTimeout(hold); }); });
+  rx.addEventListener("click", function () { if (held) return; react(mine ? null : "like"); });
+  rx.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  [].forEach.call(pick.querySelectorAll("button"), function (b) { b.addEventListener("click", function () { closePick(); react(b.dataset.r); }); });
+  $("scrim").addEventListener("click", closePick);
+  // others react while you read
+  setInterval(function () { if (Math.random() < .6) setCount(1); }, 2200);
+  $("sc").addEventListener("scroll", function () { var s = $("sc"); $("pr").style.transform = "scaleX(" + (s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)) + ")"; });
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { react(null); closePick(); $("sc").scrollTop = 0; } });
+})();
+</script>
+</body></html>
