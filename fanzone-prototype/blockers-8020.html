@@ -88,9 +88,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .tostrip > .dsi { color: var(--c, #FFFA00); --sz: 24px !important; }
 .tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c, #FFFA00); transition: width 1s linear; }
-.tostrip.inmsg { margin-top: 8px; padding: 9px 12px 11px; }
+/* removed: not a block on you, a note on that one message: it stays, dimmed, in a soft frame with a red rail and a private line under it */
+.rmbox { margin-top: 4px; padding: 8px 12px 10px; border-left: 2px solid #FD7777; border-radius: 0 8px 8px 0; background: linear-gradient(90deg, rgba(253,119,119,.10), rgba(253,119,119,.03)); animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
+.rmbox .tx { margin: 0; color: rgba(225,227,228,.5); }
+.rmmeta { display: flex; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(253,119,119,.18); font-size: 12px; line-height: 16px; color: #FD7777; }
+.rmbox .gl { display: inline-block; margin: 4px 0 0 22px; font-size: 12px; font-weight: 700; color: #F9FAFA; text-decoration: underline; text-underline-offset: 2px; }
 /* removed: your message stays, dimmed, with an inline tag under it */
-#cMine .tx { color: rgba(225,227,228,.55); }
+
 .rmtag { display: block; text-align: left; margin-top: 6px; font-size: 12px; line-height: 16px; color: #FD7777; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
 .rmtag .dsi { color: #FD7777; vertical-align: -3px; margin-right: 6px; }
 .rmtag .dot { display: inline-block; vertical-align: middle; width: 3px; height: 3px; margin: 0 6px; border-radius: 50%; background: #FD7777; opacity: .6; }
@@ -138,11 +142,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
     <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
-    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="tostrip inmsg" id="nRemoved" style="--c:#FD7777" hidden>
-      <span class="dsi" style="--i:url(assets/ds-icons/comment.svg);--sz:20px;" aria-hidden="true"></span>
-      <div class="t"><b>Your message was removed</b><span>Only you can see it · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
-      <span class="pr"></span>
-    </div><div class="rmtag" hidden><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
+    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="rmbox" id="nRemoved"><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmmeta"><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:16px;" aria-hidden="true"></span><span>Removed by a moderator · Only you can see this</span></div><a class="gl" href="#" onclick="return false">Community guidelines</a></div><div class="rmtag" hidden><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
