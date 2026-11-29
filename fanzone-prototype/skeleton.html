@@ -34,7 +34,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 /* new: grey video placeholder, FanZone header, skeleton */
 .v-new .video { background: #B4B8BA; }
 .v-new .panel { background: #080E12; }
-.sk { position: absolute; inset: 0; padding: 28px 16px 0; display: flex; flex-direction: column; gap: 26px; }
+/* the rows sit at the bottom, just above the message bar (Figma 754:33329: justify-end, 16px above the bar) */
+.sk { position: absolute; left: 0; right: 0; bottom: 110px; padding: 0 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; }
 .row { display: flex; gap: 10px; }
 .dot { flex: none; width: 24px; height: 24px; border-radius: 50%; }
 .lines { flex: 1; display: flex; flex-direction: column; gap: 9px; padding-top: 4px; }

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=343, initial-scale=1">
+<title>Predictions widget</title>
+<!-- Predictions widget on the match page (Figma "Predictions - Design" 14794:27186).
+     Idle: "Who will win?" + three flat cards that sway and catch a gloss one after another.
+     Hover: the others stop, the hovered card zooms. Tap a card: short loader, then the card glides left,
+     "<Team> to win" and "More ›" slide in, the background takes the picked team's colour.
+     More opens the FanZone sheet at the second question of this game; tap the picked card to start again. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; }
+html, body { margin: 0; background: transparent; }
+body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.w { position: relative; width: 343px; height: 87px; border-radius: 10px; overflow: hidden; background: rgba(249,250,250,.04); }
+/* team colours: Bayern red on the left, Dortmund yellow on the right; after the pick only the picked team's colour stays, at the left */
+.bg { position: absolute; inset: 0; transition: opacity .6s ease; }
+.bg.home { background: radial-gradient(80% 170% at 0% 50%, rgba(237,0,56,.22), rgba(27,35,38,0) 100%); }
+.bg.away { background: radial-gradient(75% 170% at 100% 50%, rgba(255,217,0,.22), rgba(27,35,38,0) 100%); }
+.bg.pick { opacity: 0; }
+.w.done .bg.home, .w.done .bg.away { opacity: 0; }
+.w.done .bg.pick { opacity: 1; }
+
+.txt { position: absolute; left: 16px; top: 19.5px; }
+.txt h3 { margin: 0; font-weight: 700; font-size: 18px; line-height: 25px; white-space: nowrap; }
+.txt p { margin: 6px 0 0; display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 17px; color: #FBED7D; white-space: nowrap; }
+.gift { position: relative; width: 18px; height: 17px; flex: none; }
+.gift img { position: absolute; left: 50%; top: 50%; width: 37px; height: 36px; transform: translate(-50%, -50%); pointer-events: none; }
+.txt2 { left: 73px; top: 15px; opacity: 0; }
+.txt2 p { margin-top: 2px; width: 143px; display: block; font-size: 12px; line-height: 14px; color: #C5C7CA; white-space: normal; }
+
+.cards { position: absolute; right: 8px; top: 14px; width: 142px; height: 59px; transform: scale(1.1); transform-origin: 100% 50%; }
+.c { position: absolute; top: 0; width: 47.34px; height: 59px; border: 0; padding: 0; background: none; cursor: pointer; }
+.c .sway { position: absolute; inset: 0; animation: rise 4.4s infinite; animation-delay: var(--d); }
+@keyframes rise { 0% { transform: none; animation-timing-function: cubic-bezier(.45,0,.55,1); } 9% { transform: translateY(-4px); animation-timing-function: cubic-bezier(.45,0,.55,1); } 20%, 100% { transform: none; } }
+.c .f { position: absolute; left: 5.73px; top: 6.43px; width: 35.87px; height: 46.13px; filter: drop-shadow(2px 2px 4px rgba(0,0,0,.25)); transition: transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .3s ease, filter .3s ease; }
+.c svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.c .rim { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.c .sheen { animation: sweep 4.4s cubic-bezier(.4,0,.6,1) infinite; animation-delay: var(--sd); }
+@keyframes sweep { 0% { transform: translateX(0); } 21%, 100% { transform: translateX(390px); } }
+.c:hover .f { transform: scale(1.18); }
+.cards:hover .c .sway, .cards:hover .c .sheen { animation: none; }
+.c:focus-visible { outline: 2px solid #F9FAFA; outline-offset: 2px; border-radius: 6px; }
+/* loader over the tapped card */
+.c .ld { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2.5px solid rgba(249,250,250,.25); border-top-color: #F9FAFA; opacity: 0; animation: spin .7s linear infinite; pointer-events: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.c.loading .ld { opacity: 1; }
+.c.loading .f { filter: drop-shadow(2px 2px 4px rgba(0,0,0,.25)) brightness(.55); }
+/* picked: the card settles at the Figma "selected" size as it glides left */
+.c.sel .f { transform: scale(1.137); transition-duration: .6s; }
+.w.busy .c .sway, .w.busy .c .sheen { animation: none; }
+.c.dim .f { opacity: .6; }
+.w.busy .c { cursor: default; }
+.w.busy .c:not(.loading):not(.sel):hover .f { transform: none; }
+.c.loading .f { transform: scale(1.18); }
+.w.busy .c.sel:hover .f { transform: scale(1.137); }
+
+.more { position: absolute; right: 12px; top: 28.5px; height: 30px; border: 0; padding: 0 8px; border-radius: 8px; background: #fff; color: #080E12; font: 700 12px/15px "DAZN Oscine", sans-serif; cursor: pointer; opacity: 0; pointer-events: none; white-space: nowrap; }
+.more:focus-visible { outline: 2px solid #F9FAFA; outline-offset: 2px; }
+.w.done .more { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .c .sway, .c .sheen { animation: none; } }
+</style>
+</head>
+<body>
+<div class="w" id="w">
+  <i class="bg home"></i><i class="bg away"></i><i class="bg pick" id="bgPick"></i>
+  <div class="txt" id="t1"><h3>Who will win?</h3><p><span class="gift"><img src="img/w-gift.png" alt=""></span>Predict and win prizes</p></div>
+  <div class="txt txt2" id="t2" aria-live="polite"><h3 id="t2h">Bayern to win</h3><p>Results will be available after the game</p></div>
+  <div class="cards" id="cards"></div>
+  <button class="more" id="more" type="button">Predict more</button>
+</div>
+<script>
+{
+  const FLAT = "M133.344 0.0102057C139.971 0.00456924 145.349 5.37258 145.355 12L145.423 82.5732L133.831 93.4747L145.444 104.356L145.513 175.026C145.519 181.654 140.151 187.031 133.524 187.036L12.1805 187.14C5.5532 187.145 0.175511 181.777 0.168917 175.15L0.100675 104.44L11.6449 93.5835L0.079738 82.7456L0.0115811 12.1236C0.00519009 5.4962 5.37258 0.119042 12 0.113405L133.344 0.0102057Z";
+  const OPTS = [
+    { name: "Bayern", label: "Bayern to win", img: "img/face-bayern.jpg", bg: "radial-gradient(80% 170% at 0% 50%, rgba(237,0,56,.24), rgba(27,35,38,0) 100%)" },
+    { name: "Draw", label: "It’s a draw", img: "img/card-draw.jpg", bg: "none" },
+    { name: "Dortmund", label: "Dortmund to win", img: "img/face-dortmund.jpg", bg: "radial-gradient(80% 170% at 0% 50%, rgba(255,217,0,.24), rgba(27,35,38,0) 100%)" }
+  ];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = s => document.querySelector(s), w = $("#w"), box = $("#cards");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let run = 0, picked = -1;
+  const card = (o, i) => `<button class="c" type="button" data-i="${i}" aria-label="${o.name}" style="left:${i * 47.34}px;--d:${(i * .28).toFixed(2)}s;--sd:${(1.25 + i * .4).toFixed(2)}s">
+      <span class="sway"><span class="f"><svg viewBox="0 0 145.6 187.2" preserveAspectRatio="none" aria-hidden="true">
+        <defs><clipPath id="k${i}"><path d="${FLAT}"/></clipPath><linearGradient id="s${i}" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <g clip-path="url(#k${i})"><image href="${o.img}" width="145.6" height="187.2" preserveAspectRatio="xMidYMid slice"/>
+        <g class="sheen"><rect x="-160" y="-30" width="90" height="250" fill="url(#s${i})" transform="skewX(-18)"/></g></g>
+        <path d="${FLAT}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg></span>
+      <svg class="rim" viewBox="0 0 47.34 59" aria-hidden="true"><path transform="translate(1.4 1.4) scale(${(44.54 / 145.6).toFixed(4)} ${(56.2 / 187.2).toFixed(4)})" d="${FLAT}" fill="none" stroke="#F9FAFA" stroke-width="8"/></svg>
+      <i class="ld"></i></span></button>`;
+  function build() {
+    run += 1; picked = -1;
+    w.className = "w";
+    box.innerHTML = OPTS.map(card).join("");
+    [$("#t1"), $("#t2"), $("#more")].forEach(n => n.getAnimations().forEach(a => a.cancel()));
+    box.querySelectorAll(".c").forEach(b => b.addEventListener("click", () => tap(+b.dataset.i)));
+  }
+  async function tap(i) {
+    if (w.classList.contains("done")) { if (i === picked) reset(); return; }
+    if (w.classList.contains("busy")) return;
+    const my = run, cs = [...box.querySelectorAll(".c")], c = cs[i], o = OPTS[i];
+    w.classList.add("busy"); picked = i;
+    // 1. a short loader over the tapped card
+    c.classList.add("loading"); await sleep(reduce ? 0 : 650); if (my !== run) return;
+    c.classList.remove("loading");
+    // 2. picked: straight away the card glides to the left (no rim, no pause)
+    c.classList.add("sel");
+    // 3. the card slides to the left, the question gives way to the pick, More slides in
+    $("#bgPick").style.background = o.bg; $("#t2h").textContent = o.label; c.setAttribute("aria-label", `${o.name}: tap to change`);
+    w.classList.add("done");
+    const e = "cubic-bezier(.65,0,.25,1)", D = reduce ? .01 : 1;
+    const cx = (c.getBoundingClientRect().left - w.getBoundingClientRect().left - 12) / 1.1;
+    cs.forEach((x, j) => { if (j !== i) x.animate([{ opacity: 1 }, { opacity: 0, transform: "translateX(10px)" }], { duration: 380 * D, easing: "ease-out", fill: "forwards" }); });
+    c.animate([{ transform: "none" }, { transform: `translateX(${-cx}px)` }], { duration: 950 * D, easing: e, fill: "forwards" });
+    $("#t1").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateX(-18px)" }], { duration: 380 * D, easing: "ease-in", fill: "forwards" });
+    const soft = "cubic-bezier(.22,1,.36,1)";
+    $("#t2").animate([{ opacity: 0, transform: "translateX(-36px)" }, { opacity: 1, transform: "none" }], { duration: 700 * D, delay: 720 * D, easing: soft, fill: "both" });
+    $("#more").animate([{ opacity: 0, transform: "translateX(-36px)" }, { opacity: 1, transform: "none" }], { duration: 700 * D, delay: 880 * D, easing: soft, fill: "both" });
+  }
+  // tap the picked card: back to the question
+  async function reset() {
+    const my = ++run;
+    [$("#t2"), $("#more")].forEach(n => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }));
+    box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
+    await sleep(reduce ? 0 : 220); if (my !== run) return;
+    build();
+    box.getAnimations().forEach(a => a.cancel());
+    $("#t1").animate([{ opacity: 0, transform: "translateX(-14px)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: "cubic-bezier(.22,1,.36,1)" });
+    box.animate([{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  // More: the FanZone sheet opens at this game's second question, with this pick already in the strip
+  $("#more").addEventListener("click", () => {
+    const msg = { pred: "sheet", pick: picked };
+    try { parent.parent.postMessage(msg, "*"); } catch (e) {}
+    try { if (parent.parent !== parent) parent.postMessage(msg, "*"); } catch (e) {}
+  });
+  build();
+}
+</script>
+</body>
+</html>

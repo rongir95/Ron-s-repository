@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Predictions · Game</title>
+<!-- Predictions game, standalone.
+     Screen: Figma "Predictions - Dev" 6521:57089. Cards: Figma "Predictions - Design" 14753:887
+       side card (not in focus) = one piece, the Figma group 14753:805: side wall 14753:806 + face 14753:820 + rims 14753:820/824
+       card in focus = the flat DAZN trim card 14753:869
+     One game core: CONFIG at the bottom holds the settings (standalone now, FanZone later). -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 700; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_XBd.ttf") format("truetype"); font-weight: 800 900; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0C1114; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+
+/* ---------- chrome: status bar, header, tabs (tabs are static for now) ---------- */
+.top { position: absolute; left: 0; right: 0; top: 0; height: 144px; background: #0E1519; z-index: 4; }
+.sb { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 30px; font-weight: 700; font-size: 16px; }
+.sb svg { display: block; }
+.hd { position: relative; height: 60px; display: flex; align-items: center; justify-content: center; }
+.hd .ic { position: absolute; top: 14px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.hd .help { left: 8px; } .hd .x { right: 12px; }
+.brand { display: block; width: 177px; height: 30px; filter: drop-shadow(0 0 4.9px #000); cursor: pointer; }
+.hdtxt { display: none; font-weight: 700; font-size: 14px; cursor: pointer; }
+body.bonus .brand { display: none; } body.bonus .hdtxt { display: block; }
+.tab.flash { animation: tabflash 1.1s ease-out; }
+@keyframes tabflash { 0% { color: #B3B9BB; text-shadow: none; } 25% { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.9), 0 0 22px rgba(247,255,26,.7); transform: scale(1.08); } 100% { color: #F9FAFA; text-shadow: none; transform: none; } }
+.tabs { height: 44px; display: flex; align-items: flex-end; border-bottom: 1px solid rgba(249,250,250,.12); }
+.tab { flex: 1 1 0; justify-content: center; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 14px; color: #B3B9BB; position: relative; white-space: nowrap; }
+.tab.on { color: #F9FAFA; font-weight: 700; }
+.tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #F9FAFA; }
+.tab .n { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #C5C7CA; color: #0C1114; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.tab .up { height: 16px; padding: 0 5px; border-radius: 8px; background: #3DDC84; color: #0C1114; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 2px; }
+
+/* ---------- play area ---------- */
+.ground { position: absolute; left: 0; right: 0; top: 144px; height: 591px; overflow: hidden; background: #0C0E12 url("img/bg.jpg") center top / 667px 667px no-repeat; }
+.ground::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 320px; pointer-events: none;
+  background: linear-gradient(to top, #0C1114 0%, rgba(12,17,20,.92) 12%, rgba(12,17,20,.74) 28%, rgba(12,17,20,.5) 45%, rgba(12,17,20,.27) 62%, rgba(12,17,20,.1) 80%, rgba(12,17,20,0) 100%); }
+.foot { transition: opacity .4s ease; position: absolute; left: 0; right: 0; top: 735px; bottom: 0; background: #0C1114; display: flex; align-items: center; justify-content: center; padding: 0 20px 10px; font-size: 12px; line-height: 1.52; color: #C5C7CA; text-align: center; z-index: 3; }
+.qtitle { position: absolute; left: 16px; right: 16px; top: 214px; text-align: center; font-weight: 800; font-size: 32px; line-height: 40px; text-shadow: 0 0 12px rgba(0,0,0,.59); z-index: 2; }
+.match { position: absolute; left: 0; right: 0; top: 276px; height: 40px; display: grid; grid-template-columns: 1fr 35px 22px 35px 1fr; align-items: center; column-gap: 4px; font-weight: 400; font-size: 14px; z-index: 2; }
+.match .h { text-align: right; padding-right: 2px; } .match .a { padding-left: 2px; }
+.match img { width: 35px; height: 35px; object-fit: contain; display: block; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+.match .vs { width: 17px; height: 24px; justify-self: center; filter: none; }
+.when { position: absolute; left: 0; right: 0; top: 321px; text-align: center; font-size: 12px; letter-spacing: .01em; color: #C5C7CA; z-index: 2; }
+.provided { position: absolute; left: 0; right: 0; top: 556px; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; letter-spacing: .01em; color: #C5C7CA; text-shadow: 0 0 12.5px #000; z-index: 2; }
+.bet { display: flex; align-items: flex-start; height: 24px; }
+.bet .d { width: 23.4px; height: 24px; display: block; }
+.bet .y { width: 23.5px; height: 24px; display: block; margin-left: 1.1px; }
+.lbl { position: absolute; text-align: center; z-index: 2; pointer-events: none; }
+.lbl span { display: block; font-size: 14px; line-height: 14px; color: #F9FAFA; white-space: nowrap; text-shadow: .95px .95px 5.8px #000; }
+.lbl b { display: block; font-size: 18px; line-height: 18px; font-weight: 800; margin-top: 1px; font-variant-numeric: tabular-nums; text-shadow: .95px .95px 5.8px #000; }
+
+/* ---------- cards ---------- */
+.deck { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.card { position: absolute; pointer-events: auto; cursor: pointer; touch-action: none; }
+.card .glow { position: absolute; inset: -8%; border-radius: 30%; background: var(--g); filter: blur(24px); opacity: .45; translate: var(--gx, 0px) 2px; animation: breathe 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); pointer-events: none; }
+.card .bob { position: absolute; inset: 0; animation: bob 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.card .tilt { position: absolute; inset: 0; transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1)); transition: transform .5s cubic-bezier(.2,.9,.3,1.2); }
+.card.held .tilt { transition: transform .08s linear; }
+.card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.card .sheen { animation: sweep 4.4s cubic-bezier(.4,0,.6,1) infinite; animation-delay: calc(var(--sd, 0s) + .6s); }
+.card .tilt > svg { --sx: 270px; } .card .tilt > svg.fl { --sx: 390px; }
+.card .spot { transition: opacity .3s ease; }
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-5px) rotate(.5deg); } }
+@keyframes breathe { 0%, 100% { opacity: .38; transform: scale(.97); } 50% { opacity: .55; transform: scale(1.03); } }
+@keyframes sweep { 0% { transform: translateX(0); } 21%, 100% { transform: translateX(var(--sx)); } }
+.card.still .bob, .card.still .sheen, .card.still .glow { animation: none; }
+
+/* ---------- progress strip (Figma placeholders) ---------- */
+.strip { position: absolute; left: 0; right: 0; top: 667px; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 4; transition: opacity .35s ease; }
+.strip.away { opacity: 0; pointer-events: none; }
+.slot.bonus { width: 29px; height: 35px; }
+.gm { position: absolute; inset: 0; filter: drop-shadow(-1px 2px 2.5px rgba(0,0,0,.6)); }
+.gm > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gm .gc { position: absolute; left: 11%; top: 9%; width: 78%; height: 82%; }
+.gm .gc svg { display: block; width: 100%; height: 100%; }
+.slot { position: relative; flex: none; width: 34px; height: 33px; transition: width .45s cubic-bezier(.3,1.2,.4,1), height .45s cubic-bezier(.3,1.2,.4,1); }
+.slot.fut img { display: block; width: 34px; height: 33px; }
+.slot.gift { width: 31px; height: 30px; } .slot.gift img { display: block; width: 31px; height: 30px; }
+.slot.cur { width: 49px; height: 52px; filter: drop-shadow(1.6px 3.2px 4.7px rgba(0,0,0,.45)); }
+.m { position: absolute; transition: left .45s cubic-bezier(.3,1.2,.4,1), top .45s cubic-bezier(.3,1.2,.4,1), width .45s cubic-bezier(.3,1.2,.4,1), height .45s cubic-bezier(.3,1.2,.4,1), transform .45s cubic-bezier(.3,1.2,.4,1); }
+.m svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.m.b { z-index: 1; filter: drop-shadow(0 1.5px 2.5px rgba(0,0,0,.55)); } .m.t { z-index: 2; filter: drop-shadow(-2px 3px 4px rgba(0,0,0,.8)); }
+.slot.fin { width: 29px; height: 31px; }
+.slot.fin .m.b { left: 6.6px; top: 0; width: 21.9px; height: 26.6px; transform: rotate(7deg); }
+.slot.fin .m.t { left: 0; top: 4px; width: 21.9px; height: 26.6px; transform: rotate(-8deg); filter: drop-shadow(-2px 3px 4px rgba(0,0,0,.8)); }
+.slot.cur .m.b { left: 11px; top: 1px; width: 37px; height: 46px; transform: rotate(8deg); }
+.slot.cur .m.t { left: 1px; top: 5px; width: 37px; height: 46px; transform: rotate(-8deg); filter: drop-shadow(-3px 4px 6px rgba(0,0,0,.75)); }
+.pop { animation: pop .4s cubic-bezier(.3,1.6,.4,1); }
+@keyframes pop { 0% { scale: 1.18; } 100% { scale: 1; } }
+
+/* ---------- end: check, text, confetti, cards fly to My predictions ---------- */
+body.final .foot { opacity: 0; }
+.done { position: absolute; left: 0; right: 0; top: 340px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; z-index: 5; }
+.done[hidden] { display: none; }
+.done h2 { margin: 0; padding: 0 42px; font-weight: 700; font-size: 20px; line-height: 1.3; text-wrap: balance; text-shadow: 0 0 12px rgba(0,0,0,.5); }
+.badge { position: relative; width: 94px; height: 95px; }
+.badge img { display: block; width: 100%; height: 100%; }
+.badge i { position: absolute; inset: -6px; border-radius: 50%; border: 3px solid #3BE07A; opacity: 0; }
+#confetti { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+
+/* ---------- bonus question: the yellow DAZN BET ticket (Figma "Predictions - Design" 14764:2362) ---------- */
+#bonus { --tkW: 343px; --tx: calc((var(--tkW) - 343px) / 2); position: absolute; left: 16px; top: 171px; width: var(--tkW); height: 529px; z-index: 5; }
+#bonus:empty { display: none; }
+.tk { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #FFE100 0%, #FFFA00 40%); color: #080E12; }
+.tk > img { position: absolute; display: block; pointer-events: none; }
+/* the ticket can be wider than the Figma 343px (FanZone): the head band, dashes and side confetti follow the ticket's width,
+   the content (.tki, 343px) stays centred and its buttons and dividers stretch */
+.tk .band { left: 0; top: 0; width: 320px; height: 74px; }
+.tk .dash { position: absolute; left: 8.3px; right: 8.3px; top: 76px; height: 2px; background: repeating-linear-gradient(90deg, #13191B 0 10px, transparent 10px 14.2px); }
+.tk .dash::before, .tk .dash::after { content: ""; position: absolute; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: #13191B; }
+.tk .dash::before { left: -14.3px; } .tk .dash::after { right: -14.3px; }
+.tk .cl { left: 0; top: 97px; width: 60px; height: 343px; }
+.tk .cr { right: 0; top: 187px; width: 53px; height: 253px; }
+.tki { position: absolute; top: 0; bottom: 0; left: var(--tx); width: 343px; }
+.tk .intro { position: absolute; inset: 0; }
+.tk .intro > img { position: absolute; left: 0; top: 80px; width: 343px; height: 370px; display: block; }
+.go { position: absolute; left: calc(19px - var(--tx)); top: 451px; width: calc(305px + 2 * var(--tx)); height: 48px; border: 0; border-radius: 8px; background: #080E12; color: #F9FAFA; font-weight: 700; font-size: 16px; overflow: hidden; cursor: pointer; }
+.go i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255,255,255,.13); }
+.go span { position: relative; }
+.tk .layer { position: absolute; inset: 0; }
+.tk .layer[hidden] { display: none; }
+.bq-title { position: absolute; left: 24px; right: 24px; top: 104px; text-align: center; font-weight: 800; font-size: 32px; line-height: 1.02; }
+.bdeck { position: absolute; inset: 0; filter: drop-shadow(0 0 4.3px rgba(0,0,0,.31)); }
+.bdeck .card .glow { display: none; }
+.blbl { position: absolute; text-align: center; pointer-events: none; }
+.blbl span { display: block; font-weight: 800; font-size: 14px; line-height: 14px; white-space: nowrap; }
+.blbl b { display: block; font-weight: 700; font-size: 12px; line-height: 12px; margin-top: 6px; }
+.bline { position: absolute; left: calc(21px - var(--tx)); width: calc(301px + 2 * var(--tx)); top: 407px; height: 1px; background: rgba(8,14,18,.16); }
+.bteams { position: absolute; left: 0; right: 0; top: 434px; height: 44px; display: grid; grid-template-columns: 1fr 44px 16px 44px 1fr; align-items: center; column-gap: 6px; font-size: 14px; }
+.bteams .h { text-align: right; } .bteams img { width: 44px; height: 44px; object-fit: contain; display: block; } .bteams .vs { width: 16px; height: 24px; }
+.bwhen { position: absolute; left: 0; right: 0; top: 486px; text-align: center; font-weight: 700; font-size: 12px; letter-spacing: .01em; }
+.bfade { position: absolute; left: calc(-1 * var(--tx)); right: calc(-1 * var(--tx)); top: 188px; bottom: 0; background: linear-gradient(180deg, rgba(255,250,0,0) 0, #FFFA00 30px, #FFFA00 100%); }
+.bset-title { position: absolute; left: 20px; right: 20px; top: 224px; text-align: center; font-weight: 800; font-size: 32px; line-height: 1.05; }
+.bset-q { position: absolute; left: 19px; right: 19px; top: 314px; font-weight: 700; font-size: 14px; }
+.bset-list { position: absolute; left: 19px; right: 24px; top: 346px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.3; }
+.bset-list li { display: grid; grid-template-columns: 14px 1fr; column-gap: 8px; align-items: start; }
+.bset-list svg { margin-top: 2px; }
+.fade-up { animation: fadeUp .5s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#stage { position: absolute; inset: 0; }
+/* test: a second background (Figma 14786:22715 "BG-jp"); tap the compliance line to switch */
+.foot { cursor: pointer; }
+body.bg2 .ground, body.fz.bg2 .ground { background: #080E12 url("img/bg-jp.jpg") center top / 100% auto no-repeat; }
+
+/* ---------- FanZone version (game.html?fz): the game inside the FanZone panel, below its header.
+   Figma "Predictions - Design" 14764:7689; positions are from the top of the panel's content (477px tall when FanZone is open).
+   When FanZone is expanded the content is taller: the block centres itself and the compliance line stays at the bottom. ---------- */
+html:has(body.fz) { background: #0A1116; }
+body.fz { height: 100%; background: #0A1116; }
+body.fz .top { display: none; }
+body.fz .ground { top: 0; bottom: var(--footH); height: auto; background: #0A1116 url("img/bg-fz.jpg") center top / cover no-repeat; transition: bottom .5s ease; }
+body.fz .ground::after { height: 54%; background: linear-gradient(to top, #0A1116 0%, rgba(10,17,22,.92) 12%, rgba(10,17,22,.74) 28%, rgba(10,17,22,.5) 45%, rgba(10,17,22,.27) 62%, rgba(10,17,22,.1) 80%, rgba(10,17,22,0) 100%); transition: opacity .5s ease; }
+body.fz.locked .ground { bottom: 0; } body.fz.locked .ground::after { opacity: .6; }
+
+/* ---------- FanZone: "Predictions locked in" with the countdown to the results (Figma 14786:8201) ---------- */
+.cd { position: absolute; left: 19px; top: var(--cdT, 98.7px); width: 337px; height: 241.6px; z-index: 6; }
+.cd[hidden] { display: none; }
+.cd-card { position: absolute; inset: 0; border-radius: 32px; overflow: hidden; background: radial-gradient(70% 95% at 50% 0%, rgba(116,250,156,.14), rgba(116,250,156,0)), rgba(8,14,18,.22); -webkit-backdrop-filter: blur(7.3px); backdrop-filter: blur(7.3px); }
+.cd-card::before { content: ""; position: absolute; inset: 0; border-radius: 32px; padding: 1px; background: linear-gradient(200deg, rgba(255,255,255,.43), rgba(195,199,202,.13) 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.cd-title { position: absolute; left: 21px; width: 295px; top: 30px; text-align: center; font-weight: 800; font-size: 22px; line-height: 29px; color: #7AE99D; text-shadow: 0 0 12px rgba(0,0,0,.59); }
+.cd-line { position: absolute; left: 21px; width: 295px; top: 87px; height: 1px; opacity: .78; background: linear-gradient(90deg, rgba(146,165,175,0), #3D4549 54%, rgba(146,165,175,0)); }
+.cd-text { position: absolute; left: 21px; width: 295px; top: 108px; margin: 0; text-align: center; font-weight: 700; font-size: 16px; line-height: 20px; }
+.cd-time { position: absolute; left: 41px; top: 162px; width: 255px; height: 52px; }
+.cd-u { position: absolute; top: 0; width: 51.9px; text-align: center; }
+.cd-u small { display: block; margin-top: 1px; font-weight: 700; font-size: 13.85px; line-height: 14px; }
+.cd-n { display: flex; justify-content: center; height: 34px; overflow: hidden; font-weight: 700; font-size: 34.85px; line-height: 34px; font-variant-numeric: tabular-nums; }
+.cd-d { position: relative; display: block; width: .6em; height: 34px; }
+.cd-d i { position: absolute; left: 0; right: 0; top: 0; font-style: normal; text-align: center; }
+.cd-c { position: absolute; top: 1px; width: 26.1px; text-align: center; font-weight: 700; font-size: 30.5px; line-height: 30px; color: #B3B9BB; }
+body.fz #stage { inset: 0; }
+body.fz .foot { top: auto; bottom: 0; height: var(--footH); padding: 0 10px; background: #0A1116; color: #B3B9BB; font-size: 12px; line-height: 12px; }
+body.fz .qtitle { left: 24px; right: 24px; top: var(--qtT); font-size: var(--qtF); line-height: var(--qtL); }
+body.fz .match { top: var(--mT); height: var(--mH); grid-template-columns: 1fr var(--crest) var(--vsW) var(--crest) 1fr; column-gap: var(--mGap); font-size: var(--mF); }
+body.fz .match .h { padding-right: 0; margin-right: var(--nameM); } body.fz .match .a { padding-left: 0; margin-left: var(--nameM); }
+body.fz .match img { width: var(--crest); height: var(--crest); } body.fz .match .vs { width: var(--vsW); height: 24px; }
+body.fz .when { top: var(--wT); line-height: 12px; }
+body.fz .lbl span { font-size: var(--lF); line-height: var(--lF); }
+body.fz .lbl b { font-size: var(--oF); line-height: var(--oF); margin-top: 1px; }
+body.fz .provided { top: var(--pT); line-height: 12px; }
+body.fz .strip { top: var(--sT); left: var(--sL); right: var(--sL); padding: 0; transform: scale(var(--sK)); }
+body.fz .done { top: var(--dT); gap: var(--dGap); }
+body.fz .done h2 { font-size: var(--dF); padding: 0 42px; font-weight: 800; line-height: 1.32; text-shadow: 0 0 12px rgba(0,0,0,.59); }
+body.fz .badge { width: var(--bW); height: calc(var(--bW) * 95 / 94); }
+body.fz #bonus { left: var(--tkT); top: var(--tkT); --tkW: calc((375px - 2 * var(--tkT)) / var(--tkK)); transform: scale(var(--tkK)); transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) { .card .bob, .card .glow, .card .sheen { animation: none !important; } }
+</style>
+</head>
+<body data-fz-root>
+<script>if (/[?&]fz\b/.test(location.search)) document.body.classList.add("fz");</script>
+<div class="top">
+  <div class="sb"><span>9:41</span>
+    <svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#F9FAFA"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M30 3.2a9 9 0 0 1 11.6 0l-1.3 1.4a7 7 0 0 0-9 0zM32.3 5.8a5.6 5.6 0 0 1 7 0l-1.3 1.4a3.8 3.8 0 0 0-4.4 0zM34.6 8.4a2 2 0 0 1 2.4 0l-1.2 1.4z"/><rect x="46.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#F9FAFA" opacity=".5"/><rect x="48" y="2" width="17" height="8" rx="1.8"/></g></svg>
+  </div>
+  <div class="hd">
+    <button class="ic help" type="button" aria-label="How it works"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.2-2.6 3.9"/><circle cx="12" cy="17.2" r=".6" fill="#F9FAFA"/></svg></button>
+    <img class="brand" id="brand" src="img/predictions-logo.svg" alt="DAZN Predictions" title="Restart">
+    <span class="hdtxt" id="hdtxt">DAZN Predictions</span>
+    <button class="ic x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div class="tabs" aria-hidden="true">
+    <span class="tab on">Matchday 11</span>
+    <span class="tab">My predictions</span>
+    <span class="tab">Leaderboard</span>
+  </div>
+</div>
+
+<div class="ground" aria-hidden="true"></div>
+<div id="stage">
+<div id="q"></div>
+<div class="deck" id="deck"></div>
+<section class="cd" id="cd" hidden aria-live="off">
+  <div class="cd-card">
+    <div class="cd-title">Predictions locked in</div>
+    <i class="cd-line"></i>
+    <p class="cd-text">Bundesliga Matchday 11 results will be available in</p>
+    <div class="cd-time" id="cdTime" role="timer" aria-label="Time until the results"></div>
+  </div>
+</section>
+<section class="done" id="done" hidden>
+  <div class="badge" id="badge"><i></i><img src="img/check-badge.png" alt=""></div>
+  <h2 id="doneTxt">Well done! You've completed your predictions for Matchday&nbsp;11</h2>
+</section>
+<div id="bonus"></div>
+<div class="strip" id="strip" aria-label="Your predictions"></div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+<div class="foot">-W- | 18+ | Suchtrisiko | Hilfe unter buwei.de | lizenzierter Anbieter</div>
+
+<script src="img/lottie.min.js"></script>
+<script>
+{
+  /* ---------- data: Bundesliga 2026/27, Matchday 11 (German kick-off times). Odds are sample values. ---------- */
+  // optional 4th value: how much of the team colour stays at the dark top of the card (default 53%)
+  const CLUB = {
+    dortmund: ["Dortmund", "#FFD900", "#FFE45A", 80], frankfurt: ["Frankfurt", "#E00914"], bayern: ["Bayern", "#ED0038"], hoffenheim: ["Hoffenheim", "#1961B5"],
+    bremen: ["Bremen", "#086A3D"], koeln: ["Köln", "#9B0A0A", "#E0182A"], schalke: ["Schalke", "#004B9C"], stuttgart: ["Stuttgart", "#D40723"],
+    leverkusen: ["Leverkusen", "#E22726"], mainz: ["Mainz", "#E30613"], leipzig: ["Leipzig", "#D40723", "#FF5A6A"], freiburg: ["Freiburg", "#AB0B1B"],
+    hsv: ["Hamburg", "#1E5CB3"], union: ["Union Berlin", "#EB1923"]
+  };
+  // a showcase set picked for contrast (not a real matchday); odds are sample values
+  const GAMES = [
+    ["dortmund", "frankfurt", "Saturday · 15:30", [1.85, 3.80, 3.90], [1.55, 2.35]],
+    ["bayern", "hoffenheim", "Saturday · 15:30", [1.30, 5.75, 8.50], [1.40, 2.80]],
+    ["bremen", "koeln", "Saturday · 15:30", [2.15, 3.40, 3.20], [1.80, 1.95]],
+    ["schalke", "stuttgart", "Saturday · 18:30", [3.10, 3.50, 2.20], [1.70, 2.10]],
+    ["leverkusen", "mainz", "Sunday · 15:30", [1.65, 3.90, 4.80], [1.60, 2.25]],
+    ["leipzig", "freiburg", "Sunday · 17:30", [1.75, 3.70, 4.40], [1.65, 2.15]],
+    ["hsv", "union", "Sunday · 19:30", [2.30, 3.30, 3.00], [1.95, 1.85]]
+  ];
+  // opened from the match-page widget (game.html?fz&widget=N): the first game is the match on screen, Bayern v Dortmund,
+  // and its first question is already answered with pick N (0 Bayern, 1 Draw, 2 Dortmund)
+  const WIDGET = (location.search.match(/[?&]widget=(\d)/) || [])[1];
+  if (WIDGET != null) {
+    GAMES[0] = ["bayern", "dortmund", "Saturday · 18:30", [1.57, 4.20, 1.43], [1.45, 2.60]];
+    GAMES[1] = ["hoffenheim", "frankfurt", "Saturday · 15:30", [2.40, 3.50, 2.75], [1.55, 2.35]];
+  }
+  // one game core; these settings make the standalone version (a FanZone version will pass its own)
+  const FZ = document.body.classList.contains("fz");
+  const CONFIG = { mode: FZ ? "fanzone" : "standalone", giftAfter: 2, line: 2.5, strip: FZ ? .81 : 1 };
+  // the free bonus question (third in the strip): a game not used above
+  const BONUS = { home: "paderborn", away: "augsburg", when: "Saturday · 15:30", title: "Who will score first?", odds: [1.72, 8.00, 2.05] };
+  CLUB.paderborn = ["Paderborn", "#1963B8"]; CLUB.augsburg = ["Augsburg", "#932522"];
+
+  const $ = s => document.querySelector(s);
+  const deck = $("#deck"), qEl = $("#q"), strip = $("#strip");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const odd = n => n.toFixed(2);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dark = c => `color-mix(in srgb, ${c} 42%, black)`;
+
+  /* ---------- card art, built from the Figma vectors ---------- */
+  const P = {
+    // side wall 14753:806 (sits 4.93px outside the face)
+    edge: "M0 11.2866C0.000248235 4.65037 5.69856 -0.55336 12.3076 0.0473633L14.1016 0.209473C8.95751 1.21999 5.00006 5.75612 5 11.2866V69.7231L14.2334 78.9565L5 88.1909V145.599C5 151.131 8.95914 155.666 14.1045 156.675L12.3076 156.839C5.6984 157.44 1.64953e-05 152.237 0 145.6V88.1919L9.2334 78.9575L0 69.7231V11.2866Z",
+    // face in perspective 14753:820
+    face: "M0 11.2875C0 4.65103 5.69842 -0.553473 12.3076 0.0472455L93.875 7.46228C99.6881 7.99086 104.139 12.8645 104.139 18.7015V72.6303L97.8125 78.9564L104.139 85.2826V138.186C104.139 144.023 99.6881 148.898 93.875 149.426L12.3076 156.84C5.69841 157.441 0 152.236 0 145.6V88.1918L9.2334 78.9574L0 69.724V11.2875Z",
+    // flat DAZN trim card 14753:869
+    flat: "M133.344 0.0102057C139.971 0.00456924 145.349 5.37258 145.355 12L145.423 82.5732L133.831 93.4747L145.444 104.356L145.513 175.026C145.519 181.654 140.151 187.031 133.524 187.036L12.1805 187.14C5.5532 187.145 0.175511 181.777 0.168917 175.15L0.100675 104.44L11.6449 93.5835L0.079738 82.7456L0.0115811 12.1236C0.00519009 5.4962 5.37258 0.119042 12 0.113405L133.344 0.0102057Z"
+  };
+  let uidN = 0;
+  const W = (o, s) => `<stop offset="${o}" stop-color="#fff" stop-opacity="${s}"/>`;
+  const sheenDefs = u => `<linearGradient id="${u}sh" x1="0" y1="0" x2="1" y2="0">${W(0, 0)}${W(.3, .1)}${W(.5, .5)}${W(.7, .1)}${W(1, 0)}</linearGradient><radialGradient id="${u}sp">${W(0, .45)}${W(.45, .1)}${W(1, 0)}</radialGradient>`;
+  // the card face as in Figma: team gradient (dark top, bright bottom), the club pattern at low strength, the crest pressed in,
+  // or, for Draw / Over / Under, their own artwork
+  function faceArt(u, c, w, h, flip) {
+    const un = flip ? ` transform="translate(${w} 0) scale(-1 1)"` : "";
+    if (!c.crest) return `<image href="${c.img}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"${un}/>`;
+    const cw = w * .69, ch = cw * 75 / 72;
+    return `<rect width="${w}" height="${h}" fill="url(#${u}g)"/>
+      <image href="${c.img}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" opacity=".1" style="mix-blend-mode:multiply"${un}/>
+      <image href="${c.crest}" x="${(w - cw) / 2}" y="${(h - ch) / 2}" width="${cw}" height="${ch}" preserveAspectRatio="xMidYMid meet" filter="url(#${u}em)"${un}/>`;
+  }
+  const faceDefs = (u, c) => `<linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb, ${c.color} ${c.top || 53}%, black)"/><stop offset="1" style="stop-color:color-mix(in srgb, ${c.color} 94%, black)"/></linearGradient>
+    <filter id="${u}em" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="1" dy="-1" stdDeviation="0" flood-color="#000" flood-opacity=".19"/><feDropShadow dx="-1" dy="1" stdDeviation="0" flood-color="#fff" flood-opacity=".41"/></filter>`;
+  // a card that is not in focus: the Figma group 6521:55000 in one piece, mirrored for the right side
+  function sideSVG(c, right) {
+    const u = "c" + (++uidN);
+    return `<svg viewBox="0 0 109.07 156.89" aria-hidden="true"><defs>
+      <clipPath id="${u}f"><path d="${P.face}"/></clipPath>${faceDefs(u, c)}
+      <linearGradient id="${u}e1" x1="7.5" y1="78.5" x2="7.5" y2="89" gradientUnits="userSpaceOnUse">${W(.033, 0)}${W(.048, 1)}${W(.915, 1)}${W(.937, 0)}</linearGradient>
+      <linearGradient id="${u}e2" x1="15.5" y1="0" x2="2" y2="14.5" gradientUnits="userSpaceOnUse">${W(.033, 0)}${W(.096, 1)}${W(.52, 1)}${W(1, 0)}</linearGradient>
+      <linearGradient id="${u}e3" x1="7.5" y1="79.5" x2="7" y2="69" gradientUnits="userSpaceOnUse"><stop offset=".033" stop-opacity="0"/><stop offset=".048"/><stop offset=".915"/><stop offset=".937" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${u}e0" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:color-mix(in srgb, ${c.color} 37%, black)"/><stop offset="1" style="stop-color:color-mix(in srgb, ${c.color} 28%, black)"/></linearGradient>
+      <linearGradient id="${u}s1" x1="39.57" y1="157" x2="61.96" y2=".76" gradientUnits="userSpaceOnUse">${W(0, .37)}${W(.15, 0)}${W(.71, .34)}${W(1, .47)}</linearGradient>
+      <linearGradient id="${u}s2" x1="12.57" y1="157" x2="74.47" y2=".77" gradientUnits="userSpaceOnUse">${W(0, 1)}${W(.32, 0)}${W(.84, 0)}${W(1, 1)}</linearGradient>
+      <filter id="${u}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.3"/></filter>${sheenDefs(u)}</defs>
+      <g${right ? ' transform="translate(109.07 0) scale(-1 1)"' : ""}>
+        <path d="${P.edge}" fill="url(#${u}e0)"/>
+        <path d="${P.edge}" fill="url(#${u}e1)" fill-opacity=".52"/><path d="${P.edge}" fill="url(#${u}e2)" fill-opacity=".47"/><path d="${P.edge}" fill="url(#${u}e3)" fill-opacity=".23"/>
+        <g transform="translate(4.93 0)"><g clip-path="url(#${u}f)">
+          ${faceArt(u, c, 104.14, 156.89, right)}
+          <g${right ? ' transform="translate(104.14 0) scale(-1 1)"' : ""}><g class="sheen"><rect x="-120" y="-20" width="80" height="200" fill="url(#${u}sh)" transform="skewX(-18)"/></g></g>
+          <circle class="spot" cx="52" cy="40" r="70" fill="url(#${u}sp)" opacity="0"/>
+          <path d="${P.face}" fill="none" stroke="url(#${u}s1)" stroke-opacity=".38" stroke-width="2.4"/>
+          <path d="${P.face}" fill="none" stroke="url(#${u}s2)" stroke-width="3" filter="url(#${u}b)"/>
+        </g></g>
+      </g></svg>`;
+  }
+  // the flat DAZN trim card (the draw card, and every card in focus); rim = false for the small cards in the strip
+  function flatSVG(c, rim = true) {
+    const u = "c" + (++uidN);
+    return `<svg class="fl" viewBox="0 0 145.6 187.2" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <clipPath id="${u}f"><path d="${P.flat}"/></clipPath>${faceDefs(u, c)}
+      <linearGradient id="${u}r" x1="17.72" y1="187.27" x2="69.66" y2="-18.73" gradientUnits="userSpaceOnUse">${W(.0096, .54)}${W(.33, 0)}${W(.878, 0)}${W(1, 1)}</linearGradient>
+      <linearGradient id="${u}r2" x1="141" y1="184" x2="1" y2="-1.7" gradientUnits="userSpaceOnUse">${W(0, 0)}${W(1, .71)}</linearGradient>
+      <filter id="${u}b" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.1"/></filter>${sheenDefs(u)}</defs>
+      <g clip-path="url(#${u}f)">
+        ${faceArt(u, c, 145.6, 187.2, false)}
+        ${rim ? `<g class="sheen"><rect x="-160" y="-20" width="100" height="230" fill="url(#${u}sh)" transform="skewX(-18)"/></g>
+        <circle class="spot" cx="72" cy="50" r="95" fill="url(#${u}sp)" opacity="0"/>
+        <path d="${P.flat}" fill="none" stroke="url(#${u}r2)" stroke-width="3.4"/>
+        <path d="${P.flat}" fill="none" stroke="url(#${u}r)" stroke-width="3"/>
+        <path d="${P.flat}" fill="none" stroke="url(#${u}r)" stroke-width="5" filter="url(#${u}b)"/>` : ""}
+      </g></svg>`;
+  }
+  const FLAT = { w: 122, h: 157 }; // the card in focus, before scaling
+
+  // the questions of a game: who will win (3 cards), then total goals over/under (2 cards)
+  const questions = g => {
+    const [h, a, , o1, o2] = GAMES[g];
+    const team = (key, odds, slot) => ({ key, img: `img/face-${key}.jpg`, name: CLUB[key][0], odds, color: CLUB[key][1], glow: CLUB[key][2] || CLUB[key][1], top: CLUB[key][3], slot });
+    return [
+      { title: "Who will win?", cards: [team(h, o1[0], "L"),
+        { key: "draw", img: "img/card-draw.jpg", name: "Draw", odds: o1[1], color: "#8E979E", glow: "#C9D0D6", slot: "C" }, team(a, o1[2], "R")] },
+      { title: "Total Goals", cards: [
+        { key: "over", img: "img/card-over.jpg", name: `Over ${CONFIG.line}`, odds: o2[0], color: "#0A8A52", glow: "#2FE08C", slot: "OL" },
+        { key: "under", img: "img/card-under.jpg", name: `Under ${CONFIG.line}`, odds: o2[1], color: "#C0353E", glow: "#FF6E78", slot: "OR" }] }
+    ];
+  };
+  // positions from the Figma frame (side card 109 x 157, draw card 74 x 95.4); lt = label top
+  const SLOT = {
+    L: { x: 24.5, y: 342, w: 109.07, h: 156.89, kind: "side", lt: 506 },
+    C: { x: 151, y: 374, w: 74, h: 95.4, kind: "flat", lt: 479 },
+    R: { x: 242.5, y: 342, w: 109.07, h: 156.89, kind: "side", right: true, lt: 506 },
+    OL: { x: 59, y: 342, w: 109.07, h: 156.89, kind: "side", lt: 506 },
+    OR: { x: 207, y: 342, w: 109.07, h: 156.89, kind: "side", right: true, lt: 506 }
+  };
+  const FOCUS = { x: 187.5, y: 454, s: 1.25 }; // centre of the card in focus: below the kick-off line
+  if (FZ) {
+    /* FanZone: the layout follows the panel's height.
+       open (477px, Figma 14764:7689) -> expanded (614px): close to the standalone screen without its tabs,
+       cards and type grow to the standalone sizes; only the top gap, the gap above the strip and the compliance band differ. */
+    const O = { qtT: 23, qtF: 28.64, qtL: 36, mT: 83.3, mH: 30.6, crest: 30.6, vsW: 16, mGap: 6, nameM: -2, mF: 12, wT: 124, lF: 12, oF: 14.64, pT: 309,
+      sT: 374, sL: -2.4, sK: .81, footH: 46, dT: 110, dGap: 27, dF: 22, bW: 94, tkT: 8, tkK: .8, fy: 233, fs: 1.02,
+      L: [50.1, 143.6, 88.7, 127.6, 276.2], C: [157.8, 169.6, 60.1, 77.3, 253.6], R: [237, 143.6, 88.7, 127.6, 276.2], OL: [67, 143.6, 88.7, 127.6, 276.2], OR: [219.3, 143.6, 88.7, 127.6, 276.2] };
+    const E = { qtT: 44, qtF: 32, qtL: 40, mT: 108.1, mH: 29.75, crest: 29.75, vsW: 17, mGap: 4, nameM: 2, mF: 14, wT: 152.5, lF: 14, oF: 18, pT: 387.5,
+      sT: 490, sL: 24, sK: 1, footH: 59, dT: 170, dGap: 22, dF: 20, bW: 94, tkT: 12, tkK: 1, fy: 284, fs: 1.25,
+      L: [24.5, 172, 109.07, 156.89, 336], C: [151, 204, 74, 95.4, 309], R: [242.5, 172, 109.07, 156.89, 336], OL: [39.4, 172, 109.07, 156.89, 336], OR: [226.5, 172, 109.07, 156.89, 336] };
+    const H0 = 477, H1 = 614, unitless = new Set(["sK", "tkK", "fy", "fs"]);
+    const layout = () => {
+      const t = Math.min(1, Math.max(0, (innerHeight - H0) / (H1 - H0))), m = (a, b) => a + (b - a) * t, st = document.body.style;
+      for (const k in O) if (!Array.isArray(O[k]) && !unitless.has(k)) st.setProperty("--" + k, m(O[k], E[k]).toFixed(2) + "px");
+      st.setProperty("--sK", m(O.sK, E.sK).toFixed(4)); st.setProperty("--tkK", m(O.tkK, E.tkK).toFixed(4));
+      CONFIG.strip = m(O.sK, E.sK);
+      st.setProperty("--cdT", (.415 * (innerHeight - 241.6)).toFixed(1) + "px");
+      Object.assign(FOCUS, { y: m(O.fy, E.fy), s: m(O.fs, E.fs) });
+      for (const k of ["L", "C", "R", "OL", "OR"]) { const [x, y, w, h, lt] = O[k].map((v, i) => m(v, E[k][i])); Object.assign(SLOT[k], { x, y, w, h, lt }); }
+      // move what is on screen now
+      deck.querySelectorAll(".card[data-s]").forEach(el => { const p = SLOT[el.dataset.s]; Object.assign(el.style, { left: p.x + "px", top: p.y + "px", width: p.w + "px", height: p.h + "px" }); });
+      qEl.querySelectorAll(".lbl[data-s]").forEach(el => { const p = SLOT[el.dataset.s]; Object.assign(el.style, { left: (p.x - 8) + "px", width: (p.w + 16) + "px", top: p.lt + "px" }); });
+    };
+    addEventListener("resize", layout); layout();
+    document.querySelector(".foot").textContent = "18+ | Suchtrisiko | Hilfe unter buwei.de | lizenzierter Anbieter";
+  }
+
+  let gi = 0, qi = 0, picks = [], swapped = false, busy = true, run = 0, bonusPick = null;
+
+  /* ---------- progress strip ---------- */
+  const mini = (cls, pk, pop) => {
+    if (pk) return `<span class="m pk ${cls}${pop ? " pop" : ""}">${flatSVG(pk, false)}</span>`;
+    const u = "p" + (++uidN);
+    if (cls === "b") return `<span class="m b"><svg class="fl" viewBox="0 0 145.6 187.2" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#fff" stop-opacity=".59"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="${P.flat}" fill="url(#${u})" fill-opacity=".25"/></svg></span>`;
+    return `<span class="m t"><svg class="fl" viewBox="0 0 145.6 187.2" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <clipPath id="${u}c"><path d="${P.flat}"/></clipPath>
+      <linearGradient id="${u}g" x1=".35" y1="0" x2=".5" y2="1"><stop stop-color="#A7B6BD" stop-opacity=".59"/><stop offset="1" stop-color="#4D5457"/></linearGradient>
+      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop stop-opacity=".5"/><stop offset=".1" stop-opacity="0"/></linearGradient></defs>
+      <g clip-path="url(#${u}c)"><path d="${P.flat}" fill="url(#${u}g)" fill-opacity=".52"/><rect width="145.6" height="187.2" fill="url(#${u}s)"/>
+      <path d="${P.flat}" fill="none" stroke="#fff" stroke-opacity=".88" stroke-width="10"/></g></svg></span>`;
+  };
+  // the bonus pick in the strip: one card in a gold frame (Figma 14764:2997)
+  function goldMini(c, pop) {
+    const u = "g" + (++uidN);
+    return `<div class="slot bonus${pop ? " pop" : ""}" aria-label="Bonus: ${c.name}"><span class="gm"><svg class="fl" viewBox="0 0 145.6 187.2" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${u}" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#F2B03D"/><stop offset="1" stop-color="#FAED7D"/></linearGradient></defs><path d="${P.flat}" fill="rgba(0,0,0,.3)" stroke="url(#${u})" stroke-width="6"/></svg><span class="gc">${flatSVG(c, false)}</span></span></div>`;
+  }
+  function paintStrip(pop) {
+    const items = [];
+    GAMES.forEach((_, i) => {
+      if (i === CONFIG.giftAfter) items.push(bonusPick ? goldMini(bonusPick, false) : `<div class="slot gift" aria-label="Bonus question, coming soon"><img src="img/gift-slot.svg" alt=""></div>`);
+      const p = picks[i] || [], cur = i === gi && gi < GAMES.length;
+      if (cur) {
+        // first pick lands on top; when the next question arrives it slips under the empty card
+        const back = p.length === 2 || (p.length === 1 && swapped) ? p[0] : null;
+        const front = p.length === 2 ? p[1] : p.length === 1 && !swapped ? p[0] : null;
+        items.push(`<div class="slot cur" data-g="${i}" aria-label="Current game">${mini("b", back, false)}${mini("t", front, pop && !!front)}</div>`);
+      } else if (p.length === 2) {
+        items.push(`<div class="slot fin" data-g="${i}" aria-label="Game ${i + 1}: ${p.map(x => x.name).join(", ")}">${mini("b", p[1], false)}${mini("t", p[0], false)}</div>`);
+      } else items.push(`<div class="slot fut" data-g="${i}" aria-label="Game ${i + 1}: to predict"><img src="img/ph-small.svg" alt=""></div>`);
+    });
+    strip.innerHTML = items.join("");
+  }
+  // the finished game shrinks into a small pair while the next game's slot grows into the big empty pair
+  async function advanceStrip(from, to) {
+    const a = strip.querySelector(`.slot[data-g="${from}"]`), b = strip.querySelector(`.slot[data-g="${to}"]`);
+    if (a) {
+      // the first pick comes back on top as the pair settles
+      const mb = a.querySelector(".m.b"), mt = a.querySelector(".m.t");
+      if (mb && mt) { mb.classList.replace("b", "t"); mt.classList.replace("t", "b"); }
+      a.classList.replace("cur", "fin"); a.setAttribute("aria-label", `Game ${from + 1}: ${(picks[from] || []).map(x => x.name).join(", ")}`); }
+    if (b) {
+      b.innerHTML = mini("b", null, false) + mini("t", null, false);
+      b.className = "slot fin"; void b.offsetWidth;
+      b.className = "slot cur"; b.setAttribute("aria-label", "Current game");
+    }
+    await sleep(reduce ? 0 : 480);
+  }
+  // the landed first pick swaps place with the empty card and goes under it
+  function slipUnder() {
+    const s = strip.querySelector(".slot.cur"); if (!s) return;
+    const b = s.querySelector(".m.b"), t = s.querySelector(".m.t");
+    if (!b || !t || !t.classList.contains("pk")) return;
+    t.classList.replace("t", "b"); b.classList.replace("b", "t");
+    const tmp = document.createElement("div"); tmp.innerHTML = mini("t", null, false); b.innerHTML = tmp.firstElementChild.innerHTML; // the empty card on top gets the white rim
+    swapped = true;
+  }
+
+  /* ---------- a question on screen ---------- */
+  function renderQuestion(enterText) {
+    const [h, a, when] = GAMES[gi], q = questions(gi)[qi];
+    qEl.innerHTML = `
+      <div class="qtitle${enterText ? " fade-up" : ""}" id="qt">${q.title}</div>
+      <div class="match${enterText ? " fade-up" : ""}" style="animation-delay:.05s"><span class="h">${CLUB[h][0]}</span><img src="img/logo-${h}.png" alt=""><img class="vs" src="img/vs.svg" alt="vs"><img src="img/logo-${a}.png" alt=""><span class="a">${CLUB[a][0]}</span></div>
+      <div class="when${enterText ? " fade-up" : ""}" style="animation-delay:.08s">${when}</div>
+      ${q.cards.map((c, i) => { const s = SLOT[c.slot]; return `<div class="lbl fade-up" data-s="${c.slot}" style="left:${s.x - 8}px;width:${s.w + 16}px;top:${s.lt}px;animation-delay:${.32 + i * .07}s"><span>${c.name}</span><b>${odd(c.odds)}</b></div>`; }).join("")}
+      <div class="provided fade-up" style="animation-delay:.45s">Odds provided by<span class="bet"><img class="d" src="img/dazn-logo.svg" alt="DAZN"><img class="y" src="img/bet-yellow.png" alt="BET Sportwetten"></span></div>`;
+    deck.innerHTML = q.cards.map((c, i) => {
+      const s = SLOT[c.slot];
+      return `<div class="card" data-i="${i}" data-s="${c.slot}" role="button" tabindex="0" aria-label="${c.name}, odds ${odd(c.odds)}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;--g:${c.glow};--gx:${s.kind === "side" ? (s.right ? 12 : -12) : 0}px;--d:${(i * .55).toFixed(2)}s;--sd:${(i * .5).toFixed(2)}s">
+        <i class="glow"></i><div class="bob"><div class="tilt">${s.kind === "side" ? sideSVG(c, !!s.right) : flatSVG(c)}</div></div></div>`;
+    }).join("");
+    const cards = [...deck.querySelectorAll(".card")];
+    // enter: side cards slide in from the edges with a turn, the middle one rises
+    const done = Promise.all(cards.map((el, i) => {
+      const s = SLOT[q.cards[i].slot], mid = s.x + s.w / 2, side = mid < 180 ? -1 : mid > 195 ? 1 : 0;
+      if (reduce) return Promise.resolve();
+      const from = side ? `translateX(${side * 280}px) perspective(600px) rotateY(${-side * 60}deg) rotate(${side * 8}deg)` : `translateY(50px) perspective(600px) rotateY(0deg) rotate(0deg) scale(.5)`;
+      const to = side ? "translateX(0px) perspective(600px) rotateY(0deg) rotate(0deg)" : "translateY(0px) perspective(600px) rotateY(0deg) rotate(0deg) scale(1)";
+      return el.animate([{ transform: from, opacity: 0 }, { offset: .6, opacity: 1 }, { transform: to, opacity: 1 }],
+        { duration: 820, delay: 120 + i * 90, easing: "cubic-bezier(.18,.9,.25,1.1)", fill: "backwards" }).finished;
+    }));
+    // the first pick of this game slips under the empty card towards the end of the entrance
+    if (qi === 1) { const my = run; setTimeout(() => { if (my === run) slipUnder(); }, reduce ? 0 : 760); }
+    return done.then(() => bind(cards, q));
+  }
+
+  /* ---------- finger tilt + pick ---------- */
+  function bind(cards, q, onPick = pick, slots = SLOT) {
+    busy = false;
+    cards.forEach((el, i) => {
+      const tilt = el.querySelector(".tilt"), spot = el.querySelector(".spot"), vb = el.querySelector("svg").viewBox.baseVal;
+      const aim = (e, press) => {
+        const r = el.getBoundingClientRect(), px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), py = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        tilt.style.setProperty("--ry", `${(px - .5) * 28}deg`);
+        tilt.style.setProperty("--rx", `${(.5 - py) * 24}deg`);
+        tilt.style.setProperty("--ts", press ? 1.1 : 1.07);
+        const mirrored = !!slots[q.cards[i].slot].right;
+        spot.setAttribute("cx", ((mirrored ? 1 - px : px) * vb.width).toFixed(1)); spot.setAttribute("cy", (py * vb.height).toFixed(1)); spot.setAttribute("opacity", "1");
+      };
+      const rest = () => { el.classList.remove("held"); ["--rx", "--ry", "--ts"].forEach(p => tilt.style.removeProperty(p)); spot.setAttribute("opacity", "0"); };
+      let down = null;
+      el.addEventListener("pointerdown", e => {
+        if (busy) return;
+        down = true; el.classList.add("held");
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        aim(e, true);
+      });
+      el.addEventListener("pointermove", e => { if (busy) return; if (down) aim(e, true); else if (e.pointerType === "mouse") aim(e, false); });
+      el.addEventListener("pointerup", e => {
+        if (!down || busy) return;
+        const r = el.getBoundingClientRect(), inside = e.clientX >= r.left - 8 && e.clientX <= r.right + 8 && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8;
+        down = null; rest();
+        if (inside) onPick(i, cards, q);
+      });
+      el.addEventListener("pointercancel", () => { down = null; rest(); });
+      el.addEventListener("pointerleave", e => { if (!down && e.pointerType === "mouse") rest(); });
+      el.addEventListener("keydown", e => { if (!busy && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onPick(i, cards, q); } });
+    });
+  }
+
+  async function pick(i, cards, q) {
+    if (busy) return;
+    busy = true;
+    const my = run, el = cards[i], c = q.cards[i], s = SLOT[c.slot];
+    el.classList.add("still");
+    // 1. the others and the text fade away
+    cards.forEach((o, j) => { if (j !== i) o.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "translateY(14px) scale(.85)" }], { duration: 260, easing: "ease-in", fill: "forwards" }); });
+    qEl.querySelectorAll(".lbl, .provided").forEach(n => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: "forwards" }));
+    // 2. the flat trim card takes its place and comes to the front, below the kick-off line
+    const cx = s.x + s.w / 2, cy = s.y + s.h / 2, s0 = s.h / FLAT.h;
+    const f = document.createElement("div");
+    f.className = "card still"; f.style.cssText = `left:${cx - FLAT.w / 2}px;top:${cy - FLAT.h / 2}px;width:${FLAT.w}px;height:${FLAT.h}px;--g:${c.glow};z-index:6;pointer-events:none`;
+    f.innerHTML = `<i class="glow" style="opacity:.9"></i><div class="bob"><div class="tilt">${flatSVG(c)}</div></div>`;
+    deck.appendChild(f);
+    const dx = FOCUS.x - cx, dy = FOCUS.y - cy;
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 160, fill: "forwards" });
+    f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 140, fill: "forwards" });
+    const zoom = f.animate([{ transform: `translate(0px,0px) rotate(0deg) scale(${s0})` }, { transform: `translate(${dx}px,${dy}px) rotate(0deg) scale(${FOCUS.s})` }],
+      { duration: reduce ? 1 : 480, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+    await zoom.finished; if (my !== run) return;
+    await sleep(reduce ? 0 : 260); if (my !== run) return;
+    // 3. it lifts a little and falls with gathering speed onto the front card of the strip
+    const slot = strip.querySelector(".slot.cur .m.t"), r = slot.getBoundingClientRect();
+    const o = deck.getBoundingClientRect(), tx = r.left - o.left + r.width / 2 - cx, ty = r.top - o.top + r.height / 2 - cy, ts = slot.offsetWidth * CONFIG.strip / FLAT.w;
+    const drop = f.animate([
+      { transform: `translate(${dx}px,${dy}px) rotate(0deg) scale(${FOCUS.s})`, easing: "cubic-bezier(.3,.6,.4,1)" },
+      { offset: .24, transform: `translate(${dx}px,${dy - 16}px) rotate(0deg) scale(${FOCUS.s * 1.02})`, easing: "cubic-bezier(.6,0,.85,.4)" },
+      { transform: `translate(${tx}px,${ty}px) rotate(-8deg) scale(${ts})` }],
+      { duration: reduce ? 1 : 760, fill: "forwards" });
+    f.querySelector(".glow").animate([{ opacity: .9 }, { opacity: 0 }], { duration: 700, fill: "forwards" });
+    await drop.finished; if (my !== run) return;
+    (picks[gi] = picks[gi] || [])[qi] = c;
+    deck.innerHTML = "";
+    if (qi === 0) swapped = false;
+    paintStrip(true);
+    await sleep(reduce ? 0 : 380); if (my !== run) return;
+    next();
+  }
+
+  async function next() {
+    const my = run;
+    if (qi === 0) { qi = 1; await swapTitle(); if (my !== run) return; renderQuestion(false); return; }
+    qi = 0; gi += 1; swapped = false;
+    const toBonus = gi === CONFIG.giftAfter && !bonusPick && gi < GAMES.length;
+    await advanceStrip(gi - 1, toBonus || gi >= GAMES.length ? null : gi); if (my !== run) return;
+    if (gi >= GAMES.length) { finish(); return; }
+    if (toBonus) { await runBonus(); if (my !== run) return; await advanceStrip(null, gi); if (my !== run) return; }
+    renderQuestion(true);
+  }
+  function swapTitle() {
+    const t = $("#qt"); if (!t || reduce) return Promise.resolve();
+    return t.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 180, fill: "forwards" }).finished;
+  }
+  /* ---------- bonus question ---------- */
+  const BSLOT = {
+    L: { x: 17, y: 191, w: 109.07, h: 156.89, kind: "side", lt: 356 },
+    C: { x: 134.5, y: 223, w: 74, h: 95.4, kind: "flat", lt: 328 },
+    R: { x: 217, y: 191, w: 109.07, h: 156.89, kind: "side", right: true, lt: 356 }
+  };
+  // FanZone: the ticket is wider, so the bonus cards stand twice as far apart
+  if (FZ) { BSLOT.L.x = 8.5; BSLOT.R.x = 225.5; }
+  const bonusQ = () => {
+    const t = (key, odds, slot) => ({ key, img: `img/face-${key}.jpg`, name: CLUB[key][0], odds, color: CLUB[key][1], glow: CLUB[key][1], slot });
+    return { title: BONUS.title, cards: [t(BONUS.home, BONUS.odds[0], "L"),
+      { key: "none", img: "img/card-draw.jpg", name: "None", odds: BONUS.odds[1], color: "#8E979E", glow: "#C9D0D6", slot: "C" }, t(BONUS.away, BONUS.odds[2], "R")] };
+  };
+  const tick = `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#080E12"/><path d="M4 7.2l2 2 4-4.2" fill="none" stroke="#FFFA00" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  function runBonus() {
+    const my = run, B = $("#bonus"), q = bonusQ();
+    document.body.classList.add("bonus");
+    strip.classList.add("away"); qEl.innerHTML = ""; deck.innerHTML = "";
+    B.innerHTML = `<div class="tk" id="tk">
+      <img class="band" src="img/bonus-band.webp" alt="DAZN BET: Free bonus question"><i class="dash"></i><img class="cl" src="img/bonus-conf-l.webp" alt=""><img class="cr" src="img/bonus-conf-r.webp" alt="">
+      <div class="tki" id="tki">
+      <div class="layer bq" id="bq" hidden>
+        <div class="bq-title">${q.title}</div>
+        <div class="bdeck" id="bdeck"></div>
+        ${q.cards.map((c, i) => { const p = BSLOT[c.slot]; return `<div class="blbl fade-up" style="left:${p.x - 4}px;width:${p.w + 8}px;top:${p.lt}px;animation-delay:${.32 + i * .07}s"><span>${c.name}</span><b>${odd(c.odds)}</b></div>`; }).join("")}
+        <div class="bline"></div>
+        <div class="bteams"><span class="h">${CLUB[BONUS.home][0]}</span><img src="img/logo-${BONUS.home}.png" alt=""><img class="vs" src="img/vs-dark.svg" alt="vs"><img src="img/logo-${BONUS.away}.png" alt=""><span>${CLUB[BONUS.away][0]}</span></div>
+        <div class="bwhen">${BONUS.when}</div>
+      </div>
+      <div class="layer bset" id="bset" hidden>
+        <div class="bfade"></div>
+        <div class="bset-title">Your prediction is set!</div>
+        <div class="bset-q">How to redeem your €5 free bet if you win?</div>
+        <ul class="bset-list"><li>${tick}<span>Check the results after the game in my predictions</span></li><li>${tick}<span>Log in to DAZN BET or register to claim your free bet</span></li></ul>
+        <button class="go" id="cont" type="button"><span>Continue</span></button>
+      </div>
+      <div class="layer intro" id="intro"><img src="img/bonus-intro-art.webp" alt="Bonus question: predict right and win a €5 free bet"><button class="go" id="letsgo" type="button"><i></i><span>Let’s go</span></button></div>
+      </div>
+    </div>`;
+    const tk = $("#tk");
+    tk.animate([{ opacity: 0, transform: "translateY(40px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 520, easing: "cubic-bezier(.2,.9,.3,1.05)" });
+    return new Promise(resolve => {
+      // 1. intro: "Let's go" with a 4-second runner; it opens the question by itself
+      const bar = $("#letsgo i");
+      const runner = bar.animate([{ width: "0%" }, { width: "100%" }], { duration: reduce ? 1 : 4000, delay: 450, easing: "linear", fill: "forwards" });
+      let opened = false;
+      const open = async () => {
+        if (opened || my !== run) return; opened = true; runner.cancel();
+        const intro = $("#intro");
+        await intro.animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.97)" }], { duration: reduce ? 1 : 260, fill: "forwards" }).finished;
+        if (my !== run) return;
+        intro.remove(); $("#bq").hidden = false;
+        // 2. the question: same cards and motion as the game, inside the ticket
+        const bdeck = $("#bdeck");
+        bdeck.innerHTML = q.cards.map((c, i) => { const p = BSLOT[c.slot];
+          return `<div class="card" data-i="${i}" data-s="${c.slot}" role="button" tabindex="0" aria-label="${c.name}, odds ${odd(c.odds)}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.h}px;--g:${c.glow};--d:${(i * .55).toFixed(2)}s;--sd:${(i * .5).toFixed(2)}s"><i class="glow"></i><div class="bob"><div class="tilt">${p.kind === "side" ? sideSVG(c, !!p.right) : flatSVG(c)}</div></div></div>`; }).join("");
+        const cards = [...bdeck.querySelectorAll(".card")];
+        $("#bq .bq-title").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 450, easing: "cubic-bezier(.2,.9,.3,1)" });
+        await Promise.all(cards.map((el, i) => {
+          const side = i === 0 ? -1 : i === 2 ? 1 : 0;
+          if (reduce) return Promise.resolve();
+          const from = side ? `translateX(${side * 240}px) perspective(600px) rotateY(${-side * 60}deg) rotate(${side * 8}deg)` : `translateY(50px) perspective(600px) rotateY(0deg) rotate(0deg) scale(.5)`;
+          const to = side ? "translateX(0px) perspective(600px) rotateY(0deg) rotate(0deg)" : "translateY(0px) perspective(600px) rotateY(0deg) rotate(0deg) scale(1)";
+          return el.animate([{ transform: from, opacity: 0 }, { offset: .6, opacity: 1 }, { transform: to, opacity: 1 }], { duration: 820, delay: 120 + i * 90, easing: "cubic-bezier(.18,.9,.25,1.1)", fill: "backwards" }).finished;
+        }));
+        if (my !== run) return;
+        bind(cards, q, (i, cs) => pickBonus(i, cs, q, resolve), BSLOT);
+      };
+      $("#letsgo").addEventListener("click", open);
+      runner.finished.then(open, () => {});
+    });
+  }
+  // 3. the pick zooms in, then settles at the top of "Your prediction is set!"; Continue sends it to its gold slot
+  async function pickBonus(i, cards, q, resolve) {
+    if (busy) return;
+    busy = true;
+    const my = run, el = cards[i], c = q.cards[i], p = BSLOT[c.slot], bq = $("#bq");
+    el.classList.add("still");
+    cards.forEach((o, j) => { if (j !== i) o.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "translateY(14px) scale(.85)" }], { duration: 260, easing: "ease-in", fill: "forwards" }); });
+    bq.querySelectorAll(".blbl, .bline, .bteams, .bwhen, .bq-title").forEach(n => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }));
+    const tk = $("#tk"), cx = p.x + p.w / 2, cy = p.y + p.h / 2, s0 = p.h / FLAT.h;
+    const f = document.createElement("div");
+    f.className = "card still"; f.style.cssText = `left:${cx - FLAT.w / 2}px;top:${cy - FLAT.h / 2}px;width:${FLAT.w}px;height:${FLAT.h}px;--g:${c.glow};z-index:2;pointer-events:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))`;
+    f.innerHTML = `<div class="bob"><div class="tilt">${flatSVG(c)}</div></div>`;
+    $("#tki").appendChild(f);
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduce ? 1 : 160, fill: "forwards" });
+    f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 140, fill: "forwards" });
+    const Z = { x: 171.5 - cx, y: 268 - cy, s: 1.25 }, S = { x: 171.5 - cx, y: 186 - cy, s: .95 };
+    await f.animate([{ transform: `translate(0px,0px) scale(${s0})` }, { transform: `translate(${Z.x}px,${Z.y}px) scale(${Z.s})` }], { duration: reduce ? 1 : 480, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" }).finished;
+    if (my !== run) return;
+    await sleep(reduce ? 0 : 320); if (my !== run) return;
+    // the question screen gives way to "Your prediction is set!" while the card settles on top
+    const set = $("#bset"); set.hidden = false; f.style.zIndex = "1"; set.style.zIndex = "2";
+    f.animate([{ transform: `translate(${Z.x}px,${Z.y}px) scale(${Z.s})` }, { transform: `translate(${S.x}px,${S.y}px) scale(${S.s})` }], { duration: reduce ? 1 : 560, easing: "cubic-bezier(.3,.9,.3,1)", fill: "forwards" });
+    set.querySelectorAll(".bfade, .bset-title, .bset-q, .bset-list li, #cont").forEach((n, k) => n.animate([{ opacity: 0, transform: n.classList.contains("bfade") ? "none" : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: reduce ? 0 : 160 + k * 70, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
+    $("#cont").addEventListener("click", async () => {
+      if (my !== run) return;
+      // the card leaves the ticket, the ticket fades, the strip comes back and the card drops into the gift slot
+      const r = f.getBoundingClientRect(), fx = r.left + r.width / 2, fy = r.top + r.height / 2, sc = r.width / FLAT.w;
+      const g = document.createElement("div");
+      g.className = "card still"; g.style.cssText = `left:${fx - FLAT.w / 2}px;top:${fy - FLAT.h / 2}px;width:${FLAT.w}px;height:${FLAT.h}px;z-index:8;pointer-events:none;transform:scale(${sc})`;
+      g.innerHTML = `<div class="bob"><div class="tilt">${flatSVG(c)}</div></div>`;
+      document.body.appendChild(g); f.remove();
+      $("#tk").animate([{ opacity: 1 }, { opacity: 0, transform: "scale(.96)" }], { duration: reduce ? 1 : 300, fill: "forwards" });
+      document.body.classList.remove("bonus"); strip.classList.remove("away");
+      await sleep(reduce ? 0 : 240); if (my !== run) { g.remove(); return; }
+      const slot = strip.querySelector(".slot.gift"), sr = slot.getBoundingClientRect();
+      const tx = sr.left + sr.width / 2 - fx, ty = sr.top + sr.height / 2 - fy, ts = (sr.width * .8) / FLAT.w;
+      await g.animate([
+        { transform: `translate(0px,0px) scale(${sc})`, easing: "cubic-bezier(.3,.6,.4,1)" },
+        { offset: .24, transform: `translate(0px,-16px) scale(${sc * 1.02})`, easing: "cubic-bezier(.6,0,.85,.4)" },
+        { transform: `translate(${tx}px,${ty}px) scale(${ts})` }], { duration: reduce ? 1 : 760, fill: "forwards" }).finished;
+      g.remove(); $("#bonus").innerHTML = "";
+      if (my !== run) return;
+      bonusPick = c;
+      const tmp = document.createElement("div"); tmp.innerHTML = goldMini(c, true); slot.replaceWith(tmp.firstElementChild);
+      await sleep(reduce ? 0 : 380);
+      busy = false; resolve();
+    }, { once: true });
+  }
+
+  /* ---------- the end: check, text, confetti, then the cards fly to My predictions ---------- */
+  let confetti = null, confettiData = null;
+  fetch("img/confetti.json").then(r => r.json()).then(j => { confettiData = j; }).catch(() => {});
+  async function finish() {
+    const my = run;
+    qEl.innerHTML = ""; deck.innerHTML = "";
+    document.body.classList.add("final");
+    const d = $("#done"); d.hidden = false;
+    const badge = $("#badge"), txt = $("#doneTxt");
+    badge.animate([{ opacity: 0, transform: "scale(0) rotate(-30deg)" }, { offset: .55, opacity: 1, transform: "scale(1.22) rotate(8deg)" }, { offset: .8, transform: "scale(.93) rotate(-3deg)" }, { opacity: 1, transform: "none" }],
+      { duration: reduce ? 1 : 720, easing: "cubic-bezier(.3,.7,.3,1)", fill: "backwards" });
+    badge.querySelector("i").animate([{ opacity: 0, transform: "scale(.6)" }, { offset: .1, opacity: .9 }, { opacity: 0, transform: "scale(1.9)" }], { duration: reduce ? 1 : 800, delay: reduce ? 0 : 330, easing: "cubic-bezier(.2,.8,.3,1)" });
+    txt.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 500, delay: reduce ? 0 : 420, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
+    await sleep(reduce ? 0 : 520); if (my !== run) return;
+    // the confetti plays once (the Lottie file supplied for this screen)
+    await new Promise(res => {
+      if (!window.lottie || !confettiData || reduce) { setTimeout(res, reduce ? 0 : 1600); return; }
+      confetti = lottie.loadAnimation({ container: $("#confetti"), renderer: "svg", loop: false, autoplay: true, animationData: confettiData, rendererSettings: { preserveAspectRatio: "xMidYMid slice" } });
+      confetti.addEventListener("complete", res);
+      setTimeout(res, 6000);
+    });
+    if (my !== run) return;
+    // one by one, from the left, the strip's cards fly into the My predictions tab
+    // FanZone has no tabs: the cards fly up into the PREDICTIONS title in the FanZone header, which flashes
+    const tab = document.querySelectorAll(".tab")[1], tr = tab.getBoundingClientRect(), tx = FZ ? 187.5 : tr.left + tr.width / 2, ty = FZ ? -34 : tr.top + tr.height / 2;
+    const slots = [...strip.querySelectorAll(".slot")];
+    await Promise.all(slots.map((el, k) => {
+      const r = el.getBoundingClientRect(), dx = tx - (r.left + r.width / 2), dy = ty - (r.top + r.height / 2);
+      return el.animate([{ transform: "none", opacity: 1 },
+        { offset: .35, transform: `translate(${dx * .2}px,${dy * .2 - 26}px) scale(1.12) rotate(${k % 2 ? 6 : -6}deg)`, opacity: 1 },
+        { transform: `translate(${dx}px,${dy}px) scale(.25) rotate(${k % 2 ? 14 : -14}deg)`, opacity: 0 }],
+        { duration: reduce ? 1 : 640, delay: reduce ? 0 : k * 120, easing: "cubic-bezier(.45,0,.75,.35)", fill: "forwards" }).finished;
+    }));
+    if (my !== run) return;
+    if (FZ) {
+      try { parent.postMessage({ pred: "flash" }, "*"); } catch (e) {}
+      // 7 seconds later the congratulations give way to the countdown to the results
+      await sleep(reduce ? 0 : 7000); if (my !== run) return;
+      showCountdown(); return;
+    }
+    tab.classList.remove("flash"); void tab.offsetWidth; tab.classList.add("flash");
+  }
+  /* ---------- FanZone: countdown to the results; each digit rolls down from the top when it changes ---------- */
+  const CD_UNITS = [["d", "days", 0], ["h", "hours", 67.7], ["m", "min", 135.4], ["s", "sec", 203.1]];
+  let cdTimer = null, cdEnd = 0;
+  function setDigit(slot, ch, roll) {
+    const cur = slot.lastElementChild;
+    if (cur && cur.textContent === ch) return;
+    const n = document.createElement("i"); n.textContent = ch; slot.appendChild(n);
+    if (!roll || !cur || reduce) { if (cur) cur.remove(); return; }
+    const o = { duration: 420, easing: "cubic-bezier(.3,.9,.3,1.12)", fill: "forwards" };
+    n.animate([{ transform: "translateY(-100%)", opacity: 0, filter: "blur(2px)" }, { transform: "none", opacity: 1, filter: "none" }], o);
+    cur.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(100%)", opacity: 0, filter: "blur(2px)" }], { ...o, easing: "cubic-bezier(.5,0,.75,0)", duration: 320 }).finished.then(() => cur.remove(), () => {});
+  }
+  function tickCountdown(roll) {
+    let t = Math.max(0, Math.round((cdEnd - Date.now()) / 1000));
+    const v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+    const box = $("#cdTime");
+    CD_UNITS.forEach(([k]) => {
+      const str = k === "d" ? String(v.d) : String(v[k]).padStart(2, "0"), n = box.querySelector(`[data-k="${k}"]`);
+      while (n.children.length < str.length) n.insertAdjacentHTML("afterbegin", `<span class="cd-d"></span>`);
+      [...n.children].forEach((slot, i) => setDigit(slot, str[i], roll));
+    });
+    box.setAttribute("aria-label", `${v.d} days ${v.h} hours ${v.m} minutes until the results`);
+  }
+  function showCountdown() {
+    const my = run;
+    cdEnd = Date.now() + ((5 * 24 + 12) * 3600 + 48 * 60 + 15) * 1000; // sample: results in 5 days 12:48:15
+    $("#cdTime").innerHTML = CD_UNITS.map(([k, label, x], i) => (i ? `<b class="cd-c" style="left:${x - 20.95}px">:</b>` : "") + `<div class="cd-u" style="left:${x}px"><div class="cd-n" data-k="${k}"></div><small>${label}</small></div>`).join("");
+    tickCountdown(false);
+    document.body.classList.add("locked");
+    $("#done").animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-12px) scale(.96)" }], { duration: reduce ? 1 : 380, fill: "forwards" }).finished.then(() => { if (my === run) $("#done").hidden = true; });
+    const cd = $("#cd"); cd.hidden = false;
+    cd.animate([{ opacity: 0, transform: "translateY(18px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 560, delay: reduce ? 0 : 220, easing: "cubic-bezier(.2,.9,.3,1.05)", fill: "backwards" });
+    cd.querySelectorAll(".cd-title, .cd-line, .cd-text, .cd-u, .cd-c").forEach((n, k) => n.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 420, delay: reduce ? 0 : 420 + k * 60, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
+    // the clock runs on the second
+    const go = () => { if (my !== run) return; tickCountdown(true); cdTimer = setTimeout(go, (cdEnd - Date.now()) % 1000 || 1000); };
+    cdTimer = setTimeout(go, 1000);
+  }
+  function start() {
+    clearTimeout(cdTimer); $("#cd").hidden = true; $("#done").getAnimations().forEach(a => a.cancel());
+    run += 1; gi = 0; qi = 0; picks = []; swapped = false; busy = true; bonusPick = null;
+    $("#done").hidden = true; $("#bonus").innerHTML = "";
+    document.body.classList.remove("final", "bonus", "locked"); strip.classList.remove("away");
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("flash"));
+    if (confetti) { confetti.destroy(); confetti = null; } $("#confetti").innerHTML = "";
+    document.querySelectorAll("body > .card").forEach(n => n.remove());
+    if (WIDGET != null && !widgetUsed) {
+      widgetUsed = true;
+      picks[0] = [questions(0)[0].cards[+WIDGET]]; qi = 1; swapped = true;
+    }
+    paintStrip(); renderQuestion(true);
+  }
+  let widgetUsed = false;
+  // test: tap the compliance line to switch between the two backgrounds
+  document.querySelector(".foot").addEventListener("click", () => document.body.classList.toggle("bg2"));
+  // restart: tap the header title
+  $("#brand").addEventListener("click", start); $("#hdtxt").addEventListener("click", start);
+  window.addEventListener("message", e => { if (e.data && e.data.pg === "replay") start(); });
+  document.fonts.ready.then(start);
+}
+</script>
+</body>
+</html>
