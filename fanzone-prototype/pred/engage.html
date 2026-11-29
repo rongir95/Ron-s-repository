@@ -17,6 +17,8 @@ body { width: 375px; height: 102px; overflow: hidden; font-family: "DAZN Oscine"
 .k { flex: 0 0 316px; height: 87px; scroll-snap-align: start; position: relative; border-radius: 10px; overflow: hidden; }
 .k.w0 iframe { display: block; width: 343px; height: 87px; border: 0; zoom: .9213; transform-origin: 0 0; background: transparent; }
 .k.w0 { height: 80px; margin-top: 3.5px; }
+.k.w0 .hit { all: unset; position: absolute; inset: 0; cursor: pointer; border-radius: 10px; }
+.k.w0 .hit:active { background: rgba(249,250,250,.06); }
 button.k { all: unset; flex: 0 0 316px; height: 87px; scroll-snap-align: start; position: relative; box-sizing: border-box; border-radius: 10px; overflow: hidden; cursor: pointer; background: rgba(249,250,250,.04); display: flex; align-items: center; padding: 0 12px 0 16px; gap: 10px; transition: transform .15s ease; }
 button.k:active { transform: scale(.98); }
 button.k::before { content: ""; position: absolute; inset: 0; background: var(--bg); pointer-events: none; }
@@ -45,7 +47,7 @@ button.k > * { position: relative; }
 </head>
 <body>
 <div class="rail" id="rail">
-  <div class="k w0"><iframe src="widget.html" title="Predictions: who will win?" scrolling="no" allowtransparency="true"></iframe></div>
+  <div class="k w0"><iframe src="widget.html" title="Predictions: who will win?" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><button type="button" class="hit" data-k="pred" aria-label="Open Predictions: who will win?"></button></div>
   <button type="button" class="k" data-k="poll" style="--bg:radial-gradient(80% 170% at 0% 50%, rgba(247,255,26,.16), rgba(27,35,38,0) 100%)" aria-label="Open the poll">
     <span class="t"><h3>Most clinical finisher?</h3><p style="--sub:#F7FF1A"><span class="live"></span>Poll is open · 5.7K voted</p></span>
     <span class="faces"><img src="../assets/poll80/kane.png" alt=""><img src="../assets/poll80/martinez.png" alt=""><img src="../assets/poll80/haaland.png" alt=""></span>
@@ -68,7 +70,7 @@ button.k > * { position: relative; }
   var rail = document.getElementById("rail"), dots = [].slice.call(document.querySelectorAll("#dots i"));
   function up(msg) { try { parent.parent.postMessage(msg, "*"); } catch (e) {} }
   rail.addEventListener("scroll", function () { var i = Math.round(rail.scrollLeft / 326); dots.forEach(function (d, k) { d.classList.toggle("on", k === i); }); });
-  [].forEach.call(document.querySelectorAll("button.k"), function (b) { b.addEventListener("click", function () { up({ eng: "open", k: b.dataset.k }); }); });
+  [].forEach.call(document.querySelectorAll("button.k, button.hit"), function (b) { b.addEventListener("click", function () { up({ eng: "open", k: b.dataset.k }); }); });
   // the Predictions widget talks to its grandparent; relay it one more level up to the match page wrapper
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.pred) up(d); });
   // a gentle hint that the rail scrolls, once

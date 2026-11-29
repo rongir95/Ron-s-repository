@@ -257,7 +257,7 @@ body.fz #bonus { left: var(--tkT); top: var(--tkT); --tkW: calc((375px - 2 * var
   // opened from the match-page widget (game.html?fz&widget=N): the first game is the match on screen, Bayern v Dortmund,
   // and its first question is already answered with pick N (0 Bayern, 1 Draw, 2 Dortmund)
   const WIDGET = (location.search.match(/[?&]widget=(\d)/) || [])[1];
-  if (WIDGET != null) {
+  if (WIDGET != null || /[?&]match\b/.test(location.search)) {
     GAMES[0] = ["bayern", "dortmund", "Saturday · 18:30", [1.57, 4.20, 1.43], [1.45, 2.60]];
     GAMES[1] = ["hoffenheim", "frankfurt", "Saturday · 15:30", [2.40, 3.50, 2.75], [1.55, 2.35]];
   }

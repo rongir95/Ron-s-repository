@@ -55,7 +55,8 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
     if (game) game.remove();
     game = document.createElement("iframe");
     game.className = "game"; game.title = kind ? TTL[kind] : "Predictions";
-    game.src = kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
+    game.src = kind === "pred" ? "game.html?fz&match" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
+    if (kind === "pred") { kind = null; game.title = "Predictions"; }
     brand.hidden = !!kind; brand.style.display = kind ? "none" : ""; const t = document.getElementById("ttl"); t.hidden = !kind; t.textContent = kind ? TTL[kind] : "";
     sheet.appendChild(game);
     setTop(OPEN, false);
