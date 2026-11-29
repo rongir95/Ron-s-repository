@@ -253,7 +253,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
     <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
     <section class="p8" id="p8Card" aria-label="Poll">
-      <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><img src="assets/poll80/icon.svg" alt="">Poll is open</span><span class="r"><span class="tm" id="p8Tm">01m 30s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
+      <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><img src="assets/poll80/icon.svg" alt="">Poll is open</span><span class="r"><span class="tm" id="p8Tm">15m 00s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
       <div class="bd"><div class="ans">
         <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl" id="p8Lbl">Open</span></div>
         <button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
@@ -313,12 +313,12 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { scrim.hidden = true; pr.innerHTML = "Who will score first?<span>Predict</span>"; } });
   }
   if (v === "pollfix") {
-    var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 90, T = null;
+    var pc = $("p8Card"), tm = $("p8Tm"), hd = $("p8Hd"), ops = [].slice.call(pc.querySelectorAll(".op")), secs = 900, T = null;
     var BASE = [45, 25, 30];
     function two(n) { return (n < 10 ? "0" : "") + n; }
     function tick() { tm.textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }
     function reset() {
-      clearInterval(T); secs = 90; tick(); pc.className = "p8"; hd.setAttribute("aria-label", "Collapse poll");
+      clearInterval(T); secs = 900; tick(); pc.className = "p8"; hd.setAttribute("aria-label", "Collapse poll");
       var l = $("p8Lbl"); l.textContent = "Open"; l.classList.remove("out"); $("p8Fans").textContent = "5.7K fans Voted";
       ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".fl").style.width = "0"; });
       T = setInterval(function () { if (secs > 0) { secs--; tick(); } if (!secs) { clearInterval(T); var l = $("p8Lbl"); l.textContent = "Closed"; l.classList.add("out"); pc.classList.add("done"); show(BASE); } }, 1000);
