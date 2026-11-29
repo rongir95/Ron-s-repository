@@ -73,6 +73,11 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lt-a button img { height: 100%; max-height: 40px; width: auto; display: block; object-fit: contain; }
 .lt-a button.mine { box-shadow: inset 0 0 0 2px #FFFA00, 0 4px 8px rgba(0,0,0,.25); }
 .lt.done .lt-a button:not(.mine) { opacity: .45; }
+/* share moment Current: entry (Figma Share-Moments 6:2792): FanZone icon on white -> share icon on yellow -> "Share highlight" -> the full card */
+.lsc-pill { position: absolute; right: 0; bottom: 0; z-index: 2; width: 48px; height: 48px; box-sizing: border-box; padding: 8px; display: flex; align-items: flex-start; gap: 8px; overflow: hidden; border-radius: 12px; background: rgba(0,0,0,.8); border: 1px solid rgba(249,250,250,.1); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); transform-origin: 100% 100%; opacity: 0; pointer-events: none; }
+.lsc-pill .ic { position: relative; flex: none; width: 32px; height: 32px; margin: -1px 0 0 -1px; }
+.lsc-pill .ic svg { position: absolute; inset: 0; display: block; }
+.lsc-pl { flex: none; align-self: center; margin-top: -2px; font-weight: 700; font-size: 14px; line-height: 16px; white-space: nowrap; color: #f9fafa; opacity: 0; }
 /* fan battle */
 .lb { right: 100px; bottom: 28px; width: 204px; }
 .lb .lc-x { left: 180px; top: -32px; }
@@ -151,6 +156,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <div class="lt-a"><button type="button" data-team="fcb" aria-label="Bayern Munich"><img src="assets/poll/logo-fcb.png" alt=""></button><button type="button" data-team="bvb" aria-label="Borussia Dortmund"><img src="assets/poll/logo-bvb.png" alt=""></button></div>
   </div>
   <div class="lc lsc" id="lsc" hidden>
+    <div class="lsc-pill" id="lscPill" aria-hidden="true"><span class="ic"><svg class="i-fz" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#F9FAFA"/><path d="M21.9638 9.42239L23.4541 9.05203C23.6975 8.99187 23.6975 8.58542 23.4541 8.52525L21.9638 8.1549C21.4345 8.02387 21.02 7.53987 20.9075 6.92217L20.5895 5.18405C20.5378 4.89926 20.1899 4.89926 20.1383 5.18405L19.8202 6.92217C19.7066 7.54121 19.2932 8.02387 18.764 8.1549L17.2737 8.52525C17.0303 8.58542 17.0303 8.99187 17.2737 9.05203L18.764 9.42239C19.2932 9.55341 19.7077 10.0374 19.8202 10.6551L20.1383 12.3932C20.1899 12.678 20.5378 12.678 20.5895 12.3932L20.9075 10.6551C21.0212 10.0361 21.4345 9.55341 21.9638 9.42239ZM26.3583 11.6358C26.3583 11.0298 25.883 10.5021 24.9325 10.045H24.9289C24.7945 9.97969 24.7345 9.80859 24.7933 9.66101C24.7937 9.66013 24.7943 9.65926 24.7948 9.65839C24.7959 9.65665 24.7969 9.65491 24.7969 9.65317C24.8533 9.51342 24.9973 9.4455 25.1282 9.49513C27.3928 10.348 28.0312 11.3615 27.9988 11.8879L27.0832 21.5046C26.0702 23.6061 20.6817 25.6971 14.8863 25.6971C14.7159 25.6971 14.5767 25.5483 14.5767 25.3615V23.4703C14.5767 23.3971 14.5227 23.3384 14.4567 23.3384C9.56257 23.3096 5.25173 21.5621 4.79328 20.0496V20.0444C4.67687 18.7788 4 11.1421 4 11.1134C4 8.79638 11.9976 8.26872 15.5032 8.24259C15.6388 8.24259 15.748 8.36145 15.748 8.50904V8.51687C15.748 8.66315 15.64 8.78331 15.5068 8.78331C10.4579 8.81466 5.50975 9.77333 5.50975 10.9201C5.56976 11.85 9.38375 12.7643 14.2514 12.7917C14.4207 12.793 14.5575 12.9432 14.5575 13.1287C14.5563 13.399 14.5563 14.9076 14.5563 15.0982C14.5563 15.1701 14.6079 15.2289 14.6739 15.2302C22.3619 15.4274 26.1759 12.729 26.3583 11.6358Z" fill-rule="evenodd" clip-rule="evenodd" fill="#0C161C"/></svg><svg class="i-sh" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M26.4081 11.3723L18.5925 5.46534C18.1649 5.14229 17.5538 5.44857 17.5538 5.98618V8.40539C17.5538 8.55045 17.4493 8.67449 17.307 8.69796C10.4718 9.82985 5.3335 14.6802 5.3335 20.492C5.3335 22.7006 6.07559 24.7703 7.37083 26.5498C7.55582 26.8039 7.94957 26.6074 7.8618 26.3041C7.68199 25.6824 7.58752 25.0372 7.58752 24.3756C7.58752 20.0129 11.7006 16.3618 17.211 15.4332C17.3905 15.4031 17.5538 15.5432 17.5538 15.7261V17.7991C17.5538 18.3364 18.1649 18.643 18.5925 18.3199L26.4081 12.413C26.7531 12.1525 26.7531 11.6322 26.4081 11.3716V11.3723Z" fill="#0C161C"/></svg></span><span class="lsc-pl" id="lscPl">Share highlight</span></div>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
     <div class="lsc-card"><div class="lsc-hd"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M26.4078 11.372L18.5922 5.46509C18.1646 5.14204 17.5536 5.44833 17.5536 5.98593V8.40514C17.5536 8.55021 17.4491 8.67425 17.3067 8.69772C10.4715 9.82961 5.33325 14.6799 5.33325 20.4917C5.33325 22.7004 6.07535 24.77 7.37059 26.5495C7.55558 26.8037 7.94933 26.6071 7.86156 26.3039C7.68175 25.6822 7.58727 25.037 7.58727 24.3753C7.58727 20.0127 11.7003 16.3616 17.2107 15.433C17.3902 15.4028 17.5536 15.543 17.5536 15.7259V17.7989C17.5536 18.3362 18.1646 18.6427 18.5922 18.3197L26.4078 12.4128C26.7528 12.1522 26.7528 11.632 26.4078 11.3714V11.372Z" fill="#0C161C"/></svg><p dir="auto">Harry Kane’s goal | 28’</p></div><div class="lsc-clip"><video id="lscVid" src="assets/landscape/match-lite.mp4#t=12" muted loop playsinline preload="auto" aria-hidden="true"></video></div></div>
     <button class="lsc-btn" id="lscBtn" type="button" aria-label="Share"><span><span class="lsc-lc" id="lscLc"><span class="lsc-lb" id="lscLb">Share</span></span><svg class="lc-ic16" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.34001 13.5606C1.33001 7.14058 6.71001 5.44058 8.58001 5.05058V3.28293C8.58001 2.95532 8.76077 2.65443 9.05001 2.50058C9.34001 2.38058 9.67001 2.44058 9.89001 2.65058L14.3848 7.00314C14.543 7.15629 14.6407 7.36128 14.66 7.58058C14.66 7.79058 14.58 7.99058 14.44 8.14058L9.98076 12.692C9.74691 12.9306 9.39939 13.0188 9.08001 12.9206C8.79001 12.8006 8.60001 12.5206 8.59001 12.2106V10.2106C6.45001 10.4906 2.73001 11.4206 2.74001 13.5506H1.34001V13.5606ZM9.99001 8.68058V10.6806L13 7.61058L9.98001 4.69058V6.26058L9.35001 6.33058C9.13001 6.35058 4.95001 6.84058 3.35001 10.4206C5.62001 9.02058 9.02001 8.75058 9.23001 8.74058L9.98001 8.69058L9.99001 8.68058Z" fill="#F9FAFA"/></svg></span></button>
@@ -233,23 +239,32 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       for (var i = 0; i <= 30; i++) { var t = i / 30 * .8; kf.push({ transform: "scale(" + (i === 30 ? 1 : 1 + A * Math.exp(-z * w * t) * Math.sin(wd * t)).toFixed(4) + ")", offset: i / 30 }); }
       return kf;
     }
-    var card = box.querySelector(".lsc-card"), x = box.querySelector(".lc-x");
+    var card = box.querySelector(".lsc-card"), x = box.querySelector(".lc-x"), pill = $("lscPill");
+    var fzI = pill.querySelector(".i-fz"), shI = pill.querySelector(".i-sh"), H = box.offsetHeight;
     var T = [
-      [$("lscBtn"), [{ opacity: 0 }, { opacity: 1 }], 900, 120, "linear"],
-      [$("lscBtn"), bounce(.25, .5, .6), 900, 800, "linear"],
-      [$("lscBtn"), [{ width: "32px" }, { width: "209px" }], 1900, 400, STD],
-      [$("lscLc"), [{ maxWidth: "0px" }, { maxWidth: "120px" }], 1900, 400, STD],
-      [$("lscLb"), [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "linear"],
-      [card, [{ opacity: 0 }, { opacity: 1 }], 2800, 240, "linear"],
-      [card, [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
-      [x, [{ opacity: 0 }, { opacity: 1 }], 2900, 240, "linear"],
-      [box.querySelector(".lsc-hd"), [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT],
-      [box.querySelector(".lsc-clip"), [{ opacity: 0 }, { opacity: 1 }], 2980, 260, "linear"],
-      [$("lscVid"), [{ transform: "scale(1.08)" }, { transform: "none" }], 2980, 360, OUT]
+      // 1. the FanZone icon pops in, on white
+      [pill, [{ opacity: 0 }, { opacity: 1 }], 300, 160, "linear"],
+      [pill, bounce(.22, .5, .6), 300, 800, "linear"],
+      // 2. it turns into the share icon, on yellow
+      [fzI, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.6) rotate(-20deg)" }], 1300, 220, STD],
+      [shI, [{ opacity: 0, transform: "scale(.6) rotate(20deg)" }, { opacity: 1, transform: "none" }], 1380, 380, "cubic-bezier(.34,1.56,.64,1)"],
+      // 3. it opens to "Share highlight"
+      [pill, [{ width: "48px" }, { width: "209px" }], 2200, 420, STD],
+      [$("lscPl"), [{ opacity: 0, transform: "translateX(-6px)" }, { opacity: 1, transform: "none" }], 2360, 260, OUT],
+      // 4. it grows into the full card, the share button lands under it
+      [$("lscPl"), [{ opacity: 1 }, { opacity: 0 }], 3400, 140, "linear", "forwards"],
+      [pill, [{ height: "48px" }, { height: H + "px" }], 3400, 420, STD],
+      [pill, [{ opacity: 1 }, { opacity: 0 }], 3820, 160, "linear", "forwards"],
+      [card, [{ opacity: 0 }, { opacity: 1 }], 3760, 160, "linear"],
+      [box.querySelector(".lsc-hd"), [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 3820, 260, OUT],
+      [box.querySelector(".lsc-clip"), [{ opacity: 0 }, { opacity: 1 }], 3880, 260, "linear"],
+      [$("lscVid"), [{ transform: "scale(1.08)" }, { transform: "none" }], 3880, 360, OUT],
+      [$("lscBtn"), [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3900, 280, OUT],
+      [x, [{ opacity: 0 }, { opacity: 1 }], 4000, 240, "linear"]
     ];
     lscAnims.forEach(function (a) { a.cancel(); });
     card.style.transformOrigin = "100% 100%";
-    lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+    lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
   box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(show, 3000); });

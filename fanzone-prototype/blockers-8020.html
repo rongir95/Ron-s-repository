@@ -64,7 +64,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .v-current .cdel.on { display: flex; }
 .cdel .tx i { color: #8D9295; }
 .cdel .red { margin-top: 4px; font-size: 14px; line-height: 1.5; color: #FD7777; }
-.cblk { align-items: center; gap: 8px; padding: 14px 16px 34px; }
+.cblk { align-items: center; gap: 8px; min-height: 82px; box-sizing: border-box; padding: 14px 16px; background: rgba(36,45,51,.35); }
+.v-current .bar.blk { padding: 0 0 20px; }
+.cblk .badge.sm { width: 48px; height: 48px; }
 .cblk .badge { flex: none; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 800 26px/1 "DAZN Oscine", sans-serif; }
 .cblk .t { flex: 1; min-width: 0; }
 .cblk .t b { display: block; font-size: 14px; line-height: 1.25; }
@@ -81,6 +83,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .t b { display: block; font-size: 14px; line-height: 1.3; }
 .tostrip .t em { font-style: normal; color: #FFFA00; font-variant-numeric: tabular-nums; }
 .tostrip .t span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: #8D9295; }
+.tostrip .gl { color: #F9FAFA; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #FFFA00; transition: width 1s linear; }
 /* removed: your message stays, dimmed, with an inline tag under it */
@@ -88,7 +91,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .rmtag { display: block; text-align: left; margin-top: 6px; font-size: 12px; line-height: 16px; color: #FD7777; animation: tagIn .45s cubic-bezier(.22,1,.36,1) both; }
 .rmtag .dsi { color: #FD7777; vertical-align: -3px; margin-right: 6px; }
 .rmtag .dot { display: inline-block; vertical-align: middle; width: 3px; height: 3px; margin: 0 6px; border-radius: 50%; background: #FD7777; opacity: .6; }
-.rmtag a { margin-left: 8px; color: #FD7777; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.rmtag a { display: block; width: max-content; margin: 3px 0 0 20px; color: #FD7777; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 @keyframes tagIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 /* time-out / blocked: the message field becomes the state */
 .lock { display: flex; flex-direction: column; gap: 8px; animation: tagIn .4s cubic-bezier(.22,1,.36,1) both; }
@@ -102,6 +105,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .lock .pill > :not(.fill) { position: relative; }
 .lock .lbl { flex: 1; min-width: 0; font-size: 14px; color: #C5C7CA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lock .lbl b { color: #FFFA00; font-variant-numeric: tabular-nums; }
+.lock .gl { color: #F9FAFA; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .lock .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .lock .rx { width: 34px; height: 34px; display: block; flex: none; }
 #nBlocked .pill { background: #141B1F; }
@@ -131,7 +135,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#E5484D"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Daniel432</div><div class="tx">If they sustain this level of play, they might just win it.</div></div></div>
     <div class="msg cdel" id="cDel" style="--ring:#E5484D"><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx"><i>Your message was deleted by the moderator.</i></div><div class="red">Read our Community guidelines to understand why.</div></div></div>
     <!-- removed (80-20): your message stays as it was, and the notice shows right under it -->
-    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmtag"><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Why?</a></div></div></div>
+    <div class="msg" id="cMine" style="--ring:#E5484D" hidden><span class="av"><img src="assets/avatars/me.png" alt=""></span><div><div class="nm">Charlie</div><div class="tx">That ref is a total clown, worst call of the season!</div><div class="rmtag"><span class="dsi" style="--i:url(assets/ds-icons/info.svg);--sz:14px;" aria-hidden="true"></span>Removed by a moderator<span class="dot"></span>Only you can see it<a href="#" onclick="return false">Community guidelines</a></div></div></div>
     <div class="card" id="cRemoved" hidden>
       <div>
         <div class="hd">
@@ -150,18 +154,18 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt="">
     </div>
     <div class="cur cblk" id="cTemp"><span class="badge" style="box-shadow:inset 0 0 0 4px #FFFA00;color:#FFFA00;">!</span><div class="t"><b style="color:#FFFA00;">You've been temporarily blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div><span class="tm"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="4"/><circle id="cArc" cx="26" cy="26" r="23" fill="none" stroke="#FFFA00" stroke-width="4" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><em id="cTm">02:30</em></span></div>
+    <div class="cur cblk" id="cDis"><span class="badge sm" style="background:#F26B6B;color:#F9FAFA;">!</span><div class="t"><b style="color:#FD7777;">Chat disabled (Can be from earlier activity)</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <!-- time-out (option B): a strip sits where the message field was and hides it; the yellow line runs down with the time -->
     <div class="tostrip" id="nMuted" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:20px;color:#FFFA00;" aria-hidden="true"></span>
-      <div class="t"><b>Time-out · <em id="nLeft">2:30</em></b><span>You can still read the chat and react.</span></div>
-      <button class="why" type="button">Why?</button>
+      <div class="t"><b>Time-out · <em id="nLeft">2:30</em></b><span>You can still read along · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
       <span class="pr" id="nFill"></span>
     </div>
     <div class="lock" id="nBlocked" hidden>
-      <div class="cap">You can still watch the match and read along.</div>
+      <div class="cap"><span id="nBlkCap">You can still watch the match and read along.</span> <a class="gl" href="#" onclick="return false">Community guidelines</a></div>
       <div class="row"><span class="me"><img src="assets/avatars/me.png" alt=""></span>
-        <div class="pill"><span class="dsi" style="--i:url(assets/ds-icons/warning.svg);--sz:18px;color:#FD7777;" aria-hidden="true"></span><span class="lbl">Chat is turned off for you</span><button class="why" type="button">Learn why</button></div>
+        <div class="pill"><span class="dsi" style="--i:url(assets/ds-icons/warning.svg);--sz:18px;color:#FD7777;" aria-hidden="true"></span><span class="lbl" id="nBlkLbl">Chat is turned off for you</span></div>
       </div>
     </div>
     <!-- muted: replaces the message field, with a live countdown -->
@@ -172,7 +176,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
           <span class="tt">You're on a short time-out</span>
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(249,250,250,.12)" stroke-width="3"/><circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#FFFA00" stroke-width="3" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><span id="ringT">2:30</span></span>
         </div>
-        <p class="ds" style="margin-top:0;">You can chat again in <b id="left">2:30</b>. Until then you can still read the chat and react.</p>
+        <p class="ds" style="margin-top:0;">You can chat again in <b id="left">2:30</b>. Until then you can still read along with the chat.</p>
       </div>
       <div class="act"><button class="btn" type="button"><span class="dsi" style="--i:url(assets/ds-icons/document.svg);--sz:18px;" aria-hidden="true"></span>Community guidelines</button></div>
     </div>
@@ -203,13 +207,17 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function set(s) {
     state = s; clearInterval(T);
     if (CUR) {
-      $("cDel").classList.toggle("on", s === "removed"); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked");
+      $("cDel").classList.toggle("on", s === "removed"); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked"); $("cDis").classList.toggle("on", s === "disabled");
       $("compose").hidden = s !== "removed";
+      document.querySelector(".bar").classList.toggle("blk", s !== "removed");
       if (s === "muted") { secs = 150; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
       return;
     }
-    $("cMine").hidden = s !== "removed"; $("nMuted").hidden = s !== "muted"; $("nBlocked").hidden = s !== "blocked";
-    $("compose").hidden = s === "muted" || s === "blocked";
+    var off = s === "blocked" || s === "disabled";
+    $("cMine").hidden = s !== "removed"; $("nMuted").hidden = s !== "muted"; $("nBlocked").hidden = !off;
+    $("compose").hidden = s !== "removed";
+    $("nBlkLbl").textContent = s === "disabled" ? "Chat is off for now" : "Chat is turned off for you";
+    $("nBlkCap").textContent = s === "disabled" ? "Because of earlier activity. You can still read along." : "You can still watch the match and read along.";
     // replay the entrance on every switch
     ["cMine", "nMuted", "nBlocked"].forEach(function (id) { var el = $(id); el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
     var tag = document.querySelector(".rmtag"); tag.style.animation = "none"; tag.offsetWidth; tag.style.animation = "";
@@ -219,7 +227,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     }
   }
   var q = new URLSearchParams(location.search).get("s");
-  set(/^(removed|muted|blocked)$/.test(q) ? q : "removed");
+  set(/^(removed|muted|blocked|disabled)$/.test(q) ? q : "removed");
   window.addEventListener("message", function (e) {
     if (!e.data) return;
     if (e.data.fz === "state") set(e.data.id);
