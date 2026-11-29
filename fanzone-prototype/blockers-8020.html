@@ -182,13 +182,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       <div class="in">Message</div>
       <img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt="">
     </div>
-    <div class="cur cblk" id="cTemp"><span class="badge" style="box-shadow:inset 0 0 0 4px #FFFA00;color:#FFFA00;">!</span><div class="t"><b style="color:#FFFA00;">You've been temporarily blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div><span class="tm"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="4"/><circle id="cArc" cx="26" cy="26" r="23" fill="none" stroke="#FFFA00" stroke-width="4" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><em id="cTm">02:30</em></span></div>
+    <div class="cur cblk" id="cTemp"><span class="badge" style="box-shadow:inset 0 0 0 4px #FFFA00;color:#FFFA00;">!</span><div class="t"><b style="color:#FFFA00;">You've been temporarily blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div><span class="tm"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="4"/><circle id="cArc" cx="26" cy="26" r="23" fill="none" stroke="#FFFA00" stroke-width="4" stroke-dasharray="144.5" stroke-dashoffset="0"/></svg><em id="cTm">10:00</em></span></div>
     <div class="cur cblk" id="cDis"><span class="badge sm" style="background:#F26B6B;color:#F9FAFA;">!</span><div class="t"><b style="color:#FD7777;">Chat disabled (Can be from earlier activity)</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <!-- time-out (option B): a strip sits where the message field was and hides it; the yellow line runs down with the time -->
     <div class="tostrip" id="nMuted" style="--c:#FFFA00" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/clock.svg);--sz:20px;" aria-hidden="true"></span>
-      <div class="t"><b>Time-out · <em id="nLeft">2:30</em></b><span>You can still read along · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
+      <div class="t"><b>Time-out · <em id="nLeft">10:00</em></b><span>You can still read along · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
       <span class="pr" id="nFill"></span>
     </div>
     <div class="tostrip" id="nBlocked" style="--c:#FF9F0A" hidden>
@@ -204,7 +204,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
           <span class="tt">You're on a short time-out</span>
           <span class="ring" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(249,250,250,.12)" stroke-width="3"/><circle id="arc" cx="22" cy="22" r="19" fill="none" stroke="#FFFA00" stroke-width="3" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><span id="ringT">2:30</span></span>
         </div>
-        <p class="ds" style="margin-top:0;">You can chat again in <b id="left">2:30</b>. Until then you can still read along with the chat.</p>
+        <p class="ds" style="margin-top:0;">You can chat again in <b id="left">10:00</b>. Until then you can still read along with the chat.</p>
       </div>
       <div class="act"><button class="btn" type="button"><span class="dsi" style="--i:url(assets/ds-icons/document.svg);--sz:18px;" aria-hidden="true"></span>Community guidelines</button></div>
     </div>
@@ -237,20 +237,21 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var T = null, secs = 150, state = "removed";
+  var TOTAL = 600; // time-out length in seconds (10:00)
+  var T = null, secs = TOTAL, state = "removed";
   function fmt(n) { return Math.floor(n / 60) + ":" + ("0" + n % 60).slice(-2); }
-  function tick() { $("left").textContent = fmt(secs); $("ringT").textContent = fmt(secs); $("arc").setAttribute("stroke-dashoffset", (119.4 * (1 - secs / 150)).toFixed(1)); }
-  function tickNew(jump) { var f = $("nFill"); if (jump) { f.style.transition = "none"; f.offsetWidth; } f.style.width = (100 * secs / 150).toFixed(2) + "%"; if (jump) { f.offsetWidth; f.style.transition = ""; } $("nLeft").textContent = fmt(secs); }
+  function tick() { $("left").textContent = fmt(secs); $("ringT").textContent = fmt(secs); $("arc").setAttribute("stroke-dashoffset", (119.4 * (1 - secs / TOTAL)).toFixed(1)); }
+  function tickNew(jump) { var f = $("nFill"); if (jump) { f.style.transition = "none"; f.offsetWidth; } f.style.width = (100 * secs / TOTAL).toFixed(2) + "%"; if (jump) { f.offsetWidth; f.style.transition = ""; } $("nLeft").textContent = fmt(secs); }
   var CUR = new URLSearchParams(location.search).get("v") === "current";
   if (CUR) document.body.classList.add("v-current");
-  function tickCur() { $("cTm").textContent = ("0" + Math.floor(secs / 60)).slice(-2) + ":" + ("0" + secs % 60).slice(-2); $("cArc").setAttribute("stroke-dashoffset", (144.5 * (1 - secs / 150)).toFixed(1)); }
+  function tickCur() { $("cTm").textContent = ("0" + Math.floor(secs / 60)).slice(-2) + ":" + ("0" + secs % 60).slice(-2); $("cArc").setAttribute("stroke-dashoffset", (144.5 * (1 - secs / TOTAL)).toFixed(1)); }
   function set(s) {
     state = s; clearInterval(T); if ($("rmSheet")) $("rmSheet").hidden = true;
     if (CUR) {
       $("cDel").classList.toggle("on", s === "removed"); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked"); $("cDis").classList.toggle("on", s === "disabled");
       $("compose").hidden = s !== "removed";
       document.querySelector(".bar").classList.toggle("blk", s !== "removed");
-      if (s === "muted") { secs = 150; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
+      if (s === "muted") { secs = TOTAL; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
       return;
     }
     var off = s === "blocked" || s === "disabled";
@@ -263,7 +264,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     ["cMine", "nRemoved", "nMuted", "nBlocked"].forEach(function (id) { var el = $(id); el.style.animation = "none"; el.offsetWidth; el.style.animation = ""; });
     var tag = document.querySelector(".rmrow"); if (tag) { tag.style.animation = "none"; tag.offsetWidth; tag.style.animation = ""; }
     if (s === "muted") {
-      secs = 150; tickNew(true);
+      secs = TOTAL; tickNew(true);
       T = setInterval(function () { if (secs > 0) { secs--; tickNew(); } if (!secs) { clearInterval(T); $("nMuted").hidden = true; $("compose").hidden = false; } }, 1000);
     }
   }
