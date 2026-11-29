@@ -284,7 +284,7 @@ button { font-family: inherit; }
   }
   function reset() {
     [].forEach.call(document.querySelectorAll("#" + v + " [data-poll]"), build);
-    if (v === "moment") { $("moment").classList.remove("open"); setTimeout(function () { $("moment").classList.add("open"); }, 500); }
+    if (v === "moment") { $("moment").classList.remove("open"); }
     if (v === "article") { $("arSc").scrollTop = 0; $("arPr").style.width = "0"; $("article").classList.remove("open"); armReset(); }
   }
 
