@@ -212,7 +212,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <div class="lp-a" id="lpA"></div>
   </div>
   <div class="lc lb" id="lb" hidden>
-    <div class="lb-coins"><img src="assets/landscape/coin.svg" alt=""><span id="lbCoins">34,645</span></div>
+    
     <div class="lb-switch" role="button" aria-label="Switch team">switch<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9167 11.7119C13.1717 11.7118 14.9996 10.05 14.9998 8C14.9998 5.97541 13.217 4.33077 11.0007 4.29004V3.24121C11.0007 3.03743 10.7027 2.92518 10.5056 3.05469L8.11011 4.63184C7.96366 4.72829 7.9636 4.90749 8.11011 5.00391L10.5056 6.58008C10.7026 6.70961 11.0006 6.59824 11.0007 6.39453V5.35254C12.5726 5.39305 13.8337 6.56121 13.8337 8C13.8336 9.46424 12.5274 10.6513 10.9167 10.6514H9.58374C9.26158 10.6514 8.99976 10.8888 8.99976 11.1816C8.99978 11.4745 9.26159 11.7119 9.58374 11.7119H10.9167ZM4.99976 12.7588C4.99976 12.9626 5.29779 13.0749 5.49487 12.9453L7.89038 11.3682C8.03674 11.2717 8.03679 11.0925 7.89038 10.9961L5.49487 9.41992C5.29783 9.29024 4.99987 9.4017 4.99976 9.60547V10.6475C3.42755 10.6073 2.16675 9.43901 2.16675 8C2.16687 6.53582 3.47221 5.34882 5.08276 5.34863H6.49976C6.82187 5.34858 7.08276 5.1112 7.08276 4.81836C7.08275 4.52553 6.82186 4.28814 6.49976 4.28809H5.08276C2.82788 4.28828 0.999881 5.95006 0.999756 8C0.99976 10.0248 2.78313 11.6696 4.99976 11.71V12.7588Z" fill="#F9FAFA"/></svg></div>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
     <div class="lb-strip"><div class="lb-team h" id="lbH" style="width:50%"><span class="lb-logo"><img src="assets/poll/logo-fcb.png" alt="Bayern"></span></div><div class="lb-team a" id="lbA" style="width:50%"><span class="lb-logo"><img src="assets/poll/logo-bvb.png" alt="Dortmund"></span></div><span class="lb-t" id="lbT">01:00</span></div>
@@ -409,14 +409,14 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   }
   function push(d) { share = Math.max(22, Math.min(78, share + d)); $("lbH").style.width = share + "%"; $("lbA").style.width = (100 - share) + "%"; }
   function battleStart() {
-    clearInterval(tick); clearInterval(amb); secs = 60; coins = 34645; share = 50; push(0); $("lbCoins").textContent = fmt(coins); $("lbT").textContent = "01:00";
+    clearInterval(tick); clearInterval(amb); secs = 60; coins = 34645; share = 50; push(0); 0; $("lbT").textContent = "01:00";
     tick = setInterval(function () { secs = secs > 0 ? secs - 1 : 60; $("lbT").textContent = "00:" + String(secs).padStart(2, "0").replace("00:60", "01:00"); if (secs === 60) $("lbT").textContent = "01:00"; }, 1000);
     var G = ["red-finger", "red-drum", "red-flag", "red-fireworks", "yellow-horn", "yellow-drum", "yellow-fireworks", "yellow-flag"];
     amb = setInterval(function () { var g = G[Math.floor(Math.random() * G.length)]; fly("assets/gifts/" + g + ".png", [20, 120, 432, 832, 999][Math.floor(Math.random() * 5)], 655 + Math.random() * 18, 140, true); push(g.indexOf("red") === 0 ? 1 : -1); }, 900);
   }
   [].forEach.call(document.querySelectorAll(".lb-gift"), function (b) {
     b.addEventListener("click", function () {
-      var c = +b.dataset.c; if (coins < c) return; coins -= c; $("lbCoins").textContent = fmt(coins);
+      var c = +b.dataset.c; coins -= c;
       var src = "assets/gifts/" + b.dataset.g + ".png";
       fly(src, c, 664, 150, false); push(3);
       var big = document.createElement("img"); big.className = "lb-big"; big.src = src; big.alt = "";

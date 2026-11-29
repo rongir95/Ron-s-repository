@@ -36,10 +36,10 @@
 <meta name="ext-resource-dependency" content="assets/img/f58026b7899ecb6a.png" data-resource-id="r_assets_img_f58026b7899ecb6a_png" />
 <meta name="ext-resource-dependency" content="assets/img/f5d882518f763e34.png" data-resource-id="r_assets_img_f5d882518f763e34_png" />
 <meta name="ext-resource-dependency" content="assets/img/fiba.png" data-resource-id="r_assets_img_fiba_png" />
-<meta name="ext-resource-dependency" content="assets/img/fifaplus.png" data-resource-id="r_assets_img_fifaplus_png" />
+<meta name="ext-resource-dependency" content="assets/img/mw-fifaplus.png" data-resource-id="r_assets_img_fifaplus_png" />
 <meta name="ext-resource-dependency" content="assets/img/following-empty.png" data-resource-id="r_assets_img_following_empty_png" />
 <meta name="ext-resource-dependency" content="assets/img/following-star.png" data-resource-id="r_assets_img_following_star_png" />
-<meta name="ext-resource-dependency" content="assets/img/laliga.png" data-resource-id="r_assets_img_laliga_png" />
+<meta name="ext-resource-dependency" content="assets/img/mw-laliga.png" data-resource-id="r_assets_img_laliga_png" />
 <meta name="ext-resource-dependency" content="assets/img/logo-athletic.png" data-resource-id="r_assets_img_logo_athletic_png" />
 <meta name="ext-resource-dependency" content="assets/img/logo-atletico.png" data-resource-id="r_assets_img_logo_atletico_png" />
 <meta name="ext-resource-dependency" content="assets/img/logo-barcelona.png" data-resource-id="r_assets_img_logo_barcelona_png" />
@@ -62,7 +62,7 @@
 <meta name="ext-resource-dependency" content="assets/img/na5.png" data-resource-id="r_assets_img_na5_png" />
 <meta name="ext-resource-dependency" content="assets/img/na6.png" data-resource-id="r_assets_img_na6_png" />
 <meta name="ext-resource-dependency" content="assets/img/na7.png" data-resource-id="r_assets_img_na7_png" />
-<meta name="ext-resource-dependency" content="assets/img/nfl.png" data-resource-id="r_assets_img_nfl_png" />
+<meta name="ext-resource-dependency" content="assets/img/mw-nfl.png" data-resource-id="r_assets_img_nfl_png" />
 <meta name="ext-resource-dependency" content="assets/img/reaction1.png" data-resource-id="r_assets_img_reaction1_png" />
 <meta name="ext-resource-dependency" content="assets/img/reaction2.png" data-resource-id="r_assets_img_reaction2_png" />
 <meta name="ext-resource-dependency" content="assets/img/reaction3.png" data-resource-id="r_assets_img_reaction3_png" />
@@ -70,7 +70,7 @@
 <meta name="ext-resource-dependency" content="assets/img/reaction5.png" data-resource-id="r_assets_img_reaction5_png" />
 <meta name="ext-resource-dependency" content="assets/img/seriea.png" data-resource-id="r_assets_img_seriea_png" />
 <meta name="ext-resource-dependency" content="pred/fz/status-bar.svg" data-resource-id="r_assets_img_status_bar_svg" />
-<meta name="ext-resource-dependency" content="assets/img/tennis.png" data-resource-id="r_assets_img_tennis_png" />
+<meta name="ext-resource-dependency" content="assets/img/mw-tennis.png" data-resource-id="r_assets_img_tennis_png" />
 <meta name="ext-resource-dependency" content="uploads/1-fd1da97a.png" data-resource-id="r_uploads_1_fd1da97a_png" />
 <meta name="ext-resource-dependency" content="uploads/10-20cdbf55.png" data-resource-id="r_uploads_10_20cdbf55_png" />
 <meta name="ext-resource-dependency" content="uploads/11.png" data-resource-id="r_uploads_11_png" />
@@ -1406,7 +1406,7 @@
           <!-- FanZone card (shown after FanZone was closed): opens FanZone over the match again -->
           <sc-if value="{{ showFxSlot }}" hint-placeholder-val="{{ false }}">
             <div style="padding:16px 16px 4px;">
-              <iframe src="pred/widget.html" title="Predictions" scrolling="no" style="display:block;width:343px;height:87px;border:0;border-radius:16px;background:transparent;" allowtransparency="true"></iframe>
+              <iframe src="{{ fxWidgetSrc }}" title="Predictions" scrolling="no" style="display:block;width:{{ fxWidgetW }}px;height:{{ fxWidgetH }}px;margin-left:{{ fxWidgetML }}px;border:0;border-radius:16px;background:transparent;" allowtransparency="true"></iframe>
             </div>
           </sc-if>
           <sc-if value="{{ showFzEntry }}" hint-placeholder-val="{{ false }}">
@@ -4251,8 +4251,8 @@ const TEAMS = {
   argentina:  { id: "argentina",  name: "Argentina",       sport: "Football", crest: "assets/mycard/crest-argentina.png",               card: "#3a6fb0", grad: "58,111,176", tile: "assets/mycard/tile-argentina.png" },
   ecuador:    { id: "ecuador",    name: "Ecuador",         sport: "Football", crest: "assets/mycard/crest-ecuador.png",            card: "#c9a300", grad: "201,163,0", tile: "assets/mycard/tile-ecuador.png" },
   jakepaul:   { id: "jakepaul",   name: "Jake Paul",       sport: "Boxing",   crest: "assets/mycard/crest-jakepaul.png",               card: "#3D4549", grad: "60,60,60", tile: "assets/mycard/tile-jakepaul.png" },
-  laliga:     { id: "laliga",     name: "LALIGA",          sport: "Football", crest: "assets/img/laliga.png",               card: "#FE4441", grad: "192,5,16" , tile: "assets/img/mw-laliga.png"},
-  nfl:        { id: "nfl",        name: "NFL",             sport: "NFL",      crest: "assets/img/nfl.png",          card: "#013369", grad: "1,51,105" , tile: "assets/img/mw-nfl.png"},
+  laliga:     { id: "laliga",     name: "LALIGA",          sport: "Football", crest: "assets/img/mw-laliga.png",               card: "#FE4441", grad: "192,5,16" , tile: "assets/img/mw-laliga.png"},
+  nfl:        { id: "nfl",        name: "NFL",             sport: "NFL",      crest: "assets/img/mw-nfl.png",          card: "#013369", grad: "1,51,105" , tile: "assets/img/mw-nfl.png"},
   champions:  { id: "champions",  name: "UEFA Champions Lea.", sport: "Football", crest: "assets/img/mw-ucl.png",      card: "#000000", grad: "10,31,92" , tile: "assets/img/mw-ucl.png"},
   premier:    { id: "premier",    name: "Premier League",  sport: "Football", crest: "assets/img/4c35d1c6e3fe3dd7.png",                     card: "#36003C", grad: "55,0,60" , tile: "assets/img/mw-premier.png"},
 };
@@ -4266,8 +4266,8 @@ const COMPETITIONS = [
   { id: "seriea",    name: "Serie A",   logo: "assets/img/seriea.png", teams: ["fiorentina", "juventus"] },
   { id: "premier",   name: "Premier League", logo: TEAMS.premier.crest, teams: ["chelsea", "mancity"] },
   { id: "fiba",      name: "FIBA",      logo: "assets/img/fiba.png", teams: [] },
-  { id: "fifa",      name: "FIFA +",    logo: "assets/img/fifaplus.png", teams: [] },
-  { id: "tennis",    name: "The great tennis", logo: "assets/img/tennis.png", teams: [] },
+  { id: "fifa",      name: "FIFA +",    logo: "assets/img/mw-fifaplus.png", teams: [] },
+  { id: "tennis",    name: "The great tennis", logo: "assets/img/mw-tennis.png", teams: [] },
 ];
 const COMP_MAP = {}; COMPETITIONS.forEach(c => COMP_MAP[c.id] = c);
 
@@ -7378,7 +7378,7 @@ class Component extends DCLogic {
       fzPanelCls: (s.screen === "fanzone" && s.fzOver) ? "fz-over-panel" : "",
       fzLoading: !!s.fzLoading && s.screen === "fanzone",
       showFzEntry: s.screen === "fixture" && !!s.fzEntrySeen && !this.P.fixtureSlot,
-      showFxSlot: s.screen === "fixture" && !!this.P.fixtureSlot, fxSlotName: this.P.fixtureSlot || "",
+      showFxSlot: s.screen === "fixture" && !!this.P.fixtureSlot, fxWidgetSrc: /[?&]eng=1/.test(location.search) ? "pred/engage.html" : "pred/widget.html", fxWidgetW: /[?&]eng=1/.test(location.search) ? 375 : 343, fxWidgetH: /[?&]eng=1/.test(location.search) ? 102 : 87, fxWidgetML: /[?&]eng=1/.test(location.search) ? -16 : 0, fxSlotName: this.P.fixtureSlot || "",
       openFanZoneOver: this.openFanZoneOver,
       fzBarX: (s.fzTyping || this.isLight()) ? 0 : (s.fzBar2 ? -259 : 0),
       fzInputW: s.fzTyping ? 247 : (s.fzBar2 ? 280 : 240),
