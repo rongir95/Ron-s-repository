@@ -9,13 +9,13 @@ s = rep(s, '  .fp-set.has-states { position: relative; }\n', "  /* the states pa
 s = rep(s, '.fp-states { position: absolute; right: calc(100% + 36px); top: 50%;', '.fp-states { position: absolute; left: 32px; right: auto; top: 50%;')
 s = rep(s, '      el.querySelectorAll(".fp-states").forEach(function (s) { el.classList.add("has-states"); el.appendChild(s); });\n',
            '      el.querySelectorAll(".fp-states").forEach(function (s) { el.classList.add("has-states"); el.appendChild(s); });\n      placeStates(el);\n')
-s = rep(s, '  function setHTML(f) {', '''  // the states panel: 64px left of the phones, never closer than 32px to the slide's edge
+s = rep(s, '  function setHTML(f) {', '''  // the states panel: 120px left of the phones, never closer than 32px to the slide's edge
   function placeStates(set) {
     (set ? [set] : [].slice.call(document.querySelectorAll(".fp-set.has-states"))).forEach(function (el) {
       var p = el.querySelector(":scope > .fp-states"), row = el.parentNode; if (!p || !row) return;
       var phones = [].slice.call(el.querySelectorAll(".fp-col")); if (!phones.length) return;
       var left = Math.min.apply(null, phones.map(function (c) { return c.getBoundingClientRect().left; })) - row.getBoundingClientRect().left;
-      p.style.left = Math.max(32, left - p.offsetWidth - 64) + "px";
+      p.style.left = Math.max(32, left - p.offsetWidth - 120) + "px";
     });
   }
   window.addEventListener("resize", function () { requestAnimationFrame(function () { placeStates(); }); });
