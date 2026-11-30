@@ -531,14 +531,16 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     btns.forEach(function (b) { b.classList.remove("mine"); b.querySelector(".pc") && (b.querySelector(".pc").textContent = ""); });
     if (v === "team") box.querySelector(".balN").textContent = "25,340";
     box.style.visibility = "hidden";
-    later(function () { box.style.visibility = ""; q.classList.remove("fl-ic-pop"); void q.offsetWidth; q.classList.add("fl-ic-pop"); }, 500);  // 1. the icon pops in
-    later(function () { box.classList.add("s1"); }, 2000);                                   // 2. it opens into the question
-    later(function () { box.classList.add("s2"); }, 3400);                                   // 3. the answers are added under it
+    // the poll keeps the same beats as Poll 80-20 next to it (icon 0.12s, opens 1.9s, card 2.8s, running 3.5s), so both play together
+    var B = v === "poll" ? [120, 1900, 2800, 3500] : [500, 2000, 3400, 4800];
+    later(function () { box.style.visibility = ""; q.classList.remove("fl-ic-pop"); void q.offsetWidth; q.classList.add("fl-ic-pop"); }, B[0]);  // 1. the icon pops in
+    later(function () { box.classList.add("s1"); }, B[1]);                                   // 2. it opens into the question
+    later(function () { box.classList.add("s2"); }, B[2]);                                   // 3. the answers are added under it
     later(function () {                                                                      // 4. time is running: the bar fills, +200 coins and the X show
       box.classList.add("s3");
       barA = bar.animate([{ width: "0%" }, { width: "100%" }], { duration: v === "poll" ? 15000 : 12000, easing: "linear", fill: "forwards" });
       barA.onfinish = function () { if (!box.classList.contains("voted")) leave(); };
-    }, 4800);
+    }, B[3]);
   }
   function leave() {
     box.classList.add(v === "poll" ? "out-r" : "out-d");                                     // slide out (poll to the right, team down)
