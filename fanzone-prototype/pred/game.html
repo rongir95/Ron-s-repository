@@ -458,7 +458,7 @@ body.fz #bonus { left: var(--tkT); top: var(--tkT); --tkW: calc((375px - 2 * var
       <div class="match${enterText ? " fade-up" : ""}" style="animation-delay:.05s"><span class="h">${CLUB[h][0]}</span><img src="img/logo-${h}.png" alt=""><img class="vs" src="img/vs.svg" alt="vs"><img src="img/logo-${a}.png" alt=""><span class="a">${CLUB[a][0]}</span></div>
       <div class="when${enterText ? " fade-up" : ""}" style="animation-delay:.08s">${when}</div>
       ${q.cards.map((c, i) => { const s = SLOT[c.slot]; return `<div class="lbl fade-up" data-s="${c.slot}" style="left:${s.x - 8}px;width:${s.w + 16}px;top:${s.lt}px;animation-delay:${.32 + i * .07}s"><span>${c.name}</span><b>${odd(c.odds)}</b></div>`; }).join("")}
-      <div class="provided fade-up" style="animation-delay:.45s">Odds provided by<span class="bet"><img class="d" src="img/dazn-logo.svg" alt="DAZN"><img class="y" src="img/bet-yellow.png" alt="BET Sportwetten"></span></div>`;
+      <div class="provided fade-up" style="animation-delay:.45s">Odds provided by<span class="bet"><img class="d" src="../assets/icons/dazn-logo.svg" alt="DAZN"><img class="y" src="img/bet-yellow.png" alt="BET Sportwetten"></span></div>`;
     deck.innerHTML = q.cards.map((c, i) => {
       const s = SLOT[c.slot];
       return `<div class="card" data-i="${i}" data-s="${c.slot}" role="button" tabindex="0" aria-label="${c.name}, odds ${odd(c.odds)}" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;--g:${c.glow};--gx:${s.kind === "side" ? (s.right ? 12 : -12) : 0}px;--d:${(i * .55).toFixed(2)}s;--sd:${(i * .5).toFixed(2)}s">
