@@ -268,6 +268,12 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 .p8d.shut .bd { max-height: 0; opacity: 0; }
 .p8d.shut { gap: 0; }
 #vPoll80 .msgs { transition: top .35s cubic-bezier(.22,1,.36,1); }
+/* voted: as Poll 80-20 on mobile (no outline, your avatar with its ring, the % on the right) */
+.p8d .op.mine { box-shadow: none !important; }
+.p8d .op.mine .fl { background: rgba(249,250,250,.10) !important; }
+.p8d .op .me { width: 24px !important; height: 24px !important; box-shadow: none !important; }
+.p8d .op { height: 44px !important; }
+.p8d .op .av { width: 32px !important; height: 32px !important; }
 </style>
 </head>
 <body>
@@ -398,7 +404,7 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
     <div class="p8d" id="p8d">
       <button type="button" class="hd" id="p8hd" aria-label="Collapse poll"><span class="t"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="r"><span class="tm" id="p8tm">01m 30s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
       <div class="bd" id="p8bd"><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
-      <div class="ops" id="p8ops"><button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="3"><span class="fl"></span><img class="av" src="assets/poll80/haaland.png" alt=""><span class="nm">Erling Haaland</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button></div>
+      <div class="ops" id="p8ops"><button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="3"><span class="fl"></span><img class="av" src="assets/poll80/haaland.png" alt=""><span class="nm">Erling Haaland</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button></div>
       <div class="ft"><span class="fc"><img src="uploads/12.png" alt=""><img src="uploads/14.png" alt=""><img src="uploads/8.png" alt=""></span><span><b id="p8n">5.7K</b> fans voted</span></div></div>
     </div>
   </section>
