@@ -181,11 +181,11 @@ body.pk.done.t-bvb .toast::after { background: #F2C400; right: 150px; }
   }
   // the chat keeps running; some fans react with the team stickers
   var POOL = [
-    ["Leon_09", "uploads/12.png", "#DC052D", "", 0, "assets/teamrx/flag.png"],
+    ["Leon_09", "uploads/12.png", "#DC052D", "Mia san mia! Let's go Bayern"],
     ["Marta", "uploads/14.png", "#FFFA00", "Nervous times, 10 minutes left"],
     ["Jonas", "uploads/14.png", "#DC052D", "Musiala is everywhere tonight"],
     ["Misaki", "uploads/11.png", "#C04BD9", "What a pass from Kimmich!", 1],
-    ["Hina", "uploads/13.png", "#DC052D", "", 0, "assets/teamrx/scarf.png"],
+    ["Hina", "uploads/13.png", "#DC052D", "That save from Neuer, unreal"],
     ["Daniel432", "uploads/18.png", "#FFFA00", "Ref needs to check that one"],
     ["Aiko", "uploads/8.png", "#7CC4FF", "The noise in the stadium right now"],
     ["Takumi", "assets/pinned/host-avatar.png", "#FFFA00", "Who's scoring next? Drop your picks", 1]
@@ -201,9 +201,17 @@ body.pk.done.t-bvb .toast::after { background: #F2C400; right: 150px; }
       f.style.left = r.left + "px"; f.style.top = r.top + "px";
       f.style.setProperty("--dx", (Math.random() * 60 - 40) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
       document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
-      setTimeout(function () { msg(["Charlie", "assets/mycard/avatar-charlie.png", "#DC052D", "", 0, b.getAttribute("data-rx")], true); }, 500);
     });
   });
+  // other fans react too: a team reaction floats up the chat now and then (never as a chat message)
+  setInterval(function () {
+    var bs = [].filter.call(document.querySelectorAll(".trx:not(.grx)"), function (x) { return x.offsetParent; }); if (!bs.length) return;
+    var b = bs[Math.floor(Math.random() * bs.length)], r = b.getBoundingClientRect(), f = document.createElement("img");
+    f.className = "fly"; f.src = b.getAttribute("data-rx"); f.alt = ""; f.style.opacity = ".85";
+    f.style.left = (r.left - 30 - Math.random() * 40) + "px"; f.style.top = r.top + "px";
+    f.style.setProperty("--dx", (Math.random() * 40 - 20) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
+    document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
+  }, 3800);
   function hideToast() { $("toast").classList.add("out"); }
   function reset() {
     var t = $("toast"); t.classList.remove("out"); t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
