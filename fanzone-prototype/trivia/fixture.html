@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>Trivia on the Fixture Page</title>
+<!-- DAZN Trivia, standalone on the fixture page (like the Poll 80-20 standalone card): a compact card under the actions
+     teases the first question; tap Play and the full game (game.html?fz) opens in a drawer over the page. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("../uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("../uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #080E12; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; height: 62px; display: block; background: #080E12; z-index: 3; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.body { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; overflow: hidden; }
+.comp { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.comp .l { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.comp .l span { width: 32px; height: 32px; border-radius: 50%; background: #F9FAFA; display: flex; align-items: center; justify-content: center; }
+.comp .l img { width: 24px; height: 24px; display: block; }
+.pill { height: 32px; padding: 0 12px; border-radius: 9999px; background: #242D33; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; letter-spacing: .12px; flex: none; }
+.comp .pill { font-size: 14px; }
+.meta { padding: 8px 16px; }
+.meta h1 { margin: 0; font-size: 20px; line-height: 1.32; font-weight: 700; }
+.meta p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #B3B9BB; }
+.acts { display: flex; gap: 8px; padding: 6px 0 6px 16px; overflow: hidden; }
+.acts img { width: 24px; height: 24px; display: block; }
+.tabs { display: flex; margin-top: 12px; padding-left: 16px; border-bottom: 1px solid #3D4549; white-space: nowrap; }
+.tabs span { height: 40px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.tabs span.on { color: #F9FAFA; box-shadow: inset 0 -2px 0 #FFFA00; }
+.rail h2 { margin: 0; padding: 16px; font-size: 20px; line-height: 1.32; }
+.tiles { display: flex; gap: 16px; padding: 0 16px; }
+.tl { width: 284px; flex: none; }
+.tl .cr { position: relative; height: 160px; border-radius: 10px; overflow: hidden; display: flex; }
+.tl .cr i { flex: 1; display: flex; align-items: center; justify-content: center; }
+.tl .cr i img { width: 68px; height: 68px; object-fit: contain; }
+.tl .cr em { position: absolute; left: 11px; top: 11px; height: 16px; padding: 0 7px; border-radius: 4px; background: rgba(255,255,255,.88); color: #242D33; font-style: normal; font-weight: 700; font-size: 11px; display: flex; align-items: center; }
+
+.home-ind { position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: #F9FAFA; z-index: 9; }
+/* the compact trivia card */
+.tw { padding: 14px 16px 4px; }
+.tc { all: unset; box-sizing: border-box; position: relative; display: flex; width: 343px; height: 104px; border-radius: 16px; overflow: hidden; cursor: pointer; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); -webkit-tap-highlight-color: transparent; transition: transform .18s ease; }
+.tc:active { transform: scale(.98); }
+.tc .ph { position: relative; flex: none; width: 112px; height: 100%; overflow: hidden; }
+.tc .ph img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kb 9s ease-in-out infinite alternate; }
+@keyframes kb { from { transform: scale(1.05); } to { transform: scale(1.18) translate(-4px, -3px); } }
+.tc .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,22,28,0) 55%, #0C161C); }
+.tc .tx { flex: 1; min-width: 0; padding: 12px 12px 12px 4px; display: flex; flex-direction: column; }
+.tc .hd { display: flex; align-items: center; gap: 8px; }
+.tc .hd img.lg { height: 16px; width: auto; display: block; }
+.tc .hd .n { margin-left: auto; font-size: 12px; color: #B3B9BB; white-space: nowrap; }
+.tc .hd .n b { color: #F9FAFA; font-variant-numeric: tabular-nums; }
+.tc .q { margin: 8px 0 0; font-size: 15px; line-height: 19px; font-weight: 700; }
+.tc .ft { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+.tc .lv { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #B3B9BB; text-transform: uppercase; letter-spacing: .04em; }
+.tc .lv img { width: 14px; height: 14px; display: block; }
+.tc .go { margin-left: auto; height: 30px; padding: 0 12px 0 14px; border-radius: 999px; background: #FFFA00; color: #0C161C; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 2px; }
+.tc .go svg { width: 12px; height: 12px; }
+/* the drawer with the full game */
+.scrim { position: absolute; inset: 0; z-index: 6; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.sheet { position: absolute; left: 0; right: 0; top: 112px; bottom: 0; z-index: 7; background: #080E12; border-radius: 16px 16px 0 0; overflow: hidden; transform: translateY(105%); transition: transform .5s cubic-bezier(.22,1,.36,1); box-shadow: 0 -1px 0 rgba(249,250,250,.16); }
+body.open .scrim { opacity: 1; pointer-events: auto; }
+body.open .sheet { transform: none; }
+.sheet .sh { position: relative; height: 56px; display: flex; align-items: center; justify-content: center; }
+.sheet .sh .grab { position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(249,250,250,.3); }
+.sheet .sh img.lg { height: 26px; width: auto; display: block; }
+.sheet .sh button { all: unset; position: absolute; right: 10px; top: 12px; width: 32px; height: 32px; cursor: pointer; display: grid; place-items: center; }
+.sheet iframe { position: absolute; left: 0; top: 56px; width: 375px; height: calc(100% - 56px); border: 0; display: block; background: #080E12; }
+.tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(249,250,250,.35); box-shadow: 0 0 0 2px rgba(249,250,250,.6); pointer-events: none; z-index: 8; opacity: 0; }
+.tap.go { animation: tap .9s ease forwards; }
+@keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 35% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.4); } }
+</style></head>
+<body data-fz-root>
+<img class="status" src="../assets/icons/status-941.svg" alt="">
+<video class="video" src="../assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="body">
+  <div class="comp"><div class="l"><span><img src="../assets/vec/tiles/fixture-crest-bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
+  <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
+  <div class="acts"><span class="pill"><img src="../assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="../assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="../assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="../assets/icons/reminder.svg" alt=""></span></div>
+
+  <div class="tw">
+    <button type="button" class="tc" id="tc" aria-label="Play DAZN Trivia">
+      <span class="ph"><img src="img/q1.jpg" alt=""></span>
+      <span class="tx">
+        <span class="hd"><img class="lg" src="img/logo.svg" alt="DAZN Trivia"><span class="n"><b id="tn">3,214</b> playing</span></span>
+        <span class="q">Who won the 2026 World Cup?</span>
+        <span class="ft"><span class="lv"><img src="img/lvl-easy.png" alt="">Easy · 1 of 15</span><span class="go">Play<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      </span>
+    </button>
+  </div>
+  <div class="tabs"><span class="on">Related</span><span>Stats</span><span>Lineups</span><span>Live updates</span><span>Formations</span></div>
+  <div class="rail"><h2>Live and Coming Up</h2><div class="tiles">
+    <div class="tl"><div class="cr"><i style="background:#DC052D"><img src="../assets/vec/bayern.svg" alt=""></i><i style="background:#FDE100"><img src="../assets/poll/logo-bvb.png" alt=""></i><em>14 SEP</em></div></div>
+    <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="../assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="../assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div></div>
+  </div></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-label="DAZN Trivia">
+  <div class="sh"><i class="grab"></i><img class="lg" src="img/logo.svg" alt="DAZN Trivia"><button type="button" id="x" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button></div>
+  <iframe id="game" title="DAZN Trivia" data-src="game.html?fz"></iframe>
+</section>
+<div class="home-ind"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, T = [];
+  var n = 3214; setInterval(function () { n += 2 + Math.floor(Math.random() * 9); $("tn").textContent = n.toLocaleString("en-US"); }, 1300);
+  function open() {
+    var g = $("game"); if (g.dataset.src) { g.src = g.dataset.src; delete g.dataset.src; } else { try { g.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (e) {} }
+    document.body.classList.add("open");
+  }
+  function close() { document.body.classList.remove("open"); }
+  $("tc").addEventListener("click", function (e) { if (e.isTrusted) T.forEach(clearTimeout); open(); });
+  $("x").addEventListener("click", function () { T.forEach(clearTimeout); close(); });
+  $("scrim").addEventListener("click", close);
+  function tapAt(el) { var r = el.getBoundingClientRect(), h = document.createElement("i"); h.className = "tap"; h.style.left = (r.right - 44) + "px"; h.style.top = (r.bottom - 22) + "px"; document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000); }
+  // the demo: the card sits on the page for a moment, then Play opens the game
+  function play() { T.forEach(clearTimeout); T = []; close(); T.push(setTimeout(function () { tapAt($("tc")); }, 3200), setTimeout(open, 3550)); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") play(); });
+  play();
+})();
+</script>
+</body></html>
