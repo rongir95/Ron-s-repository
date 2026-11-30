@@ -68,7 +68,6 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       <img id="logo" src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
     </div>
     <div class="r">
-      <span class="coins" id="coins"><img src="assets/landscape/coin.svg" alt="" width="20" height="20">99,245</span>
       <span class="dsi" style="--i:url(assets/ds-icons/trophy.svg);--sz:22px;color:#F9FAFA;" aria-hidden="true"></span>
       <span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20">
     </div>
@@ -92,7 +91,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   document.body.className = "v-" + v;
   var cur = v === "current";
   document.getElementById("cbar").hidden = true;
-  document.getElementById("logo").hidden = cur; document.getElementById("coins").hidden = cur;
+  document.getElementById("logo").hidden = cur;
   document.getElementById("sk").hidden = cur; document.getElementById("nbar").hidden = cur;
   // skeleton rows (Figma widths: name bar + text bars)
   var ROWS = [[72, [196, 140]], [58, [232]], [96, [168]], [46, [118]], [110, [230]], [64, [208]], [54, [184, 258, 110]], [118, [274]]];
