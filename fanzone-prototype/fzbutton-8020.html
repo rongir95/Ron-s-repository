@@ -126,8 +126,15 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .tug { position: relative; height: 8px; border-radius: 9999px; background: #FDE100; overflow: hidden; }
 .tug i { position: absolute; left: 0; top: 0; bottom: 0; width: 54%; background: #DC052D; border-radius: 9999px 0 0 9999px; transition: width .9s cubic-bezier(.22,1,.36,1); }
 .tug i::after { content: ""; position: absolute; right: -1px; top: -2px; bottom: -2px; width: 2px; background: #F9FAFA; box-shadow: 0 0 6px #F9FAFA; }
+/* ?solo=1: only the component, for showing it large beside the phones */
+html.solo, html.solo body { height: 108px; background: transparent; }
+html.solo body * { visibility: hidden; }
+html.solo .fzw, html.solo .fzw * { visibility: visible; }
+html.solo video { display: none; }
+html.solo .fzw { position: fixed !important; left: 0; top: 0; width: 375px; box-sizing: border-box; padding: 16px; z-index: 50; }
 </style></head>
 <body>
+<script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo");</script>
 <img class="status" src="assets/icons/status-941.svg" alt="">
 <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
 <div class="body" data-fz-root>
@@ -261,6 +268,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   function start() { step = 0; buildAvs(); $("tk").innerHTML = ""; tickMsg(true); show(pin || SEQ[0][0]); }
 
   card.addEventListener("click", function () {
+    if (document.documentElement.classList.contains("solo")) return;
     // FanZone opens: the skeleton loader first, then Choose your team
     location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team");
   });
