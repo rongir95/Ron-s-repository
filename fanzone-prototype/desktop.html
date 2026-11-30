@@ -228,10 +228,10 @@ html.pnl body > *:not(.side):not(script):not(svg) { display: none !important; }
 html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.1651); transform-origin: 0 0; border-radius: 0; border: 0; }
 
 /* ?crop=1: the right part of the desktop page (end of the player + the FanZone side panel), panel in focus */
-html.crp, html.crp body { width: 1000px !important; height: 720px !important; overflow: hidden !important; }
+html.crp, html.crp body { width: 640px !important; height: 720px !important; overflow: hidden !important; }
 html.crp body { position: relative; }
-html.crp body > * { translate: -565px -50px; }
-html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 672px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
+html.crp body > * { translate: -925px -50px; }
+html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 312px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
 /* bottom bar per Figma Fixture Screen 2.0 (Chat Input Field): #0C161C, 8px padding, 12px gap, field + one 36px reaction */
 .qbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 72px !important; box-sizing: border-box; padding: 8px; gap: 12px; background: #0C161C; border-radius: 0 0 12px 12px; display: flex; align-items: center; }
 .qbar .qin { flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 16px 12px; border-radius: 24px; background: #242D33; border: 1px solid #3D4549; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px; color: #B3B9BB; }
@@ -375,11 +375,11 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
   <section class="fz chat" id="vPoll" hidden>
     <div class="pbar"><span class="pchip">NEW POLL</span><span class="ptime"><i></i></span><svg class="ic"><use href="#i-up"/></svg></div>
     <div class="pq">
-      <h3>今日の審判のパフォーマンスをどう評価しますか？</h3>
-      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>優秀</button>
-      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>良い</button>
-      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>普通</button>
-      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>悪い</button>
+      <h3>Who is the most clinical finisher?</h3>
+      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Harry Kane</button>
+      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Lautaro Martínez</button>
+      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Kylian Mbappé</button>
+      <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Erling Haaland</button>
     </div>
     <div class="pmsg"><span class="av-a">A</span><span class="nm">Ankit</span><span class="host">HOST</span></div>
     <div class="pimg"><svg class="vcard" viewBox="0 0 227 142" aria-hidden="true"><defs><clipPath id="pc1"><rect x="3" y="4" width="221" height="125" rx="7"/></clipPath><linearGradient id="pc1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A22F2"/><stop offset="1" stop-color="#1C10D9"/></linearGradient></defs><rect x="0" y="0" width="227" height="142" rx="8" fill="#3A4145"/><g clip-path="url(#pc1)"><rect x="3" y="4" width="221" height="125" fill="url(#pc1g)"/><path d="M3 82 113.5 152 224 82V129H3z" fill="#0B1E5C"/><path d="M3 20 113.5 74 224 20" fill="none" stroke="#2C47FF" stroke-width="7" opacity=".55"/><path d="M3 82 113.5 152 224 82" fill="none" stroke="#20E3E3" stroke-width="6"/><path d="M104 4h19l-9.5 7z" fill="#0B1E5C"/></g><rect x="3.75" y="4.75" width="219.5" height="123.5" rx="6.5" fill="none" stroke="#20E3E3" stroke-width="1.5"/><rect x="98" y="15" width="31" height="31" rx="7" fill="#20E3E3"/><rect x="105" y="22" width="15" height="4" rx="1.3" fill="#2A22F2"/><rect x="105" y="28.5" width="11" height="4" rx="1.3" fill="#2A22F2"/><rect x="105" y="35" width="6" height="4" rx="1.3" fill="#2A22F2"/><text x="113.5" y="76" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="700" font-size="19" fill="#fff">投票がはじまるよ!</text></svg></div>
