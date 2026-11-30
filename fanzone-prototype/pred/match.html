@@ -31,6 +31,18 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
 .ttl[hidden] { display: none; }
 @font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; }
 .game { position: absolute; left: 0; top: 56px; width: 375px; height: calc(100% - 56px); border: 0; display: block; background: #0A1116; }
+/* engagements: tabs under the header to move between all the activities without closing the sheet */
+.tabs { display: none; position: relative; z-index: 2; height: 48px; box-sizing: border-box; padding: 4px 12px 12px; gap: 8px; background: #0C161C; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #242D33; }
+.tabs::-webkit-scrollbar { display: none; }
+body.eng .tabs { display: flex; }
+.tabs button { all: unset; flex: none; height: 32px; padding: 0 12px 0 10px; border-radius: 9999px; background: rgba(249,250,250,.1); color: #C5C7CA; display: flex; align-items: center; gap: 6px; font: 700 13px/1 "DAZN Oscine", system-ui, sans-serif; letter-spacing: .01em; cursor: pointer; transition: background-color .2s ease, color .2s ease, transform .15s ease; }
+.tabs button:active { transform: scale(.96); }
+.tabs button svg { width: 16px; height: 16px; display: block; flex: none; }
+.tabs button.on { background: #F9FAFA; color: #080E12; }
+body.eng .game { top: 104px; height: calc(100% - 104px); }
+.game.in-r { animation: inR .35s cubic-bezier(.22,1,.36,1); } .game.in-l { animation: inL .35s cubic-bezier(.22,1,.36,1); }
+@keyframes inR { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes inL { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 </head>
 <body data-fz-root>
@@ -43,6 +55,12 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
     <img class="brand" id="brand" src="img/predictions-logo.svg" alt="DAZN Predictions" title="Restart" draggable="false"><span class="ttl" id="ttl" hidden></span>
     <button class="ic x" id="close" type="button" aria-label="Close"><img src="fz/close.svg" alt="" width="20" height="20"></button>
   </div>
+  <nav class="tabs" id="tabs" aria-label="Activities">
+    <button type="button" data-k="pred"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M8 1.8 9.8 5.6l4.1.5-3 2.8.8 4.1L8 11l-3.7 2 .8-4.1-3-2.8 4.1-.5z"/></svg>Predictions</button>
+    <button type="button" data-k="poll"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2.5" width="12" height="3" rx="1"/><rect x="2" y="6.5" width="8.5" height="3" rx="1"/><rect x="2" y="10.5" width="4.5" height="3" rx="1"/></svg>Poll</button>
+    <button type="button" data-k="game"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 4.6 10.9 6.7 9.8 10.1H6.2L5.1 6.7z" fill="currentColor" stroke="none"/></svg>Penalty shootout</button>
+    <button type="button" data-k="trivia"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.4 1.7c-.4.2-.7.5-.7 1v.3M8 11.3v.1"/></svg>Trivia</button>
+  </nav>
 </div>
 <script>
 {
@@ -51,17 +69,30 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
   let top = OPEN, game = null;
   const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); };
   const TTL = { poll: "Poll", game: "Penalty shootout", trivia: "Klassiker trivia" };
-  function open(pick, kind) {
+  const ORDER = ["pred", "poll", "game", "trivia"];
+  let cur = null;
+  if (/[?&]eng=1/.test(location.search)) body.classList.add("eng");
+  function load(pick, kind, dir) {
     if (game) game.remove();
     game = document.createElement("iframe");
-    game.className = "game"; game.title = kind ? TTL[kind] : "Predictions";
+    game.className = "game" + (dir ? " in-" + dir : "");
     game.src = kind === "pred" ? "game.html?fz&match" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
-    if (kind === "pred") { kind = null; game.title = "Predictions"; }
-    brand.hidden = !!kind; brand.style.display = kind ? "none" : ""; const t = document.getElementById("ttl"); t.hidden = !kind; t.textContent = kind ? TTL[kind] : "";
+    cur = kind || "pred";
+    const named = kind && kind !== "pred";
+    game.title = named ? TTL[kind] : "Predictions";
+    brand.hidden = named; brand.style.display = named ? "none" : ""; const t = document.getElementById("ttl"); t.hidden = !named; t.textContent = named ? TTL[kind] : "";
     sheet.appendChild(game);
+    document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.k === cur; b.classList.toggle("on", on); if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
+  }
+  function open(pick, kind) {
+    load(pick, kind);
     setTop(OPEN, false);
     requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("open")));
   }
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.k === cur) return;
+    load(-1, b.dataset.k, ORDER.indexOf(b.dataset.k) > ORDER.indexOf(cur) ? "r" : "l");
+  }));
   function close() { body.classList.remove("open"); setTimeout(() => { if (!body.classList.contains("open") && game) { game.remove(); game = null; } }, 650); }
   window.addEventListener("message", e => {
     const d = e.data || {};
