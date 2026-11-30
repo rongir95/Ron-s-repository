@@ -48,7 +48,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .toast::after { content: ""; position: absolute; right: 62px; bottom: -5px; width: 14px; height: 14px; background: #DC052D; transform: rotate(45deg); border-radius: 2px; }
 .toast i { flex: none; width: 24px; height: 24px; display: block; }
 .toast i img { width: 24px; height: 24px; display: block; object-fit: contain; }
-.toast b { flex: 1; min-width: 0; font-size: 14px; line-height: 1.25; font-weight: 700; }
+.toast b { flex: 1; min-width: 0; font-size: 15px; line-height: 1.25; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toast.out { opacity: 0; transform: translateY(8px) scale(.96); animation: none; }
 @keyframes tIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
 @keyframes tFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
@@ -149,7 +149,7 @@ body.pk.done.t-bvb .toast::after { background: #FDE100; right: 150px; }
         <button type="button" class="pl" data-t="bvb" style="--sc:#FDE100"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button>
       </div>
     </div>
-    <div class="toast" id="toast" role="status"><i><img src="assets/vec/bayern.svg" alt=""></i><b>React with emojis inspired by your favorite team</b></div>
+    <div class="toast" id="toast" role="status"><i><img src="assets/vec/bayern.svg" alt=""></i><b>React with your team's emojis</b></div>
     <div class="compose">
       <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span>
       <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
@@ -247,8 +247,8 @@ body.pk.done.t-bvb .toast::after { background: #FDE100; right: 150px; }
     later(function () {
       document.body.classList.add("done", "t-" + t);
       var tb = $("toast").querySelector("b"), ti = $("toast").querySelector("img");
-      if (t === "bvb") { tb.textContent = "You're with Dortmund today. Your ring is in BVB colours"; ti.src = "assets/poll/logo-bvb.png"; }
-      else { tb.textContent = "React with emojis inspired by your favorite team"; ti.src = "assets/vec/bayern.svg"; }
+      if (t === "bvb") { tb.textContent = "You're with Dortmund today"; ti.src = "assets/poll/logo-bvb.png"; }
+      else { tb.textContent = "React with your team's emojis"; ti.src = "assets/vec/bayern.svg"; }
       var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = "";
       clearTimeout(toastT); toastT = setTimeout(hideToast, 6000);
     }, 2800);
