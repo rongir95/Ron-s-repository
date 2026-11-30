@@ -122,6 +122,7 @@ body.fz #stage { top: 0; }
 #loader { position: absolute; inset: 0; z-index: 20; background: var(--bg); transition: opacity .45s ease; }
 #loader.out { opacity: 0; pointer-events: none; }
 #loader, body.full #loader { display: none !important; }   /* no loading screen for now */
+body.hold #loader { display: block !important; }   /* ?hold: the loading art waits until the shell says go */
 #loader .art { position: absolute; left: 50%; width: 190px; transform: translateX(-50%); top: 285px; display: block; animation: breathe 1.6s ease-in-out infinite; }
 #loader .spin { position: absolute; left: 50%; top: 555px; width: 24px; height: 24px; margin-left: -12px; animation: spin .9s linear infinite; }
 #loader .x { left: 331px; top: 54px; width: 32px; height: 32px; }
@@ -273,6 +274,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
 {
   const FZ = new URLSearchParams(location.search).has("fz");
   const STILL = new URLSearchParams(location.search).has("still");
+  const HOLD = new URLSearchParams(location.search).has("hold"); if (HOLD) document.body.classList.add("hold");
   if (FZ) document.body.classList.add("fz");
   // the page may be scaled (phone mode): screen pixels ÷ K = game pixels
   let K = 1;
@@ -833,8 +835,10 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     results.length = 0; earned.length = 0; stage.classList.remove("finished"); closeSheet(true);
     if (party) { party.destroy(); party = null; }
   };
+  let released = false;
   const start = withLoader => {
     reset();
+    if (HOLD && !released) { loader.classList.remove("out"); return; }
     withLoader = false;   // no loading screen for now (2026-11-30)
     if (withLoader) {
       loader.classList.remove("out");
@@ -863,7 +867,8 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   };
   window.addEventListener("message", e => {
     if (!e.data) return;
-    if (e.data.tr === "replay" || e.data.fz === "shown") start(false);
+    if (e.data.tr === "replay" || e.data.fz === "shown") { released = false; start(false); }
+    if (e.data.tr === "go" && HOLD) { released = true; reset(); loader.classList.add("out"); later(() => advance(), 250); }
     if (e.data.tr === "result") jumpTo(e.data.kind);
   });
   start(true);

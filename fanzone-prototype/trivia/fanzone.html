@@ -35,7 +35,7 @@ body.anim .video, body.anim .panel { transition: top .5s cubic-bezier(.22,1,.36,
     <img class="brand" id="brand" src="img/logo.svg" alt="DAZN Trivia" title="Play again" role="button" tabindex="0" draggable="false">
     <button class="ic x" type="button" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button>
   </div>
-  <iframe class="game" id="game" title="Trivia in FanZone" src="game.html?fz"></iframe>
+  <iframe class="game" id="game" title="Trivia in FanZone" src="game.html?fz&hold"></iframe>
 </div>
 <script>
 {
@@ -70,7 +70,11 @@ body.anim .video, body.anim .panel { transition: top .5s cubic-bezier(.22,1,.36,
   brand.addEventListener("keydown", e => { if (e.key === "Enter") restart(); });
 }
   // preview shortcut from the board: forward "jump to result" to the game
-  window.addEventListener("message", e => { if (e.data && e.data.fz === "shown") document.getElementById("game").contentWindow.postMessage({ tr: "replay" }, "*"); if (e.data && e.data.tr === "result") document.getElementById("game").contentWindow.postMessage(e.data, "*"); });
+  // timed with the Current quiz: the questions start 5 s after the slide is shown (Current counts 5-4-3-2-1)
+  let goT = null;
+  const goLater = () => { clearTimeout(goT); goT = setTimeout(() => document.getElementById("game").contentWindow.postMessage({ tr: "go" }, "*"), 5000); };
+  document.getElementById("game").addEventListener("load", goLater);
+  window.addEventListener("message", e => { if (e.data && e.data.fz === "shown") { document.getElementById("game").contentWindow.postMessage({ tr: "replay" }, "*"); goLater(); } if (e.data && e.data.tr === "result") document.getElementById("game").contentWindow.postMessage(e.data, "*"); });
 </script>
 </body>
 </html>

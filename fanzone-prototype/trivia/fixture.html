@@ -116,7 +116,7 @@ body.open .sheet { transform: none; }
   $("scrim").addEventListener("click", close);
   function tapAt(el) { var r = el.getBoundingClientRect(), h = document.createElement("i"); h.className = "tap"; h.style.left = (r.right - 44) + "px"; h.style.top = (r.bottom - 22) + "px"; document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000); }
   // the demo: the card sits on the page for a moment, then Play opens the game
-  function play() { T.forEach(clearTimeout); T = []; close(); preload(); T.push(setTimeout(function () { tapAt($("tc")); }, 3200), setTimeout(open, 3550)); }
+  function play() { T.forEach(clearTimeout); T = []; close(); preload(); T.push(setTimeout(function () { tapAt($("tc")); }, 4650), setTimeout(open, 5000)); }   // opens with the Current quiz (5 s)
   window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") play(); });
   play();
 })();
