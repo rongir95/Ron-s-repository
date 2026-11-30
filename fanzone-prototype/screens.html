@@ -542,7 +542,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     later(function () { step++; show(SEQ[step % SEQ.length][0]); }, SEQ[step % SEQ.length][1]);
   }
   function start() { step = 0; buildAvs(); $(".tk").innerHTML = ""; tickMsg(true); show("chat"); }
-  function open() { location.href = "FanZone.dc.html?start=fanzone&lite=1&team=bayern" + ({ poll: "&poll=v3", battle: "&moment=battle" }[cur] || ""); }
+  // FanZone opens: the skeleton loader first, then Choose your team
+  function open() { location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team"); }
   strip.addEventListener("click", function (e) { e.stopPropagation(); open(); }, true);
   strip.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });

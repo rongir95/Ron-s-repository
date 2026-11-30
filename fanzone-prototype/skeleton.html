@@ -107,6 +107,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   if (!cur) document.querySelectorAll(".nin, .ncir").forEach(function (el) {
     el.style.setProperty("--x", -(el.getBoundingClientRect().left - 2) + "px");
   });
+  // ?next=: used as the loading step of a flow (e.g. the fixture FanZone card): load for a moment, then go on
+  var next = new URLSearchParams(location.search).get("next");
+  if (next && /^[\w.-]+\.html(\?[^#]*)?$/.test(next)) setTimeout(function () { location.replace(next); }, 2200);
 })();
 </script>
 </body>

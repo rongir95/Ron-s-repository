@@ -262,8 +262,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   function start() { step = 0; buildAvs(); $("tk").innerHTML = ""; tickMsg(true); show(pin || SEQ[0][0]); }
 
   card.addEventListener("click", function () {
-    var q = { chat: "", poll: "&poll=v3", goal: "", battle: "&moment=battle" }[cur] || "";
-    location.href = "FanZone.dc.html?start=fanzone&lite=1&team=bayern" + q;
+    // FanZone opens: the skeleton loader first, then Choose your team
+    location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team");
   });
   window.addEventListener("message", function (e) {
     if (!e.data) return;
