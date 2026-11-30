@@ -168,8 +168,7 @@ html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; backgrou
     frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: IDS[k] }); }; post(f, { fz: "hold", id: IDS[k] }); });
     function beat() {
             frs.forEach(function (f) { post(f, { fz: "fold" }); });
-      later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: true }); post(f, { fz: "open" }); }); }, 1400);
-      later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: false }); }); }, 2300);
+      later(function () { frs.forEach(function (f) { post(f, { fz: "open" }); }); }, 1400);
     }
     later(beat, 2500); every(beat, 5200);
   }
