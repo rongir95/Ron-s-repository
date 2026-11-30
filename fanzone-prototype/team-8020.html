@@ -107,6 +107,8 @@ body.pk .toast { display: none; }
 body.pk.done .toast { display: flex; }
 body.pk.done.t-bvb .toast { background: radial-gradient(120% 140% at 0% 0%, #FFF35A, #F2C400); color: #0C161C; }
 body.pk.done.t-bvb .toast::after { background: #F2C400; right: 150px; }
+/* me.png has its own ring baked in: show only the face, so the team ring is the only ring */
+img[src$="avatars/me.png"] { clip-path: circle(36.5% at 50% 50%); transform: scale(1.37); }
 </style>
 </head>
 <body>

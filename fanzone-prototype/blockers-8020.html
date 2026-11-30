@@ -142,6 +142,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .lock .rx { width: 34px; height: 34px; display: block; flex: none; }
 #nBlocked .pill { background: #141B1F; }
 #nBlocked .lbl { color: #8D9295; }
+/* me.png has its own ring baked in: show only the face, so the team ring is the only ring */
+img[src$="avatars/me.png"] { clip-path: circle(36.5% at 50% 50%); transform: scale(1.37); }
 </style>
 </head>
 <body>
