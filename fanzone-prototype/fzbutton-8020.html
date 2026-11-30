@@ -311,6 +311,19 @@ html.pulse .pz { display: block; }
 .pz .lv8 i { width: 4px; height: 4px; border-radius: 50%; background: #F9FAFA; }
 .pz .lv8 em { font-style: normal; letter-spacing: .12px; font-variant-numeric: tabular-nums; }
 .pz .top .live { margin-left: auto; padding-left: 8px; }
+/* goal moment */
+.pz .gl8 { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.pz .gt8 { flex: none; height: 30px; padding: 0 10px; border-radius: 6px; background: #FFFA00; color: #0C161C; font-size: 15px; font-weight: 800; letter-spacing: .06em; display: flex; align-items: center; }
+.pz .sx.on .gt8 { animation: gIn .6s cubic-bezier(.3,1.7,.5,1) .15s both; }
+.pz .gl8 > span:nth-child(2) { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pz .gl8 b { font-size: 16px; line-height: 1.2; }
+.pz .gl8 small { font-size: 12px; color: #B3B9BB; }
+.pz .gl8 small em { font-style: normal; color: #F9FAFA; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pz .rxf { position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; pointer-events: none; overflow: visible; }
+.pz .rxf img { position: absolute; width: 26px; height: 26px; animation: rxFly 1.8s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes rxFly { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 15% { opacity: 1; transform: translate(0, -8px) scale(1); } 100% { transform: translate(var(--dx), -70px) scale(.8) rotate(var(--r)); opacity: 0; } }
+.pz .sx[data-k="goal"].on ~ * { }
+.pz[data-gl="1"] { background: radial-gradient(180px 90px at 18% 70%, rgba(255,250,0,.16), transparent 70%), linear-gradient(90deg, rgba(220,5,45,.24), rgba(220,5,45,0) 46%, rgba(253,225,0,0) 54%, rgba(253,225,0,.17)), #0C161C; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
@@ -357,10 +370,12 @@ html.pulse .pz { display: block; }
         <span class="now" id="pzNow"></span><span class="tip" id="pzTip"></span></span>
       <span class="axis"><span>KICK-OFF</span><span>HT</span><b id="pzMin">LIVE 67'</b></span>
       <span class="msg" id="pzMsg"></span>
-      <span class="mx" id="pzMx"><span class="seg" id="pzSeg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
+      <span class="mx" id="pzMx"><span class="seg" id="pzSeg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
         <span class="sl8">
           <span class="sx" data-k="chat"><span class="kk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c.6 2 2.6 2.8 2.6 5.3A2.6 2.6 0 0 1 8 9.4a2.6 2.6 0 0 1-2.6-2.6C5.4 5.5 6.6 4.2 8 1.5z" fill="#FF7A1A"/><path d="M8 14.5a4.5 4.5 0 0 1-4.5-4.5c0-1.4.5-2.6 1.3-3.6.2 2 1.4 3.2 3.2 3.2s3-1.2 3.2-3.2c.8 1 1.3 2.2 1.3 3.6A4.5 4.5 0 0 1 8 14.5z" fill="#FFB21A"/></svg>Top message right now</span>
             <span class="hl8"><img src="assets/avatars/avatar2.png" alt=""><span><b>Kenji<small><img src="assets/reactions/cheer.png" alt="">412</small></b><p>Musiala just turned three defenders into traffic cones 😭</p></span></span></span>
+          <span class="sx" data-k="goal"><span class="kk"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="#F9FAFA" stroke-width="1.4"/><path d="M8 4.6l3 2.2-1.1 3.4H6.1L5 6.8z" fill="#F9FAFA"/></svg>Just happened</span>
+            <span class="gl8"><span class="gt8">GOAL</span><span><b>Kane 1-0 · 54'</b><small><em id="pzGr">1,824</em> fans reacting</small></span><span class="rxf" id="pzRxf"></span></span></span>
           <span class="sx" data-k="poll"><span class="kk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>Poll · <em id="pzPt">01:24</em> left</span>
             <span class="pq8">Who is the most clinical finisher?</span>
             <span class="pb8"><span><i style="width:41%"></i><b>Harry Kane</b><em>41%</em></span><span><i style="width:24%"></i><b>Kylian Mbappé</b><em>24%</em></span></span></span>
@@ -557,7 +572,7 @@ html.pulse .pz { display: block; }
     if (old) { old.classList.add("out"); old.style.transform = "translateY(-30px)"; old.style.opacity = "0"; setTimeout(function () { old.remove(); }, 600); }
     requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transform = "none"; b.style.opacity = "1"; }); });
   }
-  var MXK = ["chat", "poll", "game", "trivia"], MXL = { chat: "Join", poll: "Vote", game: "Play", trivia: "Answer" }, mxi = 0, DUR = 5000;
+  var MXK = ["goal", "chat", "poll", "game", "trivia"], MXL = { goal: "React", chat: "Join", poll: "Vote", game: "Play", trivia: "Answer" }, mxi = 0, DUR = 5000;
   function mxShow(k, run) {
     var sxs = document.querySelectorAll(".pz .sx");
     [].forEach.call(sxs, function (x) {
@@ -567,21 +582,29 @@ html.pulse .pz { display: block; }
     var i = MXK.indexOf(k);
     [].forEach.call($("pzSeg").children, function (g, j) { g.className = j < i ? "done" : ""; if (j === i) { void g.offsetWidth; g.className = run ? "run" : "done"; } });
     var jl = $("pzJl"); jl.style.opacity = "0"; setTimeout(function () { jl.textContent = MXL[k]; jl.style.opacity = "1"; }, 180);
+    $("pz").dataset.gl = k === "goal" ? "1" : "0";
+    clearInterval(window._gb); clearInterval(window._gc);
+    if (k === "goal") {
+      var RXS = ["assets/reactions/cheer.png", "assets/reactions/happy.png", "assets/reactions/wow.png", "assets/reactions/like.png"], gr = 1824;
+      var shoot = function () { var box = $("pzRxf"); for (var n = 0; n < 3; n++) (function (n) { setTimeout(function () { var im = document.createElement("img"); im.src = RXS[Math.floor(Math.random() * RXS.length)]; im.alt = ""; im.style.left = (150 + Math.random() * 120) + "px"; im.style.top = (14 + Math.random() * 10) + "px"; im.style.setProperty("--dx", (Math.random() * 50 - 25) + "px"); im.style.setProperty("--r", (Math.random() * 40 - 20) + "deg"); box.appendChild(im); setTimeout(function () { im.remove(); }, 1900); }, n * 160); })(n); };
+      shoot(); window._gb = setInterval(shoot, 700);
+      window._gc = setInterval(function () { gr += 17 + Math.floor(Math.random() * 40); $("pzGr").textContent = gr.toLocaleString("en-US"); }, 300);
+    }
     if (k === "trivia") { var r = document.querySelector(".tq8 .rg circle:last-child"); r.style.animation = "none"; void r.getBBox(); r.style.animation = ""; }
     if (k === "poll") { var b = document.querySelectorAll(".pb8 i"); b[0].style.width = "0"; b[1].style.width = "0"; setTimeout(function () { b[0].style.width = "41%"; b[1].style.width = "24%"; }, 120); }
   }
   var pt = 84;
   function setM(m) {
     MT.forEach(clearInterval); MT = []; M = m; $("pz").dataset.m = m;
-    if (m === "mix") { mxi = 0; mxShow(MXK[0], true); MT.push(setInterval(function () { mxi = (mxi + 1) % 4; mxShow(MXK[mxi], true); }, DUR)); }
-    if (/^m(chat|poll|game|trivia)$/.test(m)) mxShow(m.slice(1), false);
+    if (m === "mix") { mxi = 0; mxShow(MXK[0], true); MT.push(setInterval(function () { mxi = (mxi + 1) % 5; mxShow(MXK[mxi], true); }, DUR)); }
+    if (/^m(goal|chat|poll|game|trivia)$/.test(m)) mxShow(m.slice(1), false);
     if (m.charAt(0) === "m") MT.push(setInterval(function () { pt = pt > 0 ? pt - 1 : 90; $("pzPt").textContent = "0" + Math.floor(pt / 60) + ":" + String(pt % 60).padStart(2, "0"); var g = $("pzGp"); g.textContent = (+g.textContent.replace(/,/g, "") + 1 + Math.floor(Math.random() * 6)).toLocaleString("en-US"); }, 1000));
     else $("pzJl").textContent = "Join";
     if (m === "peek") { $("pzPeek").innerHTML = ""; for (var i = 0; i < 4; i++) peekAdd(); MT.push(setInterval(peekAdd, 2200)); }
     if (m === "rx") { rxBuild(); MT.push(setInterval(rxTick, 450)); }
     if (m === "topic") { $("pzTw").innerHTML = ""; topic(true); MT.push(setInterval(function () { topic(false); }, 3200), setInterval(function () { var n = +$("pzTn").textContent.replace(/,/g, "") + 3 + Math.floor(Math.random() * 12); $("pzTn").textContent = n.toLocaleString("en-US"); }, 700)); }
   }
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(timeline|peek|rx|topic|mix|mchat|mpoll|mgame|mtrivia)$/.test(d.id)) setM(d.id); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(timeline|peek|rx|topic|mix|mgoal|mchat|mpoll|mgame|mtrivia)$/.test(d.id)) setM(d.id); });
   setM(M);
   $("pz").addEventListener("click", function () {
     if (document.documentElement.classList.contains("solo")) return;
