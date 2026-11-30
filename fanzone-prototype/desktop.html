@@ -221,9 +221,15 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .p8d .ft .fc { display: flex; } .p8d .ft .fc img { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1.5px #0C161C; margin-left: -5px; } .p8d .ft .fc img:first-child { margin-left: 0; }
 .p8d .ft b { color: #F9FAFA; }
 #vPoll80 .msgs { top: 322px; }
+
+/* ?panel=1: only the FanZone side panel, filling a 375x812 frame (for the deck) */
+html.pnl, html.pnl body { width: 375px !important; height: 812px !important; overflow: hidden !important; background: #080E12 !important; }
+html.pnl body > *:not(.side):not(script):not(svg) { display: none !important; }
+html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.1651); transform-origin: 0 0; border-radius: 0; border: 0; }
 </style>
 </head>
 <body>
+<script>if (/[?&]panel=1/.test(location.search)) document.documentElement.classList.add("pnl");</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
@@ -288,7 +294,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   <div class="r2"><span>Help</span><span>Terms &amp; conditions</span><span>Privacy policy and cookie notice</span><span>Imprint</span><span>DAZN GROUP</span><span>DAZN™</span><span class="dot"></span></div>
 </footer>
 
-<aside class="side">
+<aside class="side" data-fz-root>
   <div class="stabs"><svg class="ic"><use href="#i-panel"/></svg><span class="on">FanZone</span><span>Lineups</span><span>Stats</span><span>Formations</span></div>
   <div class="ban"><img class="strip" src="assets/desktop/banner.png" alt=""><div class="bar"><img src="assets/desktop/seriea.png" alt=""><svg class="ic"><use href="#i-trophy"/></svg></div></div>
 
