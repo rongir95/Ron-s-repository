@@ -251,6 +251,39 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 #pn .lpin-ad.pn-same .t { width: 150px; margin: 8px 0 0; font-size: 13px; line-height: 15px; }
 #pn .lpin-ad.pn-same .v { width: 92px; height: 22px; margin-top: 10px; font-size: 11px; }
 #pn .lpin-ad.pn-same .k { margin-top: 5px; font-size: 10px; }
+
+/* entry animations for the Current battle and pinned image (Figma Fan Battle 13267:72299, Landscape experience 1294:8042) */
+.ent { position: absolute; right: 100px; bottom: 28px; height: 40px; display: flex; justify-content: flex-end; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #F9FAFA; pointer-events: none; z-index: 4; }
+.ent[hidden] { display: none; }
+.ent .pill { position: relative; height: 40px; width: 40px; box-sizing: border-box; border-radius: 10px; background: rgba(8,14,18,.85); border: 1px solid rgba(249,250,250,.14); display: flex; align-items: center; overflow: hidden; transition: width .4s cubic-bezier(.4,0,.2,1), border-radius .4s ease, background-color .3s ease; }
+.ent .ic { flex: none; width: 30px; height: 30px; margin: 4px; border-radius: 7px; display: grid; place-items: center; position: relative; }
+.ent .ic > * { position: absolute; transition: opacity .2s ease, transform .3s cubic-bezier(.3,1.5,.5,1); }
+.ent .ic .a { opacity: 1; } .ent .ic .b { opacity: 0; transform: scale(.4); }
+.ent.swap .ic { background: #FFFA00; } .ent.swap .ic .a { opacity: 0; transform: scale(.4); } .ent.swap .ic .b { opacity: 1; transform: none; }
+.ent .tx { white-space: nowrap; font-size: 12px; line-height: 15px; font-weight: 700; padding-right: 12px; opacity: 0; transition: opacity .25s ease .15s; }
+.ent.toast .pill { width: 204px; } .ent.toast .tx { opacity: 1; }
+.ent .bar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .25s ease; }
+.ent .bar .cr { position: absolute; top: 5px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 1.5px #fff; }
+.ent .bar .cr img { width: 19px; height: 19px; object-fit: contain; }
+.ent .bar .h { left: 6px; background: #DC052D; } .ent .bar .a { right: 6px; background: #FDE100; }
+.ent .bar b { font-family: "DAZN Trim", "DAZN Oscine", sans-serif; font-size: 22px; letter-spacing: .04em; font-weight: 700; }
+.ent .bar b.pop { animation: entPop .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes entPop { from { transform: scale(1.8); opacity: 0; } to { transform: none; opacity: 1; } }
+.ent.ready .pill { width: 204px; border-radius: 100px; background: rgba(0,0,0,.85); } .ent.ready .ic, .ent.ready .tx { opacity: 0; } .ent.ready .bar { opacity: 1; }
+.ent.out { animation: entOut .25s ease forwards; }
+@keyframes entOut { to { opacity: 0; transform: scale(.96); } }
+.ent.pop .pill { animation: entIn .9s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes entIn { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.12); } 100% { transform: none; } }
+.lpin-ad .win { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; padding: 0 12px; background: inherit; color: #fff; transition: opacity .35s ease; }
+.lpin-ad .win b { font-family: "DAZN Trim", "DAZN Oscine", sans-serif; font-size: 24px; line-height: .95; text-transform: uppercase; }
+.lpin-ad .win span { margin-top: 6px; font-size: 9px; line-height: 1.25; font-weight: 700; opacity: .95; }
+.lpin-ad .win.gone { opacity: 0; }
+#lb.lc-in, #lpin.lc-in { animation: lcGrow .5s cubic-bezier(.22,1,.36,1) both; transform-origin: 100% 100%; }
+@keyframes lcGrow { from { opacity: 0; transform: scale(.88); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.ent.pop .pill { animation: entIn .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes entIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.tm-ps button { font-size: 12px; gap: 5px; padding: 0 10px; }
+.tm-ps .cr, .tm-ps .cr img { width: 18px; height: 18px; }
 </style></head>
 <body>
 <div class="stage">
@@ -264,6 +297,8 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <div class="lp-q"><span class="lp-bar" id="lpBar"></span><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M0 12.8C0 8.31958 0 6.07937 0.871948 4.36808C1.63893 2.86278 2.86278 1.63893 4.36808 0.871948C6.07937 0 8.31958 0 12.8 0H19.2C23.6804 0 25.9206 0 27.6319 0.871948C29.1372 1.63893 30.3611 2.86278 31.1281 4.36808C32 6.07937 32 8.31958 32 12.8V19.2C32 23.6804 32 25.9206 31.1281 27.6319C30.3611 29.1372 29.1372 30.3611 27.6319 31.1281C25.9206 32 23.6804 32 19.2 32H12.8C8.31958 32 6.07937 32 4.36808 31.1281C2.86278 30.3611 1.63893 29.1372 0.871948 27.6319C0 25.9206 0 23.6804 0 19.2V12.8Z" fill="#FFFA00"/><path d="M20.5714 6.66634C20.5714 5.92996 20.0598 5.33301 19.4286 5.33301H8.57143C8.25584 5.33301 8 5.63148 8 5.99967V9.99967C8 10.3679 8.25584 10.6663 8.57143 10.6663H19.4286C20.0598 10.6663 20.5714 10.0694 20.5714 9.33301V6.66634Z" fill="#0C161C"/><path d="M24 14.6663C24 13.93 23.4883 13.333 22.8571 13.333H8.57143C8.25584 13.333 8 13.6315 8 13.9997V17.9997C8 18.3679 8.25584 18.6663 8.57143 18.6663H22.8571C23.4883 18.6663 24 18.0694 24 17.333V14.6663Z" fill="#0C161C"/><path d="M14.8571 22.6663C14.8571 21.93 14.3455 21.333 13.7143 21.333H8.57143C8.25584 21.333 8 21.6315 8 21.9997V25.9997C8 26.3679 8.25584 26.6663 8.57143 26.6663H13.7143C14.3455 26.6663 14.8571 26.0694 14.8571 25.333V22.6663Z" fill="#0C161C"/></svg><p dir="auto">Who is the most clinical finisher?</p></div>
     <div class="lp-a" id="lpA"></div>
   </div>
+  <div class="ent" id="entB" hidden><div class="pill"><span class="ic"><img class="a" src="assets/icons/fanzone-mark.svg" width="24" height="24" alt=""><svg class="b" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#080E12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 14 4M20 21 10 4"/><path d="M14 4h6v5h-6M10 4H4v5h6" fill="#080E12"/></svg></span><span class="tx">Fans battle is starting!<br>Support your team</span><span class="bar"><span class="cr h"><img src="assets/vec/bayern.svg" alt=""></span><b id="entW">READY</b><span class="cr a"><img src="assets/poll/logo-bvb.png" alt=""></span></span></div></div>
+  <div class="ent" id="entP" hidden><div class="pill"><span class="ic"><img class="a" src="assets/icons/fanzone-mark.svg" width="24" height="24" alt=""><svg class="b" width="20" height="20" viewBox="0 0 24 24" fill="#080E12"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a4 4 0 0 1 0 7M17.5 6a7 7 0 0 1 0 12" fill="none" stroke="#080E12" stroke-width="2" stroke-linecap="round"/></svg></span></div></div>
   <div class="lc lb" id="lb" hidden>
     
     <div class="lb-switch" role="button" aria-label="Switch team">switch<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10.9167 11.7119C13.1717 11.7118 14.9996 10.05 14.9998 8C14.9998 5.97541 13.217 4.33077 11.0007 4.29004V3.24121C11.0007 3.03743 10.7027 2.92518 10.5056 3.05469L8.11011 4.63184C7.96366 4.72829 7.9636 4.90749 8.11011 5.00391L10.5056 6.58008C10.7026 6.70961 11.0006 6.59824 11.0007 6.39453V5.35254C12.5726 5.39305 13.8337 6.56121 13.8337 8C13.8336 9.46424 12.5274 10.6513 10.9167 10.6514H9.58374C9.26158 10.6514 8.99976 10.8888 8.99976 11.1816C8.99978 11.4745 9.26159 11.7119 9.58374 11.7119H10.9167ZM4.99976 12.7588C4.99976 12.9626 5.29779 13.0749 5.49487 12.9453L7.89038 11.3682C8.03674 11.2717 8.03679 11.0925 7.89038 10.9961L5.49487 9.41992C5.29783 9.29024 4.99987 9.4017 4.99976 9.60547V10.6475C3.42755 10.6073 2.16675 9.43901 2.16675 8C2.16687 6.53582 3.47221 5.34882 5.08276 5.34863H6.49976C6.82187 5.34858 7.08276 5.1112 7.08276 4.81836C7.08275 4.52553 6.82186 4.28814 6.49976 4.28809H5.08276C2.82788 4.28828 0.999881 5.95006 0.999756 8C0.99976 10.0248 2.78313 11.6696 4.99976 11.71V12.7588Z" fill="#F9FAFA"/></svg></div>
@@ -277,7 +312,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   </div>
   <div class="lc lpin" id="lpin" hidden>
     <button class="lc-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
-    <div class="lpin-ad" role="img" aria-label="Just Eat: Vote on next poll and get a chance to win a £10 gift card"><img class="je" src="assets/landscape/justeat.svg" alt="Just Eat"><p class="t">Vote on next poll and get a chance to win a £10 gift card</p><span class="v">Vote now</span><span class="k">&amp; Keep watching</span></div>
+    <div class="lpin-ad" role="img" aria-label="Just Eat: Vote on next poll and get a chance to win a £10 gift card"><img class="je" src="assets/landscape/justeat.svg" alt="Just Eat"><p class="t">Vote on next poll and get a chance to win a £10 gift card</p><span class="v">Vote now</span><span class="k">&amp; Keep watching</span><div class="win" id="pinWin"><b>Win your<br>£10 tonight!</b><span>Vote on next poll and get a chance to win a £10 gift card</span></div></div>
   </div>
   <div class="lc lt" id="lt" hidden>
     <button class="lc-x lt-x" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M0 12C0 5.37258 5.37258 0 12 0C18.6274 0 24 5.37258 24 12C24 18.6274 18.6274 24 12 24C5.37258 24 0 18.6274 0 12Z" fill="black" fill-opacity="0.5"/><path d="M18.71 6.71004L17.29 5.29004L12 10.59L6.71004 5.29004L5.29004 6.71004L10.59 12L5.29004 17.29L6.71004 18.71L12 13.41L17.29 18.71L18.71 17.29L13.41 12L18.71 6.71004Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg></button>
@@ -310,7 +345,6 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <div class="card" id="tmCard">
       <div class="card-head" id="tmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2 2 3.8l1.2 3 1.6-.6V14h6.4V6.2l1.6.6 1.2-3L10.5 2c-.4 1-1.3 1.6-2.5 1.6S5.9 3 5.5 2z"/></svg><b style="color:#F9FAFA;font-size:12px">Who are you rooting for?</b></span><button class="close-btn" id="tmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
       <div class="tm-ps" id="tmP"><button type="button" data-t="fcb" style="--pb:#DC052D;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button><button type="button" data-t="bvb" style="--pb:#FDE100;--pc:#0C161C;--sc:#0C161C"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button></div>
-      <div class="bm-f" id="tmF">Your reactions take your team's colours</div>
     </div>
     <button class="btn" id="tmBtn" type="button" aria-label="Pick your team"><span class="btn-inner"><span class="label-clip" id="tmClip"><span class="label" id="tmLabel">Pick your team</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2 2 3.8l1.2 3 1.6-.6V14h6.4V6.2l1.6.6 1.2-3L10.5 2c-.4 1-1.3 1.6-2.5 1.6S5.9 3 5.5 2z"/></svg></span></button>
   </div>
@@ -403,6 +437,23 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   if (!map[v]) return;
   var $ = function (id) { return document.getElementById(id); };
   var box = $(map[v]), again = 0;
+  var ET = [];
+  function entClear() { ET.forEach(clearTimeout); ET = []; }
+  function eLater(f, ms) { ET.push(setTimeout(f, ms)); }
+  // Current entry: the FanZone icon pops in and turns into the activity's icon; the battle then announces itself and counts READY, SET, GO
+  function enter() {
+    entClear(); box.hidden = true;
+    var e = $(v === "battle" ? "entB" : "entP"); e.className = "ent"; e.hidden = false; void e.offsetWidth; e.classList.add("pop");
+    eLater(function () { e.classList.add("swap"); }, 1000);
+    if (v === "pin") { eLater(function () { e.classList.add("out"); }, 1900); eLater(function () { e.hidden = true; var w = $("pinWin"); w.classList.remove("gone"); show(); eLater(function () { w.classList.add("gone"); }, 1800); }, 2150); return; }
+    var w = $("entW");
+    eLater(function () { e.classList.add("toast"); }, 1700);
+    eLater(function () { e.classList.add("ready"); w.textContent = "READY"; w.style.color = "#FF5A4E"; w.className = "pop"; }, 4000);
+    eLater(function () { w.textContent = "SET"; w.style.color = "#FFFA00"; w.className = ""; void w.offsetWidth; w.className = "pop"; }, 5000);
+    eLater(function () { w.textContent = "GO!"; w.style.color = "#6EDB98"; w.className = ""; void w.offsetWidth; w.className = "pop"; }, 6000);
+    eLater(function () { e.classList.add("out"); }, 6900);
+    eLater(function () { e.hidden = true; show(); }, 7150);
+  }
   function show() { box.hidden = false; box.classList.remove("lc-in"); void box.offsetWidth; if (v === "sharecur") lscEnter(); else box.classList.add("lc-in"); if (v === "poll") pollStart(); if (v === "team") teamStart(); if (v === "battle") battleStart(); if (v === "sharecur") { var mv = $("lscVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {} } }
   var lscAnims = [];
   function lscEnter() {
@@ -442,7 +493,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     lscAnims = T.map(function (t) { return t[0].animate(t[1], { delay: t[2] + 600, duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
-  box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(show, 3000); });
+  box.querySelector(".lc-x").addEventListener("click", function () { box.hidden = true; clearTimeout(again); again = setTimeout(v === "battle" || v === "pin" ? enter : show, 3000); });
   // poll: the same question and answers as the portrait poll
   var O = [["Kane", 58], ["Haaland", 42]], pT = 0;
   function pollStart() {
@@ -513,6 +564,13 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
   })(show);
+  } else if (v === "battle" || v === "pin") {
+  // in the deck, start with the other screens of the slide (on "sync"); on its own, right away
+  (function (start) {
+    if (window.parent === window) { start(); return; }
+    var synced = false, fb = setTimeout(function () { synced = true; start(); }, 3000);
+    window.addEventListener("message", function (e) { var d = e.data; if (!d) return; if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); } });
+  })(enter);
   } else setTimeout(show, 700);
 })();
 </script>
@@ -730,7 +788,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     for (var i = 0; i <= 30; i++) { var t = i / 30 * .8; kf.push({ transform: "scale(" + (i === 30 ? 1 : 1 + A * Math.exp(-z * w * t) * Math.sin(wd * t)).toFixed(4) + ")", offset: i / 30 }); }
     return kf;
   }
-  var body = k === "pn" ? ["pnAd"] : ["tmP", "tmF"];
+  var body = k === "pn" ? ["pnAd"] : ["tmP"];
   var T = [
     [k + "Btn", [{ opacity: 0 }, { opacity: 1 }], 120, 900, "linear"],
     [k + "Btn", bounce(.25, .5, .6), 900, 800, "linear"],
@@ -753,7 +811,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     clearTimeout(again); Q.forEach(clearTimeout); Q = [];
     if (exit) { exit.cancel(); exit = null; }
     box.style.pointerEvents = ""; picked = false;
-    if (k === "tm") { var ps = $("tmP"); ps.className = "tm-ps"; [].forEach.call(ps.children, function (b) { b.classList.remove("on", "burst"); }); $("tmF").textContent = "Your reactions take your team's colours"; }
+    if (k === "tm") { var ps = $("tmP"); ps.className = "tm-ps"; [].forEach.call(ps.children, function (b) { b.classList.remove("on", "burst"); }); }
     anims.forEach(function (a) { a.cancel(); });
     anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
   }
@@ -764,7 +822,6 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
         if (picked) return; picked = true;
         b.classList.add("on"); $("tmP").classList.add("chosen");
         later(function () { b.classList.add("burst"); }, 380);
-        later(function () { $("tmF").textContent = b.getAttribute("data-t") === "fcb" ? "You're with Bayern today. Mia san mia!" : "You're with Dortmund today. Echte Liebe!"; }, 700);
         later(function () { out(4000); }, 3000);
       });
     });
