@@ -228,11 +228,10 @@ html.pnl body > *:not(.side):not(script):not(svg) { display: none !important; }
 html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.1651); transform-origin: 0 0; border-radius: 0; border: 0; }
 
 /* ?crop=1: the right part of the desktop page (end of the player + the FanZone side panel), panel in focus */
-html.crp, html.crp body { width: 640px !important; height: 812px !important; overflow: hidden !important; }
+html.crp, html.crp body { width: 900px !important; height: 720px !important; overflow: hidden !important; }
 html.crp body { position: relative; }
-html.crp body > * { translate: -960px 0; }
-html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 272px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.78) 0%, rgba(8,14,18,.55) 70%, rgba(8,14,18,.25) 100%); }
-html.crp .side { box-shadow: 0 0 0 2px #FFFA00, 0 0 36px rgba(255,250,0,.22); }
+html.crp body > * { translate: -700px -50px; }
+html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 532px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
 </style>
 </head>
 <body>
