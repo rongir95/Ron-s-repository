@@ -191,6 +191,36 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .vrx > :first-child { margin-left: 0; }
 .vstk { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
 .vstk img { width: 34px; height: 34px; display: block; }
+
+/* ?v=poll80: the 80-20 poll card (as in Poll 80-20 on mobile) at the top of the FanZone side panel, chat under it */
+.p8d { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 3; box-sizing: border-box; border: 2px solid rgba(249,250,250,.1); border-radius: 8px; background: #0C161C; padding: 10px; display: flex; flex-direction: column; gap: 10px; color: #F9FAFA; box-shadow: 0 10px 24px rgba(0,0,0,.45); animation: p8dIn .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes p8dIn { from { opacity: 0; transform: translateY(-10px) scale(.97); } to { opacity: 1; transform: none; } }
+.p8d .hd { display: flex; align-items: center; justify-content: space-between; height: 22px; }
+.p8d .hd .t { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.p8d .hd .t svg { width: 20px; height: 20px; fill: #F9FAFA; display: block; }
+.p8d .hd .tm { font-size: 12px; font-variant-numeric: tabular-nums; color: #F9FAFA; }
+.p8d .q { display: flex; align-items: center; gap: 8px; }
+.p8d .q div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.p8d .q small { font-size: 11px; color: #8D9295; }
+.p8d .q b { font-size: 14px; line-height: 1.25; }
+.p8d .lbl { flex: none; padding: 3px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+.p8d .ops { display: flex; flex-direction: column; gap: 6px; }
+.p8d .op { all: unset; position: relative; display: flex; align-items: center; gap: 8px; height: 40px; box-sizing: border-box; padding: 0 8px; border-radius: 10px; background: rgba(249,250,250,.12); overflow: hidden; cursor: pointer; transition: background-color .15s ease; }
+.p8d .op:hover { background: rgba(249,250,250,.18); }
+.p8d .op .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.10); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.p8d .op .av { position: relative; width: 28px; height: 28px; border-radius: 50%; display: block; flex: none; }
+.p8d .op .nm { color: #F9FAFA !important; font-weight: 400; line-height: 1.2; position: relative; flex: 1; min-width: 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p8d .op .me, .p8d .op .pc { display: none; position: relative; flex: none; }
+.p8d .op .me { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1.5px #FFFA00; }
+.p8d .op .pc { width: 34px; font-weight: 700; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.p8d.done .op { cursor: default; } .p8d.done .op:hover { background: rgba(249,250,250,.12); }
+.p8d.done .op .pc { display: block; } .p8d.done .op.mine .me { display: block; }
+.p8d .op.mine { box-shadow: inset 0 0 0 1.5px #FFFA00; }
+.p8d .op.mine .fl { background: rgba(255,250,0,.16); }
+.p8d .ft { border-top: 1px solid rgba(249,250,250,.1); padding-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #C5C7CA; }
+.p8d .ft .fc { display: flex; } .p8d .ft .fc img { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1.5px #0C161C; margin-left: -5px; } .p8d .ft .fc img:first-child { margin-left: 0; }
+.p8d .ft b { color: #F9FAFA; }
+#vPoll80 .msgs { top: 322px; }
 </style>
 </head>
 <body>
@@ -314,20 +344,31 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
     </div>
     <div class="tst8" id="tst8"><i><img id="tst8i" src="assets/desktop/crest-fiorentina.png" alt=""></i><span id="tst8t">You're with Fiorentina today. Forza Viola!</span></div>
   </section>
+  <!-- 80-20 poll: the card from Poll 80-20, over the chat -->
+  <section class="fz chat t8" id="vPoll80" hidden>
+    <div class="msgs" id="p8m"></div>
+    <div class="p8d" id="p8d">
+      <div class="hd"><span class="t"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="tm" id="p8tm">01m 30s</span></div>
+      <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
+      <div class="ops" id="p8ops"><button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="3"><span class="fl"></span><img class="av" src="assets/poll80/haaland.png" alt=""><span class="nm">Erling Haaland</span><img class="me" src="assets/mycard/avatar-charlie.png" alt="Your vote"><span class="pc"></span></button></div>
+      <div class="ft"><span class="fc"><img src="uploads/12.png" alt=""><img src="uploads/14.png" alt=""><img src="uploads/8.png" alt=""></span><span><b id="p8n">5.7K</b> fans voted</span></div>
+    </div>
+  </section>
   <div class="qbar" id="qbar"><span class="gifb" id="qbtn"><svg><use href="#i-gif"/></svg></span><span class="vstk"><img src="assets/reactions-bar/rx1.svg" alt=""><img src="assets/reactions-bar/rx2.svg" alt=""><img src="assets/reactions-bar/rx3.svg" alt=""><img src="assets/reactions-bar/rx4.svg" alt=""><img src="assets/reactions-bar/rx5.svg" alt=""></span><svg class="ic sw"><use href="#i-swap"/></svg></div>
 </aside>
 <script>
 (function () {
   var v = new URLSearchParams(location.search).get("v") || "team";
   var giphy = v === "giphy", poll = v === "poll", $ = function (id) { return document.getElementById(id); };
-  var t80 = v === "team80";
-  $("vTeam").hidden = giphy || poll || t80;
+  var t80 = v === "team80", p80 = v === "poll80";
+  $("vTeam").hidden = giphy || poll || t80 || p80;
+  $("vPoll80").hidden = !p80;
   $("vTeam80").hidden = !t80;
   $("vGiphy").hidden = !giphy;
   $("vPoll").hidden = !poll;
-  $("qbar").hidden = !(giphy || poll || t80);
+  $("qbar").hidden = !(giphy || poll || t80 || p80);
   $("ctrl").hidden = !giphy;
-  if (poll || t80) {
+  if (poll || t80 || p80) {
     $("qbtn").classList.add("stkb"); $("qbtn").innerHTML = '<svg><use href="#i-sticker"/></svg>';
     $("rxN").textContent = "42";
   }
@@ -367,6 +408,33 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
     }
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });
     start();
+  }
+
+  if (p80) {
+    var pbox = $("p8m"), PM = [["uploads/12.png", "#5B2B8E", "Marco_viola", "Kean is on fire tonight"], ["uploads/14.png", "#9AA0A6", "Luca", "Udinese pressing high, risky"], ["uploads/8.png", "#5B2B8E", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#9AA0A6", "Ste_UDI", "Haaland all day"], ["uploads/11.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#5B2B8E", "Dodo", "Mbappé is unreal this season"]], pk = 0;
+    function pm(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; pbox.appendChild(el); while (pbox.children.length > 8) pbox.firstChild.remove(); }
+    for (var pi = 0; pi < 6; pi++) pm(PM[pi], false);
+    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800);
+    var card = $("p8d"), ops = [].slice.call(card.querySelectorAll(".op")), BASE = [38, 22, 25, 15], left = 90, ptm = 0, PT = [];
+    function ptick() { left = Math.max(0, left - 1); $("p8tm").textContent = "0" + Math.floor(left / 60) + "m " + String(left % 60).padStart(2, "0") + "s"; }
+    function vote(i) {
+      if (card.classList.contains("done")) return;
+      var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
+      ops[i].classList.add("mine"); card.classList.add("done");
+      ops.forEach(function (o, k) { o.querySelector(".pc").textContent = p[k] + "%"; o.querySelector(".fl").style.width = p[k] + "%"; });
+      $("p8n").textContent = "5.8K";
+    }
+    ops.forEach(function (o, i) { o.addEventListener("click", function (e) { if (e.isTrusted) { PT.forEach(clearTimeout); PT = []; } vote(i); }); });
+    function pstart() {
+      PT.forEach(clearTimeout); PT = []; clearInterval(ptm);
+      card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; });
+      $("p8n").textContent = "5.7K"; left = 91; ptick(); ptm = setInterval(ptick, 1000);
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+      PT.push(setTimeout(function () { vote(0); }, 4500));   // the demo votes for Kane if you don't
+      PT.push(setTimeout(pstart, 12000));
+    }
+    window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") pstart(); });
+    pstart();
   }
   // tap an answer to vote
   document.querySelectorAll(".po").forEach(function (b) {
