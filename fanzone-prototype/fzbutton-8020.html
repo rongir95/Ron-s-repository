@@ -305,6 +305,12 @@ html.pulse .pz { display: block; }
 /* avatars in the live pill: the face only, no ring (the source images carry a ring, so crop to the face) */
 .pz .lav img { width: 26px; height: 26px; margin: -4px -8px -4px -10px; box-shadow: none; border-radius: 0; clip-path: circle(34% at 50% 50%); object-fit: cover; }
 .pz .lav img:first-child { margin-left: -4px; }
+/* LIVE label (Figma FanZone 80-20, mobile/label: #D12424, radius 2, 4/6 padding, 12 bold) */
+.pz .lv8 { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 2px; background: #D12424; color: #F9FAFA; font-size: 12px; font-weight: 700; line-height: 1; }
+.pz .lv8 b { font-size: 12px; line-height: 1; text-transform: uppercase; }
+.pz .lv8 i { width: 4px; height: 4px; border-radius: 50%; background: #F9FAFA; }
+.pz .lv8 em { font-style: normal; letter-spacing: .12px; font-variant-numeric: tabular-nums; }
+.pz .top .live { margin-left: auto; padding-left: 8px; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
@@ -343,7 +349,7 @@ html.pulse .pz { display: block; }
     </button>
     <div class="fly" id="fly" aria-hidden="true"></div>
     <button type="button" class="pz" id="pz" aria-label="Join FanZone: 26.9K fans live">
-      <span class="top"><img src="assets/icons/fanzone-mark.svg" alt=""><b>FanZone</b><span class="live"><i></i><span class="lav" id="pzLav"><img src="assets/avatars/avatar1.png" alt=""><img src="assets/avatars/avatar4.png" alt=""><img src="assets/avatars/avatar6.png" alt=""></span><b id="pzCnt">26.9K</b>fans live</span></span>
+      <span class="top"><img src="assets/icons/fanzone-mark.svg" alt=""><b>FanZone</b><span class="lv8"><b>Live</b><i></i><em id="pzClk">67:12</em></span><span class="live"><span class="lav" id="pzLav"><img src="assets/avatars/avatar1.png" alt=""><img src="assets/avatars/avatar4.png" alt=""><img src="assets/avatars/avatar6.png" alt=""></span><b id="pzCnt">26.9K</b>fans live</span></span>
       <span class="tl8" id="pzTl"><span class="trk"><i id="pzFill"></i></span><span class="ht"></span>
         <span class="mk" data-m="14" data-t="Poll · 5.7K voted"><svg viewBox="0 0 40 40"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span>
         <span class="mk goal" data-m="54" data-t="GOAL · Kane" data-y="1"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#0C161C" stroke-width="1.4"/><path d="M6 3.4l1.9 1.4-.7 2.2H4.8l-.7-2.2z" fill="#0C161C"/></svg></span>
@@ -514,6 +520,8 @@ html.pulse .pz { display: block; }
   function tickSplit() { split = Math.max(55, Math.min(68, split + (Math.random() - .5) * 3)); var a = Math.round(split); $("pzBar").style.width = a + "%"; $("pzA1").textContent = a + "%"; $("pzB1").textContent = (100 - a) + "%"; }
   var lavI = 7;
   setInterval(function () { var box = document.getElementById("pzLav"); if (!box) return; var im = document.createElement("img"); im.src = "assets/avatars/avatar" + (lavI++ % 9 + 1) + ".png"; im.alt = ""; im.className = "in"; box.insertBefore(im, box.firstChild); if (box.children.length > 3) box.lastChild.remove(); }, 2300);
+  var clk = 67 * 60 + 12;
+  setInterval(function () { var c = document.getElementById("pzClk"); if (!c) return; clk++; c.textContent = Math.floor(clk / 60) + ":" + String(clk % 60).padStart(2, "0"); }, 1000);
   function tickFans() { fans += 40 + Math.floor(Math.random() * 90); var t = (fans / 1000).toFixed(1) + "K", b = $("pzCnt"); if (b.textContent !== t) { b.textContent = t; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); } }
   function start() {
     T.forEach(clearInterval); T = []; $("pzMsg").innerHTML = ""; msg(true); minute = 67; $("pzMin").textContent = "LIVE 67'"; ti = 1; placeAll(); tip();
