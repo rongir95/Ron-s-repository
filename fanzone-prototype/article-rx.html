@@ -65,6 +65,18 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
 .fly { position: absolute; z-index: 7; width: 34px; height: 34px; pointer-events: none; animation: fly 1.3s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes fly { 0% { transform: translate(0, 0) scale(.6); opacity: 1; } 100% { transform: translate(var(--dx), -220px) scale(1.2) rotate(var(--r)); opacity: 0; } }
 .home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #0C161C; z-index: 5; }
+
+/* action bar per Figma FanZone 80-20 119:134599: white pills 32 high, 8 apart, no shadow, on a soft fade at the bottom of the article */
+.bar { left: 0; right: 0; bottom: 0 !important; padding: 16px 16px 32px; background: linear-gradient(180deg, rgba(238,238,238,0) 0%, #EEEEEE 50.5%); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); gap: 8px !important; }
+.pill { height: 32px !important; min-height: 32px; padding: 4px 8px !important; gap: 4px !important; box-shadow: none !important; font-weight: 700; font-size: 12px !important; letter-spacing: .12px; color: #080E12 !important; }
+.rx { padding: 0 !important; gap: 0 !important; overflow: hidden; position: relative; }
+.rx .me { width: 48px !important; height: 32px !important; padding: 0 12px; box-sizing: border-box; }
+.rx .me img, .rx .me svg { width: 24px !important; height: 24px !important; }
+.rx .sep { position: absolute; left: 47px; top: 6px; width: 1px !important; height: 20px !important; margin: 0 !important; background: rgba(8,14,18,.16) !important; }
+.rx .sum { padding-left: 12px; }
+.rx .sum img { width: 24px !important; height: 24px !important; margin-left: -8px; filter: none !important; }
+.rx .sum img:first-child { margin-left: 0; }
+.rx .n { margin: 0 12px 0 4px !important; font-size: 12px; }
 </style></head>
 <body>
 <div class="top"><img class="st" src="assets/icons/status-941.svg" alt=""><span class="bk"><img src="assets/icons/chevron-left.svg" alt=""></span><i class="pr" id="pr"></i></div>
@@ -98,7 +110,7 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
   <button type="button" class="pill rx" id="rx" aria-label="Love this article (press and hold for more reactions)">
     <span class="me" id="me"><svg id="heartO" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" fill="#E5484D"/></svg><img id="meImg" src="assets/reactions/like.png" alt="" hidden></span>
     <span class="sep"></span>
-    <span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/cheer.png" alt=""><img src="assets/reactions/happy.png" alt=""></span><span class="n" id="n">8.5k</span>
+    <span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/cheer.png" alt=""></span><span class="n" id="n">8.5k</span>
   </button>
   <button type="button" class="pill" aria-label="674 comments"><img src="assets/article/comment.svg" alt="">674</button>
   <button type="button" class="pill" aria-label="Share"><img src="assets/article/share.svg" alt="">16.6k</button>
