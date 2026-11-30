@@ -28,8 +28,10 @@
     const { props, preview } = parseDataProps(
       scriptEl?.getAttribute("data-props") ?? null
     );
+    // the template may be wrapped in an inert <template>, so the browser does not fetch every image of every screen up front
+    const inner = dc.children.length === 1 && dc.firstElementChild.tagName === "TEMPLATE" ? dc.firstElementChild.innerHTML : dc.innerHTML;
     return {
-      template: dc.innerHTML,
+      template: inner,
       js: scriptEl ? scriptEl.textContent || "" : "",
       props,
       preview
@@ -40,7 +42,9 @@
     if (!openMatch) return null;
     const close = src.lastIndexOf("</x-dc>");
     if (close === -1 || close < openMatch.index) return null;
-    const template = src.slice(openMatch.index + openMatch[0].length, close);
+    let template = src.slice(openMatch.index + openMatch[0].length, close);
+    const tw = /^\s*<template>([\s\S]*)<\/template>\s*$/.exec(template);
+    if (tw) template = tw[1];
     const doc = new DOMParser().parseFromString(src, "text/html");
     const scriptEl = doc.querySelector("script[data-dc-script]");
     const { props, preview } = parseDataProps(

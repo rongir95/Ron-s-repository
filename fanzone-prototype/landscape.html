@@ -526,16 +526,13 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   var T = [
     ["pmBtn", [{ opacity: 0 }, { opacity: 1 }], 900, 120, "linear"],
     ["pmBtn", bounce(.25, .5, .6), 900, 800, "linear"],
-    ["pmBtn", [{ width: "32px" }, { width: "209px" }], 1900, 400, STD],
-    ["pmClip", [{ maxWidth: "0px" }, { maxWidth: "140px" }], 1900, 400, STD],
-    ["pmLabel", [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "linear"],
-    ["pmCard", [{ opacity: 0 }, { opacity: 1 }], 2800, 240, "linear"],
-    ["pmCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
-    ["pmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT],
-    ["pmQ", [{ opacity: 0 }, { opacity: 1 }], 2980, 260, "linear"],
-    ["pmO", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3060, 320, OUT],
-    // the pill has done its job: it folds away and the card settles into its place
-    ["pmBtn", [{ height: "32px", opacity: 1, marginTop: "0px" }, { height: "0px", opacity: 0, marginTop: "-4px" }], 3500, 360, STD]
+    ["pmBtn", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.6)" }], 1900, 160, STD],
+    ["pmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 2060, 1, "linear"],
+    ["pmCard", [{ opacity: 0 }, { opacity: 1 }], 1900, 200, "linear"],
+    ["pmCard", [{ transform: "scale(.16)" }, { transform: "none" }], 1900, 440, OUT],
+    ["pmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2020, 280, OUT],
+    ["pmQ", [{ opacity: 0 }, { opacity: 1 }], 2080, 260, "linear"],
+    ["pmO", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 2160, 320, OUT]
   ];
   var BASE = [38, 22, 25, 15], ops = [].slice.call($("pmO").querySelectorAll("button"));
   var anims = [], exit = null, again = 0, tm = 0, left = 84;
@@ -659,16 +656,14 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   var T = [
     ["bmBtn", [{ opacity: 0 }, { opacity: 1 }], 120, 900, "linear"],
     ["bmBtn", bounce(.25, .5, .6), 900, 800, "linear"],
-    ["bmBtn", [{ width: "32px" }, { width: "209px" }], 1900, 400, STD],
-    ["bmClip", [{ maxWidth: "0px" }, { maxWidth: "140px" }], 1900, 400, STD],
-    ["bmLabel", [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "linear"],
-    ["bmCard", [{ opacity: 0 }, { opacity: 1 }], 2800, 240, "linear"],
-    ["bmCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
-    ["bmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT],
-    ["bmBar", [{ opacity: 0 }, { opacity: 1 }], 2980, 260, "linear"],
-    ["bmG", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3060, 320, OUT],
-    ["bmF", [{ opacity: 0 }, { opacity: 1 }], 3140, 260, "linear"],
-    ["bmBtn", [{ height: "32px", opacity: 1, marginTop: "0px" }, { height: "0px", opacity: 0, marginTop: "-4px" }], 3500, 360, STD]
+    ["bmBtn", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.6)" }], 1900, 160, STD],
+    ["bmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 2060, 1, "linear"],
+    ["bmCard", [{ opacity: 0 }, { opacity: 1 }], 1900, 200, "linear"],
+    ["bmCard", [{ transform: "scale(.16)" }, { transform: "none" }], 1900, 440, OUT],
+    ["bmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2020, 280, OUT],
+    ["bmBar", [{ opacity: 0 }, { opacity: 1 }], 2080, 260, "linear"],
+    ["bmG", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 2160, 320, OUT],
+    ["bmF", [{ opacity: 0 }, { opacity: 1 }], 2240, 260, "linear"]
   ];
   var anims = [], exit = null, again = 0, tm = 0, amb = 0, left = 60, share = 50;
   function setShare(p) { share = Math.max(18, Math.min(82, p)); $("bmH").style.width = share + "%"; $("bmA").style.width = (100 - share) + "%"; $("bmMid").style.left = share + "%"; $("bmHp").textContent = Math.round(share) + "%"; $("bmAp").textContent = (100 - Math.round(share)) + "%"; }
@@ -731,15 +726,13 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   var T = [
     [k + "Btn", [{ opacity: 0 }, { opacity: 1 }], 120, 900, "linear"],
     [k + "Btn", bounce(.25, .5, .6), 900, 800, "linear"],
-    [k + "Btn", [{ width: "32px" }, { width: "209px" }], 1900, 400, STD],
-    [k + "Clip", [{ maxWidth: "0px" }, { maxWidth: "160px" }], 1900, 400, STD],
-    [k + "Label", [{ opacity: 0 }, { opacity: 1 }], 2050, 250, "linear"],
-    [k + "Card", [{ opacity: 0 }, { opacity: 1 }], 2800, 240, "linear"],
-    [k + "Card", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
-    [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT]
+    [k + "Btn", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.6)" }], 1900, 160, STD],
+    [k + "Btn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 2060, 1, "linear"],
+    [k + "Card", [{ opacity: 0 }, { opacity: 1 }], 1900, 200, "linear"],
+    [k + "Card", [{ transform: "scale(.16)" }, { transform: "none" }], 1900, 440, OUT],
+    [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2020, 280, OUT]
   ];
-  body.forEach(function (id, i) { T.push([id, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3000 + i * 80, 320, OUT]); });
-  T.push([k + "Btn", [{ height: "32px", opacity: 1, marginTop: "0px" }, { height: "0px", opacity: 0, marginTop: "-4px" }], 3500, 360, STD]);
+  body.forEach(function (id, i) { T.push([id, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 2100 + i * 80, 320, OUT]); });
   var anims = [], exit = null, again = 0, picked = false, Q = [];
   function later(f, ms) { Q.push(setTimeout(f, ms)); }
   function out(replayIn) {
