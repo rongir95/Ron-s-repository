@@ -74,6 +74,30 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .compose .in img, .bar > .in img { width: 24px; height: 24px; display: block; flex: none; }
 .lock .pill { opacity: .9; }
 .bar { gap: 12px !important; padding-left: 12px !important; padding-right: 12px !important; }
+
+/* ?v=reply: reply to a message (quote bar above the field, then the reply lands with a quote) */
+.rep.as-reply { color: #F9FAFA; }
+.rbar { display: none; align-items: center; gap: 10px; margin: 0 12px 8px; padding: 8px 8px 8px 12px; border-radius: 12px; background: #1B2326; box-shadow: inset 3px 0 0 #FFFA00; animation: rbIn .3s cubic-bezier(.2,.8,.2,1); }
+.rbar.on { display: flex; }
+@keyframes rbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rbar .t { flex: 1; min-width: 0; font-size: 12px; line-height: 16px; color: #C5C7CA; }
+.rbar .t b { display: block; color: #F9FAFA; font-size: 12px; }
+.rbar .t span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rbar .x { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(249,250,250,.1); flex: none; }
+.rbar .x svg { width: 12px; height: 12px; }
+.msg .quote { display: flex; gap: 6px; margin: 4px 0 2px; padding: 4px 8px; border-radius: 6px; background: rgba(249,250,250,.06); box-shadow: inset 2px 0 0 rgba(249,250,250,.35); font-size: 12px; line-height: 16px; color: #8D9295; max-width: 260px; }
+.msg .quote b { color: #C5C7CA; white-space: nowrap; }
+.msg .quote span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg.new { animation: msgIn .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.bar .in .ph { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .in .typed { color: #F9FAFA; }
+.bar .in .typed::after { content: ""; display: inline-block; width: 1.5px; height: 18px; margin-left: 1px; vertical-align: -3px; background: #FFFA00; animation: car 1s steps(2, start) infinite; }
+@keyframes car { to { visibility: hidden; } }
+.bar .in .snd { display: none; width: 32px; height: 32px; border-radius: 50%; background: #FFFA00; place-items: center; margin-right: -6px; flex: none; }
+.bar .in.typing .snd { display: grid; }
+.bar .in.typing > img { display: none; }
+.bar .in .snd svg { width: 14px; height: 14px; display: block; }
 </style>
 </head>
 <body>
@@ -98,7 +122,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="pill" id="pill" role="menu" aria-label="React to this message"></div>
     <button class="rep" id="rep" type="button" role="menuitem">Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></button>
   </div>
-  <div class="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC3"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC3)"/></svg></span><div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
+  <div class="rbar" id="rbar"><div class="t"><b id="rbN">Replying to Hina</b><span id="rbT"></span></div><span class="x" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span></div>
+  <div class="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC3"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC3)"/></svg></span><div class="in" id="inp"><span class="ph" id="ph">Message</span><img src="assets/icons/face-sticker.svg" alt=""><span class="snd" id="snd"><svg viewBox="0 0 14 16" fill="none"><path d="M7 14V2M2 7l5-5 5 5" stroke="#080E12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
 </div>
 <div class="finger" id="finger"><i></i></div>
 <div class="home"></div>
@@ -147,40 +172,94 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 
   // ---- the demo: hold a message, pick a heart, then another fan adds one
   function at(el, dx, dy) { var r = rel(el); finger.style.left = (r.x + (dx == null ? r.w / 2 : dx)) + "px"; finger.style.top = (r.y + (dy == null ? r.h / 2 : dy)) + "px"; }
+  var MODE = (new URLSearchParams(location.search).get("v") || "all");
+  if (MODE === "reply") { rep.classList.add("as-reply"); rep.innerHTML = 'Reply<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>'; }
+  function reactSeq(t) {
+    var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
+    later(function () { finger.className = "finger"; at(target, 210, 30); }, t);
+    later(function () { finger.classList.add("on"); }, t + 500);
+    later(function () { finger.classList.add("press", "hold"); }, t + 1000);
+    later(function () { openOn(target); }, t + 1550);
+    later(function () { finger.classList.remove("press", "hold"); }, t + 1700);
+    later(function () { at(heart); }, t + 2200);
+    later(function () { heart.classList.add("hot"); }, t + 2800);
+    later(function () { finger.classList.add("press"); }, t + 3300);
+    later(function () { finger.classList.remove("press"); react(target, "like", heart, true); close(); }, t + 3500);
+    later(function () { finger.classList.remove("on"); }, t + 3900);
+    later(function () { react(target, "like", null, false); }, t + 5000);
+    later(function () { react(target, "cheer", null, false); }, t + 5900);
+  }
+  function reportSeq(t) {
+    var bad = document.getElementById("bad");
+    later(function () { finger.className = "finger"; at(bad, 200, 30); finger.classList.add("on"); }, t);
+    later(function () { finger.classList.add("press", "hold"); }, t + 600);
+    later(function () { openOn(bad); }, t + 1150);
+    later(function () { finger.classList.remove("press", "hold"); }, t + 1300);
+    later(function () { at(rep); }, t + 1800);
+    later(function () { rep.classList.add("hot"); finger.classList.add("press"); }, t + 2500);
+    later(function () { finger.classList.remove("press"); reportIt(bad); }, t + 2700);
+    later(function () { finger.classList.remove("on"); }, t + 3100);
+  }
+  // reply: long-press, Reply, the quote bar shows above the field, the reply is typed and lands in the chat with its quote
+  var REPLY = "Totally agree 🔥";
+  function startReply(m) {
+    close();
+    var nm = m.querySelector(".nm").textContent, tx = m.querySelector(".tx").textContent;
+    document.getElementById("rbN").textContent = "Replying to " + nm; document.getElementById("rbT").textContent = tx;
+    document.getElementById("rbar").classList.add("on"); replyTo = m;
+  }
+  var replyTo = null;
+  function typeIn(text, t0, step) {
+    var inp = document.getElementById("inp"), ph = document.getElementById("ph");
+    later(function () { ph.className = "ph typed"; ph.textContent = ""; inp.classList.add("typing"); }, t0);
+    for (var c = 1; c <= text.length; c++) (function (c) { later(function () { ph.textContent = text.slice(0, c); }, t0 + c * step); })(c);
+  }
+  function sendReply() {
+    if (!replyTo) return;
+    var nm = replyTo.querySelector(".nm").textContent, tx = replyTo.querySelector(".tx").textContent;
+    var el = document.createElement("div"); el.className = "msg new"; el.style.setProperty("--ring", "#E5484D");
+    el.innerHTML = '<span class="av"><img src="assets/mycard/avatar-charlie.png" alt=""></span><div><div class="nm">Charlie</div><div class="quote"><b></b><span></span></div><div class="tx"></div><div class="chips"></div></div>';
+    el.querySelector(".quote b").textContent = nm; el.querySelector(".quote span").textContent = tx; el.querySelector(".tx").textContent = REPLY;
+    chat.insertBefore(el, pill);
+    var all = chat.querySelectorAll(".msg"); if (all.length > 8) all[0].remove();
+    var ph = document.getElementById("ph"); ph.className = "ph"; ph.textContent = "Message"; document.getElementById("inp").classList.remove("typing");
+    document.getElementById("rbar").classList.remove("on"); replyTo = null;
+  }
+  function replySeq(t) {
+    var bad = document.getElementById("bad");
+    later(function () { finger.className = "finger"; at(bad, 200, 30); finger.classList.add("on"); }, t);
+    later(function () { finger.classList.add("press", "hold"); }, t + 600);
+    later(function () { openOn(bad); }, t + 1150);
+    later(function () { finger.classList.remove("press", "hold"); }, t + 1300);
+    later(function () { at(rep); }, t + 1800);
+    later(function () { rep.classList.add("hot"); finger.classList.add("press"); }, t + 2500);
+    later(function () { finger.classList.remove("press", "on"); startReply(bad); }, t + 2700);
+    typeIn(REPLY, t + 3300, 45);
+    var tSend = t + 3300 + REPLY.length * 45 + 500;
+    later(function () { at(document.getElementById("snd")); finger.classList.add("on"); }, tSend);
+    later(function () { finger.classList.add("press"); }, tSend + 600);
+    later(function () { finger.classList.remove("press"); sendReply(); }, tSend + 800);
+    later(function () { finger.classList.remove("on"); }, tSend + 1200);
+    return tSend + 1200;
+  }
   function play() {
     clearAll(); close();
     chat.querySelectorAll(".chips").forEach(function (c) { c.innerHTML = ""; });
     chat.querySelectorAll(".reported").forEach(function (m) { m.classList.remove("reported"); });
-    var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
-    finger.className = "finger"; at(target, 210, 30);
-    later(function () { finger.classList.add("on"); }, 500);
-    later(function () { finger.classList.add("press", "hold"); }, 1000);
-    later(function () { openOn(target); }, 1550);
-    later(function () { finger.classList.remove("press", "hold"); }, 1700);
-    later(function () { at(heart); }, 2200);
-    later(function () { heart.classList.add("hot"); }, 2800);
-    later(function () { finger.classList.add("press"); }, 3300);
-    later(function () { finger.classList.remove("press"); react(target, "like", heart, true); close(); }, 3500);
-    later(function () { finger.classList.remove("on"); }, 3900);
-    later(function () { react(target, "like", null, false); }, 5000);
-    later(function () { react(target, "cheer", null, false); }, 5900);
-    // then: long-press another message and report it
-    var bad = document.getElementById("bad");
-    later(function () { at(bad, 200, 30); finger.classList.add("on"); }, 6800);
-    later(function () { finger.classList.add("press", "hold"); }, 7400);
-    later(function () { openOn(bad); }, 7950);
-    later(function () { finger.classList.remove("press", "hold"); }, 8100);
-    later(function () { at(rep); }, 8600);
-    later(function () { rep.classList.add("hot"); finger.classList.add("press"); }, 9300);
-    later(function () { finger.classList.remove("press"); reportIt(bad); }, 9500);
-    later(function () { finger.classList.remove("on"); }, 9900);
-    later(play, 14000);
+    chat.querySelectorAll(".msg.new").forEach(function (m) { m.remove(); });
+    var ph = document.getElementById("ph"); ph.className = "ph"; ph.textContent = "Message"; document.getElementById("inp").classList.remove("typing"); document.getElementById("rbar").classList.remove("on"); replyTo = null;
+    finger.className = "finger";
+    if (MODE === "react") { reactSeq(0); later(play, 8500); }
+    else if (MODE === "report") { reportSeq(300); later(play, 7000); }
+    else if (MODE === "reply") { var end = replySeq(300); later(play, end + 4000); }
+    else { reactSeq(0); reportSeq(6800); later(play, 14000); }
   }
 
   function reportIt(msg) {
     close(); msg.classList.add("reported");
   }
-  rep.addEventListener("click", function () { if (held) reportIt(held); });
+  rep.addEventListener("click", function () { if (!held) return; if (MODE === "reply") startReply(held); else reportIt(held); });
+  document.getElementById("snd").addEventListener("click", sendReply);
   // ---- by hand: touching the phone ends the demo
   var holdT = null;
   function stopDemo() { if (!demo) return; demo = false; clearAll(); finger.className = "finger"; close(); }
