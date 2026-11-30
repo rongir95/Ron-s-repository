@@ -5059,7 +5059,7 @@ class Component extends DCLogic {
   startQuiz = () => {
     if (this.state.screen !== "fanzone") return;
     this.clearQuiz();
-    this.setState({ qzPhase: "toast", qzLeft: 10, lbOpen: false, fzTyping: false });
+    this.setState({ qzPhase: "count", qzLeft: 5, lbOpen: false, fzTyping: false });
     this._qzTick = setInterval(() => {
       const left = (this.state.qzLeft || 0) - 1;
       if (left <= 0) {
