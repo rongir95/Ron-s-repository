@@ -274,10 +274,29 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 .p8d .op .me { width: 24px !important; height: 24px !important; box-shadow: none !important; }
 .p8d .op { height: 44px !important; }
 .p8d .op .av { width: 32px !important; height: 32px !important; }
+
+/* ?v=poll80&smart=pin|team|game: the same container carries another activation (Smart component, desktop) */
+.p8d .sm-img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; }
+.p8d .sm-msg { margin: 0; font-size: 12px; line-height: 1.45; color: #CED0D2; }
+.p8d .sm-msg a { color: #77BDFD; text-decoration: none; }
+.p8d .sm-ua { width: 20px; height: 20px; border-radius: 50%; display: block; }
+.p8d .sm-who { color: #F7FF1A; }
+.p8d .sm-tag { padding: 1px 5px; border-radius: 999px; background: #6D7377; color: #F9FAFA; font-size: 10px; font-weight: 800; }
+.p8d .sm-pills { display: flex; gap: 8px; }
+.p8d .sm-pills span { flex: 1 1 0; min-width: 0; height: 38px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1), opacity .4s ease, margin .6s ease; }
+.p8d .sm-pills img { width: 20px; height: 20px; }
+.p8d .sm-pills .fcb { background: #DC052D; color: #fff; } .p8d .sm-pills .bvb { background: #FDE100; color: #0C161C; }
+.p8d .sm-pills.chosen .bvb { flex-grow: 0; opacity: 0; margin-left: -8px; }
+.p8d .sm-sub { margin: 0; font-size: 12px; color: #8D9295; }
+.p8d .sm-game { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 8px 10px; border-radius: 10px; background: #050B1F url("assets/minigames/pbc-stadium.jpg") center 30% / cover; text-align: center; }
+.p8d .sm-game .lg { width: 96px; display: block; }
+.p8d .sm-game b { font-size: 13px; } .p8d .sm-game small { font-size: 10px; color: #C5C7CA; }
+.p8d .sm-game .cards { width: 210px; display: block; margin: 2px 0; }
+.p8d .sm-game .go { width: 100%; height: 32px; margin-top: 4px; border-radius: 8px; background: #F9FAFA; color: #0C161C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 </style>
 </head>
 <body>
-<script>if (/[?&]panel=1/.test(location.search)) document.documentElement.classList.add("pnl"); if (/[?&]crop=1/.test(location.search)) { document.documentElement.classList.add("crp"); var _cw = function () { document.documentElement.style.setProperty("--cw", Math.max(640, Math.min(1565, window.innerWidth))); }; _cw(); window.addEventListener("resize", _cw); }</script>
+<script>if (/[?&]panel=1/.test(location.search)) document.documentElement.classList.add("pnl"); if (/[?&]crop=1/.test(location.search)) { document.documentElement.classList.add("crp"); var _cw = function () { document.documentElement.style.setProperty("--cw", Math.max(360, Math.min(1565, window.innerWidth))); }; _cw(); window.addEventListener("resize", _cw); }</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
@@ -490,6 +509,28 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
       card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
       PT.push(setTimeout(function () { vote(0); }, 4500));   // the demo votes for Kane if you don't
       PT.push(setTimeout(pstart, 12000));
+    }
+    var SMART = new URLSearchParams(location.search).get("smart");
+    var CH = '<img class="cv" src="assets/poll80/chev.svg" alt="">';
+    var SM = {
+      pin: ['<img class="sm-ua" src="assets/pinned/host-avatar.png" alt=""><span class="sm-who">Takumi</span><span class="sm-tag">HOST</span>', '<img class="sm-img" src="assets/landscape/justeat-ad.jpg" alt=""><p class="sm-msg">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>'],
+      team: ['<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg>Who are you rooting for?', '<div class="sm-pills" id="smP"><span class="fcb"><img src="assets/vec/bayern.svg" alt="">Bayern München</span><span class="bvb"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</span></div><p class="sm-sub" id="smS">Your ring and reactions take your team\u2019s colours.</p>'],
+      game: ['<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><rect x="2" y="6" width="20" height="12" rx="6" stroke="#F9FAFA" stroke-width="1.6"/><path d="M7.5 10v4M5.5 12h4" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.2" fill="#FFFA00"/><circle cx="17.8" cy="13.4" r="1.2" fill="#F9FAFA"/></svg>Mini game', '<div class="sm-game"><img class="lg" src="assets/minigames/pbc-logo.png" alt=""><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt=""><span class="go">Play now</span></div>']
+    };
+    function fold(sh) { card.classList.toggle("shut", sh); var t0 = Date.now(); (function f() { fitChat(); if (Date.now() - t0 < 450) requestAnimationFrame(f); })(); }
+    if (SMART && SM[SMART]) {
+      $("p8hd").innerHTML = '<span class="t">' + SM[SMART][0] + '</span><span class="r">' + CH + '</span>';
+      $("p8bd").innerHTML = SM[SMART][1];
+      setTimeout(fitChat, 50);
+    }
+    if (SMART) {
+      // driven by the deck stage: fold / open on the same beat as the other screens
+      var teamPick = function () { var p = $("smP"); if (p) { p.classList.remove("chosen"); $("smS").textContent = "Your ring and reactions take your team\u2019s colours."; setTimeout(function () { p.classList.add("chosen"); $("smS").textContent = "You\u2019re with Bayern today. Mia san mia!"; }, 2200); } };
+      var pollRun = function () { if (SMART !== "poll") return; card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; }); setTimeout(function () { vote(0); }, 1800); };
+      if (SMART === "poll") { left = 91; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
+      teamPick();
+      window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); } });
+      return;
     }
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") pstart(); });
     pstart();
