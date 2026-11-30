@@ -68,6 +68,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 /* your avatar by the message field (FanZone 80-20 Profile states 1:44062): 40px, a 2px ring in team colour, then the avatar */
 .me { width: 40px !important; height: 40px !important; border: 0 !important; padding: 0 !important; background: none !important; color: #D1013B; flex: none; }
 .me svg { display: block; width: 40px; height: 40px; }
+/* message input (FanZone 80-20, Message input 1:44063): 57 high, #242D33, 1px #3D4549, radius 24, padding 16/12, Message 16/1.55, 24px face sticker */
+.compose, .bar .compose, body > .panel .bar:not(:has(.compose)) { gap: 12px; }
+.compose .in, .bar > .in, .lock .pill { flex: 1 1 0; min-width: 0; height: 57px !important; box-sizing: border-box; border-radius: 24px !important; background: #242D33 !important; box-shadow: none !important; border: 1px solid #3D4549; padding: 16px 12px !important; gap: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 16px !important; line-height: 1.55; font-weight: 400; color: #CED0D2 !important; }
+.compose .in img, .bar > .in img { width: 24px; height: 24px; display: block; flex: none; }
+.lock .pill { opacity: .9; }
+.bar { gap: 12px !important; padding-left: 12px !important; padding-right: 12px !important; }
 </style>
 </head>
 <body>
@@ -92,7 +98,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="pill" id="pill" role="menu" aria-label="React to this message"></div>
     <button class="rep" id="rep" type="button" role="menuitem">Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg></button>
   </div>
-  <div class="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC3"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="uploads/18.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC3)"/></svg></span><div class="in">Message</div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
+  <div class="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC3"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="uploads/18.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC3)"/></svg></span><div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
 </div>
 <div class="finger" id="finger"><i></i></div>
 <div class="home"></div>
