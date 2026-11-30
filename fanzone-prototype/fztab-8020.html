@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=375,initial-scale=1">
+<title>FanZone Tab</title>
+<style>
+/* FanZone as a tab (Figma FanZone-80-20 "FanZone TAB" 147:110450): FanZone is the first tab of the fixture page, not a drawer.
+   The page scrolls until the tab bar reaches the video and sticks there; the chat fills the rest, the message field stays at the bottom.
+   Demo: rest -> scroll up (tabs stick) -> chat runs -> Related -> back to FanZone. */
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; background: #080E12; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; height: 62px; display: block; background: #080E12; z-index: 5; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; z-index: 4; }
+.scr { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; overflow-y: auto; scrollbar-width: none; }
+.scr::-webkit-scrollbar { display: none; }
+.comp { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.comp .l { flex: 1; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.comp .l span { width: 32px; height: 32px; border-radius: 50%; background: #F9FAFA; display: flex; align-items: center; justify-content: center; }
+.comp .l img { width: 24px; height: 24px; display: block; }
+.pill { height: 32px; padding: 0 12px; border-radius: 9999px; background: #242D33; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12px; letter-spacing: .12px; flex: none; }
+.comp .pill { font-size: 14px; }
+.meta { padding: 8px 16px; }
+.meta h1 { margin: 0; font-size: 20px; line-height: 1.32; font-weight: 700; }
+.meta p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #B3B9BB; }
+.acts { display: flex; gap: 8px; padding: 6px 0 6px 16px; overflow: hidden; }
+.acts img { width: 24px; height: 24px; display: block; }
+.tabs { display: flex; margin-top: 12px; padding-left: 16px; border-bottom: 1px solid #3D4549; white-space: nowrap; }
+.tabs span { height: 40px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #B3B9BB; }
+.tabs span.on { color: #F9FAFA; box-shadow: inset 0 -2px 0 #FFFA00; }
+.rail h2 { margin: 0; padding: 16px; font-size: 20px; line-height: 1.32; }
+.tiles { display: flex; gap: 16px; padding: 0 16px; }
+.tl { width: 284px; flex: none; }
+.tl .cr { position: relative; height: 160px; border-radius: 10px; overflow: hidden; display: flex; }
+.tl .cr i { flex: 1; display: flex; align-items: center; justify-content: center; }
+.tl .cr i img { width: 68px; height: 68px; object-fit: contain; }
+.tl .cr em { position: absolute; left: 11px; top: 11px; height: 16px; padding: 0 7px; border-radius: 4px; background: rgba(255,255,255,.88); color: #242D33; font-style: normal; font-weight: 700; font-size: 11px; display: flex; align-items: center; }
+
+/* the tab bar: a rounded sheet edge that sticks under the video */
+.tabs { position: sticky; top: 0; z-index: 3; margin-top: 12px; padding-left: 4px; background: #0C161C; border-radius: 20px 20px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.16); border-bottom: 1px solid #3D4549; transition: border-radius .3s ease; }
+.tabs.stuck { border-radius: 0; }
+.tabs span { position: relative; height: 48px; padding: 0 16px; cursor: pointer; transition: color .2s ease; }
+.tabs span.on { box-shadow: none; color: #F9FAFA; }
+.tabs .ink { position: absolute; bottom: -1px; height: 2px; background: #FFFA00; transition: left .35s cubic-bezier(.22,1,.36,1), width .35s cubic-bezier(.22,1,.36,1); }
+.pane { display: none; background: #0C161C; }
+.pane.on { display: block; }
+/* FanZone inside the tab */
+#fz { min-height: 538px; padding: 16px 16px 96px; flex-direction: column; justify-content: flex-start; gap: 16px; }
+#fz.on { display: flex; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.msg .rxm { display: block; width: 40px; height: 40px; margin-top: 2px; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+/* message field: smaller (Figma "Input message smaller"), fixed at the bottom while FanZone is the tab */
+.bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 12px 30px; display: flex; align-items: center; gap: 10px; background: linear-gradient(rgba(12,22,28,0), #0C161C 30%); transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease; }
+.bar.off { transform: translateY(100%); opacity: 0; }
+.bar .me { width: 40px; height: 40px; flex: none; color: #D1013B; }
+.bar .me svg { width: 40px; height: 40px; display: block; }
+.bar .in { flex: 1; min-width: 0; height: 44px; border-radius: 22px; background: #242D33; border: 1px solid #3D4549; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; font-size: 16px; color: #CED0D2; }
+.bar .in img { width: 22px; height: 22px; display: block; }
+.bar .rx { width: 36px; height: 36px; flex: none; display: block; object-fit: contain; }
+/* Related pane */
+#rel { padding-bottom: 40px; min-height: 538px; }
+.home-ind { position: absolute; left: 50%; bottom: 8px; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 100px; background: #F9FAFA; z-index: 7; }
+.tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(249,250,250,.35); box-shadow: 0 0 0 2px rgba(249,250,250,.6); pointer-events: none; z-index: 9; opacity: 0; }
+.tap.go { animation: tap .9s ease forwards; }
+@keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 35% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.4); } }
+</style></head>
+<body>
+<img class="status" src="assets/icons/status-941.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="scr" id="scr" data-fz-root>
+  <div class="comp"><div class="l"><span><img src="assets/vec/tiles/fixture-crest-bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
+  <div class="meta"><h1>Bayern Munich vs. Borussia Dortmund</h1><p>Bundesliga 26/27</p></div>
+  <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">365</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
+  <div class="tabs" id="tabs"><span class="on" data-p="fz">FanZone</span><span data-p="rel">Related</span><span>Stats</span><span>Lineups</span><span>Live updates</span><i class="ink" id="ink"></i></div>
+  <div class="pane on" id="fz">
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hikari</div><div class="tx">The defense is doing well too. They're not giving the opponent any chances.</div></div></div>
+    <div class="msg" style="--ring:#DC052D"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Bessandro</div><div class="tx">Definitely. The defense is focused.</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/14.png" alt=""></span><div><div class="nm">Chihiro</div><div class="tx">The midfielders are showcasing exceptional skills on the field. Their precision in passing has been remarkable.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">Another good chance! Shoot!</div></div></div>
+    <div class="msg" style="--ring:#DC052D"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Yu</div><div class="tx">Kickoff! Go, team! Today's match.</div></div></div>
+  </div>
+  <div class="pane" id="rel"><div class="rail"><h2>Live and Coming Up</h2><div class="tiles">
+    <div class="tl"><div class="cr"><i style="background:#DC052D"><img src="assets/vec/bayern.svg" alt=""></i><i style="background:#FDE100"><img src="assets/poll/logo-bvb.png" alt=""></i><em>14 SEP</em></div></div>
+    <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div></div>
+  </div></div></div>
+</div>
+<div class="bar" id="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span><div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="rx" src="assets/reactions/cheer.png" alt=""><img class="rx" src="assets/teamrx/flag.png" alt=""></div>
+<div class="home-ind"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var scr = $("scr"), tabs = $("tabs"), fz = $("fz"), T = [];
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function ink() { var on = tabs.querySelector("span.on"); $("ink").style.left = on.offsetLeft + 16 + "px"; $("ink").style.width = on.offsetWidth - 32 + "px"; }
+  function pick(p) {
+    [].forEach.call(tabs.querySelectorAll("span"), function (s) { s.classList.toggle("on", s.dataset.p === p); });
+    [].forEach.call(document.querySelectorAll(".pane"), function (x) { x.classList.toggle("on", x.id === p); });
+    $("bar").classList.toggle("off", p !== "fz"); ink();
+    if (stuck()) scr.scrollTop = stickAt();
+  }
+  function stuck() { return scr.scrollTop >= stickAt() - 1; }
+  scr.addEventListener("scroll", function () { tabs.classList.toggle("stuck", scr.scrollTop >= stickAt() - 1); });
+  function stickAt() { return document.querySelector(".acts").offsetTop + document.querySelector(".acts").offsetHeight + 12; }
+  [].forEach.call(tabs.querySelectorAll("span[data-p]"), function (s) { s.addEventListener("click", function (e) { if (e.isTrusted) T.forEach(clearTimeout); pick(s.dataset.p); }); });
+  // live chat
+  var POOL = [["Leon_09", "uploads/12.png", "#DC052D", "Mia san mia! Let's go Bayern"], ["Marta", "uploads/14.png", "#FFFA00", "Nervous times, 10 minutes left"], ["Misaki", "assets/pinned/host-avatar.png", "#FFFA00", "What a pass from Kimmich!", 1], ["Hina", "uploads/13.png", "#DC052D", "That save from Neuer, unreal"], ["Daniel432", "uploads/18.png", "#FFFA00", "Ref needs to check that one"]], pi = 0;
+  setInterval(function () {
+    var m = POOL[pi++ % POOL.length], el = document.createElement("div");
+    el.className = "msg live"; el.style.setProperty("--ring", m[2]);
+    el.innerHTML = '<span class="av"><img alt=""></span><div><div class="nm"></div><div class="tx"></div></div>';
+    el.querySelector("img").src = m[1]; el.querySelector(".nm").textContent = m[0]; el.querySelector(".tx").textContent = m[3];
+    if (m[4]) el.querySelector(".nm").insertAdjacentHTML("beforeend", ' <span class="host">HOST</span>');
+    fz.appendChild(el); var all = fz.querySelectorAll(".msg"); if (all.length > 14) all[0].remove();
+    if (stuck()) scr.scrollTop = scr.scrollHeight;
+  }, 2600);
+  function glide(to, ms) { var from = scr.scrollTop, t0 = performance.now(); (function f(t) { var k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; scr.scrollTop = from + (to - from) * e; if (k < 1) requestAnimationFrame(f); })(t0); }
+  function tapAt(el) { var r = el.getBoundingClientRect(), h = document.createElement("i"); h.className = "tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px"; document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000); }
+  function play() {
+    T.forEach(clearTimeout); T = []; pick("fz"); scr.scrollTop = 0; ink();
+    later(function () { glide(stickAt(), 1100); }, 1600);
+    later(function () { var r = tabs.querySelector('[data-p="rel"]'); tapAt(r); later(function () { pick("rel"); }, 300); }, 8000);
+    later(function () { var f = tabs.querySelector('[data-p="fz"]'); tapAt(f); later(function () { pick("fz"); scr.scrollTop = scr.scrollHeight; }, 300); }, 10500);
+  }
+  window.addEventListener("message", function (e) { if (e.data && (e.data.fz === "shown" || e.data.fz === "sync")) play(); });
+  window.addEventListener("load", ink);
+  play();
+})();
+</script>
+</body></html>

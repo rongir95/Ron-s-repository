@@ -72,7 +72,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .sc.shut .tm:empty { display: none; }
 .sc .cv { flex: none; width: 24px; height: 24px; display: block; transition: transform .3s ease; }
 .sc.shut .cv { transform: rotate(180deg); }
-.sc .bdw { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1); }
+.sc .bdw { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .8s cubic-bezier(.2,.8,.2,1); }
 .sc.shut .bdw { grid-template-rows: 0fr; }
 .sc .bd { min-height: 0; overflow: hidden; }
 .sc .in { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
@@ -106,6 +106,16 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .ph svg { width: 32px; height: 32px; display: block; }
 .bars { display: flex; flex-direction: column; gap: 8px; }
 .bars i { display: block; height: 36px; border-radius: 12px; background: rgba(249,250,250,.08); }
+/* choose your team, in the same container */
+.tp8 { display: flex; gap: 8px; }
+.tp8 span { position: relative; flex: 1 1 0; min-width: 0; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1), opacity .4s ease, margin .6s cubic-bezier(.2,.8,.2,1); }
+.tp8 span img { width: 24px; height: 24px; display: block; }
+.tp8 .fcb { background: #DC052D; color: #fff; }
+.tp8 .bvb { background: #FDE100; color: #0C161C; }
+.tp8.chosen .bvb { flex-grow: 0; opacity: 0; margin-left: -8px; }
+.tp8.chosen .fcb { flex-grow: 1; }
+.tsub { margin: 0; font-size: 13px; line-height: 1.4; color: #8D9295; transition: color .4s ease; }
+.tp8.chosen + .tsub { color: #F9FAFA; }
 /* the type dots under the card: which activation the container holds */
 .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
 .dots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); transition: width .35s ease, background-color .35s ease; }
@@ -136,7 +146,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <button type="button" class="hd" id="hd" aria-expanded="true"><span class="hl" id="hl"></span><span class="pv" id="pv"></span><img class="th" id="th" alt=""><span class="hr"><span class="tm" id="tm"></span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
     <div class="bdw"><div class="bd"><div class="in" id="bd"></div></div></div>
   </section>
-  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
   <div class="chat" id="chat">
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
     <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Mai</div><div class="tx">I hope they keep it up like this!</div></div></div>
@@ -205,6 +215,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '"><i class="fl" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" src="assets/poll80/me.png" alt=""><b>' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.7K fans voted</div>' },
     { id: "pin", hl: '<img class="ua" src="assets/pinned/host-avatar.png" alt=""><b class="who">Takumi</b><span class="tag">Host</span>', tm: false, pv: "Vote on the next poll for a chance to win a £10 Just Eat gift card", th: "assets/landscape/justeat-ad.jpg",
       bd: '<span class="im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"></span><p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>' },
+    { id: "team", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Who are you rooting for?</b>', tm: false, pv: "Pick your team for this match", th: "",
+      bd: '<div class="tp8" id="tp8"><span class="fcb"><img src="assets/vec/bayern.svg" alt="">Bayern München</span><span class="bvb"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</span></div><p class="tsub" id="tsub">Your ring and reactions take your team\u2019s colours.</p>' },
     { id: "trivia", hl: QIC + '<b>Trivia</b>', tm: false, pv: "Trivia: the design is on its way", th: "",
       bd: '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="#8D9295" stroke-width="1.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#8D9295" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#8D9295"/></svg><b>Trivia</b>Same container, the design is on its way</div><div class="bars"><i></i><i></i></div>' }
   ];
@@ -221,6 +233,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     if (K.th) $("th").src = K.th; else $("th").removeAttribute("src");
     $("th").style.display = K.th ? "" : "none";
     [].forEach.call($("dots").children, function (d, i) { d.classList.toggle("on", i === k); });
+    if (K.id === "team") later(function () { var t = $("tp8"); if (t) { t.classList.add("chosen"); $("tsub").textContent = "You\u2019re with Bayern today. Mia san mia!"; } }, 2200);
     if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
   }
   // fold, take the next activation, open again; the frame lights up to say: same container
@@ -236,7 +249,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     }
     if (auto) {
       later(function () { fold(true); }, first ? 5200 : 6200);
-      later(function () { swapTo((k + 1) % 3); }, first ? 6600 : 7600);
+      later(function () { swapTo((k + 1) % 4); }, first ? 6600 : 7600);
     }
   }
   $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });

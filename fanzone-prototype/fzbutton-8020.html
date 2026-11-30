@@ -221,8 +221,9 @@ html.pulse .pz { display: block; }
 .pz[data-m^="m"] .tl8, .pz[data-m^="m"] .axis, .pz[data-m^="m"] .msg { display: none; }
 .pz[data-m^="m"] .mx { display: flex; }
 .pz .seg { display: flex; gap: 4px; }
-.pz .seg i { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(249,250,250,.14); overflow: hidden; }
-.pz .seg i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #F9FAFA; }
+.pz .seg { gap: 3px; width: 48px; margin: 2px 0 0 auto; }
+.pz .seg i { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(249,250,250,.08); overflow: hidden; }
+.pz .seg i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.35); }
 .pz .seg i.done b { width: 100%; }
 .pz .seg i.run b { animation: segRun var(--dur, 5s) linear forwards; }
 @keyframes segRun { to { width: 100%; } }
