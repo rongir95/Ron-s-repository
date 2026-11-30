@@ -57,6 +57,10 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .pm-bar { height: 2px; border-radius: 2px; background: rgba(249,250,250,.1); overflow: hidden; }
 .pm-bar i { display: block; height: 100%; background: #FFFA00; transform-origin: left; transition: transform 1s linear; }
 .pm .btn .pm-ic { width: 16px; height: 16px; display: block; flex: none; }
+.pm-f { display: none; font-size: 11px; line-height: 14px; color: #C5C7CA; }
+.pm.voted .pm-f { display: block; animation: pmF .3s ease both; }
+.pm.voted .pm-bar { display: none; }
+@keyframes pmF { from { opacity: 0; } to { opacity: 1; } }
 .pm .btn.y { background: #FFFA00; border-color: transparent; }
 .pm .btn.y .label { color: #0C161C; }
 .pm .btn.y .pm-ic rect { fill: #0C161C; }
@@ -243,8 +247,9 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       <p class="pm-q" id="pmQ">Who is the most clinical finisher?</p>
       <div class="pm-o" id="pmO"><button type="button" data-k="0"><span class="f"></span><img src="assets/poll80/kane.png" alt=""><span class="n">Harry Kane</span><span class="pc"></span></button><button type="button" data-k="1"><span class="f"></span><img src="assets/poll80/martinez.png" alt=""><span class="n">Lautaro Martínez</span><span class="pc"></span></button><button type="button" data-k="2"><span class="f"></span><img src="assets/poll80/mbappe.png" alt=""><span class="n">Kylian Mbappé</span><span class="pc"></span></button><button type="button" data-k="3"><span class="f"></span><img src="assets/poll80/haaland.png" alt=""><span class="n">Erling Haaland</span><span class="pc"></span></button></div>
       <div class="pm-bar"><i id="pmBar"></i></div>
+      <div class="pm-f" id="pmF">5.8K fans voted</div>
     </div>
-    <button class="btn y" id="pmBtn" type="button" aria-label="Vote"><span class="btn-inner"><span class="label-clip" id="pmClip"><span class="label" id="pmLabel">Pick a player</span></span><svg class="pm-ic" width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span></button>
+    <button class="btn" id="pmBtn" type="button" aria-label="Vote"><span class="btn-inner"><span class="label-clip" id="pmClip"><span class="label" id="pmLabel">Poll is open</span></span><svg class="pm-ic" width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span></button>
   </div>
   <div class="share-moment" id="sm" hidden>
     <div class="card" id="card">
@@ -463,7 +468,9 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     ["pmCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 2800, 380, OUT],
     ["pmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 2920, 280, OUT],
     ["pmQ", [{ opacity: 0 }, { opacity: 1 }], 2980, 260, "linear"],
-    ["pmO", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3060, 320, OUT]
+    ["pmO", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 3060, 320, OUT],
+    // the pill has done its job: it folds away and the card settles into its place
+    ["pmBtn", [{ height: "32px", opacity: 1, marginTop: "0px" }, { height: "0px", opacity: 0, marginTop: "-4px" }], 3500, 360, STD]
   ];
   var BASE = [38, 22, 25, 15], ops = [].slice.call($("pmO").querySelectorAll("button"));
   var anims = [], exit = null, again = 0, tm = 0, left = 84;
@@ -471,7 +478,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   function reset() {
     pm.classList.remove("voted");
     ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".f").style.width = "0"; o.querySelector(".pc").textContent = ""; });
-    $("pmLabel").textContent = "Pick a player"; $("pmBtn").classList.add("y");
+    $("pmLabel").textContent = "Poll is open";
     clearInterval(tm); left = 84; tick(); tm = setInterval(tick, 1000);
   }
   function play() {
@@ -488,9 +495,6 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
       o.classList.add("mine"); pm.classList.add("voted");
       ops.forEach(function (x, k) { x.querySelector(".pc").textContent = p[k] + "%"; x.querySelector(".f").style.width = p[k] + "%"; });
-      var lb = $("pmLabel");
-      lb.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 360, easing: "linear" });
-      setTimeout(function () { lb.textContent = "5.8K fans voted"; $("pmBtn").classList.remove("y"); }, 180);
     });
   });
   $("pmX").addEventListener("click", function () {
