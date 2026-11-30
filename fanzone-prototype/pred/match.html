@@ -68,7 +68,7 @@ body.eng .game { top: 104px; height: calc(100% - 104px); }
   const OPEN = 279, EXP = 142;
   let top = OPEN, game = null;
   const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); };
-  const TTL = { poll: "Poll", game: "Play, bench or sell?", trivia: "Klassiker trivia" };
+  const TTL = { poll: "Poll", game: "Play, bench or sell?", trivia: "DAZN Trivia" };
   const ORDER = ["pred", "poll", "game", "trivia"];
   let cur = null;
   if (/[?&]eng=1/.test(location.search)) body.classList.add("eng");
@@ -76,7 +76,7 @@ body.eng .game { top: 104px; height: calc(100% - 104px); }
     if (game) game.remove();
     game = document.createElement("iframe");
     game.className = "game" + (dir ? " in-" + dir : "");
-    game.src = kind === "pred" ? "game.html?fz&match" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
+    game.src = kind === "pred" ? "game.html?fz&match" : kind === "trivia" ? "../trivia/game.html?fz" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
     cur = kind || "pred";
     const named = kind && kind !== "pred";
     game.title = named ? TTL[kind] : "Predictions";

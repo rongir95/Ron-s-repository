@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Trivia · FanZone</title>
+<!-- Trivia inside FanZone (Figma "Predictions - Design", FZ frames in section 14798:32634).
+     The match video on top, the FanZone panel below with the Trivia header (DAZN TRIVIA, close);
+     the game itself is game.html?fz in the panel. Drag an empty part of the header to expand FanZone or bring it back;
+     tap DAZN TRIVIA to start again. -->
+<style>
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.status { position: absolute; left: 0; top: 0; width: 375px; height: auto; display: block; z-index: 2; }
+/* open: video 61-272, FanZone header from 272; expanded: header from 142, the video shrinks to a strip */
+.video { position: absolute; left: 0; top: 61px; width: 375px; height: calc(var(--top) - 61px); object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: var(--top); bottom: 0; z-index: 3; }
+body { --top: 272px; }
+body.anim .video, body.anim .panel { transition: top .5s cubic-bezier(.22,1,.36,1), height .5s cubic-bezier(.22,1,.36,1); }
+.head { position: relative; z-index: 2; height: 56px; background: #0C161C; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(255,255,255,.2); touch-action: none; cursor: grab; }
+.head.drag { cursor: grabbing; }
+.ic { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.x { left: 333px; top: 12px; width: 32px; height: 32px; }
+.brand { position: absolute; left: 135px; top: 13px; width: 105px; height: 30px; display: block; cursor: pointer; }
+.brand.flash { animation: flash .9s ease-out; }
+@keyframes flash { 30% { filter: drop-shadow(0 0 8px rgba(255,255,255,.8)); transform: scale(1.06); } }
+.game { position: absolute; left: 0; top: 56px; width: 375px; height: calc(100% - 56px); border: 0; display: block; background: #080E12; }
+</style>
+</head>
+<body data-fz-root>
+<img class="status" src="../assets/img/status-bar.svg" alt="">
+<video class="video" src="../assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto" aria-label="Bayern v Dortmund, live"></video>
+<div class="panel">
+  <div class="head" id="head">
+    <img class="brand" id="brand" src="img/logo.svg" alt="DAZN Trivia" title="Play again" role="button" tabindex="0" draggable="false">
+    <button class="ic x" type="button" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button>
+  </div>
+  <iframe class="game" id="game" title="Trivia in FanZone" src="game.html?fz"></iframe>
+</div>
+<script>
+{
+  const head = document.getElementById("head"), brand = document.getElementById("brand"), game = document.getElementById("game");
+  const OPEN = 272, EXP = 142, body = document.body;
+  let top = OPEN;
+  const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); };
+  const restart = () => {
+    brand.classList.remove("flash"); void brand.offsetWidth; brand.classList.add("flash");
+    game.contentWindow.postMessage({ tr: "replay" }, "*");
+  };
+  // drag any empty part of the header: FanZone follows the finger, then settles open or expanded
+  head.addEventListener("pointerdown", e => {
+    if (e.button > 0 || e.target.closest(".ic, #brand")) return;
+    e.preventDefault();
+    const y0 = e.clientY, t0 = top;
+    let last = y0, lastT = performance.now(), v = 0;
+    head.classList.add("drag"); head.setPointerCapture(e.pointerId);
+    const move = ev => {
+      const now = performance.now(); v = (ev.clientY - last) / Math.max(1, now - lastT); last = ev.clientY; lastT = now;
+      setTop(Math.min(OPEN, Math.max(EXP, t0 + ev.clientY - y0)), false);
+    };
+    const up = () => {
+      head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); head.removeEventListener("pointercancel", up);
+      head.classList.remove("drag");
+      const goExp = Math.abs(v) > .3 ? v < 0 : top < (OPEN + EXP) / 2;
+      setTop(goExp ? EXP : OPEN, true);
+    };
+    head.addEventListener("pointermove", move); head.addEventListener("pointerup", up); head.addEventListener("pointercancel", up);
+  });
+  brand.addEventListener("click", restart);
+  brand.addEventListener("keydown", e => { if (e.key === "Enter") restart(); });
+}
+  // preview shortcut from the board: forward "jump to result" to the game
+  window.addEventListener("message", e => { if (e.data && e.data.fz === "shown") document.getElementById("game").contentWindow.postMessage({ tr: "replay" }, "*"); if (e.data && e.data.tr === "result") document.getElementById("game").contentWindow.postMessage(e.data, "*"); });
+</script>
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>DAZN Trivia</title>
+<!-- Trivia game core (Figma "Predictions - Design", section 14798:32634).
+     game.html = standalone (full screen, own header); game.html?fz = inside FanZone (the shell draws the header).
+     One question per screen; the next one rolls up from below: after an answer (2 s), when the 10 s run out,
+     or when the player swipes the question up (skip). Tap TRIVIA in the header to start again. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 700; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_XBd.ttf") format("truetype"); font-weight: 800 900; font-display: block; }
+:root { --bg: #080E12; --text: #F9FAFA; --font: "DAZN Oscine", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); }
+body { position: relative; overflow: hidden; color: var(--text); font-family: var(--font); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+body:not(.fz) { width: 375px; height: 812px; }
+button { font: inherit; color: inherit; }
+
+/* standalone chrome: status bar + header (DAZN TRIVIA · close) */
+.status { position: absolute; left: 0; top: 0; width: 375px; height: 40px; overflow: hidden; z-index: 6; }
+.status img { position: absolute; left: 0; top: -11px; width: 375px; height: 62px; display: block; }
+.top { position: absolute; left: 0; top: 40px; width: 375px; height: 60px; z-index: 6; background: var(--bg); }
+.ic { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.top .x { left: 331px; top: 14px; width: 32px; height: 32px; }
+.brand { position: absolute; left: 135px; top: 15px; width: 105px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
+.brand img { display: block; width: 105px; height: 30px; }
+.brand.flash { animation: flash .9s ease-out; }
+@keyframes flash { 30% { filter: drop-shadow(0 0 8px rgba(255,255,255,.8)); transform: scale(1.06); } }
+body.fz .status, body.fz .top { display: none; }
+
+/* the game area: below the header (standalone) or the whole frame (FanZone) */
+#stage { position: absolute; left: 0; right: 0; top: 100px; bottom: 0; overflow: hidden; touch-action: none; background: var(--bg); }
+body.fz #stage { top: 0; }
+
+/* one question = one slide */
+.slide { position: absolute; inset: 0; background: var(--bg); will-change: transform; }
+.pic { position: absolute; left: 0; top: 0; width: 100%; height: var(--imgH, 260px); overflow: hidden; background: #0d171d; }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pic .shade { position: absolute; inset: -1px 0; background: linear-gradient(180deg, rgba(8,14,18,.8) 0%, rgba(8,14,18,0) 20%, rgba(8,14,18,0) 60%, #080E12 100%); }
+.ph { position: absolute; inset: 0; background:
+  radial-gradient(120% 90% at 50% 30%, rgba(114,238,155,.10), rgba(114,238,155,0) 60%),
+  repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 34px, rgba(255,255,255,0) 34px 68px),
+  linear-gradient(180deg, #12262b, #0b1418); }
+.ph span { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(249,250,250,.28); }
+.qa { position: absolute; left: 16px; right: 16px; bottom: var(--qaB, 68px); }
+/* a soft dark band under the question so long questions stay readable over the picture */
+.qa::before { content: ""; position: absolute; left: -16px; right: -16px; top: -56px; height: calc(var(--underH, 120px) + 56px); background: linear-gradient(180deg, rgba(8,14,18,0) 0, rgba(8,14,18,.55) 56px, rgba(8,14,18,.55) 100%); pointer-events: none; }
+.lvl { position: relative; display: flex; align-items: center; height: 20px; gap: 4px; font-size: 12px; line-height: 15px; letter-spacing: .01em; filter: drop-shadow(0 1px 2px rgba(0,0,0,.75)) drop-shadow(0 0 8px rgba(0,0,0,.5)); }   /* shadow so the row reads on any picture */
+.lvl img { width: 20px; height: 20px; display: block; }
+.lvl b { font-weight: 700; text-transform: uppercase; }
+.lvl.easy b { color: #F2AF3D; }
+.lvl.pro b { background: linear-gradient(90deg, #F35749, #FBAF4A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lvl.expert b { background: linear-gradient(90deg, #FF4D00, #FECE32); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: 0; }
+.lvl.expert img { width: 16px; }
+.lvl i { width: 1px; height: 13px; background: rgba(249,250,250,.1); margin: 0 3px 0 4px; }
+.lvl em { font-style: normal; font-weight: 400; color: #C5C7CA; }   /* grey, Figma 14829:34883 */
+.q { position: relative; margin: 8px 0 var(--qGap, 16px); font-weight: 700; font-size: var(--qf, 24px); line-height: 1.32; text-shadow: 0 2px 7px rgba(0,0,0,.51); }
+.ans { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: var(--bh, 68px); margin-top: var(--bgap, 12px); padding: 0 16px; border: 0; border-radius: 16px; background: rgba(249,250,250,.12); color: var(--text); text-align: left; font-size: 16px; font-weight: 400; cursor: pointer; overflow: hidden;
+  transition: background-color .25s, box-shadow .25s, color .25s, transform .18s cubic-bezier(.3,1.6,.5,1); }
+.ans:first-of-type { margin-top: 0; }
+/* answer icon: no background of its own; club badges sit on the button, photos fill a circle, flags are small rounded cards */
+.ans .lg { flex: none; width: var(--ic, 40px); height: var(--ic, 40px); display: flex; align-items: center; justify-content: center; }
+.ans .lg img { width: calc(var(--ic, 40px) * .85); height: calc(var(--ic, 40px) * .85); object-fit: contain; display: block; }
+.ans .lg.face { border-radius: 50%; overflow: hidden; align-items: flex-end; }
+.ans .lg.face img { width: var(--ic, 40px); height: var(--ic, 40px); object-fit: cover; }
+.ans .lg.flag img { width: calc(var(--ic, 40px) * .9); height: calc(var(--ic, 40px) * .575); object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+.ans .t { flex: 1; }
+.ans .st { flex: none; width: 24px; height: 24px; opacity: 0; transform: scale(.2) rotate(-30deg); }
+.ans .st svg { display: block; }
+@media (hover: hover) { .slide.open .ans:hover { background: rgba(249,250,250,.17); } }
+/* pressed (Figma 14798:33769): a white glow around the button (blur 10.7, 47%) and a faint light edge */
+.ans.pressed { transform: scale(.98); box-shadow: inset 0 0 0 1px rgba(249,250,250,.4), 0 0 10.7px rgba(255,255,255,.47); }
+.ans.mine { background: #79E99C; color: #080E12; box-shadow: inset 0 0 0 1px #147E4A; transform: scale(1); }
+.ans.wrong { background: #FD948E; color: #080E12; box-shadow: inset 0 0 0 1px #D12424; transform: scale(1); animation: shake .42s ease-in-out; }
+.ans.right { background: #252A2E; box-shadow: inset 0 0 0 1px #79E99C; }
+.ans.right.pulse { animation: pulse 1s ease-out .15s; }
+.ans.mine .st, .ans.wrong .st { animation: pop .45s cubic-bezier(.3,1.7,.5,1) forwards; }
+.ans.mine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-18deg); animation: gloss .8s ease-out .1s forwards; }
+@keyframes pop { to { opacity: 1; transform: none; } }
+@keyframes gloss { to { left: 120%; } }
+@keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+@keyframes pulse { 0% { box-shadow: inset 0 0 0 1px #79E99C, 0 0 0 0 rgba(121,233,156,.5); } 100% { box-shadow: inset 0 0 0 1px #79E99C, 0 0 0 10px rgba(121,233,156,0); } }
+
+/* balance pill (top right of the picture) */
+.pill { position: absolute; right: 13px; top: var(--pillT, 10px); z-index: 4; display: flex; align-items: center; gap: 6px; height: 38px; padding: 4px 10px 4px 5px; border-radius: 34px; background: rgba(8,14,18,.26); box-shadow: inset 0 0 0 1px rgba(251,237,125,.22), 0 2px 4px rgba(0,0,0,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pill { height: 42px; padding: 0 16px; gap: 4px; background: rgba(8,14,18,.51); box-shadow: 0 4px 4px rgba(0,0,0,.25); box-sizing: border-box; }
+.pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(90deg, #CFA120, #FBED7D, #CFA120); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.pill .lbl, .pill .num { filter: drop-shadow(0 0 4px rgba(0,0,0,.53)); }
+.pill .lbl { font-weight: 700; font-size: 14px; line-height: 18px; background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pill .num.bump { animation: bump .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.45); filter: drop-shadow(0 0 8px rgba(253,255,59,.9)); } 100% { transform: scale(1); } }
+.num { position: relative; height: 22px; min-width: 12px; overflow: visible; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; line-height: 22px; }
+.num span { display: block; background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.num span.in { position: absolute; left: 0; top: 0; }
+
+/* progress: past = green / red, current = the 10 s bar, next = grey */
+.dots { position: absolute; left: 0; right: 0; bottom: var(--dotsB, 26px); height: 26px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
+.dot { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: rgba(116,128,138,.43); overflow: hidden; transition: width .55s cubic-bezier(.65,0,.35,1), background-color .3s; }
+.dot.on { width: 88px; }
+.dot .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 9999px; background: #F3F4F6; }
+.dot.good { background: #6EDB98; } .dot.bad { background: #FD948E; }
+.dot.on.good .fill { background: #6EDB98; } .dot.on.bad .fill { background: #FD948E; }
+
+/* effects layer: coins and sparks fly over everything */
+#fx { position: absolute; inset: 0; z-index: 8; pointer-events: none; overflow: visible; }
+/* the points that fly from the answer to the balance: "+10", then the speed bonus "+5" */
+.flypts { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; pointer-events: none; }
+.flypts span { position: absolute; right: 0; top: -14px; display: flex; align-items: center; gap: 2px; white-space: nowrap; font-weight: 800; font-size: 24px; line-height: 28px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.85)) drop-shadow(0 0 10px rgba(0,0,0,.7)); }
+.flypts span b { background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+.flypts.bonus span { font-size: 18px; top: -11px; }
+.flypts.bonus span b { background: linear-gradient(90deg, #FDFF3B, #FBED7D); -webkit-background-clip: text; background-clip: text; }
+.flypts.bonus img { width: 14px; height: 14px; display: block; }
+.cstack { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cstack img { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+.spark { position: absolute; left: 0; top: 0; border-radius: 50%; }
+.spark.star { border-radius: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* 01 · Loading */
+#loader { position: absolute; inset: 0; z-index: 20; background: var(--bg); transition: opacity .45s ease; }
+#loader.out { opacity: 0; pointer-events: none; }
+#loader, body.full #loader { display: none !important; }   /* no loading screen for now */
+#loader .art { position: absolute; left: 50%; width: 190px; transform: translateX(-50%); top: 285px; display: block; animation: breathe 1.6s ease-in-out infinite; }
+#loader .spin { position: absolute; left: 50%; top: 555px; width: 24px; height: 24px; margin-left: -12px; animation: spin .9s linear infinite; }
+#loader .x { left: 331px; top: 54px; width: 32px; height: 32px; }
+body.fz #loader .art { width: auto; height: 46%; top: 12%; }
+body.fz #loader .spin { top: auto; bottom: 14%; }
+body.fz #loader .x, body.fz #loader .status { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ?full = the game on a real phone, no fake status bar: 375 wide, scaled to the screen width, as tall as the screen */
+html.full, html.full body { overflow: hidden; }
+body.full { transform-origin: 0 0; }
+body.full .status { display: none; }
+body.full .top { top: 0; }
+body.full #stage { top: 60px; }
+body.full #loader .x { top: 14px; }
+/* phone: logo and spinner as one group, centred on the screen (same sizes and 75px gap as standalone) */
+body.full #loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 75px; padding-top: 6%; }
+body.full #loader .art, body.full #loader .spin { position: static; transform: none; margin: 0; }
+body.full #loader .art { animation-name: breatheFull; }
+@keyframes breatheFull { 50% { transform: scale(1.03); } }
+
+/* 03 · Complete (Figma 14798:32316): party emoji (Lottie), score-based title, correct answers per level, CTA */
+#stage.finished .dots, #stage.finished .pill { opacity: 0; transition: opacity .35s; }
+.dots, .pill { transition: opacity .35s; }
+/* 03 · Result (Figma 14829:34980 / 14829:35223) */
+.done { position: absolute; left: 50%; top: 50%; width: 375px; height: 493px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.done > * { position: absolute; left: 0; width: 100%; }
+.done .party { left: 88px; top: 0; width: 200px; height: 200px; }
+/* the party Lottie is a full 375×812 scene (emoji in the middle, confetti around it): shown 1.25× and centred on the picture spot */
+.done .party .scene { position: absolute; left: -134.4px; top: -407.5px; width: 468.75px; height: 1015px; pointer-events: none; }
+.done .party .rpic { position: absolute; background: none; overflow: visible; left: -6px; top: -6px; width: 211px; height: 211px; display: block; animation: picIn .6s cubic-bezier(.3,1.5,.5,1) backwards, picFloat 3.2s ease-in-out .6s infinite; }
+@keyframes picIn { from { transform: scale(.4); opacity: 0; } }
+@keyframes picFloat { 50% { transform: translateY(-5px) rotate(-1.5deg); } }
+.done h2 { top: 206px; margin: 0; padding: 0 20px; text-align: center; font-weight: 800; font-size: 26px; line-height: 32.5px; }
+.done p { top: 245px; margin: 0; padding: 0 20px; text-align: center; font-size: 18px; line-height: 24.8px; color: #B3B9BB; }
+.done .card { top: 296px; left: 25px; width: 325px; height: 197px; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(60% 34% at 50% 108%, rgba(116,250,156,.30), rgba(116,250,156,0) 100%), rgba(8,14,18,.22);
+  -webkit-backdrop-filter: blur(7.3px); backdrop-filter: blur(7.3px); }
+.done .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(194,199,202,.12) 45%, rgba(255,255,255,.08) 70%, rgba(255,255,255,.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.done .stats { position: absolute; top: 15px; left: 14px; width: 297px; display: flex; }
+.done .col { width: 99px; height: 57px; display: flex; flex-direction: column; align-items: center; }
+.done .chip { display: flex; align-items: center; gap: 2px; height: 22px; font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.done .chip img { width: 16px; height: 16px; object-fit: contain; display: block; }
+.done .sc { margin-top: 3px; font-size: 24px; font-weight: 700; line-height: 32px; white-space: pre; font-variant-numeric: tabular-nums; }
+.done .sc b { color: #79E99C; font-weight: 700; display: inline-block; }
+.done .sc b.zero { color: #FD948E; }
+.done .sc b.tick { animation: tick .3s cubic-bezier(.3,1.6,.5,1); }
+.done .earn { position: absolute; top: 90px; left: 12px; right: 12px; display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 15px; letter-spacing: .01em; color: #F9FAFA; text-shadow: 0 0 12px rgba(0,0,0,.59); white-space: nowrap; }
+.done .earn i { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(146,165,175,0), #3D4549); }
+.done .earn i:last-child { background: linear-gradient(90deg, #3D4549, rgba(146,165,175,0)); }
+.done .total { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 22px; line-height: 29px; font-variant-numeric: tabular-nums; }
+.done .total b { font-weight: 800; background: linear-gradient(90deg, #F2AF3D, #FBED7D); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 12px rgba(0,0,0,.59)); }
+.done .rank { position: absolute; top: 160px; left: 0; right: 0; padding: 0 16px; text-align: center; font-weight: 700; font-size: 16px; line-height: 22px; color: #F9FAFA; text-shadow: 0 2px 17px rgba(0,0,0,.76); white-space: nowrap; }
+.done .rank em { font-style: normal; font-weight: 700; color: #79E99C; }
+.done .rise { opacity: 0; }
+.slide.arrived .done .rise { animation: rise .55s cubic-bezier(.2,.8,.3,1) forwards; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes tick { 40% { transform: scale(1.35); } }
+
+/* 04 · Leaderboard bottom sheet (content from the FanZone Leaderboard 80-20, Figma "Leaderboard 2.0" 7001:3884); drag the handle down to close */
+#scrim { position: absolute; inset: 0; z-index: 30; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s; }
+#scrim.on { opacity: 1; pointer-events: auto; }
+body:not(.fz) #scrim { background: transparent; }   /* standalone: no dark overlay (it would sit under the native X) */
+#sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 112px; z-index: 31; display: flex; flex-direction: column; background: #0C161C; border-radius: 24px 24px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14), 0 -12px 30px rgba(0,0,0,.45); transform: translateY(105%); visibility: hidden; }
+body.fz #sheet { top: 14px; }
+body.full #sheet { top: 72px; }
+body.full #sheet .me-wrap { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+body.full #sheet .row.mine { bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+#sheet .grab { flex: none; height: 58px; position: relative; touch-action: none; cursor: grab; }
+#sheet .grab::before { content: ""; position: absolute; left: 50%; top: 8px; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: rgba(249,250,250,.32); }
+#sheet .grab h3 { margin: 0; position: absolute; left: 0; right: 0; top: 22px; text-align: center; font-size: 18px; line-height: 24px; font-weight: 700; }
+#sheet .lb { flex: 1; min-height: 0; position: relative; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+#sheet .lb::-webkit-scrollbar { display: none; }
+#sheet .top3 { position: relative; height: 205px; }
+#sheet .pod { position: absolute; display: flex; flex-direction: column; align-items: center; animation: lbPop .35s cubic-bezier(.22,1.4,.36,1) backwards; }
+#sheet .pod .av { position: relative; flex: none; }
+#sheet .pod .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+#sheet .pod .ring { position: absolute; inset: 0; border-radius: 50%; box-sizing: border-box; }
+#sheet .pod .ring > span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #0C161C; box-sizing: border-box; }
+#sheet .pod .ring img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+#sheet .pod .badge { position: absolute; left: 50%; transform: translateX(-50%); display: block; }
+#sheet .pod .nm { font-weight: 700; font-size: 14px; line-height: 18px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+#sheet .pod .you { margin: 4px 0 0; }
+#sheet .list { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px; }
+#sheet .row { display: flex; align-items: center; height: 62px; padding: 0 16px 0 0; border-radius: 12px; background: #1B2326; box-sizing: border-box; animation: lbFade .3s ease backwards; }
+#sheet .row.mine, #sheet .me { box-shadow: inset 0 0 0 2px #F7FF1A; }
+#sheet .rk { width: 40px; margin: 0 8px 0 10px; flex: none; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sheet .lph { width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden; }
+#sheet .lph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#sheet .row .nm, #sheet .me .nm { margin-left: 12px; min-width: 0; font-weight: 700; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sheet .row .nm { flex: 0 1 auto; }
+/* your row inside the top 20: sticks to the bottom while it is below the visible part, then docks into its place as you scroll to it */
+#sheet .row.mine { position: sticky; bottom: 24px; z-index: 2; }
+#sheet .row.mine.stuck::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -30px; height: 40px; border-radius: 50%; background: rgba(247,255,26,.16); filter: blur(14px); pointer-events: none; }
+#sheet .row.mine { overflow: visible; }
+#sheet .row.mine.stuck { box-shadow: inset 0 0 0 2px #F7FF1A, 0 30px 0 4px #0C161C, 0 -14px 18px 2px rgba(12,22,28,.85); }
+#sheet .list.has-me { padding-bottom: 24px; }
+#sheet .pts { display: inline-flex; align-items: center; gap: 5px; flex: none; margin-left: auto; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+#sheet .pts img { width: 18px; height: 18px; display: block; }
+#sheet .pts b { background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#sheet .pod .pts { margin: 2px 0 0; font-size: 14px; }
+#sheet .pod .pts img { width: 16px; height: 16px; }
+/* "Only the top 20" note under the list (Figma Predictions 14820:34246) */
+#sheet .only { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 18px 12px 8px; color: #9EA2A4; font-size: 14px; line-height: 18px; text-align: center; }
+#sheet .only img { width: 32px; height: 32px; display: block; }
+#sheet .me-wrap { position: sticky; bottom: 0; padding: 26px 16px 28px; background: linear-gradient(180deg, rgba(12,22,28,0) 0%, #0C161C 45%); pointer-events: none; }
+#sheet .me { pointer-events: auto; position: relative; overflow: hidden; display: flex; align-items: center; height: 60px; padding: 0 16px 0 0; border-radius: 12px; background: #1B2326; box-sizing: border-box; }
+#sheet .me::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -30px; height: 40px; border-radius: 50%; background: rgba(247,255,26,.16); filter: blur(14px); pointer-events: none; }
+#sheet .you { flex: none; margin-left: 8px; padding: 2px 4px; border-radius: 2px; background: #C5C7CA; color: #080E12; font-weight: 800; font-size: 10px; line-height: 10px; text-transform: uppercase; letter-spacing: .02em; }
+#sheet .sk { background: #1B2326; }
+#sheet .bar { display: block; height: 8px; border-radius: 4px; background: #2A3439; }
+@keyframes lbPop { from { transform: scale(.4); } }
+@keyframes lbFade { from { opacity: 0; } }
+@keyframes breathe { 50% { transform: translateX(-50%) scale(1.03); } }
+</style>
+</head>
+<body data-fz-root>
+<div class="status"><img src="../assets/img/status-bar.svg" alt=""></div>
+<div class="top">
+  <button class="brand" id="brand" type="button" aria-label="DAZN Trivia, play again" title="Play again"><img src="img/logo.svg" alt="DAZN Trivia" draggable="false"></button>
+  <button class="ic x" type="button" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button>
+</div>
+
+<div id="stage">
+  <div class="pill" aria-live="polite"><span class="lbl">Points:</span><div class="num" id="num"><span>0</span></div></div>
+  <div class="dots" id="dots"></div>
+  <div id="fx"></div>
+</div>
+
+<div id="loader">
+  <div class="status"><img src="../assets/img/status-bar.svg" alt=""></div>
+  <span class="ic x"><img src="img/close.svg" alt="" width="32" height="32"></span>
+  <img class="art" src="img/loading-art.png" alt="DAZN Trivia">
+  <img class="spin" src="img/spinner.svg" alt="">
+</div>
+
+<div id="scrim"></div>
+<div id="sheet" role="dialog" aria-label="Leaderboard" aria-hidden="true">
+  <div class="grab"><h3>Leaderboard</h3></div>
+  <div class="lb" id="lbList"></div>
+</div>
+
+<script src="img/lottie.min.js"></script>
+<script src="sounds.js"></script>
+<script>
+{
+  const FZ = new URLSearchParams(location.search).has("fz");
+  if (FZ) document.body.classList.add("fz");
+  // the page may be scaled (phone mode): screen pixels ÷ K = game pixels
+  let K = 1;
+  const FULL = !FZ && new URLSearchParams(location.search).has("full");
+  if (FULL) {
+    document.documentElement.classList.add("full"); document.body.classList.add("full");
+    const fitFull = () => { const k = K = window.innerWidth / 375; document.body.style.transform = `scale(${k})`; document.body.style.height = (window.innerHeight / k) + "px"; };
+    window.addEventListener("resize", fitFull); fitFull();
+  }
+
+  /* ---------- questions (play order, v3 set) ---------- */
+  const L = k => "img/logo-" + k + ".png";
+  const P = k => "img/p-" + k + ".webp";   // player headshots from the DAZN squad pages
+  const F = k => "img/flag-" + k + ".png";  // country flags (Figma "[DEV] Country Flags")
+  const QS = [
+    { lv: 1, img: "img/q1.jpg", q: "Who won the 2026 World Cup?", a: [["Argentina", F("argentina")], ["Spain", F("spain")], ["France", F("france")], ["England", F("england")]], c: 1 },
+    { lv: 1, img: "img/q2.jpg", q: "Who won the Golden Boot at the 2026 World Cup?", a: [["Lionel Messi", P("messi")], ["Erling Haaland", P("haaland")], ["Kylian Mbappé", P("mbappe")], ["Jude Bellingham", P("bellingham")]], c: 2 },
+    { lv: 1, img: "img/q3.jpg", q: "Harry Kane won the 2026 Ballon d'Or. Which club does he play for?", a: [["Bayern München", L("bayern")], ["Borussia Dortmund", L("dortmund")], ["Bayer Leverkusen", L("leverkusen")], ["VfB Stuttgart", L("stuttgart")]], c: 0 },
+    { lv: 1, img: "img/q4.jpg", q: "“Der Klassiker” is Bayern against which club?", a: [["Schalke 04", L("schalke")], ["Bayer Leverkusen", L("leverkusen")], ["Borussia Dortmund", L("dortmund")], ["Hamburger SV", L("hsv")]], c: 2 },
+    { lv: 1, img: "img/q5.jpg?v=2", q: "World Cup winner Lamine Yamal plays his club football for…?", a: [["Real Madrid", L("realmadrid")], ["Paris Saint-Germain", L("psg")], ["Bayern München", L("bayern")], ["Barcelona", L("barcelona")]], c: 3 },
+    { lv: 1, img: "img/q6.jpg", q: "True or false: Leverkusen went the whole 2023/24 Bundesliga season unbeaten.", a: ["True", "False"], c: 0 },
+    { lv: 1, img: "img/q7.jpg", q: "Before Manchester City, Erling Haaland scored 62 Bundesliga goals for which club?", a: [["RB Leipzig", L("leipzig")], ["Borussia Dortmund", L("dortmund")], ["Eintracht Frankfurt", L("frankfurt")], ["Bayer Leverkusen", L("leverkusen")]], c: 1 },
+    { lv: 2, img: "img/q8.jpg", q: "PSG won the 2026 Champions League final. Who did they beat?", a: [["Inter", L("inter")], ["Arsenal", L("arsenal")], ["Bayern München", L("bayern")], ["Real Madrid", L("realmadrid")]], c: 1 },
+    { lv: 2, img: "img/q9.jpg", q: "In 2008–09 Union Berlin fans did something unique for their club. What?", a: ["Rebuilt their own stadium", "Bought the team bus", "Designed the club crest", "Built a club museum"], c: 0 },
+    { lv: 2, img: "img/q15.jpg", q: "Its stadium clock counted every minute the club spent in the Bundesliga — until relegation stopped it in 2018. Which club?", a: [["Schalke 04", L("schalke")], ["Hamburger SV", L("hsv")], ["1. FC Köln", L("koeln")], ["VfB Stuttgart", L("stuttgart")]], c: 1 },
+    { lv: 2, img: "img/q11.jpg", q: "Mbappé is now the all-time top scorer at World Cups. How many World Cup goals does he have?", a: ["16", "19", "22", "25"], c: 2 },
+    { lv: 2, img: "img/q12.jpg", q: "Who coached Leverkusen in their unbeaten season?", a: ["Gerardo Seoane", "Peter Bosz", "Xabi Alonso"], c: 2 },
+    { lv: 3, img: "img/q13.jpg", q: "Who won the very first Bundesliga season, 1963/64?", a: [["Hamburger SV", L("hsv")], ["Bayern München", L("bayern")], ["Borussia Dortmund", L("dortmund")], ["1. FC Köln", L("koeln")]], c: 3 },
+    { lv: 3, img: "img/q14.jpg", q: "Gerd Müller holds the all-time Bundesliga scoring record. How many goals?", a: ["315", "365", "415", "465"], c: 1 },
+    { lv: 3, img: "img/q10.jpg", q: "In 2025/26 Bayern broke the Bundesliga record for goals in a season. How many?", a: ["82", "97", "122", "137"], c: 2 },
+  ];
+  const LV = { 1: ["easy", "Easy", "img/lvl-easy.png"], 2: ["pro", "Pro", "img/lvl-pro.png"], 3: ["expert", "Expert", "img/lvl-expert.png"] };
+  const CHECK = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9.22304 18.5L3.30286 12.6103L4.85919 11.0235L9.22304 15.3873L19.1409 5.5L20.6972 7.05634L9.22304 18.5Z" fill="#147E4A"/></svg>';
+  const CROSS = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 5.693L18.307 4L12 10.3189L5.693 4L4 5.693L10.3189 12L4 18.307L5.693 20L12 13.6811L18.307 20L20 18.307L13.6811 12L20 5.693Z" fill="#D12424"/></svg>';
+  const TIME = 15000, START_BALANCE = 0;
+  // points (2026-11-30): Easy 10 / Pro 20 / Expert 50 for a right answer, plus a speed bonus of up to half that:
+  // full bonus if answered within 3 s, shrinking to nothing at 10 s (5 s left on the clock). Max 7×15 + 5×30 + 3×75 = 480.
+  const PTS = { 1: 10, 2: 20, 3: 50 };
+  const FAST = 3000, SLOW = 10000;
+  const speedBonus = (lv, ms) => Math.round(PTS[lv] / 2 * Math.max(0, Math.min(1, (SLOW - ms) / (SLOW - FAST))));
+  const TROPHY = "img/trophy.svg";
+  // sounds (picked 2026-11-30): tap = synth "tap1", wrong = synth "wrong", right answer = the user's sound 2 at a quarter of its volume, coins landing on the balance = the user's sound 1
+  const SND = window.TriviaSound || { play() {}, file() {}, preload() {} };
+  const SND_RIGHT = "snd/sound2.mp3", SND_POINTS = "snd/sound1.mp3";
+  SND.preload([SND_RIGHT, SND_POINTS]);
+  // what the Complete screen says, by the number of right answers out of 15
+  const TIERS = [
+    { min: 11, title: "You’re a sports expert!", sub: "You just completed the full challenge!", hand: true, confetti: true },
+    { min: 6,  title: "Nice game!",               sub: "So close to expert level!", hand: true, confetti: true },
+    { min: 1,  title: "Tough one today!",         sub: "Every expert starts somewhere.", hand: false, pic: "img/res-good.webp" },
+    { min: 0,  title: "Not your day!",            sub: "The next quiz is a fresh start.", hand: false, pic: "img/res-sad.webp" },
+  ];
+
+  const stage = document.getElementById("stage"), fx = document.getElementById("fx"), dotsEl = document.getElementById("dots");
+  const numEl = document.getElementById("num"), pcoin = numEl, loader = document.getElementById("loader");
+  const brand = document.getElementById("brand");
+
+  /* ---------- layout: Figma sizes for standalone; FanZone open (484 high) uses the FanZone frame, and grows to the standalone sizes as the panel expands ---------- */
+  const params = () => {
+    const H = stage.clientHeight;
+    const t = FZ ? Math.max(0, Math.min(1, (H - 484) / 130)) : 1;
+    const l = (a, b) => a + (b - a) * t;
+    // phone screens shorter than the design (browser bars eat the height): 4-answer buttons shrink up to 15 % so the picture keeps its room
+    const short = FULL ? Math.max(0, Math.min(1, (712 - H) / 112)) : 0;
+    return { H, qf: l(20, 24) - (FULL ? 2 : 0), qGap: l(12, 16), bgap: l(8, 12) - 2 * short, dotsGap: l(12, 16), bottom: l(4, 26) - 8 * short, overlap: l(60, 37), pillT: l(12, 10),
+             bh: { 2: l(76, 95), 3: l(56, 69), 4: l(56, 68) * (1 - .15 * short) * (FZ ? .95 : 1) } };
+  };
+  const layoutSlide = (sl, p) => {
+    const q = QS[sl.idx], n = q.a.length, bh = p.bh[n];
+    const btns = n * bh + (n - 1) * p.bgap, qaB = p.bottom + 26 + p.dotsGap;
+    const stack = qaB + btns + p.qGap + 2 * p.qf * 1.32 + 8 + 20;   // sized for a two-line question; longer ones rise over the picture
+    const imgH = Math.max(110, p.H - stack + p.overlap);
+    const s = sl.style;
+    s.setProperty("--imgH", imgH.toFixed(1) + "px"); s.setProperty("--qaB", qaB.toFixed(1) + "px");
+    s.setProperty("--qf", p.qf.toFixed(2) + "px"); s.setProperty("--qGap", p.qGap.toFixed(1) + "px");
+    s.setProperty("--bh", bh.toFixed(1) + "px"); s.setProperty("--ic", Math.min(40, bh - 16).toFixed(1) + "px"); s.setProperty("--bgap", p.bgap.toFixed(1) + "px");
+    s.setProperty("--underH", Math.max(0, imgH - (p.H - qaB - sl.qa.offsetHeight)).toFixed(1) + "px");
+  };
+  const layout = () => {
+    const p = params();
+    stage.style.setProperty("--dotsB", p.bottom.toFixed(1) + "px");
+    stage.style.setProperty("--pillT", p.pillT.toFixed(1) + "px");
+    stage.querySelectorAll(".slide").forEach(sl => layoutSlide(sl, p));
+  };
+  new ResizeObserver(layout).observe(stage);
+
+  /* ---------- building a question ---------- */
+  const makeSlide = i => {
+    if (i >= QS.length) return makeDone();
+    const q = QS[i], lv = LV[q.lv];
+    const sl = document.createElement("div");
+    sl.className = "slide"; sl.idx = i;
+    const pic = q.img ? `<img src="${q.img}" alt="" draggable="false">` : `<div class="ph"><span>Image ${i + 1}</span></div>`;
+    const extra = `<i></i><em>${PTS[q.lv]} Points + Speed Bonus</em>`;
+    const answers = q.a.map((a, k) => {
+      const [label, logo] = Array.isArray(a) ? a : [a, null];
+      return `<button class="ans" type="button" data-k="${k}">${logo ? `<span class="lg${logo.includes("/p-") ? " face" : logo.includes("/flag-") ? " flag" : ""}"><img src="${logo}" alt="" draggable="false"></span>` : ""}<span class="t">${label}</span><span class="st" aria-hidden="true"></span></button>`;
+    }).join("");
+    sl.innerHTML = `<div class="pic">${pic}<div class="shade"></div></div>
+      <div class="qa"><div class="lvl ${lv[0]}"><img src="${lv[2]}" alt=""><b>${lv[1]}</b>${extra}</div><div class="q">${q.q}</div><div class="ans-list">${answers}</div></div>`;
+    sl.qa = sl.querySelector(".qa");
+    stage.insertBefore(sl, stage.firstChild);
+    layoutSlide(sl, params());
+    return sl;
+  };
+
+  /* ---------- progress dots ---------- */
+  const dots = QS.map(() => { const d = document.createElement("div"); d.className = "dot"; d.innerHTML = '<div class="fill"></div>'; dotsEl.appendChild(d); return d; });
+
+  /* ---------- balance with a rolling number ---------- */
+  let balance = START_BALANCE;
+  let shown = START_BALANCE, countRaf = 0;
+  const showBalance = (v, roll) => {
+    cancelAnimationFrame(countRaf);
+    if (!roll) { shown = v; numEl.innerHTML = `<span>${v}</span>`; return; }
+    // count up from what is shown to v
+    const from = shown, t0c = performance.now(), dur = Math.min(700, 220 + (v - from) * 14);
+    const span = numEl.firstElementChild || numEl.appendChild(document.createElement("span"));
+    const stepc = now => { const u = Math.min(1, (now - t0c) / dur), e = 1 - Math.pow(1 - u, 3); shown = Math.round(from + (v - from) * e); span.textContent = shown; if (u < 1) countRaf = requestAnimationFrame(stepc); };
+    countRaf = requestAnimationFrame(stepc);
+  };
+  const rollBalance = (v) => {
+    const old = numEl.querySelector("span:last-child");
+    const nu = document.createElement("span"); nu.textContent = v; nu.className = "in";
+    numEl.appendChild(nu);
+    old.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(100%)", opacity: 0 }], { duration: 260, easing: "cubic-bezier(.5,0,.5,1)", fill: "forwards" });
+    nu.animate([{ transform: "translateY(-100%)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.3,1.4,.5,1)", fill: "forwards" })
+      .onfinish = () => { old.remove(); nu.className = ""; nu.getAnimations().forEach(a => a.cancel()); };
+  };
+
+  /* ---------- state ---------- */
+  let idx = -1, cur = null, nxt = null, busy = false, state = "idle", t0 = 0, raf = 0, timers = [], gen = 0;
+  const later = (fn, ms) => { const g = gen; timers.push(setTimeout(() => { if (g === gen) fn(); }, ms)); };
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  const tick = () => {
+    if (state !== "open") return;
+    const p = Math.min(1, (performance.now() - t0) / TIME);
+    dots[idx].firstChild.style.width = (p * 100) + "%";
+    if (p >= 1) return timeUp();
+    raf = requestAnimationFrame(tick);
+  };
+  const startQuestion = () => {
+    state = "open"; cur.classList.add("open");
+    t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  };
+  const results = [], earned = [];
+  const markDot = good => { results[idx] = good; const d = dots[idx]; d.classList.add(good ? "good" : "bad"); d.firstChild.style.transition = "width .25s"; d.firstChild.style.width = "100%"; };
+
+  /* ---------- the vertical roll to the next question ---------- */
+  const EASE = "cubic-bezier(.65,0,.35,1)";   // accelerate, then settle
+  const advance = (fromPx = 0, fling = false) => {
+    if (busy || idx >= QS.length) return false;
+    if (state === "open") { markDot(false); cancelAnimationFrame(raf); }   // skipped by a swipe
+    clearTimers(); busy = true; state = "moving";
+    const H = stage.clientHeight, out = cur, inn = nxt || makeSlide(idx + 1); nxt = null;
+    if (inn.isDone) { fillDone(inn); stage.classList.add("finished"); }
+    const dur = Math.max(320, (fling ? 520 : 760) * (1 - Math.abs(fromPx) / H));
+    const ease = fromPx ? "cubic-bezier(.25,.7,.3,1)" : EASE;
+    if (out) out.animate([{ transform: `translateY(${fromPx}px)` }, { transform: `translateY(${-H}px)` }], { duration: dur, easing: ease, fill: "forwards" });
+    const a = inn.animate([{ transform: `translateY(${H + fromPx}px)` }, { transform: "translateY(0)" }], { duration: dur, easing: ease, fill: "forwards" });
+    // the bar slides on to the next dot
+    if (idx >= 0) { dots[idx].classList.remove("on"); dots[idx].firstChild.style.width = "0"; }
+    if (dots[idx + 1]) { dots[idx + 1].classList.add("on"); dots[idx + 1].firstChild.style.transition = ""; dots[idx + 1].firstChild.style.width = "0"; }
+    const g = gen;
+    a.onfinish = () => {
+      if (g !== gen) return;
+      if (out) out.remove();
+      inn.getAnimations().forEach(x => x.cancel()); inn.style.transform = "";
+      cur = inn; idx++; busy = false;
+      if (inn.isDone) startDone(inn); else startQuestion();
+    };
+    return true;
+  };
+
+  /* ---------- answering ---------- */
+  const answer = btn => {
+    if (state !== "open" || busy) return;
+    state = "answered"; cancelAnimationFrame(raf);
+    const q = QS[idx], k = +btn.dataset.k, ok = k === q.c, ms = performance.now() - t0;
+    cur.classList.remove("open");
+    btn.classList.add("pressed"); SND.play("tap1");
+    later(() => {
+      btn.classList.remove("pressed");
+      const st = btn.querySelector(".st");
+      if (ok) {
+        st.innerHTML = CHECK; btn.classList.add("mine"); markDot(true); SND.file(SND_RIGHT, 0.125);
+        const s = rel(st);
+        sparks(s.x + s.w / 2, s.y + s.h / 2, 16);
+        // the check shows first; then "+10" appears just left of it and flies to the balance, the speed bonus right behind it
+        const base = PTS[q.lv], bonus = speedBonus(q.lv, ms);
+        earned[idx] = { base, bonus };
+        later(() => flyPoints(base, false, s.x - 8, s.y + s.h / 2), 300);
+        if (bonus) later(() => flyPoints(bonus, true, s.x - 8, s.y + s.h / 2), 300 + 130);
+        later(() => advance(), 2700);
+      } else {
+        st.innerHTML = CROSS; btn.classList.add("wrong"); markDot(false); SND.play("wrong");
+        const right = cur.querySelectorAll(".ans")[q.c]; right.classList.add("right", "pulse");
+        later(() => advance(), 2000);
+      }
+    }, 520);
+  };
+  const timeUp = () => {
+    state = "timeout"; cur.classList.remove("open");
+    markDot(false);
+    cur.querySelectorAll(".ans")[QS[idx].c].classList.add("right", "pulse");
+    later(() => advance(), 1500);
+  };
+
+  /* ---------- effects ---------- */
+  const rel = el => { const a = el.getBoundingClientRect(), b = stage.getBoundingClientRect(); return { x: (a.left - b.left) / K, y: (a.top - b.top) / K, w: a.width / K, h: a.height / K }; };
+  const sparks = (x, y, n) => {
+    const cols = ["#FFFFFF", "#FDFF3B", "#FBED7D", "#79E99C"];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("div"), star = i % 3 === 0, sz = star ? 10 + Math.random() * 6 : 3 + Math.random() * 4;
+      s.className = "spark" + (star ? " star" : "");
+      s.style.cssText = `width:${sz}px;height:${sz}px;background:${cols[i % cols.length]};`;
+      fx.appendChild(s);
+      const ang = Math.PI * 2 * i / n + Math.random() * .5, d = 26 + Math.random() * 46;
+      s.animate([
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(.3)`, opacity: 1 },
+        { transform: `translate(${x - sz / 2 + Math.cos(ang) * d}px,${y - sz / 2 + Math.sin(ang) * d}px) scale(1) rotate(${star ? 90 : 0}deg)`, opacity: 1, offset: .55 },
+        { transform: `translate(${x - sz / 2 + Math.cos(ang) * d * 1.25}px,${y - sz / 2 + Math.sin(ang) * d * 1.25 + 8}px) scale(.2) rotate(${star ? 140 : 0}deg)`, opacity: 0 }
+      ], { duration: 700 + Math.random() * 250, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove();
+    }
+  };
+  // 1, 2 or 3 coins appear over the answer as a stack (each half over the next), fly to the balance and merge into its coin
+  const flyCoins = (n, x0, y0) => {
+    const g = gen, stack = document.createElement("div");
+    stack.className = "cstack"; fx.appendChild(stack);
+    const OFF = 14, coins = [];   // same size as the balance coin, each half over the next
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("img"); c.src = "img/coin.svg"; c.alt = ""; stack.appendChild(c); coins.push(c);
+      c.style.zIndex = i;
+      c.animate([{ transform: `translateX(${(i - (n - 1) / 2) * OFF}px) scale(.2)`, opacity: 0 }, { transform: `translateX(${(i - (n - 1) / 2) * OFF}px) scale(1.18)`, opacity: 1, offset: .6 }, { transform: `translateX(${(i - (n - 1) / 2) * OFF}px) scale(1)`, opacity: 1 }],
+        { duration: 380, delay: i * 90, easing: "ease-out", fill: "backwards" });
+    }
+    const place = (x, y, sc, spread, rot) => {
+      stack.style.transform = `translate(${x}px,${y}px)`;
+      coins.forEach((c, i) => { c.style.transform = `translateX(${(i - (n - 1) / 2) * OFF * spread}px) scale(${sc}) rotate(${rot * (i - (n - 1) / 2)}deg)`; });
+    };
+    place(x0, y0, 1, 1, 0);
+    setTimeout(() => {
+      if (g !== gen) return stack.remove();
+      coins.forEach(c => c.getAnimations().forEach(a => a.cancel()));
+      const tr = rel(pcoin), x2 = tr.x + tr.w / 2, y2 = tr.y + tr.h / 2;
+      const x1 = x0 + (x2 - x0) * .25 - 40, y1 = Math.min(y0, y2) - 70;   // arc up and over
+      const T = 820, ts = performance.now();
+      let lastSpark = 0;
+      const step = now => {
+        if (g !== gen) return stack.remove();
+        const u = Math.min(1, (now - ts) / T), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const bx = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * x1 + e * e * x2, by = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * y1 + e * e * y2;
+        place(bx, by, 1, Math.max(0, 1 - e * 1.6), Math.sin(u * Math.PI) * 14);
+        if (now - lastSpark > 45 && u < .92) { lastSpark = now; trail(bx, by); }
+        if (u < 1) requestAnimationFrame(step);
+        else { stack.remove(); land(n); }
+      };
+      requestAnimationFrame(step);
+    }, 380 + n * 90);
+  };
+  const trail = (x, y) => {
+    const s = document.createElement("div"), sz = 3 + Math.random() * 3;
+    s.className = "spark"; s.style.cssText = `width:${sz}px;height:${sz}px;background:${Math.random() < .5 ? "#FDFF3B" : "#FFFFFF"};`;
+    fx.appendChild(s);
+    const dx = (Math.random() - .5) * 18, dy = (Math.random() - .5) * 18;
+    s.animate([{ transform: `translate(${x}px,${y}px)`, opacity: .9 }, { transform: `translate(${x + dx}px,${y + dy + 10}px) scale(.2)`, opacity: 0 }], { duration: 480, easing: "ease-out" }).onfinish = () => s.remove();
+  };
+  const land = (v, bonus) => {
+    SND.file(SND_POINTS, bonus ? 0.6 : 1);   // the moment the number hits the balance
+    pcoin.classList.remove("bump"); void pcoin.offsetWidth; pcoin.classList.add("bump");
+    const r = rel(pcoin); sparks(r.x + r.w / 2, r.y + r.h / 2, bonus ? 6 : 10);
+    balance += v; showBalance(balance, true);
+  };
+  // a number ("+10", or the speed bonus "⚡+5") pops in left of the check, then flies along the same arc the coins used and lands on the balance
+  const flyPoints = (v, bonus, x0, y0) => {
+    const g = gen, el = document.createElement("div");
+    el.className = "flypts" + (bonus ? " bonus" : "");
+    el.innerHTML = `<span>${bonus ? '<img src="img/lvl-pro.png" alt="">' : ""}<b>+${v}</b></span>`;
+    fx.appendChild(el);
+    const sp = el.firstElementChild, w = sp.offsetWidth;
+    const place = (x, y, sc) => { el.style.transform = `translate(${x}px,${y}px)`; sp.style.transform = `scale(${sc})`; };
+    place(x0, y0, .3);
+    sp.style.transformOrigin = "100% 50%";
+    {
+      const tr = rel(pcoin), x2 = tr.x + tr.w / 2 + w / 2, y2 = tr.y + tr.h / 2;   // the number's centre ends on the balance
+      const x1 = x0 + (x2 - x0) * .25 - 40, y1 = Math.min(y0, y2) - 70;            // arc up and over
+      const T = 820, ts = performance.now();
+      let lastSpark = 0;
+      const step = now => {
+        if (g !== gen) return el.remove();
+        const u = Math.min(1, (now - ts) / T), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;   // softer start than the coins: it leaves straight away
+        const bx = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * x1 + e * e * x2, by = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * y1 + e * e * y2;
+        place(bx, by, Math.min(1, .3 + u * 7) * (1 - e * .45));   // grows in over the first moment of the flight
+        if (now - lastSpark > 45 && u < .92) { lastSpark = now; trail(bx - w / 2, by); }
+        if (u < 1) requestAnimationFrame(step);
+        else { el.remove(); land(v, bonus); }
+      };
+      requestAnimationFrame(step);
+    }
+  };
+
+  /* ---------- the Complete screen ---------- */
+  let partyData = null, calmData = null, party = null;
+  fetch("img/party-special.json").then(r => r.json()).then(j => { partyData = j; }).catch(() => {});
+  fetch("img/calm.json").then(r => r.json()).then(j => { calmData = j; }).catch(() => {});
+  const makeDone = () => {
+    const sl = document.createElement("div");
+    sl.className = "slide"; sl.idx = QS.length; sl.isDone = true;
+    const cols = [1, 2, 3].map(l => `<div class="col"><div class="chip"><img src="${LV[l][2]}" alt=""><span>${LV[l][1].toUpperCase()}</span></div><div class="sc" data-l="${l}"><b>0</b> / 5</div></div>`).join("");
+    sl.innerHTML = `<div class="done"><div class="party" aria-hidden="true"></div><h2 class="rise" style="--d:.15s"></h2><p class="rise" style="--d:.25s"></p>
+      <div class="card rise" style="--d:.38s"><div class="stats">${cols}</div>
+        <div class="earn"><i></i>You earned<i></i></div><div class="total"><b>0 points</b></div><div class="rank"></div></div></div>`;
+    stage.insertBefore(sl, stage.firstChild);
+    fillDone(sl); fitDone(sl);
+    return sl;
+  };
+  const score = () => {
+    const per = { 1: [0, 0, 0], 2: [0, 0, 0], 3: [0, 0, 0] };   // right, of, points
+    QS.forEach((q, i) => { per[q.lv][1]++; if (results[i]) { per[q.lv][0]++; per[q.lv][2] += earned[i] ? earned[i].base + earned[i].bonus : PTS[q.lv]; } });
+    return { per, total: per[1][0] + per[2][0] + per[3][0], points: per[1][2] + per[2][2] + per[3][2] };
+  };
+  // where the player stands among other players. In the product this comes from real data (the share of players with fewer points);
+  // here it is a stand-in curve: 480 → 97 %, 300 → 88 %, 200 → 76 %, 120 → 58 %, 60 → 35 %.
+  const percentile = pts => Math.min(99, Math.round(100 * (1 - Math.exp(-pts / 140))));
+  const RANKS = [
+    { min: 90, text: p => `<em>Top ${Math.max(1, 100 - p)}%</em> of Bundesliga fans` },
+    { min: 40, text: p => `Better than <em>${p}%</em> of Bundesliga fans` },
+    { min: 1,  text: () => `Every point counts — keep playing` },
+    { min: 0,  text: () => `Get one right to get on the board` },
+  ];
+  const fillDone = sl => {
+    const { per, total, points } = score(), t = TIERS.find(x => total >= x.min);
+    sl.tier = t; sl.points = points;
+    sl.querySelector("h2").textContent = t.title;
+    sl.querySelector("p").textContent = t.sub;
+    sl.querySelectorAll(".sc").forEach(el => { const [ok, n, pts] = per[el.dataset.l]; el.innerHTML = `<b class="${ok ? "" : "zero"}">0</b> / ${n}`; el.target = ok; });
+    sl.querySelector(".total b").textContent = "0 points";
+    const pc = points ? percentile(points) : 0, rk = RANKS.find(r => (points ? pc : 0) >= r.min && (points > 0 || r.min === 0));
+    sl.querySelector(".rank").innerHTML = rk.text(pc);
+  };
+  const confetti = box => {
+    const r = rel(box), cx = r.x + r.w / 2, cy = r.y + r.h * .42;
+    const cols = ["#79E99C", "#FBED7D", "#F2AF3D", "#FD948E", "#6AABFF", "#FFFFFF", "#F35749"];
+    for (let i = 0; i < 34; i++) {
+      const c = document.createElement("div"), w = 4 + Math.random() * 4, h = w * (1.6 + Math.random());
+      c.className = "spark"; c.style.cssText = `width:${w}px;height:${h}px;border-radius:${i % 4 ? 1 : 50}px;background:${cols[i % cols.length]};`;
+      fx.appendChild(c);
+      const ang = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = 90 + Math.random() * 110;
+      const x1 = cx + Math.cos(ang) * v, y1 = cy + Math.sin(ang) * v, rot = (Math.random() - .5) * 720;
+      c.animate([
+        { transform: `translate(${cx}px,${cy}px) rotate(0) scale(.4)`, opacity: 1 },
+        { transform: `translate(${x1}px,${y1}px) rotate(${rot / 2}deg) scale(1)`, opacity: 1, offset: .35 },
+        { transform: `translate(${x1 + (Math.random() - .5) * 40}px,${y1 + 160 + Math.random() * 80}px) rotate(${rot}deg) scale(.9)`, opacity: 0 }
+      ], { duration: 1700 + Math.random() * 700, easing: "cubic-bezier(.15,.7,.4,1)" }).onfinish = () => c.remove();
+    }
+  };
+  // a steady trickle of confetti bits and curly streamers popping out above the head, like the Figma picture
+  const PCOLS = ["#E6417A", "#3A8DFF", "#9C5CF2", "#E53935", "#2DBE60", "#FFC93C", "#FF8A3D"];
+  const partyLoop = sl => {
+    const g = gen, box = sl.querySelector(".party");
+    let layer = box.querySelector(".conf");
+    if (!layer) { layer = document.createElement("div"); layer.className = "conf"; box.insertBefore(layer, box.firstChild); }
+    const piece = () => {
+      if (g !== gen || !box.isConnected) return;
+      const col = PCOLS[Math.floor(Math.random() * PCOLS.length)], curl = Math.random() < .35;
+      let el;
+      if (curl) {
+        el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        el.setAttribute("width", "22"); el.setAttribute("height", "10");
+        el.innerHTML = `<path d="M1 5 q2.5 -4 5 0 t5 0 t5 0 t5 0" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+      } else {
+        el = document.createElement("i");
+        const w = 3 + Math.random() * 3; el.style.cssText = `width:${w}px;height:${w * (1.6 + Math.random() * .8)}px;background:${col};`;
+      }
+      layer.appendChild(el);
+      const x0 = 70 + Math.random() * 80, y0 = 70 + Math.random() * 20;          // from behind the top of the head
+      const dx = (x0 - 110) * (.6 + Math.random() * .8) + (Math.random() - .5) * 30;
+      const up = 45 + Math.random() * 55, r0 = Math.random() * 360, rr = (Math.random() - .5) * (curl ? 260 : 540);
+      el.animate([
+        { transform: `translate(${x0}px,${y0}px) rotate(${r0}deg) scale(.3)`, opacity: 0 },
+        { transform: `translate(${x0 + dx * .5}px,${y0 - up}px) rotate(${r0 + rr * .4}deg) scale(1)`, opacity: 1, offset: .3 },
+        { transform: `translate(${x0 + dx}px,${y0 - up + 40 + Math.random() * 40}px) rotate(${r0 + rr}deg) scale(.9)`, opacity: 0 }
+      ], { duration: 1800 + Math.random() * 900, easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => el.remove();
+      setTimeout(piece, 70 + Math.random() * 90);
+    };
+    piece();
+  };
+  const fitDone = sl => { const H = stage.clientHeight; sl.querySelector(".done").style.setProperty("--s", Math.min(1, (H - 24) / 500).toFixed(3)); };
+  new ResizeObserver(() => stage.querySelectorAll(".slide").forEach(s => s.isDone && fitDone(s))).observe(stage);
+  const startDone = sl => {
+    state = "done"; sl.classList.add("arrived");
+    // winners: the new party scene (emoji + its own confetti), played once, then the emoji keeps looping; others: the calm face
+    const box = sl.querySelector(".party");
+    if (sl.tier.hand && partyData) {
+      const d = document.createElement("div"); d.className = "scene"; box.appendChild(d);
+      party = lottie.loadAnimation({ container: d, renderer: "svg", loop: true, autoplay: true, animationData: JSON.parse(JSON.stringify(partyData)) });   // the full build-up → party → vanish, again and again
+    } else if (sl.tier.pic) {
+      box.innerHTML = `<img class="rpic" src="${sl.tier.pic}" alt="">`;
+    }
+    // count the points up, level by level, then the total
+    const cols = [...sl.querySelectorAll(".sc")];
+    const countUp = (el, to, delay, suffix = "") => { if (!to) return; later(() => { const t0c = performance.now(), dur = 700; const st = now => { if (!el.isConnected) return; const u = Math.min(1, (now - t0c) / dur), e = 1 - Math.pow(1 - u, 3); el.textContent = Math.round(to * e) + suffix; if (u < 1) requestAnimationFrame(st); else { el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } }; requestAnimationFrame(st); }, delay); };
+    // right answers tick up one by one, level by level
+    cols.forEach((el, k) => { const b = el.querySelector("b"); for (let i = 1; i <= el.target; i++) later(() => { b.textContent = i; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); }, 650 + k * 260 + i * 120); });
+    countUp(sl.querySelector(".total b"), sl.points, 1500, " points");
+  };
+
+  /* ---------- swipe up to skip (the next question follows the finger) ---------- */
+  let drag = null;
+  stage.addEventListener("pointerdown", e => {
+    if (e.button > 0 || busy || !cur) return;
+    drag = { y0: e.clientY, x0: e.clientX, dy: 0, moved: false, btn: e.target.closest(".ans"), last: e.clientY, lt: performance.now(), v: 0, id: e.pointerId };
+    stage.setPointerCapture(e.pointerId);
+    const c = e.target.closest(".cta"); if (c) c.classList.add("press");
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const now = performance.now(); drag.v = (e.clientY - drag.last) / K / Math.max(1, now - drag.lt); drag.last = e.clientY; drag.lt = now;
+    let dy = (e.clientY - drag.y0) / K;
+    if (!drag.moved && Math.abs(dy) < 8) return;
+    if (!drag.moved) { drag.moved = true; cur.querySelectorAll(".ans.pressed-hint").forEach(b => b.classList.remove("pressed-hint")); }
+    const last = idx >= QS.length;   // on the Complete screen there is nothing further
+    if (dy > 0 || last) dy = dy > 0 ? dy * .25 : dy * .2;   // rubber band down, and up on the last question
+    drag.dy = dy;
+    const H = stage.clientHeight;
+    cur.style.transform = `translateY(${dy}px)`;
+    if (!last && dy < 0) {
+      if (!nxt) nxt = makeSlide(idx + 1);
+      nxt.style.transform = `translateY(${H + dy}px)`;
+    } else if (nxt) nxt.style.transform = `translateY(${H}px)`;
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    if (!d.moved) {
+      if (state === "done") { replay(); return; }   // preview: a tap anywhere on the result screen plays again
+      const el = document.elementFromPoint(e.clientX, e.clientY), b = el && el.closest(".ans");
+      const cta = el && el.closest(".cta");
+      if (cta && cur.contains(cta)) { cta.classList.add("press"); setTimeout(() => cta.classList.remove("press"), 180); openSheet(); return; }
+      if (b && b === d.btn && cur.contains(b)) {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty("--px", (e.clientX - r.left).toFixed(0) + "px"); b.style.setProperty("--py", (e.clientY - r.top).toFixed(0) + "px");
+        answer(b);
+      }
+      return;
+    }
+    const H = stage.clientHeight, last = idx >= QS.length;
+    if (!last && (d.dy < -H * .22 || (d.v < -.6 && d.dy < -30))) {
+      cur.style.transform = ""; if (nxt) nxt.style.transform = "";
+      advance(d.dy, true);
+    } else {
+      const back = { duration: 380, easing: "cubic-bezier(.3,1.3,.5,1)" };
+      cur.animate([{ transform: `translateY(${d.dy}px)` }, { transform: "translateY(0)" }], back);
+      cur.style.transform = "";
+      if (nxt) { const n2 = nxt; n2.animate([{ transform: `translateY(${H + d.dy}px)` }, { transform: `translateY(${H}px)` }], back); n2.style.transform = `translateY(${H}px)`; }
+    }
+  };
+  stage.addEventListener("pointerup", e => { stage.querySelectorAll(".cta.press").forEach(c => setTimeout(() => c.classList.remove("press"), 120)); endDrag(e); });
+  stage.addEventListener("pointercancel", endDrag);
+
+  /* ---------- leaderboard bottom sheet ---------- */
+  const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim"), lbList = document.getElementById("lbList");
+  // today's board, ranked by coins (max 37); the player is slotted in by their own coins
+  const BOARD = [["Guybenita", "15", 37], ["Ronen", "8", 35], ["Whitepanda", "3", 34], ["Mariposa", "11", 32], ["Bravewale", "12", 30], ["Briana", "13", 28], ["Carla", "14", 26], ["Michaelb", "18", 25], ["Americanx", "19", 23], ["Rojumi", "14", 21],
+    ["Teeograss", "18", 20], ["Juanlopez91", "12", 18], ["Jopager", "11", 17], ["Nadavk", "19", 16], ["Sofi_dz", "3", 14], ["Matan10", "8", 13], ["Lenaball", "13", 11], ["Kickerz", "15", 10], ["Omribo", "14", 8], ["Yaelfc", "11", 7]];
+  const SHOWN = 20;   // only the top 20 reach the leaderboard
+  const AV = k => `img/av/${k}.webp`;
+  const coins = n => `<span class="pts" aria-label="${n} coins"><img src="img/coin.svg" alt=""><b>${n}</b></span>`;
+  const MEDAL = {
+    1: { ring: "linear-gradient(160deg,#FFF3A6 0%,#FFD43B 35%,#E0A100 100%)", c: ["#FFE680", "#F5B800"], ink: "#6B4A00", glow: "rgba(255,200,40,.28)" },
+    2: { ring: "linear-gradient(160deg,#F4F6F7 0%,#B9BEC2 45%,#7C8286 100%)", c: ["#E9ECEE", "#A7ADB1"], ink: "#3D4549", glow: "rgba(200,206,210,.14)" },
+    3: { ring: "linear-gradient(160deg,#F6C3A6 0%,#D88B66 45%,#9C5537 100%)", c: ["#F0B08E", "#C47250"], ink: "#5A2A14", glow: "rgba(216,139,102,.16)" }
+  };
+  const hex = (n, w, h, m) => `<svg class="badge" width="${w}" height="${h}" viewBox="0 0 26 29" style="top:calc(100% - ${Math.round(h * .55)}px);"><defs><linearGradient id="lbhx${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.c[0]}"/><stop offset="1" stop-color="${m.c[1]}"/></linearGradient></defs><path d="M13 1.2 24.2 7.6v13.8L13 27.8 1.8 21.4V7.6Z" fill="url(#lbhx${n})" stroke="#0C161C" stroke-width="1.6" stroke-linejoin="round"/><text x="13" y="18.6" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="12" fill="${m.ink}">${n}</text></svg>`;
+  const CROWN = '<svg width="21" height="11" viewBox="0 0 21 11" style="position:absolute;left:50%;top:-14px;transform:translateX(-50%);display:block;"><path d="M1 3.2 5.6 6.6 10.5 0.8 15.4 6.6 20 3.2 18.2 10.4H2.8Z" fill="#FFD43B"/></svg>';
+  const POS = { 1: { x: 132.5, y: 26, w: 110, av: 99 }, 2: { x: 25, y: 53, w: 105, av: 72 }, 3: { x: 245, y: 53, w: 105, av: 72 } };
+  const pod = (p, place) => {
+    const m = MEDAL[place], g = POS[place], big = place === 1, gs = Math.round(g.av * 1.7);
+    return `<div class="pod" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;animation-delay:${big ? 0 : .08}s;">
+      <div class="av" style="width:${g.av}px;height:${g.av}px;">
+        <span class="glow" style="left:${(g.av - gs) / 2}px;top:${(g.av - gs) / 2}px;width:${gs}px;height:${gs}px;background:radial-gradient(closest-side,${m.glow},transparent);"></span>
+        ${big ? CROWN : ""}<span class="ring" style="background:${m.ring};padding:${big ? 4 : 3}px;"><span style="padding:${big ? 5 : 3}px;"><img src="${p.av}" alt=""></span></span>${hex(place, big ? 29 : 23, big ? 31 : 27, m)}
+      </div>
+      <span class="nm" style="margin-top:20px;">${p.name}</span>${p.me ? '<span class="you">You</span>' : ""}${coins(p.score)}
+    </div>`;
+  };
+  const renderBoard = () => {
+    const me = { name: "Charlie", av: AV("me"), score: balance, me: true };
+    const all = BOARD.map(([name, av, score]) => ({ name, av: AV(av), score })).concat(me).sort((a, b) => b.score - a.score || (a.me ? 1 : b.me ? -1 : 0));
+    const top10 = all.slice(0, SHOWN), inTop = top10.includes(me);
+    const rank = inTop ? all.indexOf(me) + 1 : 1200 + (7 - me.score) * 600;
+    const podium = [2, 1, 3].map(pl => pod(top10[pl - 1], pl)).join("");
+    const rows = top10.slice(3).map((p, i) => `<div class="row${p.me ? " mine" : ""}" style="animation-delay:${Math.min(.05 * i, .4)}s;"><span class="rk">${i + 4}</span><span class="lph"><img src="${p.av}" alt=""></span><span class="nm">${p.name}</span>${p.me ? '<span class="you">You</span>' : ""}${coins(p.score)}</div>`).join("");
+    const pin = `<div class="me-wrap"><div class="me"><span class="rk">${rank}</span><span class="lph"><img src="${me.av}" alt=""></span><span class="nm">${me.name}</span><span class="you">You</span>${coins(me.score)}</div></div>`;
+    const listCls = inTop && rank > 3 ? "list has-me" : "list";
+    const note = `<div class="only"><img src="img/lb-trophy.svg" alt=""><span>Only the top ${SHOWN} reach the leaderboard</span></div>`;
+    lbList.innerHTML = `<div class="top3">${podium}</div><div class="${listCls}">${rows}</div>${note}${inTop ? "" : pin}`;   // the pinned row only when you are outside the top 20
+    markStuck();
+  };
+  // while your row is held at the bottom (not yet in its place) it gets a solid band under it so the rows behind don't show through
+  const markStuck = () => {
+    const r = lbList.querySelector(".row.mine"); if (!r) return;
+    const prev = r.previousElementSibling, gap = prev ? r.getBoundingClientRect().top - prev.getBoundingClientRect().bottom : 8;
+    r.classList.toggle("stuck", gap < 7);   // held above its natural place = stuck
+  };
+  lbList.addEventListener("scroll", markStuck, { passive: true });
+  const skeleton = () => {
+    const top = [1, 2, 3].map(pl => { const g = POS[pl]; return `<div style="position:absolute;left:${g.x}px;top:${g.y}px;width:${g.w}px;display:flex;flex-direction:column;align-items:center;"><span class="sk" style="width:${g.av}px;height:${g.av}px;border-radius:50%;"></span><span class="bar" style="width:64px;margin-top:22px;"></span><span class="bar" style="width:24px;margin-top:8px;"></span></div>`; }).join("");
+    lbList.innerHTML = `<div class="top3">${top}</div><div class="list">` + [1, .8, .6, .4, .25].map(o => `<div class="row" style="opacity:${o};animation:none;"><span class="rk"><span class="bar" style="width:12px;margin:0 auto;"></span></span><span class="lph" style="background:#2A3439;"></span><span class="bar" style="width:90px;margin-left:12px;"></span><span style="flex:1"></span><span class="bar" style="width:36px;"></span></div>`).join("") + "</div>";
+  };
+  const SHEET_EASE = "cubic-bezier(.22,1,.36,1)";
+  let sheetOpen = false, sheetT = 0, openedAt = 0;
+  const openSheet = () => {
+    if (sheetOpen) return; sheetOpen = true; openedAt = performance.now();
+    sheet.style.visibility = "visible"; sheet.setAttribute("aria-hidden", "false"); scrim.classList.add("on");
+    lbList.scrollTop = 0; skeleton(); clearTimeout(sheetT); sheetT = setTimeout(renderBoard, 900);
+    sheet.getAnimations().forEach(a => a.cancel());
+    sheet.animate([{ transform: "translateY(105%)" }, { transform: "translateY(0)" }], { duration: 520, easing: SHEET_EASE, fill: "forwards" });
+  };
+  const closeSheet = (instant, fromPx = 0) => {
+    if (!sheetOpen && !instant) return; sheetOpen = false; clearTimeout(sheetT);
+    scrim.classList.remove("on"); sheet.setAttribute("aria-hidden", "true");
+    sheet.getAnimations().forEach(a => a.cancel());
+    if (instant) { sheet.style.transform = ""; sheet.style.visibility = "hidden"; return; }
+    sheet.style.transform = "";
+    sheet.animate([{ transform: `translateY(${fromPx}px)` }, { transform: "translateY(105%)" }], { duration: 380, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" })
+      .onfinish = () => { if (!sheetOpen) sheet.style.visibility = "hidden"; };
+  };
+  // on touch screens the tap that opened the sheet also fires a click, which would land on the scrim and close it again
+  scrim.addEventListener("click", () => { if (performance.now() - openedAt > 450) closeSheet(); });
+  // drag the handle: the sheet follows the finger down; let go past a third (or flick) to close, otherwise it springs back
+  sheet.querySelector(".grab").addEventListener("pointerdown", e => {
+    if (!sheetOpen) return;
+    const y0 = e.clientY, H = sheet.offsetHeight; let dy = 0, last = y0, lt = performance.now(), v = 0;
+    sheet.getAnimations().forEach(a => { a.commitStyles?.(); a.cancel(); });
+    sheet.setPointerCapture(e.pointerId);
+    const move = ev => { const now = performance.now(); v = (ev.clientY - last) / K / Math.max(1, now - lt); last = ev.clientY; lt = now;
+      dy = (ev.clientY - y0) / K; const y = dy > 0 ? dy : dy * .15; sheet.style.transform = `translateY(${y}px)`; scrim.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / H)); };
+    const up = () => {
+      sheet.removeEventListener("pointermove", move); sheet.removeEventListener("pointerup", up); sheet.removeEventListener("pointercancel", up);
+      scrim.style.opacity = "";
+      if (performance.now() - lt > 120) v = 0;   // held still before letting go: no flick
+      if (dy > H / 3 || (v > .6 && dy > 30)) closeSheet(false, Math.max(0, dy));
+      else { const y = dy > 0 ? dy : dy * .15; sheet.style.transform = ""; sheet.animate([{ transform: `translateY(${y}px)` }, { transform: "translateY(0)" }], { duration: 360, easing: "cubic-bezier(.3,1.3,.5,1)", fill: "forwards" }); }
+    };
+    sheet.addEventListener("pointermove", move); sheet.addEventListener("pointerup", up); sheet.addEventListener("pointercancel", up);
+  });
+
+  /* ---------- start / restart ---------- */
+  const reset = () => {
+    gen++; clearTimers(); cancelAnimationFrame(raf);
+    stage.querySelectorAll(".slide").forEach(s => s.remove());
+    fx.innerHTML = ""; cur = nxt = null; idx = -1; busy = false; state = "idle"; drag = null;
+    dots.forEach(d => { d.className = "dot"; d.firstChild.style.transition = ""; d.firstChild.style.width = "0"; });
+    balance = START_BALANCE; showBalance(balance, false);
+    results.length = 0; earned.length = 0; stage.classList.remove("finished"); closeSheet(true);
+    if (party) { party.destroy(); party = null; }
+  };
+  const start = withLoader => {
+    reset();
+    withLoader = false;   // no loading screen for now (2026-11-30)
+    if (withLoader) {
+      loader.classList.remove("out");
+      later(() => { loader.classList.add("out"); later(() => advance(), 250); }, 3000);
+    } else advance();
+  };
+  const replay = () => { brand.classList.remove("flash"); void brand.offsetWidth; brand.classList.add("flash"); start(false); };
+  brand.addEventListener("click", replay);
+  // preview shortcut: jump straight to a result screen with made-up answers ("excellent", "good", "weak", "zero")
+  const PRESETS = {
+    excellent: { right: () => true, speed: 1 },                                    // 15/15, all fast → 480 points
+    good:      { right: (q, i) => q.lv === 1 ? i !== 4 : i === 7 || i === 9, speed: .5 },   // 8/15
+    weak:      { right: (q, i) => i === 0 || i === 2, speed: .3 },                 // 2/15
+    zero:      { right: () => false, speed: 0 },
+  };
+  const jumpTo = kind => {
+    const P = PRESETS[kind]; if (!P) return;
+    reset();
+    QS.forEach((q, i) => {
+      const ok = !!P.right(q, i); results[i] = ok;
+      if (ok) { const base = PTS[q.lv], bonus = Math.round(PTS[q.lv] / 2 * P.speed); earned[i] = { base, bonus }; balance += base + bonus; }
+      dots[i].classList.add(ok ? "good" : "bad"); dots[i].firstChild.style.width = "100%";
+    });
+    showBalance(balance, false);
+    idx = QS.length - 1; advance();
+  };
+  window.addEventListener("message", e => {
+    if (!e.data) return;
+    if (e.data.tr === "replay" || e.data.fz === "shown") start(false);
+    if (e.data.tr === "result") jumpTo(e.data.kind);
+  });
+  start(true);
+}
+</script>
+</body>
+</html>
