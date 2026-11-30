@@ -292,6 +292,9 @@ html.pulse .pz { display: block; }
 .pz .tq8 svg { width: 26px; height: 26px; }
 .pz .ch8 span { height: 26px; }
 .pz .bot { margin-top: 6px; padding-top: 8px; }
+/* colour, like the live FanZone card in a fan battle: team wash + a light running round the border */
+.pz { background: linear-gradient(90deg, rgba(220,5,45,.24), rgba(220,5,45,0) 46%, rgba(253,225,0,0) 54%, rgba(253,225,0,.17)), #0C161C; box-shadow: none; }
+.pz::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a), #3D4549 0 62%, rgba(255,250,0,.15) 70%, #FFFA00 82%, rgba(255,250,0,.15) 92%, #3D4549 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 3.2s linear infinite; pointer-events: none; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
