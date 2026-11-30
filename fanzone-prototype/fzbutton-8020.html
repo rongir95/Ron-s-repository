@@ -145,14 +145,21 @@ html.pulse .pz { display: block; }
 .pz .top { display: flex; align-items: center; gap: 4px; height: 24px; }
 .pz .top img { width: 24px; height: 24px; display: block; }
 .pz .top > b { font-size: 14px; line-height: 20px; }
-.pz .chart { display: block; position: relative; height: 52px; margin: 8px -12px 0; }
-.pz .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
-.pz .now { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #FFFA00; box-shadow: 0 0 0 0 rgba(255,250,0,.6), 0 0 10px rgba(255,250,0,.8); animation: nowP 1.6s ease-out infinite; transition: top .9s cubic-bezier(.22,1,.36,1); }
-@keyframes nowP { 0% { box-shadow: 0 0 0 0 rgba(255,250,0,.5), 0 0 10px rgba(255,250,0,.8); } 80%, 100% { box-shadow: 0 0 0 9px rgba(255,250,0,0), 0 0 10px rgba(255,250,0,.8); } }
-.pz .gm { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; transition: left .9s linear; }
-.pz .gm span { height: 16px; padding: 0 5px; border-radius: 4px; background: #FFFA00; color: #0C161C; font-size: 10px; font-weight: 700; letter-spacing: .06em; line-height: 16px; white-space: nowrap; }
-.pz .gm i { width: 1px; height: 30px; background: linear-gradient(#FFFA00, rgba(255,250,0,0)); }
-.pz .axis { display: flex; justify-content: space-between; margin-top: 2px; font-size: 10px; color: #6D7377; font-variant-numeric: tabular-nums; }
+.pz .tl8 { display: block; position: relative; height: 50px; margin-top: 8px; }
+.pz .trk { position: absolute; left: 0; right: 0; top: 33px; height: 4px; border-radius: 4px; background: rgba(249,250,250,.1); }
+.pz .trk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, rgba(255,250,0,.25), #FFFA00); transition: width 1s linear; }
+.pz .ht { position: absolute; left: 50%; top: 29px; width: 1px; height: 12px; background: rgba(249,250,250,.25); }
+.pz .mk { position: absolute; top: 35px; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #1B2326; box-shadow: 0 0 0 2px #0C161C; display: grid; place-items: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1), background-color .3s ease; }
+.pz .mk svg { width: 12px; height: 12px; display: block; }
+.pz .mk.goal { background: #FFFA00; }
+.pz .mk.on { transform: scale(1.25); }
+.pz .now { position: absolute; top: 35px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FFFA00; animation: nowP 1.6s ease-out infinite; transition: left 1s linear; }
+@keyframes nowP { 0% { box-shadow: 0 0 0 0 rgba(255,250,0,.55), 0 0 10px rgba(255,250,0,.8); } 80%, 100% { box-shadow: 0 0 0 9px rgba(255,250,0,0), 0 0 10px rgba(255,250,0,.8); } }
+.pz .tip { position: absolute; top: 0; height: 20px; padding: 0 7px; border-radius: 6px; background: #F9FAFA; color: #0C161C; font-size: 11px; font-weight: 700; line-height: 20px; white-space: nowrap; transform: translateX(-50%); transition: left .5s cubic-bezier(.22,1,.36,1), opacity .25s ease; }
+.pz .tip::after { content: ""; position: absolute; left: calc(50% + var(--ax, 0px)); bottom: -3px; width: 6px; height: 6px; margin-left: -3px; background: inherit; transform: rotate(45deg); border-radius: 1px; }
+.pz .tip.y { background: #FFFA00; }
+.pz .tip em { font-style: normal; font-weight: 400; opacity: .75; }
+.pz .axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 10px; color: #6D7377; font-variant-numeric: tabular-nums; }
 .pz .axis b { color: #FFFA00; font-weight: 700; }
 .pz .msg { display: block; position: relative; height: 24px; margin-top: 8px; overflow: hidden; }
 .pz .msg div { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #C5C7CA; white-space: nowrap; transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
@@ -209,8 +216,12 @@ html.pulse .pz { display: block; }
     <div class="fly" id="fly" aria-hidden="true"></div>
     <button type="button" class="pz" id="pz" aria-label="Join FanZone: 26.9K fans live">
       <span class="top"><img src="assets/icons/fanzone-mark.svg" alt=""><b>FanZone</b><span class="live"><i></i><b id="pzCnt">26.9K</b>fans live</span></span>
-      <span class="chart" id="pzChart"><svg id="pzSvg" viewBox="0 0 343 52" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFA00" stop-opacity=".28"/><stop offset="1" stop-color="#FFFA00" stop-opacity="0"/></linearGradient><linearGradient id="pzL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFA00" stop-opacity=".25"/><stop offset=".7" stop-color="#FFFA00" stop-opacity=".9"/><stop offset="1" stop-color="#FFFA00"/></linearGradient></defs><path id="pzA" fill="url(#pzG)"/><path id="pzP" fill="none" stroke="url(#pzL)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><span class="gm" id="pzGm"><span>GOAL · KANE</span><i></i></span><span class="now" id="pzNow"></span></span>
-      <span class="axis"><span>KICK-OFF</span><span>How loud FanZone is</span><b id="pzMin">LIVE 67'</b></span>
+      <span class="tl8" id="pzTl"><span class="trk"><i id="pzFill"></i></span><span class="ht"></span>
+        <span class="mk" data-m="14" data-t="Poll · 5.7K voted"><svg viewBox="0 0 40 40"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span>
+        <span class="mk goal" data-m="54" data-t="GOAL · Kane" data-y="1"><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#0C161C" stroke-width="1.4"/><path d="M6 3.4l1.9 1.4-.7 2.2H4.8l-.7-2.2z" fill="#0C161C"/></svg></span>
+        <span class="mk" data-m="62" data-t="Fan battle · 62% Bayern"><svg viewBox="0 0 12 12"><path d="M6 1a5 5 0 0 0 0 10z" fill="#DC052D"/><path d="M6 1a5 5 0 0 1 0 10z" fill="#FDE100"/></svg></span>
+        <span class="now" id="pzNow"></span><span class="tip" id="pzTip"></span></span>
+      <span class="axis"><span>KICK-OFF</span><span>HT</span><b id="pzMin">LIVE 67'</b></span>
       <span class="msg" id="pzMsg"></span>
       <span class="bot"><span class="split"><span class="sl"><span><img src="assets/vec/bayern.svg" alt=""><b id="pzA1">62%</b> Bayern fans</span><span>BVB fans <b id="pzB1">38%</b><img src="assets/poll/logo-bvb.png" alt=""></span></span><span class="sb"><i id="pzBar" style="width:62%"></i></span></span><span class="join">Join<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="#0C161C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </button>
@@ -330,33 +341,19 @@ html.pulse .pz { display: block; }
 (function () {
   if (!document.documentElement.classList.contains("pulse")) return;
   var $ = function (id) { return document.getElementById(id); };
-  var W = 343, H = 52, N = 48, data = [], goalAt = 30, minute = 67, T = [];
-  function seed() {
-    data = []; goalAt = 30;
-    for (var i = 0; i < N; i++) {
-      var base = .22 + .1 * Math.sin(i / 4) + Math.random() * .08 + i * .004;
-      var g = i >= goalAt ? Math.max(0, .78 * Math.exp(-(i - goalAt) / 3.2)) : 0;
-      data.push(Math.min(1, base + g));
-    }
+  var minute = 67, T = [], ti = 0;
+  function pos(m) { return Math.min(100, m / 90 * 100) + "%"; }
+  function placeAll() {
+    [].forEach.call(document.querySelectorAll(".pz .mk"), function (k) { k.style.left = pos(+k.dataset.m); });
+    $("pzFill").style.width = pos(minute); $("pzNow").style.left = pos(minute);
   }
-  function y(v) { return H - 4 - v * (H - 26); }
-  function x(i) { return i / (N - 1) * (W - 20) + 4; }
-  function draw() {
-    var d = "";
-    for (var i = 0; i < N; i++) {
-      var px = x(i), py = y(data[i]);
-      if (!i) d = "M" + px + " " + py;
-      else { var cx = (x(i - 1) + px) / 2; d += " C" + cx + " " + y(data[i - 1]) + " " + cx + " " + py + " " + px + " " + py; }
-    }
-    $("pzP").setAttribute("d", d);
-    $("pzA").setAttribute("d", d + " L" + x(N - 1) + " " + H + " L" + x(0) + " " + H + " Z");
-    var now = $("pzNow"); now.style.left = x(N - 1) + "px"; now.style.top = y(data[N - 1]) + "px";
-    var gm = $("pzGm"); gm.style.left = x(goalAt) + "px"; gm.style.opacity = goalAt < 3 ? "0" : "1";
-  }
-  function step() {
-    var last = data[N - 1], v = Math.max(.15, Math.min(.85, last + (Math.random() - .45) * .14));
-    data.shift(); data.push(v); goalAt--; if (goalAt < -2) goalAt = N + 20;
-    draw();
+  function tip() {
+    var mks = document.querySelectorAll(".pz .mk"), k = mks[ti++ % mks.length], t = $("pzTip");
+    [].forEach.call(mks, function (x) { x.classList.toggle("on", x === k); });
+    t.style.opacity = "0";
+    setTimeout(function () { t.textContent = k.dataset.t + " · " + k.dataset.m + "'"; t.classList.toggle("y", !!k.dataset.y);
+      var w = t.offsetWidth, W = $("pzTl").offsetWidth, x = +k.dataset.m / 90 * W; var mx = x; x = Math.max(w / 2, Math.min(W - w / 2, x)); t.style.left = x + "px"; t.style.opacity = "1";
+      t.style.setProperty("--ax", (mx - x) + "px"); }, 250);
   }
   var MS = [["Kenji", "Musiala is cooking tonight", 2], ["Mia", "Neuer with the save of the season", 3], ["Lena", "BVB pressing so high, risky", 4], ["Omar", "That pass from Kimmich though", 5], ["Ravi", "Yellow wall is LOUD today", 6]], mi = 0;
   function msg(first) {
@@ -373,8 +370,8 @@ html.pulse .pz { display: block; }
   function tickSplit() { split = Math.max(55, Math.min(68, split + (Math.random() - .5) * 3)); var a = Math.round(split); $("pzBar").style.width = a + "%"; $("pzA1").textContent = a + "%"; $("pzB1").textContent = (100 - a) + "%"; }
   function tickFans() { fans += 40 + Math.floor(Math.random() * 90); var t = (fans / 1000).toFixed(1) + "K", b = $("pzCnt"); if (b.textContent !== t) { b.textContent = t; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); } }
   function start() {
-    T.forEach(clearInterval); T = []; seed(); draw(); $("pzMsg").innerHTML = ""; msg(true); minute = 67; $("pzMin").textContent = "LIVE 67'";
-    T.push(setInterval(step, 1000), setInterval(function () { msg(false); }, 2800), setInterval(tickSplit, 1500), setInterval(tickFans, 1700), setInterval(function () { minute++; $("pzMin").textContent = "LIVE " + minute + "'"; }, 6000));
+    T.forEach(clearInterval); T = []; $("pzMsg").innerHTML = ""; msg(true); minute = 67; $("pzMin").textContent = "LIVE 67'"; ti = 1; placeAll(); tip();
+    T.push(setInterval(tip, 3000), setInterval(function () { msg(false); }, 2800), setInterval(tickSplit, 1500), setInterval(tickFans, 1700), setInterval(function () { minute++; $("pzMin").textContent = "LIVE " + minute + "'"; placeAll(); }, 6000));
   }
   $("pz").addEventListener("click", function () {
     if (document.documentElement.classList.contains("solo")) return;

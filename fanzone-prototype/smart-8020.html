@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Smart Component 80-20</title>
+<!-- Smart component · 80-20: one container at the top of the chat (the Poll 80-20 card: 2px rgba(249,250,250,.1), radius 8,
+     #0C161C, padding 12, a header with a chevron, folds to one row) carries any activation.
+     It folds, takes the next one, opens again: Poll -> Pinned image -> Trivia (placeholder until its design lands).
+     The deck's state menu picks one: {fz:"state", id:"auto"|"poll"|"pin"|"trivia"}. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+/* chat */
+.chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 40px); mask-image: linear-gradient(transparent 0, #000 40px); }
+.chat > * { flex-shrink: 0; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.msg .rxm { display: block; width: 40px; height: 40px; margin-top: 2px; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+/* the message bar: your ring and your quick reactions in team colours */
+.bar { flex: none; position: relative; padding: 8px 16px 34px; }
+.compose { display: flex; align-items: center; gap: 10px; }
+.compose .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #DC052D; padding: 2px; flex: none; }
+.compose .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.compose .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; font-size: 16px; color: #8D9295; }
+.compose .in img { width: 24px; height: 24px; display: block; }
+.trx { all: unset; flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; transition: transform .15s ease; }
+.trx img { width: 44px; height: 44px; display: block; object-fit: contain; }
+.trx:active { transform: scale(.88); }
+.trx.hi { animation: hi 1.6s ease-in-out .9s 2; }
+@keyframes hi { 0%, 100% { transform: none; } 20% { transform: translateY(-5px) rotate(-8deg) scale(1.1); } 40% { transform: none; } }
+/* a reaction flies up from the bar */
+.fly { position: absolute; width: 44px; height: 44px; z-index: 4; pointer-events: none; animation: fly 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.8); opacity: 1; } 100% { transform: translate(var(--dx), -260px) scale(1.15) rotate(var(--r)); opacity: 0; } }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+
+
+
+/* ---- the smart container ---- */
+.sc { position: relative; flex: none; margin: 11px 8px 0; box-sizing: border-box; border-radius: 8px; background: #0C161C; padding: 12px; color: #F9FAFA; }
+.sc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(249,250,250,.1); pointer-events: none; transition: border-color .5s ease, box-shadow .5s ease; }
+.sc.swap::before { border-color: #FFFA00; box-shadow: 0 0 0 4px rgba(255,250,0,.12), 0 0 24px rgba(255,250,0,.18); }
+.sc .hd { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 6px; width: 100%; height: 24px; cursor: pointer; }
+.sc .hl { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.sc.chg .hl, .sc.chg .hr .tm { opacity: 0; transform: translateY(6px); }
+.sc .hl > b { flex: none; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .14px; }
+.sc .ic { flex: none; width: 24px; height: 24px; display: block; }
+.sc .ua { flex: none; width: 24px; height: 24px; border-radius: 50%; display: block; object-fit: cover; }
+.sc .who { color: #F7FF1A; }
+.sc .tag { flex: none; padding: 2px 6px; border-radius: 999px; background: #6D7377; color: #F9FAFA; font-size: 12px; line-height: 13px; font-weight: 800; text-transform: uppercase; }
+.sc .pv { flex: 1; min-width: 0; font-size: 14px; line-height: 1; color: #CED0D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .25s ease; }
+.sc .th { flex: none; height: 24px; width: 0; border-radius: 4px; object-fit: cover; display: block; opacity: 0; transition: opacity .25s ease, width .3s ease; }
+.sc.shut .pv { opacity: 1; }
+.sc.shut .th { opacity: 1; width: 40px; }
+.sc .hr { flex: none; display: flex; align-items: center; gap: 4px; }
+.sc .tm { font-size: 12px; letter-spacing: .12px; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; color: #F9FAFA; transition: opacity .25s ease, transform .35s ease; }
+.sc.shut .tm:empty { display: none; }
+.sc .cv { flex: none; width: 24px; height: 24px; display: block; transition: transform .3s ease; }
+.sc.shut .cv { transform: rotate(180deg); }
+.sc .bdw { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1); }
+.sc.shut .bdw { grid-template-rows: 0fr; }
+.sc .bd { min-height: 0; overflow: hidden; }
+.sc .in { padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+/* poll */
+.q { display: flex; align-items: center; gap: 8px; }
+.q div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.q small { font-size: 12px; letter-spacing: .12px; color: #8D9295; line-height: 1.2; }
+.q b { font-size: 16px; line-height: 1.2; }
+.lbl { flex: none; padding: 4px 6px; border-radius: 8px; background: #6EDB98; color: #080E12; font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; }
+.ops { display: flex; flex-direction: column; gap: 8px; }
+.op { position: relative; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; border-radius: 12px; background: rgba(249,250,250,.12); overflow: hidden; }
+.op .fl { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.op img.av { position: relative; width: 32px; height: 32px; border-radius: 50%; display: block; flex: none; }
+.op span { position: relative; flex: 1; font-size: 15px; line-height: 1; }
+.op .me { position: relative; width: 22px; height: 22px; display: none; }
+.op b { position: relative; font-size: 15px; opacity: 0; transition: opacity .3s ease; }
+.ops.done .op b { opacity: 1; }
+.ops.done .op.mine .me { display: block; }
+.ft { display: flex; align-items: center; gap: 6px; border-top: 1px solid rgba(249,250,250,.1); padding-top: 8px; font-size: 12px; color: #C5C7CA; }
+.ft img { width: 32px; height: 16px; display: block; }
+/* pinned image */
+.im { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10.5px; overflow: hidden; }
+.im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ms { margin: 0; font-size: 14px; line-height: 1.5; color: #CED0D2; }
+.ms a { color: #77BDFD; text-decoration: none; }
+/* trivia placeholder */
+.ph { position: relative; height: 150px; border-radius: 12px; border: 1.5px dashed rgba(249,250,250,.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #8D9295; font-size: 13px; overflow: hidden; }
+.ph::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(249,250,250,.06) 50%, transparent 70%); background-size: 250% 100%; animation: shim 1.8s linear infinite; }
+@keyframes shim { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.ph b { color: #F9FAFA; font-size: 15px; }
+.ph svg { width: 32px; height: 32px; display: block; }
+.bars { display: flex; flex-direction: column; gap: 8px; }
+.bars i { display: block; height: 36px; border-radius: 12px; background: rgba(249,250,250,.08); }
+/* the type dots under the card: which activation the container holds */
+.dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
+.dots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); transition: width .35s ease, background-color .35s ease; }
+.dots i.on { width: 18px; background: #FFFA00; }
+/* your avatar by the message field (FanZone 80-20 Profile states 1:44062): 40px, a 2px ring in team colour, then the avatar */
+.me { width: 40px !important; height: 40px !important; border: 0 !important; padding: 0 !important; background: none !important; color: #D1013B; flex: none; }
+.me svg { display: block; width: 40px; height: 40px; }
+/* message input (FanZone 80-20, Message input 1:44063): 57 high, #242D33, 1px #3D4549, radius 24, padding 16/12, Message 16/1.55, 24px face sticker */
+.compose, .bar .compose, body > .panel .bar:not(:has(.compose)) { gap: 12px; }
+.compose .in, .bar > .in, .lock .pill { flex: 1 1 0; min-width: 0; height: 57px !important; box-sizing: border-box; border-radius: 24px !important; background: #242D33 !important; box-shadow: none !important; border: 1px solid #3D4549; padding: 16px 12px !important; gap: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 16px !important; line-height: 1.55; font-weight: 400; color: #CED0D2 !important; }
+.compose .in img, .bar > .in img { width: 24px; height: 24px; display: block; flex: none; }
+.lock .pill { opacity: .9; }
+.bar { padding-left: 12px !important; padding-right: 12px !important; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="panel" data-fz-root>
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <section class="sc" id="sc" aria-live="polite">
+    <button type="button" class="hd" id="hd" aria-expanded="true"><span class="hl" id="hl"></span><span class="pv" id="pv"></span><img class="th" id="th" alt=""><span class="hr"><span class="tm" id="tm"></span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
+    <div class="bdw"><div class="bd"><div class="in" id="bd"></div></div></div>
+  </section>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <div class="chat" id="chat">
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Mai</div><div class="tx">I hope they keep it up like this!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">The defense is doing well too. They're not giving the opponent any chances.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Bessandro</div><div class="tx">Definitely. The defense is focused.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/8.png" alt=""></span><div><div class="nm">Chihiro</div><div class="tx">The midfielders are also playing well. Their passes are accurate.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Takumi <span class="host">HOST</span></div><div class="tx">Another good chance! Shoot!</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Mirai</div><div class="tx">Ah, so close! The goalkeeper stopped it.</div></div></div>
+  </div>
+  <div class="bar" id="bar">
+    <div class="compose">
+      <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span>
+      <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx" data-rx="assets/reactions/cheer.png" aria-label="Cheer"><img src="assets/reactions/cheer.png" alt=""></button>
+      <button type="button" class="trx" data-rx="assets/reactions/like.png" aria-label="Like"><img src="assets/reactions/like.png" alt=""></button>
+    </div>
+  </div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var chat = $("chat"), sc = $("sc"), T = [], auto = true, cur = -1, secs = 892;
+  function msg(m, live) {
+    var el = document.createElement("div");
+    el.className = "msg" + (live ? " live" : ""); el.style.setProperty("--ring", m[2]);
+    el.innerHTML = '<span class="av"><img alt=""></span><div><div class="nm"></div></div>';
+    el.querySelector("img").src = m[1];
+    var nm = el.querySelector(".nm"); nm.textContent = m[0];
+    if (m[4]) { var h = document.createElement("span"); h.className = "host"; h.textContent = "HOST"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(h); }
+    var body = el.children[1];
+    if (m[5]) { var r = document.createElement("img"); r.className = "rxm"; r.src = m[5]; r.alt = ""; body.appendChild(r); }
+    else { var t = document.createElement("div"); t.className = "tx"; t.textContent = m[3]; body.appendChild(t); }
+    chat.appendChild(el);
+    var all = chat.querySelectorAll(".msg"); if (all.length > 16) all[0].remove();
+  }
+  var POOL = [
+    ["Leon_09", "uploads/12.png", "#DC052D", "Mia san mia! Let's go Bayern"],
+    ["Marta", "uploads/14.png", "#FFFA00", "Nervous times, 10 minutes left"],
+    ["Jonas", "uploads/14.png", "#DC052D", "Musiala is everywhere tonight"],
+    ["Misaki", "uploads/11.png", "#C04BD9", "What a pass from Kimmich!", 1],
+    ["Hina", "uploads/13.png", "#DC052D", "That save from Neuer, unreal"],
+    ["Daniel432", "uploads/18.png", "#FFFA00", "Ref needs to check that one"],
+    ["Aiko", "uploads/8.png", "#7CC4FF", "The noise in the stadium right now"],
+    ["Takumi", "assets/pinned/host-avatar.png", "#FFFA00", "Who's scoring next? Drop your picks", 1]
+  ];
+  var i = 0;
+  setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
+  var i = 0;
+  setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
+  [].forEach.call(document.querySelectorAll("[data-rx]"), function (b) {
+    b.addEventListener("click", function () {
+      var r = b.getBoundingClientRect(), f = document.createElement("img");
+      f.className = "fly"; f.src = b.getAttribute("data-rx"); f.alt = "";
+      f.style.left = r.left + "px"; f.style.top = r.top + "px";
+      f.style.setProperty("--dx", (Math.random() * 60 - 40) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
+      document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
+    });
+  });
+
+  var BARS = '<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>';
+  var QIC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>';
+  var P = [["Harry Kane", "assets/poll80/kane.png", 41], ["Lautaro Martínez", "assets/poll80/martinez.png", 22], ["Kylian Mbappé", "assets/poll80/mbappe.png", 24], ["Erling Haaland", "assets/poll80/haaland.png", 13]];
+  var KINDS = [
+    { id: "poll", hl: BARS + '<b>Poll is open</b>', tm: true, pv: "Who is the most clinical finisher?", th: "",
+      bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '"><i class="fl" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" src="assets/poll80/me.png" alt=""><b>' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.7K fans voted</div>' },
+    { id: "pin", hl: '<img class="ua" src="assets/pinned/host-avatar.png" alt=""><b class="who">Takumi</b><span class="tag">Host</span>', tm: false, pv: "Vote on the next poll for a chance to win a £10 Just Eat gift card", th: "assets/landscape/justeat-ad.jpg",
+      bd: '<span class="im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"></span><p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>' },
+    { id: "trivia", hl: QIC + '<b>Trivia</b>', tm: false, pv: "Trivia: the design is on its way", th: "",
+      bd: '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="#8D9295" stroke-width="1.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#8D9295" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#8D9295"/></svg><b>Trivia</b>Same container, the design is on its way</div><div class="bars"><i></i><i></i></div>' }
+  ];
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  setInterval(function () { secs = secs > 0 ? secs - 1 : 900; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function fold(shut) { sc.classList.toggle("shut", shut); $("hd").setAttribute("aria-expanded", String(!shut)); }
+  function fill(k) {
+    var K = KINDS[k]; cur = k;
+    $("hl").innerHTML = K.hl; $("pv").textContent = K.pv; $("bd").innerHTML = K.bd;
+    $("tm").textContent = K.tm ? two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s" : "";
+    if (K.th) $("th").src = K.th; else $("th").removeAttribute("src");
+    $("th").style.display = K.th ? "" : "none";
+    [].forEach.call($("dots").children, function (d, i) { d.classList.toggle("on", i === k); });
+    if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
+  }
+  // fold, take the next activation, open again; the frame lights up to say: same container
+  function swapTo(k, first) {
+    T.forEach(clearTimeout); T = [];
+    if (first) { fill(k); fold(false); }
+    else {
+      fold(true);
+      later(function () { sc.classList.add("chg"); }, 450);
+      later(function () { fill(k); sc.classList.add("swap"); sc.classList.remove("chg"); }, 750);
+      later(function () { fold(false); }, 1050);
+      later(function () { sc.classList.remove("swap"); }, 1700);
+    }
+    if (auto) {
+      later(function () { fold(true); }, first ? 5200 : 6200);
+      later(function () { swapTo((k + 1) % KINDS.length); }, first ? 6600 : 7600);
+    }
+  }
+  $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });
+  function start(id) {
+    var k = KINDS.map(function (x) { return x.id; }).indexOf(id);
+    auto = k < 0; if (k < 0) k = 0;
+    if (cur < 0) swapTo(k, true); else swapTo(k);
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data || {};
+    if (d.fz === "state") start(d.id);
+    else if (d.fz === "shown") { var id = auto ? "auto" : KINDS[cur].id; cur = -1; start(id); }
+  });
+  var q = (location.search.match(/[?&]s=(\w+)/) || [])[1];
+  start(q || "auto");
+})();
+</script>
+</body>
+</html>
