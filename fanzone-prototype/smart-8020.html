@@ -208,6 +208,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     { id: "trivia", hl: QIC + '<b>Trivia</b>', tm: false, pv: "Trivia: the design is on its way", th: "",
       bd: '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="#8D9295" stroke-width="1.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#8D9295" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#8D9295"/></svg><b>Trivia</b>Same container, the design is on its way</div><div class="bars"><i></i><i></i></div>' }
   ];
+  KINDS.push({ id: "empty", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#6D7377" stroke-width="1.6" stroke-dasharray="3 3"/></svg><b style="color:#8D9295">Activation</b>', tm: false, pv: "Waiting for an activation", th: "",
+    bd: '<div class="ph" style="height:180px"><b>Activation slot</b>Poll, Pinned image, Trivia…</div>' });
   function two(n) { return (n < 10 ? "0" : "") + n; }
   setInterval(function () { secs = secs > 0 ? secs - 1 : 900; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
   function later(f, ms) { T.push(setTimeout(f, ms)); }
@@ -234,7 +236,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     }
     if (auto) {
       later(function () { fold(true); }, first ? 5200 : 6200);
-      later(function () { swapTo((k + 1) % KINDS.length); }, first ? 6600 : 7600);
+      later(function () { swapTo((k + 1) % 3); }, first ? 6600 : 7600);
     }
   }
   $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });
@@ -246,6 +248,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   window.addEventListener("message", function (e) {
     var d = e.data || {};
     if (d.fz === "state") start(d.id);
+    else if (d.fz === "hold") { var h = KINDS.map(function (x) { return x.id; }).indexOf(d.id); if (h >= 0) { auto = false; T.forEach(clearTimeout); T = []; fill(h); fold(false); } }
+    else if (d.fz === "fold") fold(true);
+    else if (d.fz === "open") fold(false);
+    else if (d.fz === "glow") sc.classList.toggle("swap", !!d.on);
     else if (d.fz === "shown") { var id = auto ? "auto" : KINDS[cur].id; cur = -1; start(id); }
   });
   var q = (location.search.match(/[?&]s=(\w+)/) || [])[1];

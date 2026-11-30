@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1250, initial-scale=1">
+<title>Smart Container Directions</title>
+<!-- Smart component · 80-20, three ways to tell the story (1250 x 720 stage, transparent, for the deck):
+     ?d=slot    one phone with an empty slot; three activations float beside it and plug in one by one.
+     ?d=sync    three phones, three activations, one container: they fold and open on the same beat.
+     ?d=layers  one phone + the container exploded into its layers: frame, header, content (the only layer that changes).
+     The deck's state menu switches them: {fz:"state", id:"slot"|"sync"|"layers"}. Phones are smart-8020.html. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; background: transparent; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
+.dir { position: absolute; inset: 0; display: none; }
+.dir.on { display: block; }
+/* a phone */
+.ph { position: absolute; width: 292.5px; height: 633.4px; border-radius: 36px; overflow: hidden; background: #0C161C; box-shadow: 0 0 0 7px #111316, 0 0 0 9px #2c2c31, 0 30px 60px rgba(17,17,17,.25); }
+.ph iframe { position: absolute; left: 0; top: 0; width: 375px; height: 812px; border: 0; transform: scale(.78); transform-origin: 0 0; background: #0C161C; }
+.cap { position: absolute; font-size: 13px; font-weight: 700; color: #111; white-space: nowrap; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(17,17,17,.08), 0 0 0 1px rgba(17,17,17,.06); }
+.cap.y { background: #FFFA00; box-shadow: none; }
+.note { position: absolute; font-size: 13px; line-height: 1.45; color: #5B6166; }
+.note b { color: #111; }
+
+/* the mini activations (same container look, smaller) */
+.mini { box-sizing: border-box; width: 300px; border-radius: 8px; background: #0C161C; padding: 10px; color: #F9FAFA; box-shadow: inset 0 0 0 2px rgba(249,250,250,.1), 0 18px 40px -12px rgba(17,17,17,.45); }
+.mini .h { display: flex; align-items: center; gap: 6px; height: 20px; font-size: 12px; font-weight: 700; }
+.mini .h svg, .mini .h img { width: 20px; height: 20px; display: block; flex: none; }
+.mini .h img { border-radius: 50%; }
+.mini .h .cv { margin-left: auto; width: 18px; height: 18px; }
+.mini .h .who { color: #F7FF1A; }
+.mini .h .tag { padding: 1px 5px; border-radius: 999px; background: #6D7377; font-size: 10px; font-weight: 800; }
+.mini .q { margin: 8px 0 6px; font-size: 13px; font-weight: 700; }
+.mini .r { height: 28px; border-radius: 8px; background: rgba(249,250,250,.12); margin-top: 5px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 11px; }
+.mini .r img { width: 20px; height: 20px; border-radius: 50%; }
+.mini .im { margin-top: 8px; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; object-fit: cover; display: block; }
+.mini .ph2 { margin-top: 8px; height: 110px; border-radius: 8px; border: 1.5px dashed rgba(249,250,250,.25); display: flex; align-items: center; justify-content: center; color: #8D9295; font-size: 12px; }
+
+/* ---- 1. slot ---- */
+#slot .deck { position: absolute; left: 640px; top: 66px; display: flex; flex-direction: column; gap: 18px; }
+#slot .it { position: relative; transition: transform .9s cubic-bezier(.6,0,.2,1), opacity .35s ease; transform-origin: 0 0; }
+#slot .it .lb { position: absolute; left: 316px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; white-space: nowrap; color: #111; display: flex; align-items: center; gap: 8px; }
+#slot .it .lb i { width: 8px; height: 8px; border-radius: 50%; background: #D0D3D6; transition: background-color .3s ease, box-shadow .3s ease; }
+#slot .it.cur .lb i { background: #FFFA00; box-shadow: 0 0 0 3px rgba(17,17,17,.9); }
+#slot .it.used { opacity: .35; }
+#slot .it.fly .lb { opacity: 0; }
+#slot .it.fly { z-index: 5; }
+#slot .it.gone { opacity: 0; }
+#slot .arrow { position: absolute; left: 480px; top: 300px; width: 140px; height: 40px; }
+
+/* ---- 2. sync ---- */
+#sync .link { position: absolute; left: 0; top: 0; width: 1250px; height: 720px; pointer-events: none; }
+#sync .link line { stroke: #111; stroke-width: 1.5; stroke-dasharray: 4 5; }
+#sync .link circle { fill: #FFFA00; stroke: #111; stroke-width: 1.5; }
+#sync .beat { position: absolute; left: 625px; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 7px 14px 7px 10px; border-radius: 999px; background: #111; color: #fff; }
+#sync .beat i { width: 10px; height: 10px; border-radius: 50%; background: #FFFA00; transition: transform .2s ease; }
+#sync .beat.tk i { transform: scale(1.6); }
+#sync .ph::after { content: ""; position: absolute; left: 6px; right: 6px; top: 265px; height: 0; border-radius: 8px; box-shadow: 0 0 0 2px #FFFA00; opacity: 0; }
+
+/* ---- 3. layers ---- */
+#layers .stk { position: absolute; left: 610px; top: 150px; width: 380px; height: 330px; perspective: 1600px; }
+#layers .iso { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-34deg); }
+#layers .ly { position: absolute; left: 0; top: 0; width: 360px; box-sizing: border-box; border-radius: 10px; transition: transform 1.1s cubic-bezier(.4,0,.2,1); }
+#layers .l1 { height: 330px; background: #0C161C; box-shadow: inset 0 0 0 2px rgba(249,250,250,.22), 0 30px 50px rgba(17,17,17,.25); }
+#layers .l2 { left: 12px; top: 52px; width: 336px; height: 262px; background: rgba(12,22,28,.92); box-shadow: inset 0 0 0 1.5px rgba(255,250,0,.75); padding: 10px; overflow: hidden; }
+#layers .l3 { left: 12px; top: 12px; width: 336px; height: 32px; background: rgba(27,35,38,.96); box-shadow: inset 0 0 0 1px rgba(249,250,250,.2); display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #F9FAFA; font-size: 13px; font-weight: 700; }
+#layers .l3 svg, #layers .l3 img { width: 22px; height: 22px; display: block; flex: none; }
+#layers .l3 img { border-radius: 50%; }
+#layers .l3 .cv { margin-left: auto; }
+#layers .apart .l2 { transform: translateZ(70px); }
+#layers .apart .l3 { transform: translateZ(140px); }
+#layers .l2 .sw { transition: opacity .35s ease; }
+#layers .l2 .sw.out { opacity: 0; }
+#layers .l2 .mini { width: 100%; box-shadow: none; background: transparent; padding: 0; }
+#layers .lab { position: absolute; left: 1010px; width: 220px; font-size: 13px; line-height: 1.4; color: #5B6166; transition: opacity .5s ease; }
+#layers .lab b { display: block; color: #111; font-size: 14px; margin-bottom: 2px; }
+#layers .lab.y b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FFFA00; box-shadow: 0 0 0 2px #111; margin-right: 8px; vertical-align: 1px; }
+#layers .lab:not(.y) b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #D0D3D6; margin-right: 8px; vertical-align: 1px; }
+#layers .lead { position: absolute; left: 0; top: 0; width: 1250px; height: 720px; pointer-events: none; }
+#layers .lead line { stroke: #9BA0A4; stroke-width: 1; stroke-dasharray: 3 4; }
+</style>
+</head>
+<body data-fz-root>
+
+<!-- 1. slot -->
+<section class="dir" id="slot">
+  <div class="ph" id="sPh" style="left:150px;top:60px"><iframe data-src="smart-8020.html?s=empty&bare=1" title="Phone"></iframe></div>
+  <span class="cap y" style="left:296px;top:12px">One container</span>
+  <span class="cap" style="left:790px;top:12px">Any activation</span>
+  <svg class="arrow" viewBox="0 0 140 40" aria-hidden="true"><path d="M134 20H10" stroke="#111" stroke-width="1.5" stroke-dasharray="4 5"/><path d="M18 12l-9 8 9 8" fill="none" stroke="#111" stroke-width="1.5"/></svg>
+  <div class="deck" id="sDeck"></div>
+</section>
+
+<!-- 2. sync -->
+<section class="dir" id="sync">
+  <div class="beat" id="yBeat"><i></i>Same container, same beat</div>
+  <svg class="link" aria-hidden="true"><line x1="80" y1="331" x2="1170" y2="331"/><circle cx="80" cy="331" r="5"/><circle cx="1170" cy="331" r="5"/></svg>
+  <div class="ph" style="left:105px;top:60px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
+  <div class="ph" style="left:479px;top:60px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
+  <div class="ph" style="left:853px;top:60px"><iframe data-src="smart-8020.html?s=trivia&bare=1" title="Trivia"></iframe></div>
+  <span class="cap" style="left:251px;top:682px">Poll</span>
+  <span class="cap" style="left:625px;top:682px">Pinned image</span>
+  <span class="cap" style="left:999px;top:682px">Trivia</span>
+</section>
+
+<!-- 3. layers -->
+<section class="dir" id="layers">
+  <div class="ph" id="lPh" style="left:120px;top:60px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Phone"></iframe></div>
+  <span class="cap y" style="left:266px;top:12px">In the chat</span>
+  <span class="cap" style="left:800px;top:12px">What it is made of</span>
+  <div class="stk"><div class="iso" id="lIso">
+    <div class="ly l1"></div>
+    <div class="ly l2"><div class="sw" id="lSw"></div></div>
+    <div class="ly l3" id="lHd"></div>
+  </div></div>
+  <svg class="lead" aria-hidden="true"><line x1="905" y1="170" x2="1000" y2="150"/><line x1="900" y1="300" x2="1000" y2="300"/><line x1="880" y1="470" x2="1000" y2="470"/></svg>
+  <div class="lab" style="top:118px"><b>Header</b>Icon, title, timer and the chevron that folds it. Same everywhere.</div>
+  <div class="lab y" style="top:268px"><b>Content</b>The only layer that changes: <span id="lName">Poll</span>.</div>
+  <div class="lab" style="top:438px"><b>Frame</b>2px border, radius 8, #0C161C, padding 12. Same everywhere.</div>
+</section>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var CHEV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#F9FAFA" stroke-width="1.5"/><path d="M8 13.5l4-4 4 4" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var BARS = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>';
+  var QIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>';
+  var HD = {
+    poll: BARS + '<span>Poll is open</span>' + CHEV,
+    pin: '<img src="assets/pinned/host-avatar.png" alt=""><span class="who">Takumi</span><span class="tag">HOST</span>' + CHEV,
+    trivia: QIC + '<span>Trivia</span>' + CHEV
+  };
+  var BODY = {
+    poll: '<div class="q">Who is the most clinical finisher?</div><div class="r"><img src="assets/poll80/kane.png" alt="">Harry Kane</div><div class="r"><img src="assets/poll80/martinez.png" alt="">Lautaro Martínez</div><div class="r"><img src="assets/poll80/mbappe.png" alt="">Kylian Mbappé</div>',
+    pin: '<img class="im" src="assets/landscape/justeat-ad.jpg" alt="">',
+    trivia: '<div class="ph2">Trivia, design on its way</div>'
+  };
+  var NAME = { poll: "Poll", pin: "Pinned image", trivia: "Trivia" }, IDS = ["poll", "pin", "trivia"];
+  function mini(id) { return '<div class="mini"><div class="h">' + HD[id] + '</div>' + BODY[id] + '</div>'; }
+  function post(fr, msg) { try { fr.contentWindow.postMessage(msg, "*"); } catch (e) {} }
+  var T = [], cur = null;
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function every(f, ms) { T.push(setInterval(f, ms)); }
+  function clear() { T.forEach(function (t) { clearTimeout(t); clearInterval(t); }); T = []; }
+  function load(sec) { [].forEach.call(sec.querySelectorAll("iframe[data-src]"), function (f) { f.src = f.getAttribute("data-src"); f.removeAttribute("data-src"); }); }
+
+  // 1. slot: a card leaves the deck, flies into the phone's container, the container takes it
+  function slot() {
+    var deck = $("sDeck"), fr = $("sPh").querySelector("iframe");
+    deck.innerHTML = IDS.map(function (id) { return '<div class="it" data-id="' + id + '">' + mini(id) + '<span class="lb"><i></i>' + NAME[id] + '</span></div>'; }).join("");
+    var i = 0;
+    function one() {
+      var its = deck.children, it = its[i % 3], id = it.dataset.id;
+      [].forEach.call(its, function (x) { x.classList.remove("cur", "used", "gone", "fly"); x.style.transform = ""; });
+      it.classList.add("cur");
+      var ph = $("sPh").getBoundingClientRect(), r = it.getBoundingClientRect();
+      var tx = ph.left + 8 * .78 - r.left, ty = ph.top + 341 * .78 - r.top, sc = (359 * .78) / r.width;
+      later(function () { it.classList.add("fly"); it.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")"; }, 500);
+      later(function () { it.classList.add("gone"); post(fr, { fz: "state", id: id }); }, 1450);
+      later(function () { it.classList.remove("fly"); it.style.transition = "none"; it.style.transform = ""; void it.offsetWidth; it.style.transition = ""; it.classList.remove("gone"); it.classList.add("used"); }, 1900);
+      i++;
+    }
+    later(one, 1200); every(one, 6500);
+  }
+  // 2. sync: the three containers fold and open on the same beat
+  function sync() {
+    var frs = [].slice.call($("sync").querySelectorAll("iframe"));
+    frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: IDS[k] }); }; post(f, { fz: "hold", id: IDS[k] }); });
+    function beat() {
+      var b = $("yBeat"); b.classList.add("tk"); setTimeout(function () { b.classList.remove("tk"); }, 250);
+      frs.forEach(function (f) { post(f, { fz: "fold" }); });
+      later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: true }); post(f, { fz: "open" }); }); }, 1400);
+      later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: false }); }); }, 2300);
+    }
+    later(beat, 2500); every(beat, 5200);
+  }
+  // 3. layers: the stack breathes apart; the content layer swaps with the phone
+  function layers() {
+    var fr = $("lPh").querySelector("iframe"), iso = $("lIso"), k = 0;
+    function show(id, first) {
+      $("lHd").innerHTML = HD[id]; $("lName").textContent = NAME[id];
+      var sw = $("lSw"); sw.classList.add("out");
+      setTimeout(function () { sw.innerHTML = mini(id).replace('<div class="h">' + HD[id] + '</div>', ''); sw.classList.remove("out"); }, first ? 0 : 350);
+      if (!first) post(fr, { fz: "state", id: id });
+    }
+    show("poll", true);
+    later(function () { iso.classList.add("apart"); }, 600);
+    every(function () { k++; var id = IDS[k % 3]; iso.classList.remove("apart"); later(function () { show(id); }, 600); later(function () { iso.classList.add("apart"); }, 1500); }, 7000);
+    fr.onload = function () { post(fr, { fz: "hold", id: "poll" }); };
+  }
+  var RUN = { slot: slot, sync: sync, layers: layers };
+  function go(d) {
+    if (!RUN[d]) d = "slot"; clear(); cur = d;
+    [].forEach.call(document.querySelectorAll(".dir"), function (s) { s.classList.toggle("on", s.id === d); });
+    load($(d)); RUN[d]();
+  }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && RUN[d.id]) go(d.id); else if (d.fz === "shown") go(cur); });
+  go((location.search.match(/[?&]d=(\w+)/) || [])[1] || "slot");
+})();
+</script>
+</body>
+</html>
