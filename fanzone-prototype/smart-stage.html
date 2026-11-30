@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1250, initial-scale=1">
+<meta name="viewport" content="width=1400, initial-scale=1">
 <title>Smart Container Directions</title>
 <!-- Smart component · 80-20, three ways to tell the story (1250 x 720 stage, transparent, for the deck):
      ?d=slot    one phone with an empty slot; three activations float beside it and plug in one by one.
@@ -12,7 +12,7 @@
 <style>
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; background: transparent; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
+html, body { margin: 0; width: 1400px; height: 720px; overflow: hidden; background: transparent; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
 .dir { position: absolute; inset: 0; display: none; }
 .dir.on { display: block; }
 /* a phone */
@@ -50,14 +50,14 @@ html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; backgrou
 #slot .arrow { position: absolute; left: 480px; top: 300px; width: 140px; height: 40px; }
 
 /* ---- 2. sync ---- */
-#sync .link { position: absolute; left: 0; top: 0; width: 1250px; height: 720px; pointer-events: none; }
+#sync .link { position: absolute; left: 0; top: 0; width: 1400px; height: 720px; pointer-events: none; }
 #sync .link line { stroke: #111; stroke-width: 1.5; stroke-dasharray: 4 5; }
 #sync .link circle { fill: #FFFA00; stroke: #111; stroke-width: 1.5; }
 #sync .beat { position: absolute; left: 625px; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 7px 14px 7px 10px; border-radius: 999px; background: #111; color: #fff; }
 #sync .beat i { width: 10px; height: 10px; border-radius: 50%; background: #FFFA00; transition: transform .2s ease; }
 #sync .beat.tk i { transform: scale(1.6); }
-#sync .ph { width: 270px; height: 584.6px; border-radius: 33px; }
-#sync .ph iframe { transform: scale(.72); }
+#sync .ph { width: 285px; height: 617.1px; border-radius: 35px; }
+#sync .ph iframe { transform: scale(.76); }
 #sync .ph::after { content: ""; position: absolute; left: 6px; right: 6px; top: 265px; height: 0; border-radius: 8px; box-shadow: 0 0 0 2px #FFFA00; opacity: 0; }
 
 /* ---- 3. layers ---- */
@@ -96,15 +96,15 @@ html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; backgrou
 
 <!-- 2. sync -->
 <section class="dir" id="sync">
-  <svg class="link" aria-hidden="true"><line x1="14" y1="320" x2="1236" y2="320"/><circle cx="14" cy="320" r="5"/><circle cx="1236" cy="320" r="5"/></svg>
-  <div class="ph" style="left:31px;top:62px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
-  <div class="ph" style="left:337px;top:62px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
-  <div class="ph" style="left:643px;top:62px"><iframe data-src="smart-8020.html?s=team&bare=1" title="Choose your team"></iframe></div>
-  <div class="ph" style="left:949px;top:62px"><iframe data-src="smart-8020.html?s=trivia&bare=1" title="Trivia"></iframe></div>
-  <span class="cap" style="left:166px;top:10px">Poll</span>
-  <span class="cap" style="left:472px;top:10px">Pinned image</span>
-  <span class="cap" style="left:778px;top:10px">Choose your team</span>
-  <span class="cap" style="left:1084px;top:10px">Trivia</span>
+  <svg class="link" aria-hidden="true"><line x1="16" y1="323" x2="1384" y2="323"/><circle cx="16" cy="323" r="5"/><circle cx="1384" cy="323" r="5"/></svg>
+  <div class="ph" style="left:40px;top:52px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
+  <div class="ph" style="left:385px;top:52px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
+  <div class="ph" style="left:730px;top:52px"><iframe data-src="smart-8020.html?s=team&bare=1" title="Choose your team"></iframe></div>
+  <div class="ph" style="left:1075px;top:52px"><iframe data-src="smart-8020.html?s=trivia&bare=1" title="Trivia"></iframe></div>
+  <span class="cap" style="left:182px;top:6px">Poll</span>
+  <span class="cap" style="left:527px;top:6px">Pinned image</span>
+  <span class="cap" style="left:872px;top:6px">Choose your team</span>
+  <span class="cap" style="left:1217px;top:6px">Trivia</span>
 </section>
 
 <!-- 3. layers -->
