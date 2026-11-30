@@ -232,6 +232,14 @@ html.crp, html.crp body { width: 900px !important; height: 720px !important; ove
 html.crp body { position: relative; }
 html.crp body > * { translate: -700px -50px; }
 html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 532px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
+/* bottom bar per Figma Fixture Screen 2.0 (Chat Input Field): #0C161C, 8px padding, 12px gap, field + one 36px reaction */
+.qbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 72px !important; box-sizing: border-box; padding: 8px; gap: 12px; background: #0C161C; border-radius: 0 0 12px 12px; display: flex; align-items: center; }
+.qbar .qin { flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 16px 12px; border-radius: 24px; background: #242D33; border: 1px solid #3D4549; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px; color: #B3B9BB; }
+.qbar .qin img { width: 24px; height: 24px; display: block; flex: none; }
+.qbar .qrx { width: 36px; height: 36px; display: block; flex: none; }
+.t8 .msgs { bottom: 72px !important; }
+.rf8 { bottom: 72px !important; }
+.tst8 { bottom: 78px !important; }
 </style>
 </head>
 <body>
@@ -285,7 +293,7 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
   </div>
 </div>
 
-<div class="title">Udinese v Fiorentina</div>
+<div class="title">Bayern München v Borussia Dortmund</div>
 <div class="meta"><span class="cmp"><img src="assets/desktop/seriea.png" width="14" height="18" alt=""></span>Serie A<span class="follow">Following</span></div>
 <div class="acts">
   <span class="pill c"><svg class="ic"><use href="#i-share"/></svg></span>
@@ -310,9 +318,9 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
     <img class="logo" src="assets/icons/fanzone-logo.svg" alt="FanZone">
     <h2>Choose your team</h2>
     <div class="opts">
-      <button class="opt" type="button"><img src="assets/desktop/crest-udinese.png" alt="">Udinese</button>
+      <button class="opt" type="button"><img src="assets/vec/bayern.svg" alt="">Bayern</button>
       <span class="vs">vs</span>
-      <button class="opt" type="button"><img src="assets/desktop/crest-fiorentina.png" alt="">Fiorentina</button>
+      <button class="opt" type="button"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</button>
     </div>
   </section>
 
@@ -350,11 +358,11 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
       <button class="x" id="rf8x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
       <div class="t">Who are you rooting for?</div>
       <div class="ps" id="rf8p">
-        <button class="pl" type="button" data-t="udi" style="--pb:#111416;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/desktop/crest-udinese.png" alt=""></span>Udinese</button>
-        <button class="pl" type="button" data-t="fio" style="--pb:#5B2B8E;--pc:#fff;--sc:#E7D3FF"><span class="cr"><img src="assets/desktop/crest-fiorentina.png" alt=""></span>Fiorentina</button>
+        <button class="pl" type="button" data-t="udi" style="--pb:#DC052D;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button>
+        <button class="pl" type="button" data-t="fio" style="--pb:#FDE100;--pc:#0C161C;--sc:#0C161C"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button>
       </div>
     </div>
-    <div class="tst8" id="tst8"><i><img id="tst8i" src="assets/desktop/crest-fiorentina.png" alt=""></i><span id="tst8t">You're with Fiorentina today. Forza Viola!</span></div>
+    <div class="tst8" id="tst8"><i><img id="tst8i" src="assets/poll/logo-bvb.png" alt=""></i><span id="tst8t">You're with Dortmund today. Echte Liebe!</span></div>
   </section>
   <!-- 80-20 poll: the card from Poll 80-20, over the chat -->
   <section class="fz chat t8" id="vPoll80" hidden>
@@ -366,7 +374,7 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
       <div class="ft"><span class="fc"><img src="uploads/12.png" alt=""><img src="uploads/14.png" alt=""><img src="uploads/8.png" alt=""></span><span><b id="p8n">5.7K</b> fans voted</span></div>
     </div>
   </section>
-  <div class="qbar" id="qbar"><span class="gifb" id="qbtn"><svg><use href="#i-gif"/></svg></span><span class="vstk"><img src="assets/reactions-bar/rx1.svg" alt=""><img src="assets/reactions-bar/rx2.svg" alt=""><img src="assets/reactions-bar/rx3.svg" alt=""><img src="assets/reactions-bar/rx4.svg" alt=""><img src="assets/reactions-bar/rx5.svg" alt=""></span><svg class="ic sw"><use href="#i-swap"/></svg></div>
+  <div class="qbar" id="qbar"><div class="qin">Start typing...<img src="assets/icons/face-sticker.svg" alt=""></div><img class="qrx" src="assets/reactions-bar/r2.png" alt=""><span id="qbtn" hidden></span></div>
 </aside>
 <script>
 (function () {
@@ -387,7 +395,7 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 
   if (t80) {
     var box = $("t8m"), rf = $("rf8"), ps = $("rf8p"), T = [], done = false, k = 0;
-    var MS = [["uploads/12.png", "#5B2B8E", "Marco_viola", "Kean is on fire tonight"], ["uploads/14.png", "#9AA0A6", "Luca", "Udinese pressing high, risky"], ["uploads/8.png", "#5B2B8E", "Giulia", "Forza Viola!!"], ["uploads/13.png", "#9AA0A6", "Ste_UDI", "Lucca needs to finish that"], ["uploads/11.png", "#FFFA00", "Ankit", "Who's scoring next? Drop your picks"], ["uploads/19.png", "#5B2B8E", "Dodo", "What a save from De Gea"]];
+    var MS = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing high, risky"], ["uploads/8.png", "#DC052D", "Giulia", "Mia san mia!!"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Guirassy needs to finish that"], ["uploads/11.png", "#FFFA00", "Ankit", "Who's scoring next? Drop your picks"], ["uploads/19.png", "#DC052D", "Dodo", "What a save from Kobel"]];
     function msg(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; box.appendChild(el); while (box.children.length > 14) box.firstChild.remove(); }
     for (var i = 0; i < 10; i++) msg(MS[i % MS.length], false);
     setInterval(function () { msg(MS[k++ % MS.length], true); }, 2600);
@@ -404,9 +412,9 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
       later(function () { ps.classList.add("fade"); }, 1900);
       later(function () { rf.classList.remove("on"); }, 2350);
       later(function () {
-        $("tst8").style.background = fio ? "#5B2B8E" : "#111416";
-        $("tst8i").src = fio ? "assets/desktop/crest-fiorentina.png" : "assets/desktop/crest-udinese.png";
-        $("tst8t").textContent = fio ? "You're with Fiorentina today. Forza Viola!" : "You're with Udinese today. Forza Udinese!";
+        $("tst8").style.background = fio ? "#FDE100" : "#DC052D"; $("tst8").style.color = fio ? "#0C161C" : "#fff";
+        $("tst8i").src = fio ? "assets/poll/logo-bvb.png" : "assets/vec/bayern.svg";
+        $("tst8t").textContent = fio ? "You're with Dortmund today. Echte Liebe!" : "You're with Bayern today. Mia san mia!";
         $("tst8").classList.add("on");
       }, 2800);
       later(function () { $("tst8").classList.remove("on"); }, 6500);
@@ -423,7 +431,7 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
   }
 
   if (p80) {
-    var pbox = $("p8m"), PM = [["uploads/12.png", "#5B2B8E", "Marco_viola", "Kean is on fire tonight"], ["uploads/14.png", "#9AA0A6", "Luca", "Udinese pressing high, risky"], ["uploads/8.png", "#5B2B8E", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#9AA0A6", "Ste_UDI", "Haaland all day"], ["uploads/11.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#5B2B8E", "Dodo", "Mbappé is unreal this season"]], pk = 0;
+    var pbox = $("p8m"), PM = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing high, risky"], ["uploads/8.png", "#DC052D", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Haaland all day"], ["uploads/11.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#DC052D", "Dodo", "Mbappé is unreal this season"]], pk = 0;
     function pm(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; pbox.appendChild(el); while (pbox.children.length > 8) pbox.firstChild.remove(); }
     for (var pi = 0; pi < 6; pi++) pm(PM[pi], false);
     setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800);
