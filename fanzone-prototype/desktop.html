@@ -254,6 +254,10 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 .team .opt:hover .tl { transform: translateY(-3px); }
 .team .opt:hover img { transform: none !important; }
 .team .vs { margin-top: 38px; font-size: 12px !important; font-weight: 800; text-transform: uppercase; }
+.tst8 { pointer-events: none; }
+.qbar .qrx { transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.qbar .qrx.pop { animation: qrxPop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes qrxPop { 0% { transform: scale(.3); } 60% { transform: scale(1.2); } 100% { transform: none; } }
 </style>
 </head>
 <body>
@@ -430,15 +434,16 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
         $("tst8i").src = fio ? "assets/poll/logo-bvb.png" : "assets/vec/bayern.svg";
         $("tst8t").textContent = fio ? "You're with Dortmund today. Echte Liebe!" : "You're with Bayern today. Mia san mia!";
         $("tst8").classList.add("on");
+        var q = document.querySelector(".qbar .qrx"); if (q) { q.src = fio ? "assets/gifts/yellow-flag.png" : "assets/teamrx/flag.png"; q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); }
       }, 2800);
       later(function () { $("tst8").classList.remove("on"); }, 6500);
     }
     $("rf8x").addEventListener("click", function () { clear(); done = true; rf.classList.remove("on"); });
     function start() {
       clear(); done = false; ps.className = "ps"; [].forEach.call(ps.querySelectorAll(".pl"), function (x) { x.classList.remove("on", "burst"); });
-      rf.classList.remove("on"); $("tst8").classList.remove("on");
+      rf.classList.remove("on"); $("tst8").classList.remove("on"); var q0 = document.querySelector(".qbar .qrx"); if (q0) q0.src = "assets/reactions-bar/r2.png";
       later(function () { rf.classList.add("on"); }, 900);
-      later(function () { var pl = ps.querySelector('[data-t="fio"]'), r = pl.getBoundingClientRect(), sr = document.querySelector(".side").getBoundingClientRect(), h = document.createElement("i"); h.className = "tap8"; h.style.left = (r.left - sr.left + r.width / 2) + "px"; h.style.top = (r.top - sr.top + r.height / 2) + "px"; document.querySelector(".side").appendChild(h); setTimeout(function () { h.remove(); }, 1000); later(function () { choose(pl); }, 380); }, 3600);
+      later(function () { var pl = ps.querySelector('[data-t="udi"]'), r = pl.getBoundingClientRect(), sr = document.querySelector(".side").getBoundingClientRect(), h = document.createElement("i"); h.className = "tap8"; h.style.left = (r.left - sr.left + r.width / 2) + "px"; h.style.top = (r.top - sr.top + r.height / 2) + "px"; document.querySelector(".side").appendChild(h); setTimeout(function () { h.remove(); }, 1000); later(function () { choose(pl); }, 380); }, 3600);
     }
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });
     start();
