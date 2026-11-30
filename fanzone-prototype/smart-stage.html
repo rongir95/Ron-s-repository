@@ -94,14 +94,13 @@ html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; backgrou
 
 <!-- 2. sync -->
 <section class="dir" id="sync">
-  <div class="beat" id="yBeat"><i></i>Same container, same beat</div>
-  <svg class="link" aria-hidden="true"><line x1="80" y1="331" x2="1170" y2="331"/><circle cx="80" cy="331" r="5"/><circle cx="1170" cy="331" r="5"/></svg>
-  <div class="ph" style="left:105px;top:60px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
-  <div class="ph" style="left:479px;top:60px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
-  <div class="ph" style="left:853px;top:60px"><iframe data-src="smart-8020.html?s=trivia&bare=1" title="Trivia"></iframe></div>
-  <span class="cap" style="left:251px;top:682px">Poll</span>
-  <span class="cap" style="left:625px;top:682px">Pinned image</span>
-  <span class="cap" style="left:999px;top:682px">Trivia</span>
+  <svg class="link" aria-hidden="true"><line x1="80" y1="333" x2="1170" y2="333"/><circle cx="80" cy="333" r="5"/><circle cx="1170" cy="333" r="5"/></svg>
+  <div class="ph" style="left:105px;top:62px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
+  <div class="ph" style="left:479px;top:62px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
+  <div class="ph" style="left:853px;top:62px"><iframe data-src="smart-8020.html?s=trivia&bare=1" title="Trivia"></iframe></div>
+  <span class="cap" style="left:251px;top:10px">Poll</span>
+  <span class="cap" style="left:625px;top:10px">Pinned image</span>
+  <span class="cap" style="left:999px;top:10px">Trivia</span>
 </section>
 
 <!-- 3. layers -->
@@ -168,8 +167,7 @@ html, body { margin: 0; width: 1250px; height: 720px; overflow: hidden; backgrou
     var frs = [].slice.call($("sync").querySelectorAll("iframe"));
     frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: IDS[k] }); }; post(f, { fz: "hold", id: IDS[k] }); });
     function beat() {
-      var b = $("yBeat"); b.classList.add("tk"); setTimeout(function () { b.classList.remove("tk"); }, 250);
-      frs.forEach(function (f) { post(f, { fz: "fold" }); });
+            frs.forEach(function (f) { post(f, { fz: "fold" }); });
       later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: true }); post(f, { fz: "open" }); }); }, 1400);
       later(function () { frs.forEach(function (f) { post(f, { fz: "glow", on: false }); }); }, 2300);
     }

@@ -215,6 +215,60 @@ html.pulse .pz { display: block; }
 .pz .tp .who img { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px #0C161C; margin-left: -6px; }
 .pz .tp .who img:first-child { margin-left: 0; }
 .pz .tp .who b { color: #F9FAFA; font-variant-numeric: tabular-nums; }
+
+/* ---- mix: the middle rotates through what is happening in FanZone (chat highlight, poll, mini game, trivia) ---- */
+.pz .mx { display: none; position: relative; margin-top: 8px; flex-direction: column; }
+.pz[data-m^="m"] .tl8, .pz[data-m^="m"] .axis, .pz[data-m^="m"] .msg { display: none; }
+.pz[data-m^="m"] .mx { display: flex; }
+.pz .seg { display: flex; gap: 4px; }
+.pz .seg i { position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(249,250,250,.14); overflow: hidden; }
+.pz .seg i b { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #F9FAFA; }
+.pz .seg i.done b { width: 100%; }
+.pz .seg i.run b { animation: segRun var(--dur, 5s) linear forwards; }
+@keyframes segRun { to { width: 100%; } }
+.pz .sl8 { position: relative; height: 96px; margin-top: 10px; }
+.pz .sx { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateX(24px); transition: opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1); pointer-events: none; }
+.pz .sx.on { opacity: 1; transform: none; }
+.pz .sx.off { opacity: 0; transform: translateX(-24px); }
+.pz .kk { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #B3B9BB; }
+.pz .kk svg { width: 16px; height: 16px; display: block; }
+.pz .kk em { font-style: normal; color: #FFFA00; font-variant-numeric: tabular-nums; }
+/* chat highlight */
+.pz .hl8 { display: flex; gap: 10px; align-items: flex-start; }
+.pz .hl8 img { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+.pz .hl8 > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pz .hl8 b { font-size: 13px; }
+.pz .hl8 p { margin: 0; font-size: 15px; line-height: 1.35; color: #F9FAFA; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pz .hl8 small { font-size: 11px; color: #B3B9BB; display: flex; align-items: center; gap: 4px; }
+.pz .hl8 small img { width: 14px; height: 14px; border-radius: 0; }
+/* poll */
+.pz .pq8 { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.pz .pb8 { display: flex; flex-direction: column; gap: 4px; }
+.pz .pb8 span { position: relative; height: 22px; border-radius: 6px; background: rgba(249,250,250,.08); overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 12px; }
+.pz .pb8 span i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,250,0,.22); transition: width .9s cubic-bezier(.22,1,.36,1); }
+.pz .pb8 span b, .pz .pb8 span em { position: relative; font-style: normal; }
+.pz .pb8 span em { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* mini game: penalty challenge */
+.pz .gm8 { display: flex; align-items: center; gap: 12px; }
+.pz .gm8 svg { flex: none; width: 116px; height: 62px; display: block; }
+.pz .gm8 .bl { animation: shot 2.4s cubic-bezier(.3,.7,.3,1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes shot { 0%, 15% { transform: translate(0, 0) scale(1); } 55%, 80% { transform: translate(-30px, -34px) scale(.6); } 100% { transform: translate(0, 0) scale(1); opacity: 0; } }
+.pz .gm8 .kp { animation: dive 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@keyframes dive { 0%, 30% { transform: none; } 55%, 80% { transform: translateX(22px) rotate(28deg); } 100% { transform: none; } }
+.pz .gm8 > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pz .gm8 b { font-size: 15px; line-height: 1.25; }
+.pz .gm8 small { font-size: 12px; color: #B3B9BB; }
+.pz .gm8 small em { font-style: normal; color: #F9FAFA; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* trivia */
+.pz .tq8 { display: flex; align-items: center; gap: 10px; }
+.pz .tq8 b { flex: 1; font-size: 15px; line-height: 1.25; }
+.pz .tq8 svg { flex: none; width: 30px; height: 30px; }
+.pz .tq8 .rg { transform: rotate(-90deg); transform-origin: center; transform-box: fill-box; }
+.pz .tq8 .rg circle:last-child { stroke-dasharray: 82; animation: ring 5s linear forwards; }
+@keyframes ring { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 82; } }
+.pz .ch8 { display: flex; gap: 6px; }
+.pz .ch8 span { flex: 1; height: 28px; border-radius: 8px; background: rgba(249,250,250,.08); box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.pz .join span { transition: opacity .2s ease; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
@@ -261,10 +315,24 @@ html.pulse .pz { display: block; }
         <span class="now" id="pzNow"></span><span class="tip" id="pzTip"></span></span>
       <span class="axis"><span>KICK-OFF</span><span>HT</span><b id="pzMin">LIVE 67'</b></span>
       <span class="msg" id="pzMsg"></span>
+      <span class="mx" id="pzMx"><span class="seg" id="pzSeg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
+        <span class="sl8">
+          <span class="sx" data-k="chat"><span class="kk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c.6 2 2.6 2.8 2.6 5.3A2.6 2.6 0 0 1 8 9.4a2.6 2.6 0 0 1-2.6-2.6C5.4 5.5 6.6 4.2 8 1.5z" fill="#FF7A1A"/><path d="M8 14.5a4.5 4.5 0 0 1-4.5-4.5c0-1.4.5-2.6 1.3-3.6.2 2 1.4 3.2 3.2 3.2s3-1.2 3.2-3.2c.8 1 1.3 2.2 1.3 3.6A4.5 4.5 0 0 1 8 14.5z" fill="#FFB21A"/></svg>Top message right now</span>
+            <span class="hl8"><img src="assets/avatars/avatar2.png" alt=""><span><b>Kenji</b><p>Musiala just turned three defenders into traffic cones 😭</p><small><img src="assets/reactions/cheer.png" alt="">412 fans reacted</small></span></span></span>
+          <span class="sx" data-k="poll"><span class="kk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>Poll · <em id="pzPt">01:24</em> left</span>
+            <span class="pq8">Who is the most clinical finisher?</span>
+            <span class="pb8"><span><i style="width:41%"></i><b>Harry Kane</b><em>41%</em></span><span><i style="width:24%"></i><b>Kylian Mbappé</b><em>24%</em></span></span></span>
+          <span class="sx" data-k="game"><span class="kk"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="4" width="13" height="8" rx="4" fill="none" stroke="#F9FAFA" stroke-width="1.4"/><path d="M5 6.5v3M3.5 8h3" stroke="#F9FAFA" stroke-width="1.4" stroke-linecap="round"/><circle cx="10.5" cy="7" r=".9" fill="#FFFA00"/><circle cx="12" cy="9" r=".9" fill="#F9FAFA"/></svg>Mini game</span>
+            <span class="gm8"><svg viewBox="0 0 116 62" aria-hidden="true"><rect x="6" y="4" width="104" height="44" rx="2" fill="none" stroke="#F9FAFA" stroke-width="2.5"/><path d="M6 14h104M6 26h104M6 38h104M22 4v44M40 4v44M58 4v44M76 4v44M94 4v44" stroke="rgba(249,250,250,.12)" stroke-width="1"/><g class="kp"><circle cx="58" cy="22" r="4.5" fill="#FDE100"/><rect x="53" y="27" width="10" height="20" rx="4" fill="#FDE100"/></g><circle class="bl" cx="58" cy="56" r="5" fill="#F9FAFA" stroke="#0C161C" stroke-width="1"/></svg>
+              <span><b>Penalty challenge: beat Kobel</b><small><em id="pzGp">3,104</em> fans playing</small></span></span></span>
+          <span class="sx" data-k="trivia"><span class="kk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>Trivia · Q3 of 5</span>
+            <span class="tq8"><b>Who scored Bayern's last goal against BVB?</b><svg viewBox="0 0 30 30" aria-hidden="true"><g class="rg"><circle cx="15" cy="15" r="13" fill="none" stroke="rgba(249,250,250,.15)" stroke-width="3"/><circle cx="15" cy="15" r="13" fill="none" stroke="#FFFA00" stroke-width="3" stroke-linecap="round"/></g></svg></span>
+            <span class="ch8"><span>Kane</span><span>Musiala</span><span>Sané</span></span></span>
+        </span></span>
       <span class="alt peek" id="pzPeek"></span>
       <span class="alt rxr" id="pzRx"></span>
       <span class="alt tp"><small><i></i>Hot in FanZone right now</small><span class="tw" id="pzTw"></span><span class="who"><span><img src="assets/avatars/avatar2.png" alt=""><img src="assets/avatars/avatar5.png" alt=""><img src="assets/avatars/avatar7.png" alt=""></span><span><b id="pzTn">1,240</b> fans talking about it</span></span></span>
-      <span class="bot"><span class="split"><span class="sl"><span><img src="assets/vec/bayern.svg" alt=""><b id="pzA1">62%</b> Bayern fans</span><span>BVB fans <b id="pzB1">38%</b><img src="assets/poll/logo-bvb.png" alt=""></span></span><span class="sb"><i id="pzBar" style="width:62%"></i></span></span><span class="join">Join<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="#0C161C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+      <span class="bot"><span class="split"><span class="sl"><span><img src="assets/vec/bayern.svg" alt=""><b id="pzA1">62%</b> Bayern fans</span><span>BVB fans <b id="pzB1">38%</b><img src="assets/poll/logo-bvb.png" alt=""></span></span><span class="sb"><i id="pzBar" style="width:62%"></i></span></span><span class="join"><span id="pzJl">Join</span><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="#0C161C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
     </button>
   </div>
 
@@ -415,7 +483,7 @@ html.pulse .pz { display: block; }
     T.push(setInterval(tip, 3000), setInterval(function () { msg(false); }, 2800), setInterval(tickSplit, 1500), setInterval(tickFans, 1700), setInterval(function () { minute++; $("pzMin").textContent = "LIVE " + minute + "'"; placeAll(); }, 6000));
   }
   // ---- middle options ----
-  var M = (location.search.match(/[?&]m=(\w+)/) || [])[1] || "timeline", MT = [];
+  var M = (location.search.match(/[?&]m=(\w+)/) || [])[1] || "mix", MT = [];
   var RX = [["assets/reactions/cheer.png", 2310], ["assets/reactions/happy.png", 1480], ["assets/reactions/wow.png", 960], ["assets/reactions/like.png", 720]];
   var TOP = [["<em>Musiala</em> is cooking", 1240], ["<em>Kane</em>'s goal, 54'", 2860], ["<em>Neuer</em>'s double save", 980], ["<em>Yellow wall</em> is loud", 640]], tpi = 0;
   var PK = [["Kenji", "Musiala is cooking tonight", 2], ["Takumi", "Who's scoring next? Drop your picks", 9, 1], ["Mia", "Neuer with the save of the season", 3], ["Lena", "BVB pressing so high, risky", 4], ["Omar", "That pass from Kimmich though", 5], ["Ravi", "Yellow wall is LOUD today", 6]], pki = 0;
@@ -444,13 +512,31 @@ html.pulse .pz { display: block; }
     if (old) { old.classList.add("out"); old.style.transform = "translateY(-30px)"; old.style.opacity = "0"; setTimeout(function () { old.remove(); }, 600); }
     requestAnimationFrame(function () { requestAnimationFrame(function () { b.style.transform = "none"; b.style.opacity = "1"; }); });
   }
+  var MXK = ["chat", "poll", "game", "trivia"], MXL = { chat: "Join", poll: "Vote", game: "Play", trivia: "Answer" }, mxi = 0, DUR = 5000;
+  function mxShow(k, run) {
+    var sxs = document.querySelectorAll(".pz .sx");
+    [].forEach.call(sxs, function (x) {
+      if (x.dataset.k === k) { x.classList.remove("off"); x.classList.add("on"); }
+      else if (x.classList.contains("on")) { x.classList.remove("on"); x.classList.add("off"); setTimeout(function () { x.classList.remove("off"); }, 500); }
+    });
+    var i = MXK.indexOf(k);
+    [].forEach.call($("pzSeg").children, function (g, j) { g.className = j < i ? "done" : ""; if (j === i) { void g.offsetWidth; g.className = run ? "run" : "done"; } });
+    var jl = $("pzJl"); jl.style.opacity = "0"; setTimeout(function () { jl.textContent = MXL[k]; jl.style.opacity = "1"; }, 180);
+    if (k === "trivia") { var r = document.querySelector(".tq8 .rg circle:last-child"); r.style.animation = "none"; void r.getBBox(); r.style.animation = ""; }
+    if (k === "poll") { var b = document.querySelectorAll(".pb8 i"); b[0].style.width = "0"; b[1].style.width = "0"; setTimeout(function () { b[0].style.width = "41%"; b[1].style.width = "24%"; }, 120); }
+  }
+  var pt = 84;
   function setM(m) {
     MT.forEach(clearInterval); MT = []; M = m; $("pz").dataset.m = m;
+    if (m === "mix") { mxi = 0; mxShow(MXK[0], true); MT.push(setInterval(function () { mxi = (mxi + 1) % 4; mxShow(MXK[mxi], true); }, DUR)); }
+    if (/^m(chat|poll|game|trivia)$/.test(m)) mxShow(m.slice(1), false);
+    if (m.charAt(0) === "m") MT.push(setInterval(function () { pt = pt > 0 ? pt - 1 : 90; $("pzPt").textContent = "0" + Math.floor(pt / 60) + ":" + String(pt % 60).padStart(2, "0"); var g = $("pzGp"); g.textContent = (+g.textContent.replace(/,/g, "") + 1 + Math.floor(Math.random() * 6)).toLocaleString("en-US"); }, 1000));
+    else $("pzJl").textContent = "Join";
     if (m === "peek") { $("pzPeek").innerHTML = ""; for (var i = 0; i < 4; i++) peekAdd(); MT.push(setInterval(peekAdd, 2200)); }
     if (m === "rx") { rxBuild(); MT.push(setInterval(rxTick, 450)); }
     if (m === "topic") { $("pzTw").innerHTML = ""; topic(true); MT.push(setInterval(function () { topic(false); }, 3200), setInterval(function () { var n = +$("pzTn").textContent.replace(/,/g, "") + 3 + Math.floor(Math.random() * 12); $("pzTn").textContent = n.toLocaleString("en-US"); }, 700)); }
   }
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(timeline|peek|rx|topic)$/.test(d.id)) setM(d.id); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(timeline|peek|rx|topic|mix|mchat|mpoll|mgame|mtrivia)$/.test(d.id)) setM(d.id); });
   setM(M);
   $("pz").addEventListener("click", function () {
     if (document.documentElement.classList.contains("solo")) return;
