@@ -228,10 +228,10 @@ html.pnl body > *:not(.side):not(script):not(svg) { display: none !important; }
 html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.1651); transform-origin: 0 0; border-radius: 0; border: 0; }
 
 /* ?crop=1: the right part of the desktop page (end of the player + the FanZone side panel), panel in focus */
-html.crp, html.crp body { width: 900px !important; height: 720px !important; overflow: hidden !important; }
+html.crp, html.crp body { width: 940px !important; height: 720px !important; overflow: hidden !important; }
 html.crp body { position: relative; }
-html.crp body > * { translate: -700px -50px; }
-html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 532px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
+html.crp body > * { translate: -605px -50px; }
+html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 632px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
 /* bottom bar per Figma Fixture Screen 2.0 (Chat Input Field): #0C161C, 8px padding, 12px gap, field + one 36px reaction */
 .qbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 72px !important; box-sizing: border-box; padding: 8px; gap: 12px; background: #0C161C; border-radius: 0 0 12px 12px; display: flex; align-items: center; }
 .qbar .qin { flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 16px 12px; border-radius: 24px; background: #242D33; border: 1px solid #3D4549; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 16px; line-height: 24px; color: #B3B9BB; }
