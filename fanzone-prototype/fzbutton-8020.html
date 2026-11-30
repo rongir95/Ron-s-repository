@@ -276,6 +276,22 @@ html.pulse .pz { display: block; }
 .pz .lav img.in { animation: lavIn .45s cubic-bezier(.3,1.5,.5,1); }
 @keyframes lavIn { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 .pz .top .live { height: 26px; padding: 0 10px 0 9px; gap: 6px; }
+/* tighter */
+.pz .mx { margin-top: 6px; }
+.pz .seg { position: absolute; right: 0; top: 6px; z-index: 1; margin: 0; }
+.pz .sl8 { height: 84px; margin-top: 0; }
+.pz .sx { gap: 5px; }
+.pz .hl8 p { font-size: 14px; line-height: 1.35; }
+.pz .hl8 b { display: flex; align-items: center; gap: 6px; }
+.pz .hl8 b small { font-weight: 400; }
+.pz .pq8 { font-size: 14px; }
+.pz .pb8 span { height: 19px; font-size: 11px; }
+.pz .gm8 svg { width: 92px; height: 50px; }
+.pz .gm8 b { font-size: 14px; }
+.pz .tq8 b { font-size: 14px; }
+.pz .tq8 svg { width: 26px; height: 26px; }
+.pz .ch8 span { height: 26px; }
+.pz .bot { margin-top: 6px; padding-top: 8px; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
@@ -325,7 +341,7 @@ html.pulse .pz { display: block; }
       <span class="mx" id="pzMx"><span class="seg" id="pzSeg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span>
         <span class="sl8">
           <span class="sx" data-k="chat"><span class="kk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c.6 2 2.6 2.8 2.6 5.3A2.6 2.6 0 0 1 8 9.4a2.6 2.6 0 0 1-2.6-2.6C5.4 5.5 6.6 4.2 8 1.5z" fill="#FF7A1A"/><path d="M8 14.5a4.5 4.5 0 0 1-4.5-4.5c0-1.4.5-2.6 1.3-3.6.2 2 1.4 3.2 3.2 3.2s3-1.2 3.2-3.2c.8 1 1.3 2.2 1.3 3.6A4.5 4.5 0 0 1 8 14.5z" fill="#FFB21A"/></svg>Top message right now</span>
-            <span class="hl8"><img src="assets/avatars/avatar2.png" alt=""><span><b>Kenji</b><p>Musiala just turned three defenders into traffic cones 😭</p><small><img src="assets/reactions/cheer.png" alt="">412 fans reacted</small></span></span></span>
+            <span class="hl8"><img src="assets/avatars/avatar2.png" alt=""><span><b>Kenji<small><img src="assets/reactions/cheer.png" alt="">412</small></b><p>Musiala just turned three defenders into traffic cones 😭</p></span></span></span>
           <span class="sx" data-k="poll"><span class="kk"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>Poll · <em id="pzPt">01:24</em> left</span>
             <span class="pq8">Who is the most clinical finisher?</span>
             <span class="pb8"><span><i style="width:41%"></i><b>Harry Kane</b><em>41%</em></span><span><i style="width:24%"></i><b>Kylian Mbappé</b><em>24%</em></span></span></span>
