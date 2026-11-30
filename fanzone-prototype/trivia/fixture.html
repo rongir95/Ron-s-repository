@@ -95,7 +95,7 @@ body.open .sheet { transform: none; }
 <div class="scrim" id="scrim"></div>
 <section class="sheet" id="sheet" aria-label="DAZN Trivia">
   <div class="sh"><i class="grab"></i><img class="lg" src="img/logo.svg" alt="DAZN Trivia"><button type="button" id="x" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button></div>
-  <iframe id="game" title="DAZN Trivia" data-src="game.html?fz"></iframe>
+  <iframe id="game" title="DAZN Trivia" data-src="game.html?fz&still"></iframe>
 </section>
 <div class="home-ind"></div>
 <script>
@@ -107,7 +107,7 @@ body.open .sheet { transform: none; }
   function preload() { var g = $("game"); g.src = g.dataset.src || g.src; delete g.dataset.src; loadedAt = Date.now(); }
   function open() {
     var g = $("game"); if (!loadedAt) preload();
-    else if (Date.now() - loadedAt > 7000) { try { g.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (e) {} loadedAt = Date.now(); }
+    else { try { g.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (e) {} loadedAt = Date.now(); }   // back to question 1, in place, before the drawer moves
     document.body.classList.add("open");
   }
   function close() { document.body.classList.remove("open"); }

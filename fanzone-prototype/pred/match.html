@@ -76,7 +76,7 @@ body.eng .game { top: 104px; height: calc(100% - 104px); }
     if (game) game.remove();
     game = document.createElement("iframe");
     game.className = "game" + (dir ? " in-" + dir : "");
-    game.src = kind === "pred" ? "game.html?fz&match" : kind === "trivia" ? "../trivia/game.html?fz" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
+    game.src = kind === "pred" ? "game.html?fz&match" : kind === "trivia" ? "../trivia/game.html?fz&still" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
     cur = kind || "pred";
     const named = kind && kind !== "pred";
     game.title = named ? TTL[kind] : "Predictions";

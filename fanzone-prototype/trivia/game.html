@@ -272,6 +272,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
 <script>
 {
   const FZ = new URLSearchParams(location.search).has("fz");
+  const STILL = new URLSearchParams(location.search).has("still");
   if (FZ) document.body.classList.add("fz");
   // the page may be scaled (phone mode): screen pixels ÷ K = game pixels
   let K = 1;
@@ -429,7 +430,8 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     clearTimers(); busy = true; state = "moving";
     const H = stage.clientHeight, out = cur, inn = nxt || makeSlide(idx + 1); nxt = null;
     if (inn.isDone) { fillDone(inn); stage.classList.add("finished"); }
-    const dur = Math.max(320, (fling ? 520 : 760) * (1 - Math.abs(fromPx) / H));
+    // ?still: the first question is simply there (for drawers that slide the whole game up; no roll inside a moving sheet)
+    const dur = !out && STILL ? 1 : Math.max(320, (fling ? 520 : 760) * (1 - Math.abs(fromPx) / H));
     const ease = fromPx ? "cubic-bezier(.25,.7,.3,1)" : EASE;
     if (out) out.animate([{ transform: `translateY(${fromPx}px)` }, { transform: `translateY(${-H}px)` }], { duration: dur, easing: ease, fill: "forwards" });
     const a = inn.animate([{ transform: `translateY(${H + fromPx}px)` }, { transform: "translateY(0)" }], { duration: dur, easing: ease, fill: "forwards" });
