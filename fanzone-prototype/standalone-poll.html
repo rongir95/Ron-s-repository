@@ -186,6 +186,10 @@ button { font-family: inherit; }
 .arm .hd img.fans { width: 36px !important; height: 18px !important; }
 .arm .row { gap: 6px !important; }
 .arm .row .opts { gap: 5px !important; }
+/* voters back on the bottom row, no player options */
+.arm .hd .lbl { margin-left: auto !important; }
+.arm .row .vf { width: 36px; height: 18px; display: block; flex: none; }
+.arm .row .cnt { flex: 1; min-width: 0; font-size: 12px; }
 </style></head>
 <body>
 
@@ -237,9 +241,9 @@ button { font-family: inherit; }
     <div class="ar-meta"><img src="assets/article/source.svg" alt=""><span>Source</span><i></i><span>Published By Jan Frank</span><span class="sp"></span><span>2m ago</span><i></i><span>3m read</span></div>
     <img class="ar-hero" src="assets/article/hero.jpg" alt="">
     <button type="button" class="arm" id="arm" aria-label="Open the poll: Who is the most clinical finisher?">
-      <div class="hd"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll <em>· <span id="armTm">01:30</span> left</em><img class="fans" src="assets/poll80/fans.png" alt=""><span class="cnt"><b id="armCnt">5.7K</b> voted</span><span class="lbl">Open</span></div>
+      <div class="hd"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll <em>· <span id="armTm">01:30</span> left</em><span class="lbl">Open</span></div>
       <div class="qq">Who is the most clinical finisher?</div>
-      <div class="row"><div class="opts" id="armOpts"><span class="ofc"><img src="assets/poll80/kane.png" alt=""><img src="assets/poll80/martinez.png" alt=""><img src="assets/poll80/mbappe.png" alt=""><img src="assets/poll80/haaland.png" alt=""></span><span class="otx">Kane, Martínez, Mbappé or Haaland</span></div><div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="row"><div class="opts" id="armOpts"><img class="vf" src="assets/poll80/fans.png" alt=""><span class="cnt"><b id="armCnt">5.7K</b> fans voted</span></div><div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </button>
     <div class="ar-body">
       <p>Bayern Munich have been dealt a late blow ahead of Saturday's Klassiker, with Michael Olise ruled out after picking up a muscle injury in training on Thursday.</p>
