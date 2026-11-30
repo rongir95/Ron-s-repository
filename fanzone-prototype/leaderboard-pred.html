@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Leaderboard · Predictions</title>
+<!-- The Predictions leaderboard (standalone app), copied from the Predictions artifact (game.html, Leaderboard tab).
+     Only this page: the header and tabs are fixed with Leaderboard selected; the game itself is not here.
+     Figma "Predictions - Dev" 3908:20301 (main 5154:52826), without the prizes banner; the Matchday bar is for show. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: block; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0C1114; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+
+/* ---------- chrome: status bar, header, tabs (tabs are static for now) ---------- */
+.top { position: absolute; left: 0; right: 0; top: 0; height: 144px; background: #0E1519; z-index: 4; }
+.sb { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 30px; font-weight: 700; font-size: 16px; }
+.sb svg { display: block; }
+.hd { position: relative; height: 60px; display: flex; align-items: center; justify-content: center; }
+.hd .ic { position: absolute; top: 14px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; }
+.hd .help { left: 8px; } .hd .x { right: 12px; }
+.brand { display: block; width: 177px; height: 30px; filter: drop-shadow(0 0 4.9px #000); cursor: pointer; }
+.hdtxt { display: none; font-weight: 700; font-size: 14px; cursor: pointer; }
+body.bonus .brand { display: none; } body.bonus .hdtxt { display: block; }
+.tab.flash { animation: tabflash 1.1s ease-out; }
+@keyframes tabflash { 0% { color: #B3B9BB; text-shadow: none; } 25% { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.9), 0 0 22px rgba(247,255,26,.7); transform: scale(1.08); } 100% { color: #F9FAFA; text-shadow: none; transform: none; } }
+.tabs { height: 44px; display: flex; align-items: flex-end; border-bottom: 1px solid rgba(249,250,250,.12); }
+.tab { flex: 1 1 0; justify-content: center; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-size: 14px; color: #B3B9BB; position: relative; white-space: nowrap; }
+.tab.on { color: #F9FAFA; font-weight: 700; }
+.tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #F9FAFA; }
+.tab .n { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #C5C7CA; color: #0C1114; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.tab .up { height: 16px; padding: 0 5px; border-radius: 8px; background: #3DDC84; color: #0C1114; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 2px; }
+
+
+/* ---------- Standalone: Leaderboard tab (Figma "Predictions - Dev" 3908:20301, frame 5154:52826; no prizes banner,
+   the Matchday bar is for show; top 20, then a note; the player is outside the top 20 and pinned at the bottom) ---------- */
+.tabs .tab { cursor: pointer; } body.fz .tabs .tab { cursor: default; }
+.lb { position: absolute; left: 0; right: 0; top: 144px; bottom: 0; z-index: 9; background: #0C1114; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.lb::-webkit-scrollbar { display: none; }
+body.on-lb .lb { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+.lb-in { padding: 16px 16px 104px; }
+.lb-md { height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-radius: 8px; background: #0C161C; border: 1px solid rgba(255,255,255,.1); }
+.lb-md b { flex: 1; font-size: 14px; line-height: 20px; }
+.lb-md i { font-style: normal; height: 17px; padding: 0 4px; border-radius: 4px; background: #043820; color: #79E99C; font-weight: 700; font-size: 12px; line-height: 17px; text-transform: uppercase; }
+.lb-md svg { width: 24px; height: 24px; margin-left: 4px; }
+.lb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.lr { position: relative; height: 64px; box-sizing: border-box; display: flex; align-items: center; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.04)), rgba(27,35,38,.73); }
+.lr.m1, .lr.m2, .lr.m3 { border: 1px solid transparent; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.04)) padding-box, linear-gradient(#141B1E, #141B1E) padding-box, var(--rim) border-box; }
+.lr.m1 { --rim: linear-gradient(180deg, #FFDA6A, #9E6500); } .lr.m2 { --rim: linear-gradient(180deg, #CED0D2, #5F5755); } .lr.m3 { --rim: linear-gradient(180deg, #EDB8A2, #763C1D); }
+.lr .rk { width: 50px; margin-left: 4px; flex: none; text-align: center; font-weight: 700; font-size: 16px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.lr .rk img { display: block; width: 50px; height: 52px; margin: -12px 0; }
+.lr .av { width: 40px; height: 40px; border-radius: 50%; margin-left: 2px; flex: none; object-fit: cover; background: #1B2326; }
+.lr .who { flex: 1; min-width: 0; margin-left: 12px; }
+.lr .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 18px; white-space: nowrap; }
+.lr .nm span { overflow: hidden; text-overflow: ellipsis; }
+.lr .pz { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-weight: 700; font-size: 12px; line-height: 16px; color: #B3B9BB; white-space: nowrap; }
+.lr .pz svg { width: 16px; height: 16px; flex: none; }
+.lr.m1 .pz span { background: linear-gradient(90deg, #F2AF3D, #FBED7D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lr.m2 .pz span { background: linear-gradient(90deg, #CED0D2, #9A9A9A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lr.m3 .pz span { background: linear-gradient(90deg, #F0BFAA, #C98A6A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lr .pt { margin: 0 16px 0 8px; font-weight: 700; font-size: 18px; line-height: 24px; color: #74FA9C; font-variant-numeric: tabular-nums; }
+.lb-note { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 36px; color: #9EA2A4; font-size: 14px; line-height: 18px; }
+.lb-note img { width: 32px; height: 32px; }
+/* the player's own row, pinned at the bottom */
+.lb-me { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 24px 16px 9px; background: linear-gradient(180deg, rgba(12,17,20,0), #0C1114 40%); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+body.on-lb .lb-me.ready { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s; }
+.lb-me .lr { height: 62px; pointer-events: auto; border: 2px solid #FFFA00; background: radial-gradient(60% 120% at 0% 50%, rgba(255,217,0,.16), rgba(255,217,0,0)), #202426; }
+.lb-me .lr .rk { margin-left: 2px; }
+.lb-me .up { position: absolute; left: -8px; top: -5px; width: 32px; height: 16px; }
+.lb-me .you { width: 31px; height: 13px; flex: none; }
+/* loading */
+.lb-sk .lr { background: rgba(27,35,38,.73); }
+.lb-sk i { display: block; border-radius: 6px; background: linear-gradient(90deg, #1E272B 0%, #2A3439 50%, #1E272B 100%) 0 0 / 200% 100%; animation: skel 1.1s linear infinite; }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.tabs .tab { cursor: default; }
+</style>
+</head>
+<body class="on-lb">
+<div class="top">
+  <div class="sb"><span>9:41</span>
+    <svg width="68" height="12" viewBox="0 0 68 12" aria-hidden="true"><g fill="#F9FAFA"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3.5" width="3" height="8.5" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><path d="M30 3.2a9 9 0 0 1 11.6 0l-1.3 1.4a7 7 0 0 0-9 0zM32.3 5.8a5.6 5.6 0 0 1 7 0l-1.3 1.4a3.8 3.8 0 0 0-4.4 0zM34.6 8.4a2 2 0 0 1 2.4 0l-1.2 1.4z"/><rect x="46.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#F9FAFA" opacity=".5"/><rect x="48" y="2" width="17" height="8" rx="1.8"/></g></svg>
+  </div>
+  <div class="hd">
+    <button class="ic help" type="button" aria-label="How it works"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.2-2.6 3.9"/><circle cx="12" cy="17.2" r=".6" fill="#F9FAFA"/></svg></button>
+    <img class="brand" id="brand" src="assets/lbpred/predictions-logo.svg" alt="DAZN Predictions">
+    <span class="hdtxt" id="hdtxt">DAZN Predictions</span>
+    <button class="ic x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
+  </div>
+  <div class="tabs" role="tablist">
+    <span class="tab" role="tab" aria-selected="false">Matchday 11</span>
+    <span class="tab" role="tab" aria-disabled="true">My predictions</span>
+    <span class="tab on" role="tab" aria-selected="true">Leaderboard</span>
+  </div>
+</div>
+<section class="lb" id="lb" aria-label="Leaderboard"><div class="lb-in" id="lbIn"></div></section>
+<div class="lb-me" id="lbMe" aria-label="Your position"></div>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Standalone: Leaderboard tab ---------- */
+  const LB_PRIZE = r => r === 1 ? ["cash", "€1000 Cash"] : r === 2 ? ["cash", "€500 Cash"] : r === 3 ? ["cash", "€250 Cash"] : r === 4 ? ["cash", "€100 Cash"]
+    : r === 5 ? ["bet", "€50 Free Bet"] : r === 6 ? ["bet", "€25 Free Bet"] : r === 7 ? ["bet", "€20 Free Bet"] : r <= 10 ? ["bet", "€15 Free Bet"] : r <= 15 ? ["bet", "€10 Free Bet"] : ["bet", "€5 Free Bet"];
+  // sample board (matchday 11 in progress); the player is outside the top 20
+  const LB = [["Guybenita", 154, "13"], ["Ronen", 127, "8"], ["Whitepanda", 98, "f1"], ["Mariposa", 67, "3"], ["Bravewale", 62, "18"], ["Briana", 54, "15"], ["Carla", 53, "11"],
+    ["Michaelb", 51, "19"], ["Americanx", 49, "12"], ["Rojumi", 48, "14"], ["Teeograss", 46, "8"], ["Juanlopez91", 45, "13"], ["Jopager", 44, "3"], ["Nadavk", 43, "18"],
+    ["Sofi_dz", 42, "15"], ["Matan10", 42, "11"], ["Lenaball", 42, "19"], ["Kickerz", 41, "12"], ["Omribo", 40, "f1"], ["Yaelfc", 40, "14"]];
+  const ME = { name: "Charlie", rank: 931, pts: 6, up: 15, av: "me", prize: ["bet", "€1 Free Bet"] };
+  const COIN = "M8.46094 2C11.5196 2 13.9997 3.4463 14 5.23047V10.8281C13.9997 12.5798 11.5196 14 8.46094 14L8.17676 13.9951C5.25061 13.9101 2.92313 12.5251 2.92285 10.8281V5.23047C2.92313 3.44638 5.40247 2.00012 8.46094 2ZM4.03027 10.8281C4.03042 11.1362 4.25918 11.6302 5.0957 12.1094C5.9018 12.571 7.08934 12.8925 8.46094 12.8926C9.83278 12.8926 11.0209 12.5711 11.8271 12.1094C12.6638 11.6301 12.8915 11.1363 12.8916 10.8281V9.90332C11.8809 10.6735 10.2725 11.1719 8.46094 11.1719L8.17676 11.167C6.48094 11.1177 4.98743 10.6306 4.03027 9.90039V10.8281ZM12.8916 7.16895C11.8811 7.95348 10.2727 8.46191 8.46094 8.46191C6.64908 8.46184 5.04064 7.95363 4.03027 7.16895V8C4.03042 8.3081 4.25928 8.80207 5.0957 9.28125C5.9018 9.74287 7.08934 10.0644 8.46094 10.0645C9.83285 10.0645 11.0209 9.74298 11.8271 9.28125C12.6638 8.80202 12.8915 8.30814 12.8916 8V7.16895ZM8.46094 3.10742C7.09271 3.10748 5.90824 3.43398 5.10352 3.90332C4.27186 4.38849 4.03042 4.89586 4.03027 5.23047C4.03027 5.56509 4.27152 6.07326 5.10352 6.55859C5.90824 7.02792 7.09274 7.35346 8.46094 7.35352C9.82933 7.35352 11.0145 7.02798 11.8193 6.55859C12.6512 6.07328 12.8916 5.56508 12.8916 5.23047C12.8915 4.89588 12.6509 4.38846 11.8193 3.90332C11.0145 3.43394 9.82933 3.10742 8.46094 3.10742Z";
+  const GIFT = "M10.46 1.98053C10.9767 1.98301 11.4723 2.18817 11.8379 2.55377C12.2055 2.92151 12.412 3.42052 12.4121 3.94049C12.4121 4.20513 12.3568 4.46383 12.2559 4.70318L13.4326 4.70221C14.1306 4.70237 14.7049 5.2656 14.7051 5.96881V7.30182C14.7051 7.81499 14.399 8.25183 13.9629 8.45123V11.9874C13.9627 12.5235 13.7529 13.0401 13.376 13.4219C12.9987 13.8039 12.4847 14.0205 11.9473 14.0206L4.05469 14.0167C3.51752 14.0164 3.00404 13.7999 2.62695 13.418C2.25005 13.0361 2.03915 12.5196 2.03906 11.9835V8.47076C1.60089 8.27198 1.29395 7.83322 1.29395 7.31842V5.98541C1.2941 5.28256 1.86595 4.72049 2.56348 4.71978L3.74902 4.71685C3.64444 4.47383 3.58888 4.21002 3.58887 3.94049C3.58895 3.4204 3.79533 2.92153 4.16309 2.55377C4.52834 2.18864 5.02289 1.98239 5.53906 1.97955C6.28556 1.9713 6.95254 2.33148 7.47266 2.90924C7.66918 3.12764 7.84544 3.37743 8 3.65045C8.15464 3.37724 8.33068 3.12776 8.52734 2.90924C9.04762 2.3312 9.7151 1.97013 10.4512 1.97955L10.46 1.98053ZM3.43945 8.58307V11.9835C3.43954 12.1542 3.50662 12.3166 3.62305 12.4346C3.71014 12.5228 3.81978 12.5809 3.93652 12.6046L4.05566 12.6163L11.9473 12.6202L12.0664 12.6085C12.183 12.5848 12.2928 12.5266 12.3799 12.4385C12.4963 12.3206 12.5633 12.1581 12.5635 11.9874V8.56939L3.43945 8.58307ZM2.56543 5.919C2.52253 5.91918 2.49333 5.95263 2.49316 5.98541V7.31842C2.49316 7.35104 2.52101 7.38414 2.56348 7.38482L13.4326 7.36822C13.4757 7.36807 13.5049 7.3347 13.5049 7.30182V5.96881C13.5047 5.936 13.4765 5.90158 13.4336 5.90143L2.56543 5.919ZM5.5498 3.17975C5.34801 3.17976 5.15447 3.25978 5.01172 3.4024C4.869 3.54512 4.78817 3.73866 4.78809 3.94049C4.78812 4.14238 4.86896 4.33679 5.01172 4.47955C5.15444 4.62198 5.34815 4.70219 5.5498 4.70221L7.18066 4.711C7.01463 4.30443 6.80951 3.96588 6.58105 3.71197C6.22977 3.32173 5.87088 3.17453 5.56055 3.17975H5.5498ZM10.4404 3.17975C10.13 3.17434 9.77136 3.32165 9.41992 3.71197C9.19163 3.96562 8.98463 4.30301 8.81836 4.70904L10.4033 4.70611C10.6528 4.70203 10.8466 4.62206 10.9893 4.47955C11.1319 4.3368 11.2119 4.14232 11.2119 3.94049C11.2118 3.73878 11.1318 3.5451 10.9893 3.4024C10.8466 3.25977 10.6529 3.17992 10.4512 3.17975H10.4404Z";
+  const PZ_FILL = { 1: ["#F2AF3D", "#FBED7D"], 2: ["#CED0D2", "#5F5755"], 3: ["#F0BFAA", "#773D1E"] };
+  const pzIcon = (kind, r) => {
+    const g = PZ_FILL[r], id = `pz${r}${kind}`;
+    const fill = g ? `url(#${id})` : "#B3B9BB";
+    return `<svg viewBox="0 0 16 16" aria-hidden="true">${g ? `<defs><linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop stop-color="${g[0]}"/><stop offset="1" stop-color="${g[1]}"/></linearGradient></defs>` : ""}<path fill-rule="evenodd" d="${kind === "cash" ? COIN : GIFT}" fill="${fill}"/></svg>`;
+  };
+  const MEDALS = { 1: `<img src="assets/lbpred/m1.svg" alt="1">`, 2: `<img src="assets/lbpred/m2.svg" alt="2">`, 3: `<img src="assets/lbpred/m3.svg" alt="3">` };
+  const lbRow = (rank, name, pts, av, prize, extra = "") => `<div class="lr${rank <= 3 && !extra ? " m" + rank : ""}">${extra}
+      <span class="rk">${rank <= 3 && !extra ? MEDALS[rank] || rank : rank}</span><img class="av" src="assets/lbpred/av/${av}.webp" alt="">
+      <span class="who"><span class="nm"><span>${name}</span>${extra ? `<img class="you" src="assets/lbpred/you.svg" alt="You">` : ""}</span>
+        <span class="pz">${pzIcon(prize[0], extra ? 0 : rank)}<span>${prize[1]}</span></span></span>
+      <span class="pt">${pts}</span></div>`;
+  const lbHead = `<div class="lb-md"><b>Matchday 11</b><i>In progress</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  function lbSkeleton() {
+    $("#lbIn").innerHTML = lbHead + `<div class="lb-list lb-sk">` + Array.from({ length: 9 }, () => `<div class="lr"><span class="rk"><i style="width:22px;height:14px;margin:0 auto"></i></span><i style="width:40px;height:40px;border-radius:50%;margin-left:2px"></i><span class="who" style="margin-left:12px"><i style="width:96px;height:12px"></i><i style="width:70px;height:10px;margin-top:8px"></i></span><i style="width:28px;height:16px;margin-right:16px"></i></div>`).join("") + `</div>`;
+  }
+  function lbLoaded() {
+    $("#lbIn").innerHTML = lbHead + `<div class="lb-list">` + LB.map(([n, p, a], i) => lbRow(i + 1, n, p, a, LB_PRIZE(i + 1))).join("") + `</div>`
+      + `<div class="lb-note"><img src="assets/lbpred/trophy.svg" alt="">Only the top 20 reach the leaderboard</div>`;
+    const me = $("#lbMe");
+    me.innerHTML = lbRow(ME.rank, ME.name, ME.pts, ME.av, ME.prize, `<img class="up" src="assets/lbpred/up15.svg" alt="Up ${ME.up} places">`);
+    me.classList.add("ready");
+    $("#lbIn").querySelectorAll(".lr").forEach((r, i) => r.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: reduce ? 1 : 320, delay: reduce ? 0 : Math.min(i, 9) * 35, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }));
+  }
+
+  let lbTimer = 0;
+  const load = () => { clearTimeout(lbTimer); $("#lb").scrollTop = 0; $("#lbMe").classList.remove("ready"); lbSkeleton(); lbTimer = setTimeout(lbLoaded, reduce ? 0 : 900); };
+  window.addEventListener("message", e => { if (e.data && (e.data.lb === "replay" || e.data.fz === "shown")) load(); });
+  document.fonts.ready.then(load);
+}
+</script>
+</body>
+</html>
