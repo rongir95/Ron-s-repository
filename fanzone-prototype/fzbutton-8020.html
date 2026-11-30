@@ -351,7 +351,7 @@ html.lite .pzl:active { transform: scale(.98); }
 .pzl .go2 svg { width: 12px; height: 12px; }
 </style></head>
 <body>
-<script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse"); if (/[?&]v=lite/.test(location.search)) document.documentElement.classList.add("lite");</script>
+<script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse"); if (/[?&]v=lite/.test(location.search)) document.documentElement.classList.add("lite"); window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && (d.id === "pulse" || d.id === "lite") && !new RegExp("[?&]v=" + d.id + "(&|$)").test(location.search)) location.replace("fzbutton-8020.html?v=" + d.id + "&fp=1"); });</script>
 <img class="status" src="assets/icons/status-941.svg" alt="">
 <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
 <div class="body" data-fz-root>
