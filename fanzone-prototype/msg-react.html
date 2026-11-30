@@ -173,7 +173,15 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   // ---- the demo: hold a message, pick a heart, then another fan adds one
   function at(el, dx, dy) { var r = rel(el); finger.style.left = (r.x + (dx == null ? r.w / 2 : dx)) + "px"; finger.style.top = (r.y + (dy == null ? r.h / 2 : dy)) + "px"; }
   var MODE = (new URLSearchParams(location.search).get("v") || "all");
-  if (MODE === "reply") { rep.classList.add("as-reply"); rep.innerHTML = 'Reply<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>'; }
+  var REP_HTML = rep.innerHTML;
+  function setMode(m) {
+    MODE = m;
+    if (m === "reply") { rep.classList.add("as-reply"); rep.innerHTML = 'Reply<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>'; }
+    else { rep.classList.remove("as-reply"); rep.innerHTML = REP_HTML; }
+  }
+  // the deck's state menu switches the demo: {fz:"state", id:"react"|"report"|"reply"}
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(react|report|reply)$/.test(d.id)) { setMode(d.id); demo = true; play(); } });
+  if (MODE === "reply") setMode("reply");
   function reactSeq(t) {
     var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
     later(function () { finger.className = "finger"; at(target, 210, 30); }, t);
