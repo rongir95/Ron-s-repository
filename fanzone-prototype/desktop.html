@@ -228,7 +228,7 @@ html.pnl body > *:not(.side):not(script):not(svg) { display: none !important; }
 html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.1651); transform-origin: 0 0; border-radius: 0; border: 0; }
 
 /* ?crop=1: the right part of the desktop page (end of the player + the FanZone side panel), panel in focus */
-html.crp, html.crp body { width: 940px !important; height: 720px !important; overflow: hidden !important; }
+html.crp, html.crp body { width: 990px !important; height: 720px !important; overflow: hidden !important; }
 html.crp body { position: relative; }
 html.crp body > * { translate: -605px -50px; }
 html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 632px; z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
@@ -240,6 +240,20 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 .t8 .msgs { bottom: 72px !important; }
 .rf8 { bottom: 72px !important; }
 .tst8 { bottom: 78px !important; }
+
+/* Choose your team (Current) per Figma "Choose your team - Dev" 67:62791 */
+.team { background: radial-gradient(52% 50% at 50% 45%, #191970 0%, #131846 50%, #0F1731 75%, #0C161C 100%) !important; }
+.team .x { right: 12px !important; top: 12px !important; width: 32px !important; height: 32px !important; box-sizing: border-box; background: rgba(8,14,18,.64) !important; border: 1px solid rgba(249,250,250,.2); }
+.team .x .ic { width: 18px !important; height: 18px !important; stroke-width: 2.2 !important; }
+.team .logo { top: 24px !important; width: 74px !important; }
+.team h2 { top: auto !important; bottom: 52% !important; font-size: 18px !important; line-height: 1.38; }
+.team .opts { left: 50% !important; right: auto !important; width: 255px; transform: translateX(-50%); top: 52% !important; margin-top: -10px; }
+.team .opt { width: 100px !important; gap: 16px !important; font-size: 16px !important; }
+.team .opt .tl { width: 100px; height: 100px; border-radius: 24px; overflow: hidden; display: grid; place-items: center; transition: transform .2s; }
+.team .opt .tl img { width: 68px !important; height: 68px !important; border-radius: 0 !important; object-fit: contain; }
+.team .opt:hover .tl { transform: translateY(-3px); }
+.team .opt:hover img { transform: none !important; }
+.team .vs { margin-top: 38px; font-size: 12px !important; font-weight: 800; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -318,9 +332,9 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
     <img class="logo" src="assets/icons/fanzone-logo.svg" alt="FanZone">
     <h2>Choose your team</h2>
     <div class="opts">
-      <button class="opt" type="button"><img src="assets/vec/bayern.svg" alt="">Bayern</button>
+      <button class="opt" type="button"><span class="tl" style="background:#DC052D"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button>
       <span class="vs">vs</span>
-      <button class="opt" type="button"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</button>
+      <button class="opt" type="button"><span class="tl" style="background:#FDE100"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button>
     </div>
   </section>
 
