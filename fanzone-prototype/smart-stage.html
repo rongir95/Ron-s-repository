@@ -173,9 +173,9 @@ html, body { margin: 0; width: 1400px; height: 720px; overflow: hidden; backgrou
     frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: SY[k] }); }; post(f, { fz: "hold", id: SY[k] }); });
     function beat() {
             frs.forEach(function (f) { post(f, { fz: "fold" }); });
-      later(function () { frs.forEach(function (f) { post(f, { fz: "hold", id: SY[frs.indexOf(f)] }); post(f, { fz: "open" }); }); }, 2200);
+      later(function () { frs.forEach(function (f) { post(f, { fz: "hold", id: SY[frs.indexOf(f)] }); post(f, { fz: "open" }); }); }, 4000);
     }
-    later(beat, 4500); every(beat, 9000);
+    later(beat, 7000); every(beat, 13000);
   }
   // 3. layers: the stack breathes apart; the content layer swaps with the phone
   function layers() {
