@@ -116,6 +116,19 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tp8.chosen .fcb { flex-grow: 1; }
 .tsub { margin: 0; font-size: 13px; line-height: 1.4; color: #8D9295; transition: color .4s ease; }
 .tp8.chosen + .tsub { color: #F9FAFA; }
+/* mini game (Figma Mini games "Trivia main" 3766:11918: Play / Bench / Cut) */
+.mg { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 10px 12px; border-radius: 12px; overflow: hidden; background: #050B1F url("assets/minigames/pbc-stadium.jpg") center 30% / cover; text-align: center; }
+.mg .lg { width: 116px; height: auto; display: block; margin-bottom: -2px; }
+.mg > b { font-size: 15px; line-height: 1.2; }
+.mg > small { font-size: 11px; color: #C5C7CA; }
+.mg .cards { width: 250px; height: auto; display: block; margin: 4px 0 2px; }
+.mg .cd { width: 100%; border-radius: 10px; padding: 6px 0 4px; background: rgba(8,14,18,.55); box-shadow: inset 0 0 0 1px rgba(255,214,0,.45), inset 0 0 0 1px rgba(60,120,255,.3); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mg .cd > span { font-size: 11px; color: #C5C7CA; }
+.mg .cd div { display: flex; align-items: flex-start; gap: 10px; }
+.mg .cd i { font-style: normal; display: flex; flex-direction: column; align-items: center; font-size: 8px; font-weight: 700; letter-spacing: .06em; color: #C5C7CA; }
+.mg .cd i b { font-size: 20px; line-height: 1.1; color: #F9FAFA; font-variant-numeric: tabular-nums; }
+.mg .cd em { font-style: normal; font-weight: 700; font-size: 18px; line-height: 1.1; }
+.mg .go { width: 100%; height: 38px; margin-top: 6px; border-radius: 8px; background: #F9FAFA; color: #0C161C; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 /* the type dots under the card: which activation the container holds */
 .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
 .dots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); transition: width .35s ease, background-color .35s ease; }
@@ -217,12 +230,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       bd: '<span class="im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"></span><p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>' },
     { id: "team", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Who are you rooting for?</b>', tm: false, pv: "Pick your team for this match", th: "",
       bd: '<div class="tp8" id="tp8"><span class="fcb"><img src="assets/vec/bayern.svg" alt="">Bayern München</span><span class="bvb"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</span></div><p class="tsub" id="tsub">Your ring and reactions take your team\u2019s colours.</p>' },
-    { id: "trivia", hl: QIC + '<b>Trivia</b>', tm: false, pv: "Trivia: the design is on its way", th: "",
-      bd: '<div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="#8D9295" stroke-width="1.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#8D9295" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#8D9295"/></svg><b>Trivia</b>Same container, the design is on its way</div><div class="bars"><i></i><i></i></div>' }
+    { id: "game", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#F9FAFA" stroke-width="1.6"/><path d="M7.5 10v4M5.5 12h4" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.2" fill="#FFFA00"/><circle cx="17.8" cy="13.4" r="1.2" fill="#F9FAFA"/></svg><b>Mini game</b>', tm: false, pv: "Play, bench or sell? 5h 24m left", th: "assets/minigames/pbc-logo.png",
+      bd: '<div class="mg"><img class="lg" src="assets/minigames/pbc-logo.png" alt="Play Bench Cut"><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt="Messi: play, Ronaldo: bench, Mbapp\u00e9: sell"><div class="cd"><span>New game starts in</span><div><i><b>05</b>HRS</i><em>:</em><i><b>24</b>MINS</i><em>:</em><i><b id="mgS">48</b>SECS</i></div></div><span class="go">Play now</span></div>' },
   ];
   KINDS.push({ id: "empty", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#6D7377" stroke-width="1.6" stroke-dasharray="3 3"/></svg><b style="color:#8D9295">Activation</b>', tm: false, pv: "Waiting for an activation", th: "",
     bd: '<div class="ph" style="height:180px"><b>Activation slot</b>Poll, Pinned image, Trivia…</div>' });
   function two(n) { return (n < 10 ? "0" : "") + n; }
+  setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);
   setInterval(function () { secs = secs > 0 ? secs - 1 : 900; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   function fold(shut) { sc.classList.toggle("shut", shut); $("hd").setAttribute("aria-expanded", String(!shut)); }
