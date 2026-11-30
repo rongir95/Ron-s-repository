@@ -57,6 +57,56 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .fly { position: absolute; width: 44px; height: 44px; z-index: 4; pointer-events: none; animation: fly 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes fly { 0% { transform: translate(0, 0) scale(.8); opacity: 1; } 100% { transform: translate(var(--dx), -260px) scale(1.15) rotate(var(--r)); opacity: 0; } }
 .home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+
+/* ---- Who are you rooting for? (?v=fav / ?v=none) ---- */
+.rf { display: none; }
+body.pk .rf { display: block; position: relative; overflow: hidden; max-height: 0; opacity: 0; transform: translateY(14px); transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .45s cubic-bezier(.2,.8,.2,1), margin .45s ease; }
+body.pk .bar::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; bottom: 26px; border-radius: 22px; background: #1B2326; box-shadow: 0 -1px 0 rgba(249,250,250,.08), 0 -12px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(20px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+body.pk.ask .bar::before { opacity: 1; transform: none; }
+body.pk.ask .rf { max-height: 110px; opacity: 1; transform: none; margin-bottom: 12px; }
+body.pk.done .bar::before { opacity: 0; transform: translateY(20px); }
+.rf .rt { padding-top: 14px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 700; transition: opacity .3s ease; }
+.rf .pills { position: relative; display: flex; gap: 8px; margin-top: 12px; }
+.pl { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; overflow: hidden; white-space: nowrap; font-size: 15px; font-weight: 700; background: var(--pb, #2A3338); color: var(--pc, #F9FAFA); transition: flex-grow .5s cubic-bezier(.2,.8,.2,1), flex-basis .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease, margin .5s cubic-bezier(.2,.8,.2,1), transform .15s ease, filter .4s ease; }
+.pl:active { transform: scale(.97); }
+.pl .cr { position: relative; flex: none; width: 24px; height: 24px; display: block; }
+.pl .cr img { width: 24px; height: 24px; display: block; object-fit: contain; }
+.pl .st { position: absolute; right: -5px; top: -5px; width: 13px; height: 13px; border-radius: 50%; background: #FFFA00; display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--pb, #2A3338); }
+.pl .st svg { width: 8px; height: 8px; display: block; }
+body.v-fav .pl[data-t="bayern"] { --pb: #DC052D; --pc: #fff; }
+body.v-fav .pl[data-t="bvb"] { --pb: #FDE100; --pc: #0C161C; }
+.pills.chosen .pl { flex-grow: 0; flex-basis: 0; opacity: 0; margin-left: -8px; pointer-events: none; }
+.pills.chosen .pl.on { flex-grow: 1; flex-basis: 100%; opacity: 1; margin-left: 0; }
+.pills.chosen .pl.on:first-child { margin-left: 0; }
+.pills.fade .pl.on { opacity: .45; filter: saturate(.6); }
+/* the burst around the crest */
+.pl .sp { position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--sc, #F9FAFA); opacity: 0; pointer-events: none; }
+.pl.burst .sp { animation: sp .75s cubic-bezier(.15,.7,.3,1) forwards; }
+@keyframes sp { 0% { opacity: 1; transform: rotate(var(--a)) translateX(4px) scale(1.4); } 70% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--d, 22px)) scale(.6); } }
+.pl.burst .cr img { animation: crPop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes crPop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: none; } }
+.pl .st[hidden] { display: none; }
+body.pk .compose, body.pk .rf { position: relative; z-index: 1; }
+.pl .sp { width: 4px; height: 4px; margin: -2px; }
+/* the tap hint for the demo */
+.tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(249,250,250,.35); box-shadow: 0 0 0 2px rgba(249,250,250,.6); pointer-events: none; z-index: 5; opacity: 0; }
+.tap.go { animation: tap .9s ease forwards; }
+@keyframes tap { 0% { opacity: 0; transform: scale(1.6); } 35% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.4); } }
+/* before you choose: plain reactions and a neutral ring; after: your team's */
+body.pk .trx { display: none; }
+body.pk .grx { display: flex; }
+.grx { display: none; }
+body.pk.done.t-bayern .trx { display: flex; animation: trxIn .5s cubic-bezier(.3,1.5,.5,1) both; }
+body.pk.done.t-bayern .trx + .trx { animation-delay: .08s; }
+body.pk.done.t-bayern .grx { display: none; }
+@keyframes trxIn { from { opacity: 0; transform: scale(.4) translateY(8px); } to { opacity: 1; transform: none; } }
+body.pk .compose .me { border-color: #8D9295; transition: border-color .4s ease; }
+body.pk.done.t-bayern .compose .me { border-color: #DC052D; }
+body.pk.done.t-bvb .compose .me { border-color: #FDE100; }
+body.pk .toast { display: none; }
+body.pk.done .toast { display: flex; }
+body.pk.done.t-bvb .toast { background: radial-gradient(120% 140% at 0% 0%, #FFF35A, #F2C400); color: #0C161C; }
+body.pk.done.t-bvb .toast::after { background: #F2C400; right: 150px; }
 </style>
 </head>
 <body>
@@ -80,10 +130,19 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Mirai</div><div class="tx">Ah, so close! The goalkeeper stopped it.</div></div></div>
   </div>
   <div class="bar" id="bar">
+    <div class="rf" id="rf">
+      <div class="rt">Who are you rooting for?</div>
+      <div class="pills" id="pills">
+        <button type="button" class="pl" data-t="bayern" style="--sc:#FFFFFF"><span class="cr"><img src="assets/vec/bayern.svg" alt=""><span class="st" hidden><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg></span></span>Bayern München</button>
+        <button type="button" class="pl" data-t="bvb" style="--sc:#FDE100"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button>
+      </div>
+    </div>
     <div class="toast" id="toast" role="status"><i><img src="assets/vec/bayern.svg" alt=""></i><b>React with emojis inspired by your favorite team</b></div>
     <div class="compose">
       <span class="me"><img src="assets/avatars/me.png" alt=""></span>
       <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx grx" data-rx="assets/reactions/cheer.png" aria-label="Cheer"><img src="assets/reactions/cheer.png" alt=""></button>
+      <button type="button" class="trx grx" data-rx="assets/reactions/like.png" aria-label="Like"><img src="assets/reactions/like.png" alt=""></button>
       <button type="button" class="trx hi" data-rx="assets/teamrx/flag.png" aria-label="React with the Bayern flag"><img src="assets/teamrx/flag.png" alt=""></button>
       <button type="button" class="trx hi" data-rx="assets/teamrx/scarf.png" aria-label="React with the Bayern scarf"><img src="assets/teamrx/scarf.png" alt=""></button>
     </div>
@@ -137,9 +196,53 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     var t = $("toast"); t.classList.remove("out"); t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
     [].forEach.call(document.querySelectorAll(".trx"), function (x) { x.classList.remove("hi"); void x.offsetWidth; x.classList.add("hi"); });
     clearTimeout(toastT); toastT = setTimeout(hideToast, 7000);
+    if (document.body.classList.contains("pk")) hideToast();
   }
-  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") reset(); });
-  reset();
+
+  // ---- Who are you rooting for? ----
+  var V = (location.search.match(/[?&]v=(fav|none)/) || [])[1], pickT = [], picked = false;
+  if (V) {
+    document.body.classList.add("pk", "v-" + V);
+    if (V === "fav") document.querySelector('.pl[data-t="bayern"] .st').hidden = false;
+    [].forEach.call(document.querySelectorAll(".pl"), function (pl) {
+      for (var k = 0; k < 10; k++) { var d = document.createElement("i"); d.className = "sp"; d.style.setProperty("--a", (k * 36 + (k % 2) * 12) + "deg"); d.style.setProperty("--d", (18 + (k % 3) * 6) + "px"); pl.querySelector(".cr").appendChild(d); }
+      pl.addEventListener("click", function (e) { if (e.isTrusted) clearPick(); choose(pl); });
+    });
+  }
+  function clearPick() { pickT.forEach(clearTimeout); pickT = []; }
+  function later(f, ms) { pickT.push(setTimeout(f, ms)); }
+  function choose(pl) {
+    if (picked) return; picked = true;
+    var pills = $("pills"), t = pl.getAttribute("data-t");
+    pl.classList.add("on"); pills.classList.add("chosen");
+    later(function () { pl.classList.add("burst"); }, 380);
+    later(function () { pills.classList.add("fade"); }, 1900);
+    later(function () { document.body.classList.remove("ask"); }, 2350);
+    later(function () {
+      document.body.classList.add("done", "t-" + t);
+      var tb = $("toast").querySelector("b"), ti = $("toast").querySelector("img");
+      if (t === "bvb") { tb.textContent = "You're with Dortmund today. Your ring is in BVB colours"; ti.src = "assets/poll/logo-bvb.png"; }
+      else { tb.textContent = "React with emojis inspired by your favorite team"; ti.src = "assets/vec/bayern.svg"; }
+      var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = "";
+      clearTimeout(toastT); toastT = setTimeout(hideToast, 6000);
+    }, 2800);
+  }
+  function startPick() {
+    if (!V) return; clearPick(); picked = false;
+    var pills = $("pills"); pills.className = "pills";
+    [].forEach.call(document.querySelectorAll(".pl"), function (x) { x.classList.remove("on", "burst"); });
+    document.body.classList.remove("ask", "done", "t-bayern", "t-bvb");
+    later(function () { document.body.classList.add("ask"); }, 900);
+    // the demo taps for you if you don't
+    later(function () {
+      var pl = document.querySelector('.pl[data-t="bayern"]'), r = pl.getBoundingClientRect(), h = document.createElement("i");
+      h.className = "tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px";
+      document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000);
+      later(function () { choose(pl); }, 380);
+    }, 3600);
+  }
+  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { reset(); startPick(); } });
+  reset(); startPick();
 })();
 </script>
 </body>
