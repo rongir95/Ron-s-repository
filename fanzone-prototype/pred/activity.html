@@ -16,9 +16,9 @@ body { width: 375px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sa
 small.k { display: block; font-size: 12px; color: #8D9295; }
 h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
 /* poll */
-.op { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 8px; height: 52px; width: 100%; padding: 0 12px 0 8px; margin-bottom: 10px; border-radius: 12px; background: rgba(249,250,250,.10); overflow: hidden; cursor: pointer; }
+.op { all: unset; box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 10px; height: 64px; width: 100%; padding: 0 14px 0 10px; margin-bottom: 12px; border-radius: 12px; background: rgba(249,250,250,.10); overflow: hidden; cursor: pointer; }
 .op .f { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
-.op img { position: relative; width: 36px; height: 36px; border-radius: 50%; }
+.op img { position: relative; width: 42px; height: 42px; border-radius: 50%; }
 .op .n { position: relative; flex: 1; font-size: 16px; }
 .op .p { position: relative; font-weight: 700; display: none; }
 .done .op { cursor: default; }
@@ -27,7 +27,32 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
 .op.mine .f { background: rgba(255,250,0,.18); }
 .meta { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: #C5C7CA; }
 .meta em { font-style: normal; color: #FFFA00; font-weight: 700; }
-/* mini game: penalty */
+/* mini game: Play / Bench / Cut (Figma Mini games, PBS v1) */
+.pb { position: relative; margin: -4px -16px 0; padding: 4px 16px 18px; min-height: 470px; border-radius: 14px; background: #050B1F url("../assets/minigames/pbc-stadium.jpg") center 18% / cover; text-align: center; overflow: hidden; }
+.pbl { display: block; width: 150px; margin: 0 auto -4px; }
+.pbm { display: block; font-size: 16px; }
+.pbq { margin: 6px 20px 14px; font-size: 13px; line-height: 1.4; color: #C5C7CA; }
+.slots { display: flex; justify-content: center; gap: 10px; }
+.sl { all: unset; position: relative; width: 88px; height: 126px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.sl span { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.sl i { flex: 1; width: 100%; border-radius: 12px; border: 1.5px dashed var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); display: flex; align-items: center; justify-content: center; overflow: hidden; transition: background-color .2s ease; }
+.sl i img { width: 100%; height: 100%; object-fit: contain; animation: pIn .35s cubic-bezier(.3,1.5,.5,1); }
+.sl i b { position: absolute; bottom: -24px; left: 0; right: 0; font-size: 15px; font-weight: 700; }
+@keyframes pIn { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.sl[data-s="0"] { --c: #2E8BFF; } .sl[data-s="0"] span { color: #4C9BFF; }
+.sl[data-s="1"] { --c: #E5242C; } .sl[data-s="1"] span { color: #FF4A4F; }
+.sl[data-s="2"] { --c: #F2B705; } .sl[data-s="2"] span { color: #FFC21A; }
+.pb.pick .sl:not(.full) i { background: color-mix(in srgb, var(--c) 28%, transparent); }
+.pcs { display: flex; justify-content: center; gap: 14px; margin-top: 18px; min-height: 120px; }
+.pc { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform .2s ease, opacity .2s ease; }
+.pc img { width: 72px; height: auto; display: block; filter: saturate(.15) brightness(.95); border-radius: 10px; }
+.pc span { font-size: 12px; color: #F9FAFA; }
+.pc.on { transform: translateY(-8px) scale(1.06); }
+.pc.on img { filter: none; box-shadow: 0 0 0 2px #FFFA00; }
+.pc.used { opacity: 0; pointer-events: none; }
+.pbr { margin-top: 30px; }
+.pbr small { display: block; font-size: 12px; color: #C5C7CA; }
+/* mini game: penalty (old) */
 .pitch { position: relative; height: 330px; border-radius: 14px; overflow: hidden; background: linear-gradient(#123A22, #1E6B3A 60%, #238046); }
 .pitch .net { position: absolute; left: 32px; right: 32px; top: 30px; height: 140px; border: 4px solid #F9FAFA; border-bottom: 0; background-image: linear-gradient(rgba(249,250,250,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(249,250,250,.18) 1px, transparent 1px); background-size: 16px 16px; }
 .zone { all: unset; position: absolute; top: 34px; height: 136px; width: calc((100% - 72px) / 3); cursor: pointer; border-radius: 6px; }
@@ -64,17 +89,14 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
   <div class="meta"><span id="pv">5.7K fans voted</span><span>Closes in <em id="pt">01:24</em></span></div>
 </section>
 <section class="v" id="game" hidden>
-  <small class="k">Mini game · Penalty shootout</small>
-  <h2>Pick a corner and beat the keeper</h2>
-  <div class="pitch">
-    <div class="net"></div>
-    <button class="zone" data-z="0" aria-label="Shoot left"></button><button class="zone" data-z="1" aria-label="Shoot middle"></button><button class="zone" data-z="2" aria-label="Shoot right"></button>
-    <div class="gk" id="gk"><svg width="64" height="76" viewBox="0 0 64 76"><circle cx="32" cy="12" r="10" fill="#F2C9A0"/><rect x="18" y="22" width="28" height="30" rx="8" fill="#FFFA00"/><rect x="2" y="24" width="18" height="8" rx="4" fill="#FFFA00"/><rect x="44" y="24" width="18" height="8" rx="4" fill="#FFFA00"/><rect x="21" y="50" width="9" height="24" rx="4" fill="#0C161C"/><rect x="34" y="50" width="9" height="24" rx="4" fill="#0C161C"/></svg></div>
-    <div class="spot"></div><div class="gball" id="gball"></div>
-    <div class="res" id="gres"></div>
+  <div class="pb">
+    <img class="pbl" src="../assets/minigames/pbc-logo.png" alt="Play Bench Cut">
+    <b class="pbm">Bayern vs. Dortmund</b>
+    <p class="pbq" id="pbq">Who plays, who sits, who goes? Tap a player, then a spot.</p>
+    <div class="slots"><button class="sl" data-s="0" type="button"><span>Play</span><i></i></button><button class="sl" data-s="1" type="button"><span>Bench</span><i></i></button><button class="sl" data-s="2" type="button"><span>Sell</span><i></i></button></div>
+    <div class="pcs" id="pcs"><button class="pc" data-p="0" type="button"><img src="../assets/minigames/card-messi.png" alt=""><span>Messi</span></button><button class="pc" data-p="1" type="button"><img src="../assets/minigames/card-ronaldo.png" alt=""><span>Ronaldo</span></button><button class="pc" data-p="2" type="button"><img src="../assets/minigames/card-mbappe.png" alt=""><span>Mbappé</span></button></div>
+    <div class="pbr" id="pbr" hidden><small>Based on global fan votes</small><button class="btn" type="button" id="pbAgain">Play again</button></div>
   </div>
-  <div class="score" id="gsc"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="hint" id="ghint">Tap a corner to shoot · 5 shots</div>
 </section>
 <section class="v" id="trivia" hidden>
   <div class="tb"><i id="tbar"></i></div>
@@ -104,23 +126,25 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
     var left = 84; setInterval(function () { left = left <= 0 ? 90 : left - 1; $("pt").textContent = "0" + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); }, 1000);
   }
   if (k === "game") {
-    var shot = 0, goals = 0, busy = false, X = [-88, 0, 88];
-    [].forEach.call(document.querySelectorAll(".zone"), function (z) {
-      z.onclick = function () {
-        if (busy || shot >= 5) return; busy = true;
-        var zi = +z.dataset.z, kd = Math.floor(Math.random() * 3), goal = kd !== zi;
-        $("gball").style.transform = "translate(" + X[zi] + "px, -" + (180 - (zi === 1 ? 10 : 0)) + "px) scale(.7)";
-        $("gk").style.transform = "translateX(" + X[kd] + "px) rotate(" + (kd === 0 ? -35 : kd === 2 ? 35 : 0) + "deg)";
-        setTimeout(function () {
-          var r = $("gres"); r.textContent = goal ? "GOAL!" : "SAVED"; r.style.color = goal ? "#FFFA00" : "#F9FAFA"; r.classList.add("on");
-          $("gsc").children[shot].classList.add(goal ? "g" : "s"); shot++; if (goal) goals++;
-          setTimeout(function () {
-            r.classList.remove("on"); $("gball").style.transform = ""; $("gk").style.transform = ""; busy = false;
-            $("ghint").textContent = shot >= 5 ? "You scored " + goals + " of 5 · +" + goals * 20 + " coins" : "Shot " + (shot + 1) + " of 5";
-          }, 1100);
-        }, 520);
-      };
-    });
+    var PL = ["Messi", "Ronaldo", "Mbapp\u00e9"], PIMG = ["messi", "ronaldo", "mbappe"], VOTE = [["60%", "30%", "10%"], ["22%", "58%", "20%"], ["18%", "12%", "70%"]], sel = null, placed = 0;
+    var pb = document.querySelector(".pb");
+    function reset() {
+      sel = null; placed = 0; pb.classList.remove("pick"); $("pbr").hidden = true; $("pbq").textContent = "Who plays, who sits, who goes? Tap a player, then a spot.";
+      [].forEach.call(document.querySelectorAll(".sl"), function (x) { x.classList.remove("full"); x.querySelector("i").innerHTML = ""; });
+      [].forEach.call(document.querySelectorAll(".pc"), function (x) { x.classList.remove("on", "used"); });
+    }
+    [].forEach.call(document.querySelectorAll(".pc"), function (c) { c.onclick = function () { [].forEach.call(document.querySelectorAll(".pc"), function (x) { x.classList.toggle("on", x === c); }); sel = c; pb.classList.add("pick"); }; });
+    [].forEach.call(document.querySelectorAll(".sl"), function (sl) { sl.onclick = function () {
+      if (!sel || sl.classList.contains("full")) return;
+      var p = +sel.dataset.p, si = +sl.dataset.s; sl.classList.add("full");
+      var im = document.createElement("img"); im.src = sel.querySelector("img").src; im.alt = ""; sl.querySelector("i").innerHTML = ""; sl.querySelector("i").appendChild(im);
+      sl.dataset.p = p; sel.classList.remove("on"); sel.classList.add("used"); sel = null; pb.classList.remove("pick"); placed++;
+      if (placed === 3) setTimeout(function () {
+        [].forEach.call(document.querySelectorAll(".sl"), function (x) { var b = document.createElement("b"); b.textContent = VOTE[+x.dataset.p][+x.dataset.s]; x.querySelector("i").appendChild(b); });
+        $("pbq").textContent = "Here is how your picks stack up against other fans."; $("pbr").hidden = false;
+      }, 350);
+    }; });
+    $("pbAgain").onclick = reset;
   }
   if (k === "trivia") {
     var Q = [["Who has won more Bundesliga titles?", ["Bayern", "Dortmund"], 0], ["Which club plays at the Signal Iduna Park?", ["Bayern", "Leverkusen", "Dortmund", "Leipzig"], 2], ["How many points is a win worth?", ["1", "2", "3", "4"], 2]];

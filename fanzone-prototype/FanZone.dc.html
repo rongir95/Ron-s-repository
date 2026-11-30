@@ -5631,7 +5631,7 @@ class Component extends DCLogic {
     };
     window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
   };
-  goHome = () => { if (this.state.fzExpanded || this.state.fzCollapsed) this.setState({ fzExpanded: false, fzCollapsed: false }); this.pollEnd(true); if (this.state.fbPhase) this.stopBattle(); if (this.state.qzPhase) this.closeQuiz(); clearTimeout(this._lbT); if (this.state.lbOpen) this.setState({ lbOpen: false, lbLoading: false }); clearTimeout(this._gzT); if (this.state.gzOpen) this.setState({ gzOpen: false, gzExpanded: false, gzQuery: "" }); clearTimeout(this._ftueTimer); this.setState({ screen: this.state.fanzoneFrom === "fixture" ? "fixture" : "home", showFtue: false }); };
+  goHome = () => { var _ret = new URLSearchParams(location.search).get("ret"); if (_ret && /^[\w.-]+\.html(\?[\w=&.%-]*)?$/.test(_ret)) { location.href = _ret; return; } if (this.state.fzExpanded || this.state.fzCollapsed) this.setState({ fzExpanded: false, fzCollapsed: false }); this.pollEnd(true); if (this.state.fbPhase) this.stopBattle(); if (this.state.qzPhase) this.closeQuiz(); clearTimeout(this._lbT); if (this.state.lbOpen) this.setState({ lbOpen: false, lbLoading: false }); clearTimeout(this._gzT); if (this.state.gzOpen) this.setState({ gzOpen: false, gzExpanded: false, gzQuery: "" }); clearTimeout(this._ftueTimer); this.setState({ screen: this.state.fanzoneFrom === "fixture" ? "fixture" : "home", showFtue: false }); };
 
   // ---- navigation ----
   animateClose = (cb) => {

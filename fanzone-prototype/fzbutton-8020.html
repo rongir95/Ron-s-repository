@@ -297,6 +297,14 @@ html.pulse .pz { display: block; }
 .pz::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a), #3D4549 0 62%, rgba(255,250,0,.15) 70%, #FFFA00 82%, rgba(255,250,0,.15) 92%, #3D4549 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 3.2s linear infinite; pointer-events: none; }
 .pz .gm8 img.pbc { flex: none; width: 128px; height: auto; display: block; }
 .pz .kk img.pbl { height: 22px; width: auto; display: block; margin: -4px 0; }
+/* shared FanZone card style with the engagements carousel */
+.pz { border-radius: 16px; }
+.pz .join { height: 30px; padding: 0 12px 0 14px; font-size: 13px; gap: 2px; }
+.pz .join svg { width: 12px; height: 12px; }
+.pz .kk { font-size: 11px; }
+/* avatars in the live pill: the face only, no ring (the source images carry a ring, so crop to the face) */
+.pz .lav img { width: 26px; height: 26px; margin: -4px -8px -4px -10px; box-shadow: none; border-radius: 0; clip-path: circle(34% at 50% 50%); object-fit: cover; }
+.pz .lav img:first-child { margin-left: -4px; }
 </style></head>
 <body>
 <script>if (/[?&]solo=1/.test(location.search)) document.documentElement.classList.add("solo"); if (/[?&]v=pulse/.test(location.search)) document.documentElement.classList.add("pulse");</script>
@@ -462,7 +470,7 @@ html.pulse .pz { display: block; }
   card.addEventListener("click", function () {
     if (document.documentElement.classList.contains("solo")) return;
     // FanZone opens: the skeleton loader first, then Choose your team
-    location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team");
+    location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team&ret=" + encodeURIComponent("fzbutton-8020.html"));
   });
   window.addEventListener("message", function (e) {
     if (!e.data) return;
@@ -569,7 +577,7 @@ html.pulse .pz { display: block; }
   setM(M);
   $("pz").addEventListener("click", function () {
     if (document.documentElement.classList.contains("solo")) return;
-    location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team");
+    location.href = "skeleton.html?v=new&next=" + encodeURIComponent("FanZone.dc.html?embed=1&reset=1&start=fanzone&lite=1&moment=team&ret=" + encodeURIComponent("fzbutton-8020.html?v=pulse"));
   });
   window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });
   start();
