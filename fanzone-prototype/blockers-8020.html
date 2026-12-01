@@ -283,7 +283,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function set(s) {
     state = s; clearInterval(T); if ($("rmSheet")) $("rmSheet").hidden = true;
     if (CUR) {
-      $("cDel").classList.toggle("on", s === "removed"); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked"); $("cDis").classList.toggle("on", s === "disabled");
+      $("cDel").classList.toggle("on", s === "removed"); if (s === "removed") $("chat").insertBefore($("cDel"), $("cMine")); $("cTemp").classList.toggle("on", s === "muted"); $("cBlk").classList.toggle("on", s === "blocked"); $("cDis").classList.toggle("on", s === "disabled");
       $("compose").hidden = s !== "removed";
       document.querySelector(".bar").classList.toggle("blk", s !== "removed");
       if (s === "muted") { secs = TOTAL; tickCur(); T = setInterval(function () { if (secs > 0) { secs--; tickCur(); } }, 1000); }
@@ -332,7 +332,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       var nm = el.querySelector(".nm"); nm.textContent = m[0];
       if (m[4]) { var h = document.createElement("span"); h.className = "host"; h.textContent = "HOST"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(h); }
       el.querySelector(".tx").textContent = m[3];
-      chat.insertBefore(el, $("cDel"));
+      chat.insertBefore(el, $("cMine"));   // new messages land under the removed notice, so it scrolls up with the chat
       var all = chat.querySelectorAll(".msg:not(.cdel):not(.rmmsg)");
       if (all.length > 16) all[0].remove();
     }
