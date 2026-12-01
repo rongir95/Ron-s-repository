@@ -79,6 +79,10 @@ body.eng .x { right: 16px; top: 16px; }
 body.eng .tabs button.on { background: #F9FAFA; color: #0C161C; padding: 0 14px 0 12px; }
 body.eng .tabs button.on .tf { display: none; }
 body.eng .game { top: 56px; height: calc(100% - 56px); }
+/* the grab line is a handle */
+body.eng .head::before { cursor: grab; }
+body.eng .tabs { touch-action: pan-x; }
+.head, .tabs, .tabs * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
 </style>
 </head>
 <body data-fz-root>
@@ -101,7 +105,7 @@ body.eng .game { top: 56px; height: calc(100% - 56px); }
 <script>
 {
   const body = document.body, sheet = document.getElementById("sheet"), head = document.getElementById("head"), brand = document.getElementById("brand");
-  const OPEN = 279, EXP = 142;
+  const OPEN = 279, EXP = 76;
   let top = OPEN, game = null;
   const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); };
   const TTL = { poll: "Poll", game: "Play, bench or sell?", trivia: "DAZN Trivia" };
@@ -141,26 +145,48 @@ body.eng .game { top: 56px; height: calc(100% - 56px); }
   document.getElementById("close").addEventListener("click", close);
   document.getElementById("scrim").addEventListener("click", close);
   brand.addEventListener("click", () => !brand.hidden && game && game.contentWindow.postMessage({ pg: "replay" }, "*"));
-  // drag an empty part of the header: up expands the sheet, down brings it back; a long pull down closes it
-  head.addEventListener("pointerdown", e => {
-    if (e.button > 0 || e.target.closest(".ic, #brand")) return;
-    e.preventDefault();
+  // drag the header up to pull the sheet over the match (it stops just under the status bar, like the profile sheet), down to bring it back;
+  // a long pull down closes it. The grab line and the activity pills drag too: a small vertical move turns a press into a drag
+  function startDrag(e, el) {
     const y0 = e.clientY, t0 = top;
     let last = y0, lastT = performance.now(), v = 0;
-    head.classList.add("drag"); head.setPointerCapture(e.pointerId);
+    head.classList.add("drag");
     const move = ev => {
       const now = performance.now(); v = (ev.clientY - last) / Math.max(1, now - lastT); last = ev.clientY; lastT = now;
       setTop(Math.min(OPEN + 160, Math.max(EXP, t0 + ev.clientY - y0)), false);
     };
     const up = () => {
-      head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); head.removeEventListener("pointercancel", up);
+      removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
       head.classList.remove("drag");
       if (top > OPEN + 70) { setTop(OPEN, true); close(); return; }
       const goExp = Math.abs(v) > .3 ? v < 0 : top < (OPEN + EXP) / 2;
       setTop(goExp ? EXP : OPEN, true);
     };
-    head.addEventListener("pointermove", move); head.addEventListener("pointerup", up); head.addEventListener("pointercancel", up);
+    addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  }
+  head.addEventListener("pointerdown", e => {
+    if (e.button > 0 || e.target.closest(".ic, #brand")) return;
+    e.preventDefault(); startDrag(e, head);
   });
+  // on the pills: press, and only once the finger moves up or down does it become a drag (a plain tap still switches activity)
+  let swallowClick = false;
+  const tabsEl = document.getElementById("tabs");
+  tabsEl.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    const y0 = e.clientY, x0 = e.clientX;
+    const pre = ev => {
+      if (Math.abs(ev.clientY - y0) > 8 && Math.abs(ev.clientY - y0) > Math.abs(ev.clientX - x0)) {
+        removeEventListener("pointermove", pre); removeEventListener("pointerup", end);
+        swallowClick = true; startDrag(e, tabsEl);
+      }
+    };
+    const end = () => { removeEventListener("pointermove", pre); removeEventListener("pointerup", end); };
+    addEventListener("pointermove", pre); addEventListener("pointerup", end);
+  });
+  tabsEl.addEventListener("dragstart", e => e.preventDefault());
+  tabsEl.addEventListener("click", e => { if (swallowClick) { e.stopPropagation(); e.preventDefault(); swallowClick = false; } }, true);
+  // tap the grab line: toggle between open and pulled up
+  head.addEventListener("click", e => { if (body.classList.contains("eng") && e.clientY - head.getBoundingClientRect().top < 16) setTop(top === EXP ? OPEN : EXP, true); });
 }
 </script>
 </body>
