@@ -86,7 +86,7 @@
     },
 
     // WRONG — picked, kept as is
-    wrong: () => { tone(220, 0, 0.24, { vol: 0.11, attack: 0.012, f2: 185 }); tone(110, 0, 0.2, { vol: 0.05, attack: 0.012 }); },
+    wrong: () => { tone(220, 0, 0.24, { vol: 0.132, attack: 0.012, f2: 185 }); tone(110, 0, 0.2, { vol: 0.06, attack: 0.012 }); },   // +20 % (2026-11-30)
 
     // COINS — round 4: B3 "ti-ting" (two quick notes up) made deeper and heavier; B3 kept for comparison; i = which coin
     coinB3: (i = 0) => { const f = semis(4186, i); tone(f, 0, 0.16, { vol: 0.026, attack: 0.001 }); tone(f * 1.26, 0.06, 0.38, { vol: 0.026, attack: 0.001, f2: f * 1.25 }); },
@@ -111,14 +111,17 @@
   const playFile = (url, gain = 1) => {
     const c = audio();
     if (!fileGain.g) { fileGain.g = c.createGain(); fileGain.g.gain.value = volume; fileGain.g.connect(c.destination); }
-    const go = buf => { if (!(buf instanceof AudioBuffer)) return; const src = c.createBufferSource(), g = c.createGain(); g.gain.value = gain; src.buffer = buf; src.connect(g); g.connect(fileGain.g); src.start(); };
-    if (files[url] instanceof AudioBuffer) return go(files[url]);
+    const go = buf => { if (!(buf instanceof AudioBuffer)) return null; const src = c.createBufferSource(), g = c.createGain(); g.gain.value = gain; src.buffer = buf; src.connect(g); g.connect(fileGain.g); src.start(); return src; };
+    if (files[url] instanceof AudioBuffer) return go(files[url]);   // returns the playing source (so it can be stopped)
     load(url).then(go);
   };
 
+  let muted = false;
   window.TriviaSound = {
-    play: (name, arg) => S[name] && S[name](arg),
-    file: playFile,
+    play: (name, arg) => !muted && S[name] && S[name](arg),
+    file: (url, gain) => muted ? null : playFile(url, gain),
+    setMuted: m => { muted = !!m; },
+    isMuted: () => muted,
     preload: urls => urls.forEach(load),
     setVolume: v => { volume = v; if (master) master.gain.value = v; if (fileGain.g) fileGain.g.gain.value = v; },
     unlock: () => audio(),

@@ -25,9 +25,15 @@ body.anim .video, body.anim .panel { transition: top .5s cubic-bezier(.22,1,.36,
 .brand.flash { animation: flash .9s ease-out; }
 @keyframes flash { 30% { filter: drop-shadow(0 0 8px rgba(255,255,255,.8)); transform: scale(1.06); } }
 .game { position: absolute; left: 0; top: 56px; width: 375px; height: calc(100% - 56px); border: 0; display: block; background: #080E12; }
+/* Big picture layout: the header is see-through (the game draws its colour and the fade) and the game starts under it */
+body.big .panel { border-radius: 12px 12px 0 0; overflow: hidden; box-shadow: 0 -1px 0 rgba(255,255,255,.2); }
+body.big .head { background: transparent; box-shadow: none; }
+body.big .game { top: 0; height: 100%; }
+body.big .brand { filter: drop-shadow(1px 1px 9.7px rgba(0,0,0,.67)); }
+body.big .x { border-radius: 50%; background: rgba(8,14,18,.4); }
 </style>
 </head>
-<body data-fz-root>
+<body class="big" data-fz-root>
 <img class="status" src="../assets/img/status-bar.svg" alt="">
 <video class="video" src="../assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto" aria-label="Bayern v Dortmund, live"></video>
 <div class="panel">
@@ -70,11 +76,12 @@ body.anim .video, body.anim .panel { transition: top .5s cubic-bezier(.22,1,.36,
   brand.addEventListener("keydown", e => { if (e.key === "Enter") restart(); });
 }
   // preview shortcut from the board: forward "jump to result" to the game
-  // timed with the Current quiz: the questions start 5 s after the slide is shown (Current counts 5-4-3-2-1)
-  let goT = null;
-  const goLater = () => { clearTimeout(goT); goT = setTimeout(() => document.getElementById("game").contentWindow.postMessage({ tr: "go" }, "*"), 5000); };
-  document.getElementById("game").addEventListener("load", goLater);
-  window.addEventListener("message", e => { if (e.data && e.data.fz === "shown") { document.getElementById("game").contentWindow.postMessage({ tr: "replay" }, "*"); goLater(); } if (e.data && e.data.tr === "result") document.getElementById("game").contentWindow.postMessage(e.data, "*"); });
+  window.addEventListener("message", e => {
+    if (!e.data) return;
+    if (e.data.fz === "shown") document.getElementById("game").contentWindow.postMessage({ tr: "replay" }, "*");
+    if (e.data.tr === "layout") document.body.classList.toggle("big", !!e.data.big);
+    if (e.data.tr === "result" || e.data.tr === "question" || e.data.tr === "fx" || e.data.tr === "layout" || e.data.tr === "lang") document.getElementById("game").contentWindow.postMessage(e.data, "*");
+  });
 </script>
 </body>
 </html>

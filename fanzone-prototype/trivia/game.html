@@ -12,7 +12,11 @@
 @font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: block; }
 @font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 700; font-display: block; }
 @font-face { font-family: "DAZN Oscine"; src: url("../pred/fonts/DAZN_Oscine_XBd.ttf") format("truetype"); font-weight: 800 900; font-display: block; }
-:root { --bg: #080E12; --text: #F9FAFA; --font: "DAZN Oscine", system-ui, sans-serif; }
+/* DAZN Oscine JP (supplied 2026-12-01), subset to the game's Japanese text + all kana + Latin; only downloaded in Japanese */
+@font-face { font-family: "DAZN Oscine JP"; src: url("fonts/DAZN_OscineJP_Regular.woff2") format("woff2"); font-weight: 300 500; font-display: block; }
+@font-face { font-family: "DAZN Oscine JP"; src: url("fonts/DAZN_OscineJP_Bold.woff2") format("woff2"); font-weight: 600 700; font-display: block; }
+@font-face { font-family: "DAZN Oscine JP"; src: url("fonts/DAZN_OscineJP_XBold.woff2") format("woff2"); font-weight: 800 900; font-display: block; }
+:root { --bg: #080E12; --text: #F9FAFA; --font: "DAZN Oscine", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif; }   /* Japanese falls back to the phone's Japanese font */
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); }
 body { position: relative; overflow: hidden; color: var(--text); font-family: var(--font); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -22,9 +26,24 @@ button { font: inherit; color: inherit; }
 /* standalone chrome: status bar + header (DAZN TRIVIA · close) */
 .status { position: absolute; left: 0; top: 0; width: 375px; height: 40px; overflow: hidden; z-index: 6; }
 .status img { position: absolute; left: 0; top: -11px; width: 375px; height: 62px; display: block; }
-.top { position: absolute; left: 0; top: 40px; width: 375px; height: 60px; z-index: 6; background: var(--bg); }
+.top { position: absolute; left: 0; top: 40px; width: 375px; height: 60px; z-index: 6; }
+.top > * { z-index: 1; }
+/* big-picture questions (Figma 14846:4632): solid #0C161C down to the logo's top (17px), then 100 % → 0 % by the Points pill's bottom (109px) */
+.hdrfade { position: absolute; left: 0; right: 0; top: 0; height: 109px; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .45s ease;
+  background: linear-gradient(180deg, #0C161C 0px, #0C161C 32px, rgba(12,22,28,.55) 64px, rgba(8,14,18,0) 109px); }   /* solid to the logo's middle, then fades out by the pill's bottom */
+body.bighead .hdrfade { opacity: 1; }
+/* FanZone: the header above is see-through, so the same fade: solid to the logo's middle (28px), 0 by the pill's bottom */
+body.fz .hdrfade { background: linear-gradient(180deg, #0C161C 0px, #0C161C 28px, rgba(12,22,28,.55) 60px, rgba(8,14,18,0) 109px); }
+.top::after { content: ""; position: absolute; inset: 0; background: var(--bg); transition: opacity .45s ease; pointer-events: none; }
+body.bighead .top::after { opacity: 0; }
+/* round dark backs for the header buttons (Figma 14847:4833 / 14846:4784) */
+.top .snd, .top .x { border-radius: 50%; background: rgba(8,14,18,.4); top: 17px; }   /* lined up with the logo, lighter backs (Figma 14847:4833) */
+.top .brand { top: 17px; }
+.top .brand img { filter: drop-shadow(1px 1px 9.7px rgba(0,0,0,.67)); }   /* logo shadow so it reads over the picture */
 .ic { position: absolute; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; background: none; cursor: pointer; }
 .top .x { left: 331px; top: 14px; width: 32px; height: 32px; }
+.top .snd { left: 12px; top: 14px; width: 32px; height: 32px; }   /* sound on/off, where "?" used to be (Figma 14842:44168 / 14842:44171) */
+.snd img { width: 24px; height: 24px; display: block; }
 .brand { position: absolute; left: 135px; top: 15px; width: 105px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
 .brand img { display: block; width: 105px; height: 30px; }
 .brand.flash { animation: flash .9s ease-out; }
@@ -32,14 +51,16 @@ button { font: inherit; color: inherit; }
 body.fz .status, body.fz .top { display: none; }
 
 /* the game area: below the header (standalone) or the whole frame (FanZone) */
-#stage { position: absolute; left: 0; right: 0; top: 100px; bottom: 0; overflow: hidden; touch-action: none; background: var(--bg); }
-body.fz #stage { top: 0; }
+#stage { --hdr: 60px; position: absolute; left: 0; right: 0; top: 40px; bottom: 0; overflow: hidden; touch-action: none; background: var(--bg); }   /* starts under the header (so a picture can run behind it); content starts at --hdr */
+body.fz #stage { top: 0; --hdr: 0px; }
+body.fz.fzbig #stage { --hdr: 56px; }   /* FanZone + Big picture: the iframe runs up behind the FanZone header */
 
 /* one question = one slide */
 .slide { position: absolute; inset: 0; background: var(--bg); will-change: transform; }
-.pic { position: absolute; left: 0; top: 0; width: 100%; height: var(--imgH, 260px); overflow: hidden; background: #0d171d; }
+.pic { position: absolute; left: 0; top: var(--picT, var(--hdr)); width: 100%; height: var(--imgH, 260px); overflow: hidden; background: #0d171d; }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .pic .shade { position: absolute; inset: -1px 0; background: linear-gradient(180deg, rgba(8,14,18,.8) 0%, rgba(8,14,18,0) 20%, rgba(8,14,18,0) 60%, #080E12 100%); }
+.slide.big .pic .shade { background: linear-gradient(180deg, rgba(8,14,18,0) 0%, rgba(8,14,18,0) 58%, rgba(8,14,18,.85) 82%, #080E12 100%); }
 .ph { position: absolute; inset: 0; background:
   radial-gradient(120% 90% at 50% 30%, rgba(114,238,155,.10), rgba(114,238,155,0) 60%),
   repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 34px, rgba(255,255,255,0) 34px 68px),
@@ -67,8 +88,9 @@ body.fz #stage { top: 0; }
 .ans .lg.face { border-radius: 50%; overflow: hidden; align-items: flex-end; }
 .ans .lg.face img { width: var(--ic, 40px); height: var(--ic, 40px); object-fit: cover; }
 .ans .lg.flag img { width: calc(var(--ic, 40px) * .9); height: calc(var(--ic, 40px) * .575); object-fit: cover; border-radius: 4px; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
-.ans .t { flex: 1; }
-.ans .st { flex: none; width: 24px; height: 24px; opacity: 0; transform: scale(.2) rotate(-30deg); }
+.ans .t { flex: 1; min-width: 0; line-height: 20px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }   /* long answers: up to 2 lines, then … */
+.ans .st { position: absolute; right: 16px; top: 50%; margin-top: -12px; width: 24px; height: 24px; opacity: 0; transform: scale(.2) rotate(-30deg); }
+.ans.mine .t, .ans.wrong .t { padding-right: 36px; }   /* make room for the ✓/✗ only once it appears; text uses the full width before */
 .ans .st svg { display: block; }
 @media (hover: hover) { .slide.open .ans:hover { background: rgba(249,250,250,.17); } }
 /* pressed (Figma 14798:33769): a white glow around the button (blur 10.7, 47%) and a faint light edge */
@@ -85,12 +107,14 @@ body.fz #stage { top: 0; }
 @keyframes pulse { 0% { box-shadow: inset 0 0 0 1px #79E99C, 0 0 0 0 rgba(121,233,156,.5); } 100% { box-shadow: inset 0 0 0 1px #79E99C, 0 0 0 10px rgba(121,233,156,0); } }
 
 /* balance pill (top right of the picture) */
-.pill { position: absolute; right: 13px; top: var(--pillT, 10px); z-index: 4; display: flex; align-items: center; gap: 6px; height: 38px; padding: 4px 10px 4px 5px; border-radius: 34px; background: rgba(8,14,18,.26); box-shadow: inset 0 0 0 1px rgba(251,237,125,.22), 0 2px 4px rgba(0,0,0,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pill { position: absolute; right: 13px; top: calc(var(--hdr) + var(--pillT, 10px)); z-index: 4; display: flex; align-items: center; gap: 6px; height: 38px; padding: 4px 10px 4px 5px; border-radius: 34px; background: rgba(8,14,18,.26); box-shadow: inset 0 0 0 1px rgba(251,237,125,.22), 0 2px 4px rgba(0,0,0,.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .pill { height: 42px; padding: 0 16px; gap: 4px; background: rgba(8,14,18,.51); box-shadow: 0 4px 4px rgba(0,0,0,.25); box-sizing: border-box; }
 .pill::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: linear-gradient(90deg, #CFA120, #FBED7D, #CFA120); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .pill .lbl, .pill .num { filter: drop-shadow(0 0 4px rgba(0,0,0,.53)); }
 .pill .lbl { font-weight: 700; font-size: 14px; line-height: 18px; background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pill .num.bump { animation: bump .5s cubic-bezier(.3,1.6,.5,1); }
+.pill.away { transform: translateX(calc(100% + 24px)); opacity: 0; }
+.pill.come { transition: transform .55s cubic-bezier(.2,1.25,.4,1), opacity .3s ease; }
 @keyframes bump { 0% { transform: scale(1); } 30% { transform: scale(1.45); filter: drop-shadow(0 0 8px rgba(253,255,59,.9)); } 100% { transform: scale(1); } }
 .num { position: relative; height: 22px; min-width: 12px; overflow: visible; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; line-height: 22px; }
 .num span { display: block; background: linear-gradient(90deg, #CFA120, #FBED7D, #CF9F20); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -115,6 +139,26 @@ body.fz #stage { top: 0; }
 .flypts.bonus img { width: 14px; height: 14px; display: block; }
 .cstack { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 .cstack img { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+/* correct-answer celebrations (2026-12-01, preview switch on the board): classic / confetti / burst / fireworks / stars */
+.cf { position: absolute; left: 0; top: 0; border-radius: 1px; will-change: transform, opacity; }
+.cring { position: absolute; left: 0; top: 0; border-radius: 18px; border: 3px solid #79E99C; box-shadow: 0 0 18px rgba(121,233,156,.8), inset 0 0 12px rgba(121,233,156,.6); }
+.cflash { position: absolute; left: 0; top: 0; border-radius: 16px; background: radial-gradient(60% 120% at 50% 50%, rgba(255,255,255,.95), rgba(121,233,156,.5) 55%, rgba(121,233,156,0) 100%); mix-blend-mode: screen; }
+.cray { position: absolute; left: 0; top: 0; width: 4px; border-radius: 4px; background: linear-gradient(#FFFFFF, rgba(253,255,59,.9) 40%, rgba(121,233,156,0)); transform-origin: 50% 0; }
+.cstar { position: absolute; left: 0; top: 0; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: linear-gradient(135deg, #FFF6B0, #FBED7D 40%, #F2AF3D); filter: drop-shadow(0 0 6px rgba(251,237,125,.8)); }
+.cstarw { position: absolute; left: 0; top: 0; filter: drop-shadow(0 0 4px rgba(251,237,125,.85)); }   /* glow on the wrapper: a clip-path on the same element would cut it off */
+.cstarw i { display: block; width: 100%; height: 100%; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: linear-gradient(135deg, #FFF8C4, #FBED7D 40%, #F2AF3D); }
+.cstarw.glow { filter: drop-shadow(0 0 3px #FFF6B0) drop-shadow(0 0 8px rgba(251,237,125,.95)) drop-shadow(0 0 16px rgba(242,175,61,.75)); }
+.cstarw.white i { background: linear-gradient(135deg, #FFFFFF, #FFF6B0); }
+.cstarw.white { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px rgba(255,246,176,.95)); }
+.ans.glowpop { animation: glowpop .8s cubic-bezier(.3,1.6,.5,1); }
+@keyframes glowpop { 0% { transform: scale(1); } 30% { transform: scale(1.06, .95); box-shadow: inset 0 0 0 1px #147E4A, 0 0 26px rgba(251,237,125,.75), 0 0 50px rgba(121,233,156,.55); } 60% { transform: scale(.98, 1.02); } 100% { transform: scale(1); } }
+.ans.jelly { animation: jelly .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes jelly { 0% { transform: scale(1); } 30% { transform: scale(1.06, .94); } 55% { transform: scale(.97, 1.03); } 100% { transform: scale(1); } }
+.cdim { position: absolute; left: 0; top: 0; pointer-events: none; }
+.crays { position: absolute; left: 0; top: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(251,237,125,.55) 0 7deg, rgba(251,237,125,0) 7deg 20deg); -webkit-mask: radial-gradient(circle, #000 0 18%, rgba(0,0,0,.8) 35%, transparent 70%); mask: radial-gradient(circle, #000 0 18%, rgba(0,0,0,.8) 35%, transparent 70%); mix-blend-mode: screen; }
+.cwave { position: absolute; left: 0; top: 0; border-radius: 50%; border: 6px solid rgba(121,233,156,.95); box-shadow: 0 0 30px rgba(121,233,156,.9), inset 0 0 30px rgba(121,233,156,.6); }
+.ans.pop { animation: popBig .7s cubic-bezier(.3,1.7,.5,1); z-index: 2; }
+@keyframes popBig { 0% { transform: scale(1); } 35% { transform: scale(1.1); box-shadow: 0 0 40px rgba(121,233,156,.9); } 100% { transform: scale(1); } }
 .spark { position: absolute; left: 0; top: 0; border-radius: 50%; }
 .spark.star { border-radius: 0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 
@@ -136,7 +180,7 @@ html.full, html.full body { overflow: hidden; }
 body.full { transform-origin: 0 0; }
 body.full .status { display: none; }
 body.full .top { top: 0; }
-body.full #stage { top: 60px; }
+body.full #stage { top: 0; }
 body.full #loader .x { top: 14px; }
 /* phone: logo and spinner as one group, centred on the screen (same sizes and 75px gap as standalone) */
 body.full #loader { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 75px; padding-top: 6%; }
@@ -147,17 +191,25 @@ body.full #loader .art { animation-name: breatheFull; }
 /* 03 · Complete (Figma 14798:32316): party emoji (Lottie), score-based title, correct answers per level, CTA */
 #stage.finished .dots, #stage.finished .pill { opacity: 0; transition: opacity .35s; }
 .dots, .pill { transition: opacity .35s; }
+/* Japanese: DAZN Oscine JP (phone fonts only as a fallback); slightly smaller question so it keeps to two lines more often */
+body.ja { --font: "DAZN Oscine JP", "DAZN Oscine", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }
+body.ja .q { font-size: calc(var(--qf, 24px) - 2px); letter-spacing: 0; }
+body.ja .done h2 { font-size: 23px; }
+body.ja .done p { font-size: 16px; }
 /* 03 · Result (Figma 14829:34980 / 14829:35223) */
-.done { position: absolute; left: 50%; top: 50%; width: 375px; height: 493px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+/* FanZone: the header above is lighter (#0C161C) than the page, so the result screen starts in that colour and fades to the background */
+body.fz .slide.result::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; background: linear-gradient(180deg, #0C161C 0%, rgba(12,22,28,.6) 45%, rgba(12,22,28,0) 100%); pointer-events: none; }
+.done { position: absolute; left: 50%; top: calc(50% + var(--hdr) / 2); width: 375px; height: 493px; transform: translate(-50%, -50%) scale(var(--s, 1)); }
 .done > * { position: absolute; left: 0; width: 100%; }
 .done .party { left: 88px; top: 0; width: 200px; height: 200px; }
 /* the party Lottie is a full 375×812 scene (emoji in the middle, confetti around it): shown 1.25× and centred on the picture spot */
 .done .party .scene { position: absolute; left: -134.4px; top: -407.5px; width: 468.75px; height: 1015px; pointer-events: none; }
 .done .party .rpic { position: absolute; background: none; overflow: visible; left: -6px; top: -6px; width: 211px; height: 211px; display: block; animation: picIn .6s cubic-bezier(.3,1.5,.5,1) backwards, picFloat 3.2s ease-in-out .6s infinite; }
+.done .party .rlot { animation: picIn .6s cubic-bezier(.3,1.5,.5,1) backwards; }   /* the Lottie moves on its own: no float */
 @keyframes picIn { from { transform: scale(.4); opacity: 0; } }
 @keyframes picFloat { 50% { transform: translateY(-5px) rotate(-1.5deg); } }
-.done h2 { top: 206px; margin: 0; padding: 0 20px; text-align: center; font-weight: 800; font-size: 26px; line-height: 32.5px; }
-.done p { top: 245px; margin: 0; padding: 0 20px; text-align: center; font-size: 18px; line-height: 24.8px; color: #B3B9BB; }
+.done h2 { top: 206px; margin: 0; padding: 0 20px; white-space: nowrap; text-align: center; font-weight: 800; font-size: 26px; line-height: 32.5px; }
+.done p { top: 245px; margin: 0; padding: 0 20px; white-space: nowrap; text-align: center; font-size: 18px; line-height: 24.8px; color: #B3B9BB; }
 .done .card { top: 296px; left: 25px; width: 325px; height: 197px; border-radius: 24px; overflow: hidden;
   background: radial-gradient(60% 34% at 50% 108%, rgba(116,250,156,.30), rgba(116,250,156,0) 100%), rgba(8,14,18,.22);
   -webkit-backdrop-filter: blur(7.3px); backdrop-filter: blur(7.3px); }
@@ -167,7 +219,8 @@ body.full #loader .art { animation-name: breatheFull; }
 .done .stats { position: absolute; top: 15px; left: 14px; width: 297px; display: flex; }
 .done .col { width: 99px; height: 57px; display: flex; flex-direction: column; align-items: center; }
 .done .chip { display: flex; align-items: center; gap: 2px; height: 22px; font-size: 12px; font-weight: 700; letter-spacing: 0; }
-.done .chip img { width: 16px; height: 16px; object-fit: contain; display: block; }
+.done .chip { gap: 4px; max-width: 97px; white-space: nowrap; }
+.done .chip img { width: auto; height: 15px; display: block; }   /* trimmed icons (no empty margins), so icon + label sit centred over the score */
 .done .sc { margin-top: 3px; font-size: 24px; font-weight: 700; line-height: 32px; white-space: pre; font-variant-numeric: tabular-nums; }
 .done .sc b { color: #79E99C; font-weight: 700; display: inline-block; }
 .done .sc b.zero { color: #FD948E; }
@@ -246,11 +299,13 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
 <div class="status"><img src="../assets/img/status-bar.svg" alt=""></div>
 <div class="top">
   <button class="brand" id="brand" type="button" aria-label="DAZN Trivia, play again" title="Play again"><img src="img/logo.svg" alt="DAZN Trivia" draggable="false"></button>
+  <button class="ic snd" id="snd" type="button" aria-label="Sound on — tap to mute" aria-pressed="false"><img src="img/sound-on.svg" alt=""></button>
   <button class="ic x" type="button" aria-label="Close"><img src="img/close.svg" alt="" width="32" height="32"></button>
 </div>
 
 <div id="stage">
   <div class="pill" aria-live="polite"><span class="lbl">Points:</span><div class="num" id="num"><span>0</span></div></div>
+  <div class="hdrfade" aria-hidden="true"></div>
   <div class="dots" id="dots"></div>
   <div id="fx"></div>
 </div>
@@ -270,6 +325,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
 
 <script src="img/lottie.min.js"></script>
 <script src="sounds.js"></script>
+<script src="i18n.js"></script>
 <script>
 {
   const FZ = new URLSearchParams(location.search).has("fz");
@@ -289,7 +345,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   const L = k => "img/logo-" + k + ".png";
   const P = k => "img/p-" + k + ".webp";   // player headshots from the DAZN squad pages
   const F = k => "img/flag-" + k + ".png";  // country flags (Figma "[DEV] Country Flags")
-  const QS = [
+  const QS_ALL = [
     { lv: 1, img: "img/q1.jpg", q: "Who won the 2026 World Cup?", a: [["Argentina", F("argentina")], ["Spain", F("spain")], ["France", F("france")], ["England", F("england")]], c: 1 },
     { lv: 1, img: "img/q2.jpg", q: "Who won the Golden Boot at the 2026 World Cup?", a: [["Lionel Messi", P("messi")], ["Erling Haaland", P("haaland")], ["Kylian Mbappé", P("mbappe")], ["Jude Bellingham", P("bellingham")]], c: 2 },
     { lv: 1, img: "img/q3.jpg", q: "Harry Kane won the 2026 Ballon d'Or. Which club does he play for?", a: [["Bayern München", L("bayern")], ["Borussia Dortmund", L("dortmund")], ["Bayer Leverkusen", L("leverkusen")], ["VfB Stuttgart", L("stuttgart")]], c: 0 },
@@ -306,7 +362,22 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     { lv: 3, img: "img/q14.jpg", q: "Gerd Müller holds the all-time Bundesliga scoring record. How many goals?", a: ["315", "365", "415", "465"], c: 1 },
     { lv: 3, img: "img/q10.jpg", q: "In 2025/26 Bayern broke the Bundesliga record for goals in a season. How many?", a: ["82", "97", "122", "137"], c: 2 },
   ];
+  // FanZone (2026-12-01): a shorter game — 9 questions, 3 per level, so the result screen comes sooner.
+  // Standalone / phone keep all 15. q.src = the question's index in the full set (texts in i18n.js are keyed by it).
+  const FZ_SET = [0, 1, 2, 7, 8, 9, 12, 13, 14];   // 3 Easy, 3 Pro, 3 Expert = 9
+  const QS = (new URLSearchParams(location.search).has("fz") ? FZ_SET : QS_ALL.map((_, i) => i)).map(i => Object.assign({ src: i }, QS_ALL[i]));
   const LV = { 1: ["easy", "Easy", "img/lvl-easy.png"], 2: ["pro", "Pro", "img/lvl-pro.png"], 3: ["expert", "Expert", "img/lvl-expert.png"] };
+  // language (2026-12-01): en / de / ja, texts in i18n.js; ?lang=de|ja or the board's {tr:"lang", lang} message (restarts the game)
+  const I18N = window.TRIVIA_I18N;
+  let LANG = (new URLSearchParams(location.search).get("lang") || "en").toLowerCase();
+  if (!I18N[LANG]) LANG = "en";
+  const T = () => I18N[LANG];
+  const qText = i => { const s = QS[i].src; return (T().qs && T().qs[s] && T().qs[s].q) || QS[i].q; };
+  const aText = (i, k, en) => { const s = QS[i].src; return (T().qs && T().qs[s] && T().qs[s].a && T().qs[s].a[k]) || en; };
+  const applyLang = () => {
+    document.documentElement.lang = LANG; document.body.classList.toggle("ja", LANG === "ja");
+    const lbl = document.querySelector(".pill .lbl"); if (lbl) lbl.textContent = T().pill;
+  };
   const CHECK = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M9.22304 18.5L3.30286 12.6103L4.85919 11.0235L9.22304 15.3873L19.1409 5.5L20.6972 7.05634L9.22304 18.5Z" fill="#147E4A"/></svg>';
   const CROSS = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 5.693L18.307 4L12 10.3189L5.693 4L4 5.693L10.3189 12L4 18.307L5.693 20L12 13.6811L18.307 20L20 18.307L13.6811 12L20 5.693Z" fill="#D12424"/></svg>';
   const TIME = 15000, START_BALANCE = 0;
@@ -317,15 +388,17 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   const speedBonus = (lv, ms) => Math.round(PTS[lv] / 2 * Math.max(0, Math.min(1, (SLOW - ms) / (SLOW - FAST))));
   const TROPHY = "img/trophy.svg";
   // sounds (picked 2026-11-30): tap = synth "tap1", wrong = synth "wrong", right answer = the user's sound 2 at a quarter of its volume, coins landing on the balance = the user's sound 1
-  const SND = window.TriviaSound || { play() {}, file() {}, preload() {} };
-  const SND_RIGHT = "snd/sound2.mp3", SND_POINTS = "snd/sound1.mp3";
-  SND.preload([SND_RIGHT, SND_POINTS]);
+  const SND = window.TriviaSound || { play() {}, file() {}, preload() {}, setMuted() {} };
+  if (FZ) SND.setMuted(true);   // FanZone: no sound at all — it would compete with the match stream
+  const SND_RIGHT = "snd/sound2.mp3", SND_POINTS = "snd/sound1.mp3", SND_WIN = "snd/fanfare.mp3";
+  SND.preload([SND_RIGHT, SND_POINTS, SND_WIN]);
+  let fanfare = null;
   // what the Complete screen says, by the number of right answers out of 15
   const TIERS = [
     { min: 11, title: "You’re a sports expert!", sub: "You just completed the full challenge!", hand: true, confetti: true },
     { min: 6,  title: "Nice game!",               sub: "So close to expert level!", hand: true, confetti: true },
-    { min: 1,  title: "Tough one today!",         sub: "Every expert starts somewhere.", hand: false, pic: "img/res-good.webp" },
-    { min: 0,  title: "Not your day!",            sub: "The next quiz is a fresh start.", hand: false, pic: "img/res-sad.webp" },
+    { min: 1,  title: "Tough one today!",         sub: "Every expert starts somewhere.", hand: false, pic: "img/res-good.webp", anim: "img/res-good.json" },
+    { min: 0,  title: "Not your day!",            sub: "The next quiz is a fresh start.", hand: false, pic: "img/res-sad.webp", anim: "img/res-sad.json" },
   ];
 
   const stage = document.getElementById("stage"), fx = document.getElementById("fx"), dotsEl = document.getElementById("dots");
@@ -333,8 +406,12 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   const brand = document.getElementById("brand");
 
   /* ---------- layout: Figma sizes for standalone; FanZone open (484 high) uses the FanZone frame, and grows to the standalone sizes as the panel expands ---------- */
+  const HDR = () => parseFloat(getComputedStyle(stage).getPropertyValue("--hdr")) || 0;
+  // layout (2026-12-01): "big picture" for every question (default) or the classic one; the board switches it with {tr:"layout", big}
+  let BIGLAYOUT = !new URLSearchParams(location.search).has("classic");
+  if (FZ) document.body.classList.toggle("fzbig", BIGLAYOUT);
   const params = () => {
-    const H = stage.clientHeight;
+    const H = stage.clientHeight - HDR();   // the content area under the header
     const t = FZ ? Math.max(0, Math.min(1, (H - 484) / 130)) : 1;
     const l = (a, b) => a + (b - a) * t;
     // phone screens shorter than the design (browser bars eat the height): 4-answer buttons shrink up to 15 % so the picture keeps its room
@@ -348,10 +425,21 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     const stack = qaB + btns + p.qGap + 2 * p.qf * 1.32 + 8 + 20;   // sized for a two-line question; longer ones rise over the picture
     const imgH = Math.max(110, p.H - stack + p.overlap);
     const s = sl.style;
-    s.setProperty("--imgH", imgH.toFixed(1) + "px"); s.setProperty("--qaB", qaB.toFixed(1) + "px");
+    // big picture: starts 35px up behind the header and reaches 40px further down, where the question's gradient covers it
+    const big = sl.classList.contains("big"), hdr = HDR(), up = big ? Math.max(0, hdr - (FZ ? 28 : 32)) : 0, down = big ? 40 : 0;   // up: the picture starts at the logo's middle (32px below the header's top), where the fade starts
+    s.setProperty("--picT", (hdr - up).toFixed(1) + "px");
+    s.setProperty("--imgH", (imgH + up + down).toFixed(1) + "px"); s.setProperty("--qaB", qaB.toFixed(1) + "px");
     s.setProperty("--qf", p.qf.toFixed(2) + "px"); s.setProperty("--qGap", p.qGap.toFixed(1) + "px");
     s.setProperty("--bh", bh.toFixed(1) + "px"); s.setProperty("--ic", Math.min(40, bh - 16).toFixed(1) + "px"); s.setProperty("--bgap", p.bgap.toFixed(1) + "px");
-    s.setProperty("--underH", Math.max(0, imgH - (p.H - qaB - sl.qa.offsetHeight)).toFixed(1) + "px");
+    // 4 answers: the question may take at most 3 lines — shrink its font (1px at a time, not below 15px) until it fits
+    const qe = sl.qa.querySelector(".q");
+    qe.style.fontSize = "";
+    if (n === 4) {
+      let fs = parseFloat(getComputedStyle(qe).fontSize);
+      const lh = parseFloat(getComputedStyle(qe).lineHeight) / fs || 1.32;
+      while (qe.offsetHeight > fs * lh * 3 + 2 && fs > 15) { fs -= 1; qe.style.fontSize = fs + "px"; }
+    }
+    s.setProperty("--underH", Math.max(0, imgH + down - (p.H - qaB - sl.qa.offsetHeight)).toFixed(1) + "px");
   };
   const layout = () => {
     const p = params();
@@ -366,15 +454,15 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     if (i >= QS.length) return makeDone();
     const q = QS[i], lv = LV[q.lv];
     const sl = document.createElement("div");
-    sl.className = "slide"; sl.idx = i;
+    sl.className = "slide" + (BIGLAYOUT ? " big" : ""); sl.idx = i;
     const pic = q.img ? `<img src="${q.img}" alt="" draggable="false">` : `<div class="ph"><span>Image ${i + 1}</span></div>`;
-    const extra = `<i></i><em>${PTS[q.lv]} Points + Speed Bonus</em>`;
+    const extra = `<i></i><em>${T().line(PTS[q.lv])}</em>`;
     const answers = q.a.map((a, k) => {
-      const [label, logo] = Array.isArray(a) ? a : [a, null];
+      const [en, logo] = Array.isArray(a) ? a : [a, null], label = aText(i, k, en);
       return `<button class="ans" type="button" data-k="${k}">${logo ? `<span class="lg${logo.includes("/p-") ? " face" : logo.includes("/flag-") ? " flag" : ""}"><img src="${logo}" alt="" draggable="false"></span>` : ""}<span class="t">${label}</span><span class="st" aria-hidden="true"></span></button>`;
     }).join("");
     sl.innerHTML = `<div class="pic">${pic}<div class="shade"></div></div>
-      <div class="qa"><div class="lvl ${lv[0]}"><img src="${lv[2]}" alt=""><b>${lv[1]}</b>${extra}</div><div class="q">${q.q}</div><div class="ans-list">${answers}</div></div>`;
+      <div class="qa"><div class="lvl ${lv[0]}"><img src="${lv[2]}" alt=""><b>${T().lv[q.lv]}</b>${extra}</div><div class="q">${qText(i)}</div><div class="ans-list">${answers}</div></div>`;
     sl.qa = sl.querySelector(".qa");
     stage.insertBefore(sl, stage.firstChild);
     layoutSlide(sl, params());
@@ -431,8 +519,9 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     if (state === "open") { markDot(false); cancelAnimationFrame(raf); }   // skipped by a swipe
     clearTimers(); busy = true; state = "moving";
     const H = stage.clientHeight, out = cur, inn = nxt || makeSlide(idx + 1); nxt = null;
+    document.body.classList.toggle("bighead", inn.classList.contains("big"));
     if (inn.isDone) { fillDone(inn); stage.classList.add("finished"); }
-    // ?still: the first question is simply there (for drawers that slide the whole game up; no roll inside a moving sheet)
+    // ?still: the first question is simply there (for drawers that slide the whole game up)
     const dur = !out && STILL ? 1 : Math.max(320, (fling ? 520 : 760) * (1 - Math.abs(fromPx) / H));
     const ease = fromPx ? "cubic-bezier(.25,.7,.3,1)" : EASE;
     if (out) out.animate([{ transform: `translateY(${fromPx}px)` }, { transform: `translateY(${-H}px)` }], { duration: dur, easing: ease, fill: "forwards" });
@@ -464,7 +553,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
       if (ok) {
         st.innerHTML = CHECK; btn.classList.add("mine"); markDot(true); SND.file(SND_RIGHT, 0.125);
         const s = rel(st);
-        sparks(s.x + s.w / 2, s.y + s.h / 2, 16);
+        celebrate(btn, st);
         // the check shows first; then "+10" appears just left of it and flies to the balance, the speed bonus right behind it
         const base = PTS[q.lv], bonus = speedBonus(q.lv, ms);
         earned[idx] = { base, bonus };
@@ -476,7 +565,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
         const right = cur.querySelectorAll(".ans")[q.c]; right.classList.add("right", "pulse");
         later(() => advance(), 2000);
       }
-    }, 520);
+    }, 0);   // 2026-12-01: no wait — the answer turns green/red the moment it is tapped (was 520 ms)
   };
   const timeUp = () => {
     state = "timeout"; cur.classList.remove("open");
@@ -501,6 +590,114 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
         { transform: `translate(${x - sz / 2 + Math.cos(ang) * d * 1.25}px,${y - sz / 2 + Math.sin(ang) * d * 1.25 + 8}px) scale(.2) rotate(${star ? 140 : 0}deg)`, opacity: 0 }
       ], { duration: 700 + Math.random() * 250, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => s.remove();
     }
+  };
+  /* ---------- correct-answer celebrations (preview: board switch "Correct answer", {tr:"fx", v}, or ?fx=) ---------- */
+  const FXS = ["classic", "confetti", "burst", "fireworks", "stars", "dense", "glow", "waves", "twinkle"];
+  let FX = new URLSearchParams(location.search).get("fx"); if (!FXS.includes(FX)) FX = "dense";   // deck: the user picked Dense   // 2026-12-01: user picked Stars; the others stay in code (reachable with ?fx=) but the board switch is gone
+  const CF_COLS = ["#79E99C", "#FBED7D", "#F2AF3D", "#FFFFFF", "#6AABFF", "#FD948E", "#B98CFF"];
+  const piece = (cls, css) => { const d = document.createElement("div"); d.className = cls; d.style.cssText = css; fx.appendChild(d); return d; };
+  // star celebrations (2026-12-01: the user kept Stars; these are its versions — denser, glowier)
+  const starP = (cls, x0, y0, dx, dy, sz, dur, dl, rot) => {
+    const e = piece("cstarw" + cls, `width:${sz}px;height:${sz}px;`), h = sz / 2; e.innerHTML = "<i></i>";
+    e.animate([
+      { transform: `translate(${x0 - h}px,${y0 - h}px) scale(0) rotate(0)`, opacity: 1 },
+      { transform: `translate(${x0 - h + dx * .55}px,${y0 - h + dy * .55}px) scale(1.2) rotate(${rot * .5}deg)`, opacity: 1, offset: .3 },
+      { transform: `translate(${x0 - h + dx * .75}px,${y0 - h + dy * .75}px) scale(1) rotate(${rot * .7}deg)`, opacity: .65, offset: .55 },
+      { transform: `translate(${x0 - h + dx * .9}px,${y0 - h + dy * .9}px) scale(.75) rotate(${rot * .85}deg)`, opacity: .3, offset: .8 },
+      { transform: `translate(${x0 - h + dx}px,${y0 - h + dy}px) scale(.4) rotate(${rot}deg)`, opacity: 0 }
+    ], { duration: dur, delay: dl, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" }).onfinish = () => e.remove();
+  };
+  // stars popping out of the button's edges: n stars, size range, distance multiplier, extra class, delay offset
+  const edgeStars = (b, n, s0, s1, far, cls = "", d0 = 0, sides = 2) => {
+    for (let i = 0; i < n; i++) {
+      const side = sides === 4 ? i % 4 : i % 2;   // 0 top, 1 bottom, 2 left, 3 right
+      let x0, y0, dx, dy;
+      if (side < 2) { x0 = b.x + 10 + Math.random() * (b.w - 20); y0 = side ? b.y + b.h - 4 : b.y + 4; dx = (Math.random() - .5) * 70; dy = (side ? 1 : -1) * (36 + Math.random() * 56) * far; }
+      else { x0 = side === 2 ? b.x + 6 : b.x + b.w - 6; y0 = b.y + 8 + Math.random() * (b.h - 16); dx = (side === 2 ? -1 : 1) * (30 + Math.random() * 40) * far; dy = (Math.random() - .5) * 50; }
+      starP(cls, x0, y0, dx, dy, s0 + Math.random() * (s1 - s0), 850 + Math.random() * 350, d0 + Math.random() * 140, (Math.random() - .5) * 420);
+    }
+  };
+  const twinkle = (b, n, d0 = 0) => {   // small white stars that blink in place around the button for a moment
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, x = b.x + b.w / 2 + Math.cos(a) * (b.w / 2 + 6 + Math.random() * 26), y = b.y + b.h / 2 + Math.sin(a) * (b.h / 2 + 6 + Math.random() * 30), sz = 7 + Math.random() * 7;
+      const e = piece("cstarw white", `width:${sz}px;height:${sz}px;`); e.innerHTML = "<i></i>";
+      e.animate([
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(0) rotate(0)`, opacity: 0 },
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(1.2) rotate(45deg)`, opacity: 1, offset: .3 },
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(.5) rotate(90deg)`, opacity: .6, offset: .6 },
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(1) rotate(135deg)`, opacity: 1, offset: .8 },
+        { transform: `translate(${x - sz / 2}px,${y - sz / 2}px) scale(0) rotate(180deg)`, opacity: 0 }
+      ], { duration: 900 + Math.random() * 500, delay: d0 + Math.random() * 500, easing: "ease-in-out", fill: "backwards" }).onfinish = () => e.remove();
+    }
+  };
+  const celebrate = (btn, st) => {
+    const b = rel(btn), s = rel(st), sx = s.x + s.w / 2, sy = s.y + s.h / 2;
+    btn.classList.remove("jelly", "glowpop"); void btn.offsetWidth;
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    if (FX === "classic") { sparks(sx, sy, 16); return; }
+    if (FX === "confetti") {
+      // paper confetti blown up out of the whole button, then drifting down with a flutter
+      for (let i = 0; i < 46; i++) {
+        const w = 5 + Math.random() * 5, h = w * (.4 + Math.random() * .7), x0 = b.x + 10 + Math.random() * (b.w - 20), y0 = b.y + b.h * (.3 + Math.random() * .4);
+        const c = piece("cf", `width:${w}px;height:${h}px;background:${CF_COLS[i % CF_COLS.length]};border-radius:${i % 5 ? 1 : 50}px;`);
+        const vx = (x0 - cx) / b.w * 140 + (Math.random() - .5) * 60, up = 70 + Math.random() * 90, r = (Math.random() - .5) * 900;
+        c.animate([
+          { transform: `translate(${x0}px,${y0}px) rotate(0) scaleX(1)`, opacity: 1 },
+          { transform: `translate(${x0 + vx * .7}px,${y0 - up}px) rotate(${r * .4}deg) scaleX(-1)`, opacity: 1, offset: .32 },
+          { transform: `translate(${x0 + vx}px,${y0 - up * .55}px) rotate(${r * .7}deg) scaleX(1)`, opacity: 1, offset: .6 },
+          { transform: `translate(${x0 + vx * 1.15 + (Math.random() - .5) * 30}px,${y0 + 40 + Math.random() * 60}px) rotate(${r}deg) scaleX(-1)`, opacity: 0 }
+        ], { duration: 1300 + Math.random() * 500, easing: "cubic-bezier(.15,.65,.35,1)", delay: Math.random() * 60 }).onfinish = () => c.remove();
+      }
+      sparks(sx, sy, 10); return;
+    }
+    if (FX === "burst") {
+      // white-green flash in the button, a glowing frame pushing out from it, light rays and sparks from the check
+      btn.classList.add("jelly");
+      const f = piece("cflash", `width:${b.w}px;height:${b.h}px;`);
+      f.animate([{ transform: `translate(${b.x}px,${b.y}px)`, opacity: .95 }, { transform: `translate(${b.x}px,${b.y}px)`, opacity: 0 }], { duration: 450, easing: "ease-out" }).onfinish = () => f.remove();
+      [0, 120].forEach((dl, k) => {
+        const r = piece("cring", `width:${b.w}px;height:${b.h}px;`);
+        r.animate([
+          { transform: `translate(${b.x}px,${b.y}px) scale(1)`, opacity: .9 },
+          { transform: `translate(${b.x}px,${b.y}px) scale(${1.18 + k * .08},${1.9 + k * .45})`, opacity: 0 }
+        ], { duration: 760, delay: dl, easing: "cubic-bezier(.1,.7,.3,1)", fill: "backwards" }).onfinish = () => r.remove();
+      });
+      for (let i = 0; i < 18; i++) {
+        const ang = Math.PI * 2 * i / 18 + Math.random() * .2, len = 36 + Math.random() * 34;
+        const ray = piece("cray", `height:${len}px;`);
+        const deg = ang * 180 / Math.PI - 90, d0 = 16, d1 = 70 + Math.random() * 30;
+        ray.animate([
+          { transform: `translate(${sx + Math.cos(ang) * d0 - 2}px,${sy + Math.sin(ang) * d0}px) rotate(${deg}deg) scaleY(.2)`, opacity: 1 },
+          { transform: `translate(${sx + Math.cos(ang) * d1 - 2}px,${sy + Math.sin(ang) * d1}px) rotate(${deg}deg) scaleY(1)`, opacity: 0 }
+        ], { duration: 650, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => ray.remove();
+      }
+      sparks(sx, sy, 28); sparks(cx, cy, 14); return;
+    }
+    if (FX === "fireworks") {
+      // three small fireworks pop over the button one after another, sparks falling with gravity
+      const spots = [[b.x + b.w * .22, b.y - 6], [b.x + b.w * .55, b.y - 22], [b.x + b.w * .85, b.y + 2]];
+      spots.forEach(([x, y], k) => later(() => {
+        const col = [["#FBED7D", "#FFFFFF"], ["#79E99C", "#FFFFFF"], ["#F2AF3D", "#FBED7D"]][k], n = 22;
+        const core = piece("spark", `width:14px;height:14px;background:#fff;box-shadow:0 0 16px 6px ${col[0]};`);
+        core.animate([{ transform: `translate(${x - 7}px,${y - 7}px) scale(.2)`, opacity: 1 }, { transform: `translate(${x - 7}px,${y - 7}px) scale(1.6)`, opacity: 0 }], { duration: 320, easing: "ease-out" }).onfinish = () => core.remove();
+        for (let i = 0; i < n; i++) {
+          const sz = 3 + Math.random() * 2.5, ang = Math.PI * 2 * i / n + Math.random() * .25, v = 34 + Math.random() * 22;
+          const p = piece("spark", `width:${sz}px;height:${sz}px;background:${col[i % 2]};box-shadow:0 0 6px ${col[0]};`);
+          const x1 = x + Math.cos(ang) * v, y1 = y + Math.sin(ang) * v;
+          p.animate([
+            { transform: `translate(${x}px,${y}px) scale(1)`, opacity: 1 },
+            { transform: `translate(${x1}px,${y1}px) scale(1)`, opacity: 1, offset: .45 },
+            { transform: `translate(${x1 + Math.cos(ang) * 8}px,${y1 + 34}px) scale(.3)`, opacity: 0 }
+          ], { duration: 950 + Math.random() * 300, easing: "cubic-bezier(.15,.75,.4,1)" }).onfinish = () => p.remove();
+        }
+      }, k * 170));
+      sparks(sx, sy, 8); return;
+    }
+    if (FX === "stars") { btn.classList.add("jelly"); edgeStars(b, 16, 12, 24, 1); sparks(sx, sy, 12); return; }
+    if (FX === "dense") { btn.classList.add("jelly"); edgeStars(b, 40, 9, 22, 1.1, " glow", 0, 4); sparks(sx, sy, 16); return; }
+    if (FX === "glow") { btn.classList.add("glowpop"); edgeStars(b, 28, 14, 30, 1.25, " glow"); sparks(sx, sy, 18); return; }
+    if (FX === "waves") { btn.classList.add("jelly"); edgeStars(b, 22, 10, 22, .9, " glow", 0, 4); edgeStars(b, 22, 14, 28, 1.5, " glow", 260, 4); sparks(sx, sy, 14); return; }
+    if (FX === "twinkle") { btn.classList.add("glowpop"); edgeStars(b, 30, 10, 24, 1.1, " glow", 0, 4); twinkle(b, 18, 200); sparks(sx, sy, 14); return; }
   };
   // 1, 2 or 3 coins appear over the answer as a stack (each half over the next), fly to the balance and merge into its coin
   const flyCoins = (n, x0, y0) => {
@@ -551,25 +748,38 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     balance += v; showBalance(balance, true);
   };
   // a number ("+10", or the speed bonus "⚡+5") pops in left of the check, then flies along the same arc the coins used and lands on the balance
+  // the pill shows up (from the right) with the first points of a game
+  const showPill = () => { const pl = document.querySelector(".pill"); if (!pl.classList.contains("away")) return; pl.classList.add("come"); void pl.offsetWidth; pl.classList.remove("away"); };
+  const hidePill = () => { const pl = document.querySelector(".pill"); pl.classList.remove("come"); pl.classList.add("away"); };
+  const END = .55;   // size of a flying number when it lands
   const flyPoints = (v, bonus, x0, y0) => {
+    showPill();
     const g = gen, el = document.createElement("div");
     el.className = "flypts" + (bonus ? " bonus" : "");
     el.innerHTML = `<span>${bonus ? '<img src="img/lvl-pro.png" alt="">' : ""}<b>+${v}</b></span>`;
     fx.appendChild(el);
-    const sp = el.firstElementChild, w = sp.offsetWidth;
+    const sp = el.firstElementChild, w = sp.offsetWidth, bw = sp.querySelector("b").offsetWidth;
     const place = (x, y, sc) => { el.style.transform = `translate(${x}px,${y}px)`; sp.style.transform = `scale(${sc})`; };
     place(x0, y0, .3);
     sp.style.transformOrigin = "100% 50%";
     {
-      const tr = rel(pcoin), x2 = tr.x + tr.w / 2 + w / 2, y2 = tr.y + tr.h / 2;   // the number's centre ends on the balance
+      // aim at where the balance will be once the pill has slid in (it may still be on its way)
+      const pl = document.querySelector(".pill"), m = new DOMMatrix(getComputedStyle(pl).transform), tx = (m.m41 || 0) / 1;
+      const tr = rel(pcoin); let x2 = tr.x - tx + tr.w / 2 + END * bw / 2, y2 = tr.y + tr.h / 2;   // the digits' centre (shrunk to END, anchored at the right edge) ends on the balance's centre
       const x1 = x0 + (x2 - x0) * .25 - 40, y1 = Math.min(y0, y2) - 70;            // arc up and over
       const T = 820, ts = performance.now();
       let lastSpark = 0;
       const step = now => {
         if (g !== gen) return el.remove();
+        if (now - ts > T * .5) {   // second half: aim at where the number will sit once it has counted up (the pill is right-anchored, so it grows to the left)
+          const r = rel(pcoin), cs = getComputedStyle(pcoin), ctx = (flyPoints.c ||= document.createElement("canvas").getContext("2d"));
+          ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+          const now$ = pcoin.textContent, next$ = String((parseInt(now$, 10) || 0) + v), dw = ctx.measureText(next$).width - ctx.measureText(now$).width;
+          x2 = r.x + r.w - (r.w + dw) / 2 + END * bw / 2; y2 = r.y + r.h / 2;
+        }   // second half: follow the number's live centre (it can move as the pill settles or the count changes)
         const u = Math.min(1, (now - ts) / T), e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;   // softer start than the coins: it leaves straight away
         const bx = (1 - e) * (1 - e) * x0 + 2 * (1 - e) * e * x1 + e * e * x2, by = (1 - e) * (1 - e) * y0 + 2 * (1 - e) * e * y1 + e * e * y2;
-        place(bx, by, Math.min(1, .3 + u * 7) * (1 - e * .45));   // grows in over the first moment of the flight
+        place(bx, by, Math.min(1, .3 + u * 7) * (1 - e * (1 - END)));   // grows in over the first moment of the flight
         if (now - lastSpark > 45 && u < .92) { lastSpark = now; trail(bx - w / 2, by); }
         if (u < 1) requestAnimationFrame(step);
         else { el.remove(); land(v, bonus); }
@@ -581,14 +791,16 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   /* ---------- the Complete screen ---------- */
   let partyData = null, calmData = null, party = null;
   fetch("img/party-special.json").then(r => r.json()).then(j => { partyData = j; }).catch(() => {});
+  const animData = {};   // 2026-12-01: animated result faces (like = 1–5 right, sad = 0) replace the stills
+  ["img/res-good.json", "img/res-sad.json"].forEach(f => fetch(f).then(r => r.json()).then(j => { animData[f] = j; }).catch(() => {}));
   fetch("img/calm.json").then(r => r.json()).then(j => { calmData = j; }).catch(() => {});
   const makeDone = () => {
     const sl = document.createElement("div");
-    sl.className = "slide"; sl.idx = QS.length; sl.isDone = true;
-    const cols = [1, 2, 3].map(l => `<div class="col"><div class="chip"><img src="${LV[l][2]}" alt=""><span>${LV[l][1].toUpperCase()}</span></div><div class="sc" data-l="${l}"><b>0</b> / 5</div></div>`).join("");
+    sl.className = "slide result"; sl.idx = QS.length; sl.isDone = true;
+    const cols = [1, 2, 3].map(l => `<div class="col"><div class="chip"><img src="${LV[l][2].replace(".png", "-t.png")}" alt=""><span>${T().lv[l].toUpperCase()}</span></div><div class="sc" data-l="${l}"><b>0</b> / 5</div></div>`).join("");
     sl.innerHTML = `<div class="done"><div class="party" aria-hidden="true"></div><h2 class="rise" style="--d:.15s"></h2><p class="rise" style="--d:.25s"></p>
       <div class="card rise" style="--d:.38s"><div class="stats">${cols}</div>
-        <div class="earn"><i></i>You earned<i></i></div><div class="total"><b>0 points</b></div><div class="rank"></div></div></div>`;
+        <div class="earn"><i></i><span>${T().earned}</span><i></i></div><div class="total"><b>${T().points(0)}</b></div><div class="rank"></div></div></div>`;
     stage.insertBefore(sl, stage.firstChild);
     fillDone(sl); fitDone(sl);
     return sl;
@@ -608,14 +820,34 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     { min: 0,  text: () => `Get one right to get on the board` },
   ];
   const fillDone = sl => {
-    const { per, total, points } = score(), t = TIERS.find(x => total >= x.min);
+    const { per, total, points } = score(), t = TIERS.find(x => total >= Math.ceil(x.min * QS.length / 15));
     sl.tier = t; sl.points = points;
-    sl.querySelector("h2").textContent = t.title;
-    sl.querySelector("p").textContent = t.sub;
+    const ti = TIERS.indexOf(t);
+    sl.querySelector("h2").textContent = T().tiers[ti][0];
+    sl.querySelector("p").textContent = T().tiers[ti][1];
     sl.querySelectorAll(".sc").forEach(el => { const [ok, n, pts] = per[el.dataset.l]; el.innerHTML = `<b class="${ok ? "" : "zero"}">0</b> / ${n}`; el.target = ok; });
-    sl.querySelector(".total b").textContent = "0 points";
-    const pc = points ? percentile(points) : 0, rk = RANKS.find(r => (points ? pc : 0) >= r.min && (points > 0 || r.min === 0));
-    sl.querySelector(".rank").innerHTML = rk.text(pc);
+    sl.querySelector(".total b").textContent = T().points(0);
+    const maxPts = QS.reduce((a, q) => a + PTS[q.lv] * 1.5, 0), pc = points ? percentile(points * 480 / maxPts) : 0, rk = RANKS.find(r => (points ? pc : 0) >= r.min && (points > 0 || r.min === 0));
+    const ri = RANKS.indexOf(rk); sl.querySelector(".rank").innerHTML = T().ranks[ri](ri === 0 ? Math.max(1, 100 - pc) : pc);
+    fitResult(sl);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sl.isConnected && fitResult(sl));
+  };
+  // best fit (2026-12-01): every result line stays on one line; if it is too wide, its font shrinks until it fits (never wraps)
+  const fitLine = (el, box, min, txt) => {
+    el.style.fontSize = "";
+    const base = parseFloat(getComputedStyle(el).fontSize); let fs = base;
+    const room = () => box ? box() : el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) - parseFloat(getComputedStyle(el).paddingRight);
+    const need = () => { const r = document.createRange(); r.selectNodeContents(txt || el); return r.getBoundingClientRect().width / (el.getBoundingClientRect().width / el.offsetWidth || 1); };
+    while (need() > room() + .5 && fs > min) { fs -= .5; el.style.fontSize = fs + "px"; }
+  };
+  const fitResult = sl => {
+    const d = sl.querySelector(".done");
+    fitLine(d.querySelector("h2"), null, 14);
+    fitLine(d.querySelector("p"), null, 11);
+    fitLine(d.querySelector(".rank"), null, 10);
+    const earn = d.querySelector(".earn");
+    fitLine(earn, () => earn.clientWidth - 2 * 40, 9, earn.querySelector("span"));   // keep at least a short divider on each side
+    d.querySelectorAll(".chip span").forEach(sp => fitLine(sp.parentNode, () => 97, 8));
   };
   const confetti = box => {
     const r = rel(box), cx = r.x + r.w / 2, cy = r.y + r.h * .42;
@@ -664,7 +896,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     };
     piece();
   };
-  const fitDone = sl => { const H = stage.clientHeight; sl.querySelector(".done").style.setProperty("--s", Math.min(1, (H - 24) / 500).toFixed(3)); };
+  const fitDone = sl => { const H = stage.clientHeight - HDR(); sl.querySelector(".done").style.setProperty("--s", Math.min(1, (H - 24) / 500).toFixed(3)); };
   new ResizeObserver(() => stage.querySelectorAll(".slide").forEach(s => s.isDone && fitDone(s))).observe(stage);
   const startDone = sl => {
     state = "done"; sl.classList.add("arrived");
@@ -673,15 +905,20 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     if (sl.tier.hand && partyData) {
       const d = document.createElement("div"); d.className = "scene"; box.appendChild(d);
       party = lottie.loadAnimation({ container: d, renderer: "svg", loop: true, autoplay: true, animationData: JSON.parse(JSON.stringify(partyData)) });   // the full build-up → party → vanish, again and again
+      fanfare = SND.file(SND_WIN, 0.25);   // the win fanfare, once, at a quarter of its volume, as soon as the result screen arrives
+    } else if (sl.tier.anim && animData[sl.tier.anim]) {
+      const d = document.createElement("div"); d.className = "rpic rlot"; box.appendChild(d);
+      party = lottie.loadAnimation({ container: d, renderer: "svg", loop: true, autoplay: true, animationData: JSON.parse(JSON.stringify(animData[sl.tier.anim])) });
     } else if (sl.tier.pic) {
       box.innerHTML = `<img class="rpic" src="${sl.tier.pic}" alt="">`;
     }
     // count the points up, level by level, then the total
     const cols = [...sl.querySelectorAll(".sc")];
+    const countUpFn = (el, to, delay, fmt) => { if (!to) return; later(() => { const t0c = performance.now(), dur = 700; const st = now => { if (!el.isConnected) return; const u = Math.min(1, (now - t0c) / dur), e = 1 - Math.pow(1 - u, 3); el.textContent = fmt(Math.round(to * e)); if (u < 1) requestAnimationFrame(st); }; requestAnimationFrame(st); }, delay); };
     const countUp = (el, to, delay, suffix = "") => { if (!to) return; later(() => { const t0c = performance.now(), dur = 700; const st = now => { if (!el.isConnected) return; const u = Math.min(1, (now - t0c) / dur), e = 1 - Math.pow(1 - u, 3); el.textContent = Math.round(to * e) + suffix; if (u < 1) requestAnimationFrame(st); else { el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } }; requestAnimationFrame(st); }, delay); };
     // right answers tick up one by one, level by level
     cols.forEach((el, k) => { const b = el.querySelector("b"); for (let i = 1; i <= el.target; i++) later(() => { b.textContent = i; b.classList.remove("tick"); void b.offsetWidth; b.classList.add("tick"); }, 650 + k * 260 + i * 120); });
-    countUp(sl.querySelector(".total b"), sl.points, 1500, " points");
+    countUpFn(sl.querySelector(".total b"), sl.points, 1500, T().points);
   };
 
   /* ---------- swipe up to skip (the next question follows the finger) ---------- */
@@ -832,8 +1069,9 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     fx.innerHTML = ""; cur = nxt = null; idx = -1; busy = false; state = "idle"; drag = null;
     dots.forEach(d => { d.className = "dot"; d.firstChild.style.transition = ""; d.firstChild.style.width = "0"; });
     balance = START_BALANCE; showBalance(balance, false);
-    results.length = 0; earned.length = 0; stage.classList.remove("finished"); closeSheet(true);
+    results.length = 0; earned.length = 0; document.body.classList.remove("bighead"); hidePill(); stage.classList.remove("finished"); closeSheet(true);
     if (party) { party.destroy(); party = null; }
+    if (fanfare) { try { fanfare.stop(); } catch (e) {} fanfare = null; }
   };
   let released = false;
   const start = withLoader => {
@@ -850,8 +1088,8 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   // preview shortcut: jump straight to a result screen with made-up answers ("excellent", "good", "weak", "zero")
   const PRESETS = {
     excellent: { right: () => true, speed: 1 },                                    // 15/15, all fast → 480 points
-    good:      { right: (q, i) => q.lv === 1 ? i !== 4 : i === 7 || i === 9, speed: .5 },   // 8/15
-    weak:      { right: (q, i) => i === 0 || i === 2, speed: .3 },                 // 2/15
+    good:      { right: (q, i) => QS.length < 15 ? q.lv === 1 || i === 3 : q.lv === 1 ? i !== 4 : i === 7 || i === 9, speed: .5 },   // 8/15
+    weak:      { right: (q, i) => QS.length < 15 ? i === 0 : i === 0 || i === 2, speed: .3 },                 // 2/15
     zero:      { right: () => false, speed: 0 },
   };
   const jumpTo = kind => {
@@ -865,12 +1103,44 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     showBalance(balance, false);
     idx = QS.length - 1; advance();
   };
+  // preview shortcut: open question n (1-based) directly; earlier ones count as skipped. Also ?q=9 in the URL
+  const jumpQ = n => { n = QS.findIndex(q => q.src === (n | 0) - 1) + 1; if (n < 1) return;   // FanZone's short set has no such question → ignore
+    reset(); for (let i = 0; i < n - 1; i++) { results[i] = false; dots[i].classList.add("bad"); dots[i].firstChild.style.width = "100%"; } idx = n - 2; advance(); };
+  // sound on/off (on by default); FanZone has the same button in its own header and sends {tr:"sound", on}
+  const sndBtn = document.getElementById("snd");
+  const setSound = on => {
+    if (FZ) return;   // FanZone stays silent
+    SND.setMuted(!on);
+    if (!on && fanfare) { try { fanfare.stop(); } catch (e) {} fanfare = null; }
+    sndBtn.querySelector("img").src = on ? "img/sound-on.svg" : "img/sound-off.svg";
+    sndBtn.setAttribute("aria-pressed", String(!on)); sndBtn.setAttribute("aria-label", on ? "Sound on — tap to mute" : "Sound off — tap to turn on");
+  };
+  sndBtn.addEventListener("click", () => setSound(SND.isMuted()));
   window.addEventListener("message", e => {
     if (!e.data) return;
+    if (e.data.tr === "sound") setSound(!!e.data.on);
     if (e.data.tr === "replay" || e.data.fz === "shown") { released = false; start(false); }
     if (e.data.tr === "go" && HOLD) { released = true; reset(); loader.classList.add("out"); later(() => advance(), 250); }
     if (e.data.tr === "result") jumpTo(e.data.kind);
+    if (e.data.tr === "fx" && FXS.includes(e.data.v)) FX = e.data.v;
+    if (e.data.tr === "fxdemo") {   // preview: show the chosen effect right away — question 1, answered correctly within the speed-bonus window
+      if (e.data.v && FXS.includes(e.data.v)) FX = e.data.v;
+      jumpQ(QS[0].src + 1);
+      const my = gen, t1 = performance.now();
+      const go = () => { if (my !== gen) return; if (state === "open" && !busy && cur) { const bt = cur.querySelectorAll(".ans")[QS[idx].c]; if (bt) later(() => answer(bt), 250); } else if (performance.now() - t1 < 4000) setTimeout(go, 80); };
+      setTimeout(go, 80);
+    }
+    if (e.data.tr === "question") jumpQ(e.data.n);
+    if (e.data.tr === "lang" && I18N[e.data.lang]) { LANG = e.data.lang; applyLang(); start(false); }
+    if (e.data.tr === "layout") {
+      BIGLAYOUT = !!e.data.big;
+      if (FZ) document.body.classList.toggle("fzbig", BIGLAYOUT);
+      stage.querySelectorAll(".slide").forEach(sl => { if (!sl.isDone) sl.classList.toggle("big", BIGLAYOUT); });
+      document.body.classList.toggle("bighead", BIGLAYOUT && !!cur && !cur.isDone);
+      layout();
+    }
   });
+  applyLang();
   start(true);
 }
 </script>
