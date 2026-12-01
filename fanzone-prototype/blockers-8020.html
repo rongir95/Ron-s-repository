@@ -90,6 +90,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .gl { color: #F9FAFA; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .tostrip .why { flex: none; border: 0; background: none; padding: 0; color: #F9FAFA; font: 700 12px/1 "DAZN Oscine", sans-serif; cursor: pointer; }
 .tostrip > .dsi { color: var(--c, #FFFA00); --sz: 28px !important; }
+.tostrip .dx { flex: none; align-self: center; width: 28px; height: 28px; margin-right: -6px; border: 0; padding: 0; background: none; color: #8D9295; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; }
+.tostrip .dx svg { width: 18px; height: 18px; display: block; }
+.tostrip .dx:hover { color: #F9FAFA; }
 .tostrip .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c, #FFFA00); transition: width 1s linear; }
 /* removed (80-20): the message stays, dimmed, marked "only visible to you" (as Discord / Slack do), with a red chip; tapping it explains why */
 .rmcol { min-width: 0; }
@@ -194,6 +197,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="tostrip" id="nRmStrip" style="--c:#FD7777;margin-bottom:8px;" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/comment.svg);--sz:20px;" aria-hidden="true"></span>
       <div class="t"><b>Your message was deleted by the host</b><span>Only you can see it · <a class="gl" href="#" data-why onclick="return false">Community guidelines</a></span></div>
+      <button type="button" class="dx" aria-label="Dismiss" onclick="this.parentNode.hidden=true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="compose" id="compose">
       <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC2"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC2)"/></svg></span>
