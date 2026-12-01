@@ -949,7 +949,7 @@ window.__ready = function (root, cb) {
     if (LS === "sug") later(function () { if (!picked) $("tmP").querySelector('[data-t="fcb"]').click(); }, 5700);
   }
   function addFav() {
-    var g = $("tmS"); if (g.classList.contains("added")) return; g.classList.add("added");
+    var g = $("tmS"); if (g.classList.contains("added")) return; g.classList.add("added"); window.fzConfetti($("tmSY"), "fcb");
     $("tmST").textContent = "Bayern München is your team"; $("tmSS").textContent = "Your reactions stay in Bayern colours";
     later(function () { out(5000); }, 2200);
   }
@@ -1011,20 +1011,25 @@ window.__ready = function (root, cb) {
 })();
 </script>
 <script>
-/* a short burst of confetti in the colours of the team you picked */
+/* confetti in the colours of the team you picked: a burst up from the button, then it falls with a little paper flutter */
 window.fzConfetti = function (el, team) {
-  var C = { bayern: ["#DC052D", "#FFFFFF", "#0066B2"], fcb: ["#DC052D", "#FFFFFF", "#0066B2"], bvb: ["#FDE100", "#0C161C", "#FFFFFF"], fio: ["#5B2A86", "#FFFFFF", "#B79AD6"], udi: ["#0C161C", "#FFFFFF", "#9EA2A4"] }[team] || ["#FFFA00", "#FFFFFF"];
-  var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, host = document.body;
-  for (var i = 0; i < 46; i++) {
-    var p = document.createElement("i"), w = 5 + Math.random() * 5, h = Math.random() < .5 ? w : w * 1.8;
-    p.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + C[i % C.length] + ";border-radius:" + (Math.random() < .3 ? "50%" : "1.5px") + ";pointer-events:none;z-index:9999;box-shadow:0 0 0 .5px rgba(0,0,0,.15)";
+  var C = { bayern: ["#DC052D", "#FFFFFF", "#A8001F"], fcb: ["#DC052D", "#FFFFFF", "#A8001F"], bvb: ["#FDE100", "#0C161C", "#FFF06A"], fio: ["#5B2A86", "#FFFFFF", "#8A5FBF"], udi: ["#0C161C", "#FFFFFF", "#7A7F83"] }[team] || ["#FFFA00", "#FFFFFF"];
+  if (!el) return;
+  var r = el.getBoundingClientRect(), host = document.body;
+  for (var i = 0; i < 70; i++) {
+    var p = document.createElement("i"), w = 6 + Math.random() * 4, h = w * (1.3 + Math.random() * .9);
+    var x0 = r.left + r.width * (.2 + Math.random() * .6), y0 = r.top + r.height * .4;
+    p.style.cssText = "position:fixed;left:" + x0 + "px;top:" + y0 + "px;width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + C[i % C.length] + ";border-radius:1.5px;pointer-events:none;z-index:9999;will-change:transform,opacity;box-shadow:0 0 0 .5px rgba(0,0,0,.18)";
     host.appendChild(p);
-    var a = Math.random() * Math.PI * 2, v = 70 + Math.random() * 110, dx = Math.cos(a) * v, dy = Math.sin(a) * v - 70, rot = (Math.random() * 2 - 1) * 540, d = 1100 + Math.random() * 700;
-    p.animate([
-      { transform: "translate(0,0) rotate(0) scale(.6)", opacity: 1 },
-      { transform: "translate(" + dx * .8 + "px," + dy * .8 + "px) rotate(" + rot * .4 + "deg) scale(1)", opacity: 1, offset: .3 },
-      { transform: "translate(" + dx + "px," + (dy + 160) + "px) rotate(" + rot + "deg) scale(.9)", opacity: 0 }
-    ], { duration: d, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" }).onfinish = (function (q) { return function () { q.remove(); }; })(p);
+    // up and out in a cone, then gravity: the path is sampled so it curves like a real throw
+    var ang = (-90 + (Math.random() * 2 - 1) * 60) * Math.PI / 180, v = 380 + Math.random() * 320, vx = Math.cos(ang) * v, vy = Math.sin(ang) * v;
+    var vt = 150 + Math.random() * 60, drag = .6, dur = 2.2 + Math.random() * .8, spin = (Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 540), fl = 3 + Math.random() * 3, kf = [];
+    for (var s = 0; s <= 16; s++) {
+      var t = s / 16 * dur, k = (1 - Math.exp(-drag * t * 3)) / (drag * 3);
+      var x = vx * k + Math.sin(t * fl * 2) * 12 * (t / dur), y = (vy - vt) * k + vt * t;   // air drag: it slows, then drifts down at a steady speed
+      kf.push({ transform: "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + (spin * t / dur).toFixed(0) + "deg) rotateX(" + (t * fl * 180).toFixed(0) + "deg)", opacity: s < 12 ? 1 : 1 - (s - 12) / 4, offset: s / 16 });
+    }
+    p.animate(kf, { duration: dur * 1000, easing: "linear", fill: "forwards", delay: Math.random() * 90 }).onfinish = (function (q) { return function () { q.remove(); }; })(p);
   }
 };
 </script>
