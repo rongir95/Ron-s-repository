@@ -95,7 +95,7 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
 </style>
 </head>
 <body>
-<section class="v" id="poll" hidden>
+<section class="v" id="poll" hidden data-slot="standalone" data-motion="live.poll" data-state="">
   <small class="k">Bundesliga · Poll</small>
   <h2>Who is the most clinical finisher?</h2>
   <div id="ops"></div>
@@ -125,13 +125,13 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
   if (k === "poll") {
     var BASE = [38, 22, 25, 15], O = [["Harry Kane", "kane"], ["Lautaro Martínez", "martinez"], ["Kylian Mbappé", "mbappe"], ["Erling Haaland", "haaland"]], box = $("ops");
     var ops = O.map(function (o, i) {
-      var b = document.createElement("button"); b.className = "op"; b.type = "button";
-      b.innerHTML = '<span class="f"></span><img src="../assets/poll80/' + o[1] + '.png" alt=""><span class="n"></span><img class="me" src="../assets/poll80/me.png" alt="Your vote"><span class="p"></span>';
+      var b = document.createElement("button"); b.className = "op"; b.type = "button"; b.setAttribute("data-motion-part", "option");
+      b.innerHTML = '<span class="f" data-motion-part="result"></span><img src="../assets/poll80/' + o[1] + '.png" alt=""><span class="n"></span><img class="me" data-motion-part="me" src="../assets/poll80/me.png" alt="Your vote"><span class="p" data-motion-part="result"></span>';
       b.querySelector(".n").textContent = o[0];
       b.onclick = function () {
         if ($("poll").classList.contains("done")) return;
         var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
-        b.classList.add("mine"); $("poll").classList.add("done"); $("pv").textContent = "5.8K fans voted";
+        b.classList.add("mine"); $("poll").classList.add("done"); $("poll").setAttribute("data-state", "voted"); $("pv").textContent = "5.8K fans voted";
         ops.forEach(function (x, n) { x.querySelector(".p").textContent = p[n] + "%"; x.querySelector(".f").style.width = p[n] + "%"; });
       };
       box.appendChild(b); return b;

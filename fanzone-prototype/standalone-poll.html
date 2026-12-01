@@ -218,10 +218,10 @@ button { font-family: inherit; }
     <span><img src="assets/icons/nav-schedule.svg" alt="">Schedule</span>
   </nav>
   <div class="scrim" id="moScrim"></div>
-  <section class="sheet" aria-label="Poll vote">
+  <section class="sheet" aria-label="Poll vote" data-motion="surface.sheet">
     <div class="grab"><i></i></div>
     <div class="hd"><span><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll vote</span><button type="button" class="x" id="moX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="pl" data-poll>
+    <div class="pl" data-poll data-slot="standalone" data-motion="live.poll" data-state="">
       <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
       <div class="ans"></div>
       <div class="ft"><img src="assets/poll80/fans.png" alt=""><span class="fc">5.7K fans Voted</span></div>
@@ -252,10 +252,10 @@ button { font-family: inherit; }
     </div>
   </div>
   <div class="scrim" id="arScrim"></div>
-  <section class="sheet" aria-label="Poll vote">
+  <section class="sheet" aria-label="Poll vote" data-motion="surface.sheet">
     <div class="grab"><i></i></div>
     <div class="hd"><span><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll vote</span><button type="button" class="x" id="arX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="pl" data-poll id="arPoll">
+    <div class="pl" data-poll id="arPoll" data-slot="standalone" data-motion="live.poll" data-state="">
       <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
       <div class="ans"></div>
       <div class="ft"><img src="assets/poll80/fans.png" alt=""><span class="fc">5.7K fans Voted</span></div>
@@ -275,17 +275,17 @@ button { font-family: inherit; }
     var ans = pl.querySelector(".ans");
     ans.innerHTML = "";
     ans.style.cssText = "display:flex;flex-direction:column;gap:12px";
-    pl.classList.remove("done");
+    pl.classList.remove("done"); pl.setAttribute("data-state", "");
     pl.querySelector(".fc").textContent = "5.7K fans Voted";
     var ops = O.map(function (o, i) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "op";
-      b.innerHTML = '<span class="fl"></span><img class="av" src="assets/poll80/' + o[1] + '.png" alt=""><span class="nm"></span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span>';
+      b.type = "button"; b.className = "op"; b.setAttribute("data-motion-part", "option");
+      b.innerHTML = '<span class="fl" data-motion-part="result"></span><img class="av" src="assets/poll80/' + o[1] + '.png" alt=""><span class="nm"></span><img class="me" data-motion-part="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc" data-motion-part="result"></span>';
       b.querySelector(".nm").textContent = o[0];
       b.addEventListener("click", function () {
         if (pl.classList.contains("done")) return;
         var p = BASE.slice(), j = i === 0 ? 2 : 0; p[i] += 2; p[j] -= 2;
-        b.classList.add("mine"); pl.classList.add("done");
+        b.classList.add("mine"); pl.classList.add("done"); pl.setAttribute("data-state", "voted");
         ops.forEach(function (x, k) { x.querySelector(".pc").textContent = p[k] + "%"; x.querySelector(".fl").style.width = p[k] + "%"; });
         pl.querySelector(".fc").textContent = "5.8K fans Voted";
         if (pl.id === "arPoll") onArticleVote(i, p[i]);

@@ -454,7 +454,7 @@ body.trv .qbar { display: none; }
   <div class="r2"><span>Help</span><span>Terms &amp; conditions</span><span>Privacy policy and cookie notice</span><span>Imprint</span><span>DAZN GROUP</span><span>DAZN™</span><span class="dot"></span></div>
 </footer>
 
-<aside class="side" data-fz-root>
+<aside class="side" data-fz-root data-slot="fanzone">
   <div class="stabs"><svg class="ic"><use href="#i-panel"/></svg><span class="on">FanZone</span><span>Lineups</span><span>Stats</span><span>Formations</span></div>
   <div class="ban"><img class="strip" src="assets/desktop/banner.png" alt=""><div class="bar"><img src="assets/desktop/seriea.png" alt=""><svg class="ic"><use href="#i-trophy"/></svg></div></div>
 
@@ -672,6 +672,18 @@ body.trv .qbar { display: none; }
       game: ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.20511 8.82586L3.04324 14.9708C2.74467 16.5499 4.03019 18 5.72863 18C6.92066 18 7.5748 17.4597 8.28338 16.8744C9.1206 16.1829 10.0338 15.4286 12 15.4286C13.9592 15.4286 14.8611 16.1775 15.6913 16.867C16.3995 17.4551 17.0556 18 18.2714 18C19.9698 18 21.2553 16.5499 20.9568 14.9708L19.7949 8.82586C19.4857 7.19068 17.9799 6 16.2211 6C15.3325 6 14.6947 6.21883 14.0636 6.43535C13.4456 6.64735 12.8342 6.85714 12 6.85714C11.1658 6.85714 10.5544 6.64735 9.93644 6.43535C9.30535 6.21883 8.66753 6 7.77887 6C6.0201 6 4.51429 7.19068 4.20511 8.82586ZM17 11C17.5523 11 18 10.5523 18 10C18 9.44772 17.5523 9 17 9C16.4477 9 16 9.44772 16 10C16 10.5523 16.4477 11 17 11ZM16 12C16 12.5523 15.5523 13 15 13C14.4477 13 14 12.5523 14 12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM8.46893 9.26725C8.30785 8.83194 7.69215 8.83194 7.53107 9.26725L7.26951 9.97411C7.21887 10.111 7.11097 10.2189 6.97411 10.2695L6.26725 10.5311C5.83194 10.6922 5.83194 11.3078 6.26725 11.4689L6.97411 11.7305C7.11097 11.7811 7.21887 11.889 7.26952 12.0259L7.53107 12.7327C7.69215 13.1681 8.30785 13.1681 8.46893 12.7327L8.73049 12.0259C8.78113 11.889 8.88903 11.7811 9.02589 11.7305L9.73275 11.4689C10.1681 11.3078 10.1681 10.6922 9.73275 10.5311L9.02589 10.2695C8.88903 10.2189 8.78113 10.111 8.73048 9.97411L8.46893 9.26725Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg>Mini game', '<div class="sm-game"><img class="lg" src="assets/minigames/pbc-logo.png" alt=""><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt=""><span class="go">Play now</span></div>']
     };
     function fold(sh) { card.classList.toggle("shut", sh); var t0 = Date.now(); (function f() { fitChat(); if (Date.now() - t0 < 450) requestAnimationFrame(f); })(); }
+    // motion tags: the container takes the activity's role (poll, pinned image; trivia and mini game have none yet); its state follows the card's classes
+    (function () {
+      var role = SMART ? ({ poll: "live.poll", pin: "live.pin" })[SMART] : "live.poll"; if (!role) return;
+      card.setAttribute("data-motion", role); if (role !== "live.poll") return;
+      var ms = function () {
+        [].forEach.call(card.querySelectorAll(".op:not([data-motion-part])"), function (o) { o.setAttribute("data-motion-part", "option"); [[".fl", "result"], [".pc", "result"], [".me", "me"]].forEach(function (q) { var e = o.querySelector(q[0]); if (e) e.setAttribute("data-motion-part", q[1]); }); });
+        var st = card.classList.contains("shut") ? "collapsed" : card.classList.contains("done") ? "voted" : "";
+        if (card.getAttribute("data-state") !== st) card.setAttribute("data-state", st);
+      };
+      // the content can be swapped (One container) and options rebuilt: keep the parts tagged too
+      new MutationObserver(ms).observe(card, { attributes: true, attributeFilter: ["class"], childList: true, subtree: true }); ms();
+    })();
     if (SMART && SM[SMART]) {
       $("p8hd").innerHTML = '<span class="t">' + SM[SMART][0] + '</span><span class="r">' + CH + '</span>';
       $("p8bd").innerHTML = SM[SMART][1];

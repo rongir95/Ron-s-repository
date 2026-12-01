@@ -118,7 +118,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
 <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
-<div class="panel" data-fz-root>
+<div class="panel" data-fz-root data-slot="fanzone">
   <div class="head">
     <div class="l">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -126,7 +126,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
     <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
   </div>
-  <section class="pin8" id="pin" aria-label="Pinned by the host">
+  <section class="pin8" id="pin" aria-label="Pinned by the host" data-motion="live.pin">
     <button type="button" class="hd" id="pinHd" aria-expanded="true" aria-label="Fold the pinned image">
       <img class="ua" src="assets/pinned/host-avatar.png" alt=""><span class="who">Takumi</span><span class="tag">Host</span>
       <span class="pv">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card</span>

@@ -104,7 +104,7 @@ body.docked.open .dock { transform: translateY(140%); opacity: 0; }
 if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked"); var a = document.getElementById("app"); a.src = a.src.replace("slot=Predictions", "slot=none"); }</script>
 <div class="dock" id="dock" aria-label="Activities"><iframe src="engage.html?dock=1" title="Activities" scrolling="no" allowtransparency="true"></iframe></div>
 <div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Predictions">
+<div class="sheet" id="sheet" role="dialog" aria-label="Predictions" data-motion="surface.sheet">
   <div class="head" id="head">
     <button class="ic help" type="button" aria-label="How it works"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.2-2.6 3.9"/><circle cx="12" cy="17.2" r=".6" fill="#F9FAFA"/></svg></button>
     <img class="brand" id="brand" src="img/predictions-logo.svg" alt="DAZN Predictions" title="Restart" draggable="false"><span class="ttl" id="ttl" hidden></span>
@@ -122,7 +122,8 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
   const body = document.body, sheet = document.getElementById("sheet"), head = document.getElementById("head"), brand = document.getElementById("brand");
   const OPEN = 279, EXP = 76;
   let top = OPEN, game = null;
-  const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); };
+  // motion tag: the sheet reports "resized" whenever it is not at its opening height (pulled up, or mid-drag)
+  const setTop = (v, anim) => { top = v; body.classList.toggle("anim", !!anim); body.style.setProperty("--top", v + "px"); sheet.setAttribute("data-state", v === OPEN ? "" : "resized"); };
   const TTL = { poll: "Poll", game: "Play, bench or sell?", trivia: "DAZN Trivia" };
   const ORDER = ["trivia", "pred", "poll", "game"];
   let cur = null;
@@ -131,6 +132,7 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
     if (game) game.remove();
     game = document.createElement("iframe");
     game.className = "game" + (dir ? " in-" + dir : "");
+    game.setAttribute("data-slot", "standalone"); // motion: the drawer's content is a Standalone host
     game.src = kind === "pred" ? "game.html?fz&match" : kind === "trivia" ? "../trivia/game.html?fz&still" : kind ? `activity.html?k=${kind}` : `game.html?fz&widget=${pick}`;
     cur = kind || "pred";
     const named = kind && kind !== "pred";

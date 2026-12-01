@@ -225,7 +225,7 @@ body.late .sc, body.late .dots { display: none; }
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
 <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
-<div class="panel" data-fz-root>
+<div class="panel" data-fz-root data-slot="fanzone">
   <div class="head">
     <div class="l">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -303,7 +303,7 @@ body.late .sc, body.late .dots { display: none; }
   var P = [["Harry Kane", "assets/poll80/kane.png", 41], ["Lautaro Martínez", "assets/poll80/martinez.png", 22], ["Kylian Mbappé", "assets/poll80/mbappe.png", 24], ["Erling Haaland", "assets/poll80/haaland.png", 13]];
   var KINDS = [
     { id: "poll", hl: BARS + '<b>Poll is open</b>', tm: true, pv: "Who is the most clinical finisher?", th: "",
-      bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '"><i class="fl" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" src="assets/poll80/me.png" alt=""><b>' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.7K fans voted</div>' },
+      bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '" data-motion-part="option"><i class="fl" data-motion-part="result" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" data-motion-part="me" src="assets/poll80/me.png" alt=""><b data-motion-part="result">' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.7K fans voted</div>' },
     { id: "pin", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14.93 6.27C14.70 6.04 14.36 5.94 14.04 6.02C13.72 6.10 13.46 6.33 13.36 6.65L12.84 8.37L10.75 10.45C8.48 9.94 7.96 10.45 7.27 11.15C6.90 11.52 6.90 12.170 7.27 12.54L8.67 13.95L6.28 16.34C5.91 16.71 5.90 17.35 6.27 17.72C6.64 18.09 7.29 18.09 7.66 17.72L10.05 15.32L11.45 16.72C11.82 17.09 12.47 17.09 12.84 16.72C13.53 16.02 14.050 15.50 13.53 13.24L15.62 11.15L17.34 10.63C17.66 10.53 17.89 10.27 17.97 9.95C18.05 9.63 17.95 9.29 17.72 9.06L14.93 6.27Z" fill="#F9FAFA" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><b class="who">Takumi</b><span class="tag">Host</span>', tm: false, pv: "Vote on the next poll for a chance to win a £10 Just Eat gift card", th: "assets/landscape/justeat-ad.jpg",
       bd: '<span class="im pvx-im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"><i class="pvx-ex" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M12 3.5h4.5V8M16.5 3.5 11.5 8.5M8 16.5H3.5V12M3.5 16.5l5-5" stroke="#F9FAFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><div class="pvx-msr"><p class="ms">Vote on the next poll for a chance<br>to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p><button type="button" class="pvx-cta">Vote now</button></div>' },
     { id: "team", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" fill="#F9FAFA"/></svg><b>Who are you rooting for?</b>', tm: false, pv: "Pick your team for this match", th: "",
@@ -319,17 +319,21 @@ body.late .sc, body.late .dots { display: none; }
   setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);
   setInterval(function () { secs = secs > 0 ? secs - 1 : 900; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
   function later(f, ms) { T.push(setTimeout(f, ms)); }
-  function fold(shut) { sc.classList.toggle("shut", shut); $("hd").setAttribute("aria-expanded", String(!shut)); }
+  // motion tags: the container carries the activity's role (poll, pinned image); trivia, team and mini game have none yet
+  var ROLE = { poll: "live.poll", pin: "live.pin" };
+  function mstate() { if (sc.getAttribute("data-motion") !== "live.poll") { sc.removeAttribute("data-state"); return; } var o = $("ops"); sc.setAttribute("data-state", sc.classList.contains("shut") ? "collapsed" : (o && o.classList.contains("done")) ? "voted" : ""); }
+  function fold(shut) { sc.classList.toggle("shut", shut); $("hd").setAttribute("aria-expanded", String(!shut)); mstate(); }
   function fill(k) {
     var K = KINDS[k]; cur = k;
     $("hl").innerHTML = K.hl; $("pv").textContent = K.pv; $("bd").innerHTML = K.bd;
+    if (ROLE[K.id]) sc.setAttribute("data-motion", ROLE[K.id]); else sc.removeAttribute("data-motion"); mstate();
     $("tm").textContent = K.tm ? two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s" : "";
     if (K.th) $("th").src = K.th; else $("th").removeAttribute("src");
     $("th").style.display = K.th ? "" : "none";
     [].forEach.call($("dots").children, function (d, i) { d.classList.toggle("on", i === k); });
     if (K.id === "tv") later(function () { var o = document.querySelector(".tva span[data-k=\"1\"]"); if (o) o.classList.add("ok"); }, 2600);
     if (K.id === "team") later(function () { var t = $("tp8"); if (t) { t.classList.add("chosen"); $("tsub").textContent = "You\u2019re with Bayern today. Mia san mia!"; } }, 2200);
-    if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
+    if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); mstate(); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
   }
   // fold, take the next activation, open again; the frame lights up to say: same container
   function swapTo(k, first) {

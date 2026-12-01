@@ -913,4 +913,23 @@ window.__ready = function (root, cb) {
   })(function () { __ready(box, function () { box.style.visibility = ""; play(); }); });
 })();
 </script>
+<script>
+/* motion tags (FanZone motion owner's guideline): the 80-20 overlays carry their activity role; state follows the overlay's classes and closing.
+   Choose your team (#tm) and Share moment (#sm) have no role yet and stay untagged. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pm = $("pm"), pn = $("pn"), bm = $("bm");
+  if (pm) {
+    pm.setAttribute("data-motion", "live.poll");
+    [].forEach.call(pm.querySelectorAll("#pmO button"), function (b) { b.setAttribute("data-motion-part", "option"); [].forEach.call(b.querySelectorAll(".f, .pc"), function (e) { e.setAttribute("data-motion-part", "result"); }); });
+    var ps = function () { var st = pm.style.pointerEvents === "none" ? "closed" : pm.classList.contains("voted") ? "voted" : ""; if (pm.getAttribute("data-state") !== st) pm.setAttribute("data-state", st); };
+    new MutationObserver(ps).observe(pm, { attributes: true, attributeFilter: ["class", "style"] }); ps();
+  }
+  if (pn) pn.setAttribute("data-motion", "live.pin");
+  if (bm) {
+    bm.setAttribute("data-motion", "live.battle"); bm.setAttribute("data-state", "live");
+    [$("bmH"), $("bmA")].forEach(function (e) { if (e) e.setAttribute("data-motion-part", "bar"); });
+  }
+})();
+</script>
 </body></html>
