@@ -527,7 +527,7 @@ body.trv .qbar { display: none; }
   <section class="fz chat t8" id="vPoll80" hidden>
     <div class="msgs" id="p8m"></div>
     <div class="p8d" id="p8d">
-      <button type="button" class="hd" id="p8hd" aria-label="Collapse poll"><span class="t"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="r"><span class="tm" id="p8tm">01m 30s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
+      <button type="button" class="hd" id="p8hd" aria-label="Collapse poll"><span class="t"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="r"><span class="tm" id="p8tm">03m 00s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
       <div class="bd" id="p8bd"><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div>
       <div class="ops" id="p8ops"><button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="1"><span class="fl"></span><img class="av" src="assets/poll80/martinez.png" alt=""><span class="nm">Lautaro Martínez</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="2"><span class="fl"></span><img class="av" src="assets/poll80/mbappe.png" alt=""><span class="nm">Kylian Mbappé</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" class="op" data-k="3"><span class="fl"></span><img class="av" src="assets/poll80/haaland.png" alt=""><span class="nm">Erling Haaland</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button></div>
       <div class="ft"><span class="fc"><img src="uploads/12.png" alt=""><img src="uploads/14.png" alt=""><img src="uploads/8.png" alt=""></span><span><b id="p8n">5.7K</b> fans voted</span></div></div>
@@ -678,7 +678,7 @@ body.trv .qbar { display: none; }
       PT.forEach(clearTimeout); PT = []; clearInterval(ptm);
       card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; });
       card.classList.remove("shut"); setTimeout(fitChat, 0);
-      $("p8n").textContent = "5.7K"; left = 91; ptick(); ptm = setInterval(ptick, 1000);
+      $("p8n").textContent = "5.7K"; left = 181; ptick(); ptm = setInterval(ptick, 1000);
       card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
       PT.push(setTimeout(function () { vote(0); }, 4500));   // the demo votes for Kane if you don't
       PT.push(setTimeout(pstart, 12000));
@@ -735,7 +735,7 @@ body.trv .qbar { display: none; }
       var tvRun = function () { var t = $("smTa"); if (t) { t.classList.remove("done"); setTimeout(function () { t.classList.add("done"); }, 2400); } };
       var teamPick = function () { var p = $("smP"); if (p) { p.classList.remove("chosen"); $("smS").textContent = "Your ring and reactions take your team\u2019s colours."; setTimeout(function () { p.classList.add("chosen"); $("smS").textContent = "You\u2019re with Bayern today. Mia san mia!"; }, 2200); } };
       var pollRun = function () { if (SMART !== "poll") return; card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; }); setTimeout(function () { vote(0); }, 1800); };
-      if (SMART === "poll") { left = 91; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
+      if (SMART === "poll") { left = 181; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
       teamPick(); tvRun();
       window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); tvRun(); } });
       return;

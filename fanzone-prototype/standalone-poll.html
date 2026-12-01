@@ -241,7 +241,7 @@ button { font-family: inherit; }
     <div class="ar-meta"><img src="assets/article/source.svg" alt=""><span>Source</span><i></i><span>Published By Jan Frank</span><span class="sp"></span><span>2m ago</span><i></i><span>3m read</span></div>
     <img class="ar-hero" src="assets/article/hero.jpg" alt="">
     <button type="button" class="arm" id="arm" aria-label="Open the poll: Who is the most clinical finisher?">
-      <div class="hd"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll <em hidden>· <span id="armTm">01:30</span> left</em><span class="lbl">Open</span></div>
+      <div class="hd"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll <em hidden>· <span id="armTm">03:00</span> left</em><span class="lbl">Open</span></div>
       <div class="qq">Who is the most clinical finisher?</div>
       <div class="row"><div class="opts" id="armOpts"><img class="vf" src="assets/poll80/fans.png" alt=""><span class="cnt"><b id="armCnt">5.7K</b> fans voted</span></div><div class="mine" id="armMine"><i id="armFill"></i><img id="armAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="armNm">Harry Kane</span></span><b id="armPc">36%</b></div><span class="go" id="armGo">Vote<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     </button>
@@ -312,8 +312,8 @@ button { font-family: inherit; }
   $("moX").addEventListener("click", function () { $("moment").classList.remove("open"); });
   $("moScrim").addEventListener("click", function () { $("moment").classList.remove("open"); });
   // article: the compact card opens the full poll in the drawer; after your vote the drawer closes and the card shows your pick
-  var armT = 0, armLeft = 90;
-  function armTick() { armLeft = armLeft <= 0 ? 90 : armLeft - 1; $("armTm").textContent = "0" + Math.floor(armLeft / 60) + ":" + String(armLeft % 60).padStart(2, "0"); }
+  var armT = 0, armLeft = 180;
+  function armTick() { armLeft = armLeft <= 0 ? 180 : armLeft - 1; $("armTm").textContent = "0" + Math.floor(armLeft / 60) + ":" + String(armLeft % 60).padStart(2, "0"); }
   function armReset() { var a = $("arm"); a.classList.remove("voted"); $("armGo").firstChild.textContent = "Vote"; $("armCnt").textContent = "5.7K"; $("armFill").style.width = "0"; clearInterval(armT); armLeft = 90; armTick(); armT = setInterval(armTick, 1000); }
   function onArticleVote(i, pc) {
     setTimeout(function () {

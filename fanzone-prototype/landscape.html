@@ -423,7 +423,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   <div id="bmPool" hidden><img data-g="flag" src="assets/teamrx/bay-flag.png" alt=""><img data-g="scarf" src="assets/teamrx/bay-scarf.png" alt=""><img data-g="wow" src="assets/teamrx/bay-wow.png" alt=""><img data-g="shush" src="assets/teamrx/bay-shush.png" alt=""><img data-g="sad" src="assets/teamrx/bay-sad.png" alt=""></div>
   <div class="pm" id="pm" hidden>
     <div class="card" id="pmCard">
-      <div class="card-head" id="pmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>Poll is open · <em id="pmTm">01:24</em></span><button class="close-btn" id="pmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <div class="card-head" id="pmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>Poll is open · <em id="pmTm">02:54</em></span><button class="close-btn" id="pmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
       <p class="pm-q" id="pmQ">Who is the most clinical finisher?</p>
       <div class="pm-o" id="pmO"><button type="button" data-k="0"><span class="f"></span><img src="assets/poll80/kane.png" alt=""><span class="n">Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" data-k="1"><span class="f"></span><img src="assets/poll80/martinez.png" alt=""><span class="n">Martínez</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" data-k="2"><span class="f"></span><img src="assets/poll80/mbappe.png" alt=""><span class="n">Mbappé</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button><button type="button" data-k="3"><span class="f"></span><img src="assets/poll80/haaland.png" alt=""><span class="n">Haaland</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc"></span></button></div>
       <div class="pm-bar"><i id="pmBar"></i></div>
@@ -694,13 +694,13 @@ window.__ready = function (root, cb) {
     ["pmO", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 4260, 320, OUT]
   ];
   var BASE = [38, 22, 25, 15], ops = [].slice.call($("pmO").querySelectorAll("button"));
-  var anims = [], exit = null, again = 0, tm = 0, left = 84;
-  function tick() { left = left <= 0 ? 90 : left - 1; $("pmTm").textContent = "0" + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); $("pmBar").style.transform = "scaleX(" + (left / 90) + ")"; }
+  var anims = [], exit = null, again = 0, tm = 0, left = 174;
+  function tick() { left = left <= 0 ? 180 : left - 1; $("pmTm").textContent = "0" + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); $("pmBar").style.transform = "scaleX(" + (left / 90) + ")"; }
   function reset() {
     pm.classList.remove("voted");
     ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".f").style.width = "0"; o.querySelector(".pc").textContent = ""; });
     $("pmLabel").textContent = "Poll is open";
-    clearInterval(tm); left = 84; tick(); tm = setInterval(tick, 1000);
+    clearInterval(tm); left = 174; tick(); tm = setInterval(tick, 1000);
   }
   function play() {
     clearTimeout(again);

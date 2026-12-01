@@ -5396,7 +5396,7 @@ class Component extends DCLogic {
     if (!on) return { v3On: false, v3Options: [] };
     const collapsed = !!s.pollCollapsed;
     const voted = !!s.pollVote;
-    const secs = Math.max(0, Math.round((s.pollTime ?? 100) / 100 * 90));
+    const secs = Math.max(0, Math.round((s.pollTime ?? 100) / 100 * 180));
     const two = (n) => String(n).padStart(2, "0");
     const base = (s.v3Pcts && s.v3Pcts.length === 4) ? s.v3Pcts : [40, 22, 23, 15];
     const O = [
@@ -6731,10 +6731,10 @@ class Component extends DCLogic {
     this._pollW = { fcb: 0.45, bvb: 0.33, b04: 0.22 };
     this._pollVotesT = setInterval(() => this.pollBumpVotes(), 1100);
     this._pollPctT = setInterval(() => this.pollShiftPcts(), 2000);
-    // the yellow bar runs down in ~90 s, then the poll closes by itself
+    // the yellow bar runs down in ~3 min, then the poll closes by itself
     this._pollClockT = setInterval(() => {
       const cur = this.state.pollKind === "current";
-      const t = (this.state.pollTime ?? 100) - 100 / (cur ? 30 : 90);
+      const t = (this.state.pollTime ?? 100) - 100 / (cur ? 30 : 180);
       if (t <= 0 && cur) { this.pollClear(); this.setState({ pollTime: 0, cpFinished: true, pollCollapsed: false }); this._cpFinT = setTimeout(() => this.pollEnd(), 6000); }
       else if (t <= 0) this.pollEnd(); else this.setState({ pollTime: t });
     }, 1000);

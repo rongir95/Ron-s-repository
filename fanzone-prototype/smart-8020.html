@@ -263,7 +263,7 @@ body.late .sc, body.late .dots { display: none; }
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var chat = $("chat"), sc = $("sc"), T = [], auto = true, cur = -1, secs = 90;
+  var chat = $("chat"), sc = $("sc"), T = [], auto = true, cur = -1, secs = 180;
   function msg(m, live) {
     var el = document.createElement("div");
     el.className = "msg" + (live ? " live" : ""); el.style.setProperty("--ring", m[2]);
@@ -320,7 +320,7 @@ body.late .sc, body.late .dots { display: none; }
     bd: '<div class="ph" style="height:180px"><b>Activation slot</b>Poll, Pinned image, Trivia…</div>' });
   function two(n) { return (n < 10 ? "0" : "") + n; }
   setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);
-  setInterval(function () { secs = secs > 0 ? secs - 1 : 90; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
+  setInterval(function () { secs = secs > 0 ? secs - 1 : 180; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   // motion tags: the container carries the activity's role (poll, pinned image); trivia, team and mini game have none yet
   var ROLE = { poll: "live.poll", pin: "live.pin" };

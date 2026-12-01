@@ -378,7 +378,7 @@ html.lite .pzl:active { transform: scale(.98); }
         </span>
         <span class="ly" data-l="poll">
           <span class="pi"><svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span>
-          <span class="pt"><small>Poll is open · <em id="ptm">01:24</em></small><b>Who is the most clinical finisher?</b></span>
+          <span class="pt"><small>Poll is open · <em id="ptm">02:54</em></small><b>Who is the most clinical finisher?</b></span>
           <span class="cta y">Vote</span>
         </span>
         <span class="ly" data-l="goal">
@@ -484,8 +484,8 @@ html.lite .pzl:active { transform: scale(.98); }
   }
 
   // poll countdown
-  var pollLeft = 84;
-  function pollTick() { pollLeft = pollLeft <= 0 ? 90 : pollLeft - 1; $("ptm").textContent = "0" + Math.floor(pollLeft / 60) + ":" + String(pollLeft % 60).padStart(2, "0"); $("pbar").style.transform = "scaleX(" + (pollLeft / 90) + ")"; }
+  var pollLeft = 174;
+  function pollTick() { pollLeft = pollLeft <= 0 ? 180 : pollLeft - 1; $("ptm").textContent = "0" + Math.floor(pollLeft / 60) + ":" + String(pollLeft % 60).padStart(2, "0"); $("pbar").style.transform = "scaleX(" + (pollLeft / 90) + ")"; }
 
   // goal: reactions burst out of the card
   var RX = [1, 2, 3, 4, 5].map(function (n) { return "assets/img/reaction" + n + ".png"; });
@@ -630,12 +630,12 @@ html.lite .pzl:active { transform: scale(.98); }
     if (k === "trivia") { var r = document.querySelector(".tq8 .rg circle:last-child"); r.style.animation = "none"; void r.getBBox(); r.style.animation = ""; }
     if (k === "poll") { var b = document.querySelectorAll(".pb8 i"); b[0].style.width = "0"; b[1].style.width = "0"; setTimeout(function () { b[0].style.width = "41%"; b[1].style.width = "24%"; }, 120); }
   }
-  var pt = 84;
+  var pt = 174;
   function setM(m) {
     MT.forEach(clearInterval); MT = []; M = m; $("pz").dataset.m = m;
     if (m === "mix") { mxi = 0; mxShow(MXK[0], true); MT.push(setInterval(function () { mxi = (mxi + 1) % 5; mxShow(MXK[mxi], true); }, DUR)); }
     if (/^m(goal|chat|poll|game|trivia)$/.test(m)) mxShow(m.slice(1), false);
-    if (m.charAt(0) === "m") MT.push(setInterval(function () { pt = pt > 0 ? pt - 1 : 90; $("pzPt").textContent = "0" + Math.floor(pt / 60) + ":" + String(pt % 60).padStart(2, "0"); var g = $("pzGp"); g.textContent = (+g.textContent.replace(/,/g, "") + 1 + Math.floor(Math.random() * 6)).toLocaleString("en-US"); }, 1000));
+    if (m.charAt(0) === "m") MT.push(setInterval(function () { pt = pt > 0 ? pt - 1 : 180; $("pzPt").textContent = "0" + Math.floor(pt / 60) + ":" + String(pt % 60).padStart(2, "0"); var g = $("pzGp"); g.textContent = (+g.textContent.replace(/,/g, "") + 1 + Math.floor(Math.random() * 6)).toLocaleString("en-US"); }, 1000));
     else $("pzJl").textContent = "Join";
     if (m === "peek") { $("pzPeek").innerHTML = ""; for (var i = 0; i < 4; i++) peekAdd(); MT.push(setInterval(peekAdd, 2200)); }
     if (m === "rx") { rxBuild(); MT.push(setInterval(rxTick, 450)); }
