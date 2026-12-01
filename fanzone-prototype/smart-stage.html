@@ -56,8 +56,9 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 #sync .beat { position: absolute; left: 625px; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 7px 14px 7px 10px; border-radius: 999px; background: #111; color: #fff; }
 #sync .beat i { width: 10px; height: 10px; border-radius: 50%; background: #FFFA00; transition: transform .2s ease; }
 #sync .beat.tk i { transform: scale(1.6); }
-#sync .ph { width: 307.5px; height: 665.8px; border-radius: 38px; }
-#sync .ph iframe { transform: scale(.82); }
+/* the four phones fit the 720px stage with their bezel (they were cut at the bottom) */
+#sync .ph { width: 300px; height: 649.6px; border-radius: 37px; }
+#sync .ph iframe { transform: scale(.8); }
 #sync .ph::after { content: ""; position: absolute; left: 6px; right: 6px; top: 265px; height: 0; border-radius: 8px; box-shadow: 0 0 0 2px #FFFA00; opacity: 0; }
 
 /* ---- 3. layers ---- */
@@ -100,10 +101,10 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 
 <!-- 2. sync -->
 <section class="dir" id="sync">
-  <div class="ph" style="left:30px;top:48px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
-  <div class="ph" style="left:474px;top:48px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
-  <div class="ph" style="left:918px;top:48px"><iframe data-src="smart-8020.html?s=tv&bare=1" title="Trivia"></iframe></div>
-  <div class="ph" style="left:1362px;top:48px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
+  <div class="ph" style="left:34px;top:46px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
+  <div class="ph" style="left:478px;top:46px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
+  <div class="ph" style="left:922px;top:46px"><iframe data-src="smart-8020.html?s=tv&bare=1" title="Trivia"></iframe></div>
+  <div class="ph" style="left:1366px;top:46px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
   <span class="cap" style="left:184px;top:4px">Poll</span>
   <span class="cap" style="left:628px;top:4px">Pinned image</span>
   <span class="cap" style="left:1072px;top:4px">Trivia</span>
