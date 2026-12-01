@@ -41,7 +41,10 @@ body.eng .tabs { display: flex; }
 .tabs button:active { transform: scale(.96); }
 .tabs button svg { width: 16px; height: 16px; display: block; flex: none; }
 .tabs button.on { background: #F9FAFA; color: #080E12; }
-body.eng .game { top: 104px; height: calc(100% - 104px); }
+/* the tabs sit in the header, between ? and X; the titles give way to them */
+body.eng .tabs { position: absolute; left: 42px; right: 46px; top: 0; z-index: 3; height: 56px; padding: 12px 4px; background: none; border-bottom: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 16px), transparent); mask: linear-gradient(90deg, transparent, #000 8px, #000 calc(100% - 16px), transparent); }
+body.eng .ttl { display: none !important; }
+body.eng .game { top: 56px; height: calc(100% - 56px); }
 .game.in-r { animation: inR .35s cubic-bezier(.22,1,.36,1); } .game.in-l { animation: inL .35s cubic-bezier(.22,1,.36,1); }
 @keyframes inR { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes inL { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
