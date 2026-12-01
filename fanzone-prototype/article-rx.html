@@ -77,6 +77,45 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
 .rx .sum img { width: 24px !important; height: 24px !important; margin-left: -8px; filter: none !important; }
 .rx .sum img:first-child { margin-left: 0; }
 .rx .n { margin: 0 12px 0 4px !important; font-size: 12px; }
+
+/* Standalone · Moment (Figma DAZN Social 8337:169382): a story of a match moment, the same reactions bar at the bottom in dark */
+.mo { position: absolute; inset: 0; z-index: 3; background: #080E12; color: #F9FAFA; display: none; }
+body.vmo .mo { display: block; }
+body.vmo .top, body.vmo .sc, body.vmo .fade, body.vmo .pill.cm { display: none; }
+.mo video { position: absolute; left: 0; top: 0; width: 375px; height: 812px; object-fit: cover; display: block; }
+.mo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8,14,18,.55) 0, rgba(8,14,18,0) 150px, rgba(8,14,18,0) 430px, rgba(8,14,18,.82) 610px, #080E12 760px); }
+.mo > * { position: absolute; z-index: 1; }
+.mo .st { left: 0; top: 0; width: 375px; height: 54px; }
+.mo .seg { left: 16px; right: 16px; top: 61px; display: flex; gap: 4px; }
+.mo .seg i { flex: 1; height: 3px; border-radius: 2px; background: rgba(249,250,250,.3); overflow: hidden; }
+.mo .seg i:first-child b { display: block; height: 100%; width: 0; background: #F9FAFA; animation: segRun 8s linear infinite; }
+@keyframes segRun { to { width: 100%; } }
+.mo .tt { left: 16px; top: 80px; right: 56px; display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.mo .tt b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.mo .tt span { color: rgba(249,250,250,.6); }
+.mo .x { right: 16px; top: 78px; width: 24px; height: 24px; }
+.mo .snd { right: 18px; top: 133px; width: 22px; height: 22px; }
+.mo .score { left: 0; right: 0; top: 514px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 0 30px; }
+.mo .tm { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; line-height: 1; }
+.mo .tm img { width: 48px; height: 48px; display: block; object-fit: contain; }
+.mo .mid { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mo .mid small { font-size: 12px; line-height: 1; }
+.mo .mid b { font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: 1px; }
+.mo .mid em { font-style: normal; margin-top: 4px; padding: 2px 8px; border-radius: 9999px; background: #FFFA00; color: #0C161C; font-size: 12px; font-weight: 700; line-height: 16px; }
+.mo .ev { left: 0; right: 0; top: 626px; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; }
+.mo .ev i { width: 10px; height: 14px; border-radius: 2px; background: #FFFA00; transform: rotate(-12deg); display: block; }
+.mo .join { all: unset; position: absolute; z-index: 1; box-sizing: border-box; left: 16px; right: 16px; top: 668px; height: 48px; border-radius: 8px; background: #D9252B; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 700; font-size: 16px; cursor: pointer; }
+.mo .join svg { width: 16px; height: 16px; display: block; }
+body.vmo .bar { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: 46px; justify-content: flex-start; padding-left: 68px; }
+body.vmo .pill { background: rgba(249,250,250,.12) !important; color: #F9FAFA !important; box-shadow: inset 0 0 0 1px rgba(249,250,250,.14) !important; }
+body.vmo .rx .sep { background: rgba(249,250,250,.24) !important; }
+body.vmo .pill.sh img { filter: invert(1); }
+#heartW { display: none; }
+#meImg[hidden] { display: none !important; }
+body.vmo #heartO { display: none !important; }
+body.vmo:not(.rxd) #heartW { display: block; }
+body.vmo .home { background: #F9FAFA; }
+body.vmo .pick { left: 68px; }
 </style></head>
 <body>
 <div class="top"><img class="st" src="assets/icons/status-941.svg" alt=""><span class="bk"><img src="assets/icons/chevron-left.svg" alt=""></span><i class="pr" id="pr"></i></div>
@@ -97,6 +136,17 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
   </div>
 </main>
 <div class="fade"></div>
+<section class="mo" id="mo" aria-label="Moment">
+  <video src="assets/moment/goal-moment.mp4" muted loop playsinline preload="none"></video>
+  <img class="st" src="assets/icons/status-941.svg" alt="">
+  <div class="seg"><i><b></b></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tt"><b>Bayern München vs. Borussia Dortmund</b><span>1h</span></div>
+  <svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"/></svg>
+  <svg class="snd" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <div class="score"><div class="tm"><img src="assets/vec/bayern.svg" alt="">FCB</div><div class="mid"><small>Bundesliga</small><b>1 - 0</b><em>12:00</em></div><div class="tm"><img src="assets/poll/logo-bvb.png" alt="">BVB</div></div>
+  <div class="ev"><i></i>Joshua Kimmich receives a yellow card</div>
+  <button type="button" class="join"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13 8z" fill="#F9FAFA"/></svg>Join live</button>
+</section>
 <div class="scrim" id="scrim"></div>
 <div class="pick" id="pick" role="group" aria-label="Reactions">
   <button type="button" data-r="like" aria-label="Love"><img src="assets/reactions/clean/like.png" alt=""></button>
@@ -108,19 +158,19 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
 </div>
 <div class="bar">
   <button type="button" class="pill rx" id="rx" aria-label="Love this article (press and hold for more reactions)">
-    <span class="me" id="me"><svg id="heartO" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" fill="#E5484D"/></svg><img id="meImg" src="assets/reactions/clean/like.png" alt="" hidden></span>
+    <span class="me" id="me"><svg id="heartW" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"/></svg><svg id="heartO" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z" fill="#E5484D"/></svg><img id="meImg" src="assets/reactions/clean/like.png" alt="" hidden></span>
     <span class="sep"></span>
     <span class="sum"><img src="assets/reactions/clean/like.png" alt=""><img src="assets/reactions/clean/happy.png" alt=""><img src="assets/reactions/clean/cheer.png" alt=""></span><span class="n" id="n">8.5k</span>
   </button>
-  <button type="button" class="pill" aria-label="674 comments"><img src="assets/article/comment.svg" alt="">674</button>
-  <button type="button" class="pill" aria-label="Share"><img src="assets/article/share.svg" alt="">16.6k</button>
+  <button type="button" class="pill cm" aria-label="674 comments"><img src="assets/article/comment.svg" alt="">674</button>
+  <button type="button" class="pill sh" aria-label="Share"><img src="assets/article/share.svg" alt=""><span id="shn">16.6k</span></button>
 </div>
 <div class="home"></div>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var rx = $("rx"), pick = $("pick"), mine = null, count = 8512, hold = 0, held = false;
-  function fmt(n) { return (n / 1000).toFixed(1) + "k"; }
+  function fmt(n) { return n < 1000 ? String(n) : (n / 1000).toFixed(1) + "k"; }
   function setCount(d) { count += d; var n = $("n"); n.textContent = fmt(count); n.classList.remove("tick"); void n.offsetWidth; n.classList.add("tick"); }
   function fly(src) {
     var r = rx.getBoundingClientRect();
@@ -135,7 +185,7 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
   }
   function react(r) {
     var had = !!mine; mine = r;
-    $("heartO").style.display = r ? "none" : ""; $("meImg").hidden = !r;
+    $("heartO").style.display = r ? "none" : ""; $("meImg").hidden = !r; document.body.classList.toggle("rxd", !!r);
     if (r) { $("meImg").src = document.querySelector('#pick [data-r="' + r + '"] img').src; rx.classList.remove("on"); void rx.offsetWidth; rx.classList.add("on"); fly(document.querySelector('#pick [data-r="' + r + '"] img').src); }
     if (r && !had) setCount(1); if (!r && had) setCount(-1);
   }
@@ -150,7 +200,16 @@ h1 { margin: 8px 0 0; font-size: 24px; line-height: 1.3; font-weight: 700; color
   // others react while you read
   setInterval(function () { if (Math.random() < .6) setCount(1); }, 2200);
   $("sc").addEventListener("scroll", function () { var s = $("sc"); $("pr").style.transform = "scaleX(" + (s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight)) + ")"; });
-  window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { react(null); closePick(); $("sc").scrollTop = 0; } });
+  // states: the article, or a Moment (a story of a match moment) with the same bar
+  function setState(id) {
+    var m = id === "moment", v = document.querySelector("#mo video");
+    document.body.classList.toggle("vmo", m); react(null); closePick();
+    count = m ? 401 : 8512; $("n").textContent = fmt(count); $("shn").textContent = m ? "2.3k" : "16.6k";
+    if (m) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } v.currentTime = 0; v.play().catch(function () {}); } else v.pause();
+    var b = document.querySelector("#mo .seg b"); if (b) { b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; }
+  }
+  if (/[?&]v=moment/.test(location.search)) setState("moment");
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") setState(d.id); if (d.fz === "shown") { react(null); closePick(); $("sc").scrollTop = 0; } });
 })();
 </script>
 </body></html>

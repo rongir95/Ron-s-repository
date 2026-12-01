@@ -55,7 +55,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .pin8.in { opacity: 1; transform: none; }
 .pin8 .hd { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; height: 24px; cursor: pointer; }
 .pin8 .ua { flex: none; width: 24px; height: 24px; border-radius: 50%; display: block; object-fit: cover; }
-.pin8 .who { flex: none; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .14px; color: #F7FF1A; }
+.pin8 .who { flex: none; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .14px; color: #F9FAFA; }
 .pin8 .tag { flex: none; padding: 2px 6px; border-radius: 999px; background: #6D7377; color: #F9FAFA; font-size: 12px; line-height: 13px; font-weight: 800; text-transform: uppercase; }
 .pin8 .pv { flex: 1; min-width: 0; font-size: 14px; line-height: 1; color: #CED0D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .25s ease; }
 .pin8 .th { flex: none; width: 40px; height: 24px; border-radius: 4px; object-fit: cover; display: block; opacity: 0; width: 0; transition: opacity .25s ease, width .3s ease; }
@@ -86,6 +86,21 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
 /* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
 .host, .pin8 .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+/* tap the pinned image: it grows into a full-screen viewer; X, a tap outside or a swipe down closes it */
+.pin8 .im { cursor: zoom-in; }
+.vw { position: absolute; inset: 0; z-index: 20; display: none; }
+.vw.on { display: block; }
+.vw .bg { position: absolute; inset: 0; background: rgba(0,0,0,.92); opacity: 0; transition: opacity .3s ease; }
+.vw.open .bg { opacity: 1; }
+.vw img.big { position: absolute; left: 0; top: 0; width: 375px; height: auto; display: block; transform-origin: 0 0; border-radius: 0; will-change: transform; }
+.vw .vx { all: unset; position: absolute; right: 16px; top: 58px; width: 40px; height: 40px; border-radius: 50%; background: rgba(249,250,250,.16); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity .25s ease; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.vw.open .vx, .vw.open .cap { opacity: 1; }
+.vw .vx svg { width: 20px; height: 20px; display: block; }
+.vw .cap { position: absolute; left: 16px; right: 16px; bottom: 60px; display: flex; flex-direction: column; gap: 8px; color: #F9FAFA; opacity: 0; transition: opacity .25s ease; }
+.vw .cap .hd { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.vw .cap .hd img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+.vw .cap p { margin: 0; font-size: 14px; line-height: 1.5; color: #CED0D2; }
+.vw .cap a { color: #77BDFD; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -129,6 +144,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </div>
   </div>
 </div>
+<div class="vw" id="vw" aria-hidden="true"><div class="bg" id="vwBg"></div><img class="big" id="vwImg" src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"><button type="button" class="vx" id="vwX" aria-label="Close the image"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cap"><div class="hd"><img src="assets/pinned/host-avatar.png" alt="">Takumi <span class="host">HOST</span></div><p>Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p></div></div>
 <div class="home"></div>
 <script>
 (function () {
@@ -173,8 +189,39 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   // fold / unfold, like the Poll 80-20 card
   function fold(shut) { pin.classList.toggle("shut", shut); hd.setAttribute("aria-expanded", String(!shut)); hd.setAttribute("aria-label", shut ? "Open the pinned image" : "Fold the pinned image"); }
   hd.addEventListener("click", function () { T.forEach(clearTimeout); T = []; fold(!pin.classList.contains("shut")); });
+  // the image viewer: the picture grows from where it sits to full width, centred; closing sends it back
+  var vw = $("vw"), big = $("vwImg"), small = pin.querySelector(".im img"), vwA = null, vwOpen = false;
+  function rectOf(el) { var r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect(); return { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }; }
+  function fromTo() {
+    var a = rectOf(small), W = 375, H = W * (small.naturalHeight || 9) / (small.naturalWidth || 16), y = (812 - H) / 2 - 20;
+    return { from: "translate(" + a.x + "px," + a.y + "px) scale(" + (a.w / W) + "," + (a.h / H) + ")", to: "translate(0," + y + "px)", h: H };
+  }
+  function openView() {
+    if (vwOpen) return; vwOpen = true; T.forEach(clearTimeout); T = [];
+    var f = fromTo(); big.style.height = f.h + "px";
+    vw.classList.add("on"); vw.setAttribute("aria-hidden", "false"); small.style.visibility = "hidden";
+    if (vwA) vwA.cancel();
+    vwA = big.animate([{ transform: f.from, borderRadius: "10px" }, { transform: f.to, borderRadius: "0px" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)", fill: "forwards" });
+    requestAnimationFrame(function () { vw.classList.add("open"); });
+  }
+  function closeView() {
+    if (!vwOpen) return; vwOpen = false;
+    var f = fromTo(), cur = getComputedStyle(big).transform; vw.classList.remove("open");
+    if (vwA) vwA.cancel();
+    vwA = big.animate([{ transform: cur === "none" ? f.to : cur, borderRadius: "0px" }, { transform: f.from, borderRadius: "10px" }], { duration: 300, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    vwA.onfinish = function () { vw.classList.remove("on"); vw.setAttribute("aria-hidden", "true"); small.style.visibility = ""; };
+  }
+  pin.querySelector(".im").addEventListener("click", function (e) { e.stopPropagation(); openView(); });
+  $("vwX").addEventListener("click", closeView); $("vwBg").addEventListener("click", closeView);
+  // swipe down to close
+  var sy = null;
+  big.addEventListener("pointerdown", function (e) { sy = e.clientY; big.setPointerCapture(e.pointerId); });
+  big.addEventListener("pointermove", function (e) { if (sy === null || !vwOpen) return; var d = Math.max(0, e.clientY - sy); if (vwA) { vwA.pause(); } big.style.translate = "0 " + d + "px"; $("vwBg").style.opacity = String(Math.max(.2, 1 - d / 300)); });
+  big.addEventListener("pointerup", function (e) { if (sy === null) return; var d = e.clientY - sy; sy = null; big.style.translate = ""; $("vwBg").style.opacity = ""; if (d > 90) closeView(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeView(); });
   // the demo: the card arrives open, then folds to one row so the chat gets its room back
   function play() {
+    if (vwOpen) { vwOpen = false; if (vwA) vwA.cancel(); vw.classList.remove("on", "open"); small.style.visibility = ""; }
     T.forEach(clearTimeout); T = [];
     pin.classList.remove("in"); fold(false); void pin.offsetWidth;
     if (pin._a) pin._a.cancel();
