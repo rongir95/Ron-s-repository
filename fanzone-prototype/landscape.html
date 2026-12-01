@@ -913,14 +913,16 @@ window.__ready = function (root, cb) {
     [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 4120, 280, OUT]
   ];
   body.forEach(function (id, i) { T.push([id, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 4180 + i * 80, 320, OUT]); });
-  // the pinned image opens straight into the full card: no icon, no pill
-  if (k === "pn") T = [
-    ["pnBtn", [{ opacity: 0, height: "0px", marginTop: "-4px" }, { opacity: 0, height: "0px", marginTop: "-4px" }], 0, 1, "linear"],
-    ["pnCard", [{ opacity: 0 }, { opacity: 1 }], 900, 240, "linear"],
-    ["pnCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 900, 380, OUT],
-    ["pnHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 1020, 280, OUT],
-    ["pnAd", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 1080, 320, OUT]
-  ];
+  // the pinned image and the team pick open straight into the full card: no icon, no pill
+  if (k === "pn" || k === "tm") {
+    T = [
+      [k + "Btn", [{ opacity: 0, height: "0px", marginTop: "-4px" }, { opacity: 0, height: "0px", marginTop: "-4px" }], 0, 1, "linear"],
+      [k + "Card", [{ opacity: 0 }, { opacity: 1 }], 900, 240, "linear"],
+      [k + "Card", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 900, 380, OUT],
+      [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 1020, 280, OUT]
+    ];
+    body.forEach(function (id, j) { T.push([id, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 1080 + j * 80, 320, OUT]); });
+  }
   var anims = [], exit = null, again = 0, picked = false, Q = [];
   function later(f, ms) { Q.push(setTimeout(f, ms)); }
   function out(replayIn) {
@@ -946,7 +948,7 @@ window.__ready = function (root, cb) {
     $("tmTitle").textContent = fav ? "Your team: Bayern München" : "Who are you rooting for?";
     $("tmLabel").textContent = fav ? "Bayern reactions" : "Pick your team";
     if (fav) later(function () { [].forEach.call($("tmF").querySelectorAll("button"), function (x, i) { setTimeout(function () { x.classList.remove("hi"); void x.offsetWidth; x.classList.add("hi"); }, i * 120); }); }, 2600);
-    if (LS === "sug") later(function () { if (!picked) $("tmP").querySelector('[data-t="fcb"]').click(); }, 5700);
+    if (LS === "sug") later(function () { if (!picked) $("tmP").querySelector('[data-t="fcb"]').click(); }, 3600);
   }
   function addFav() {
     var g = $("tmS"); if (g.classList.contains("added")) return; g.classList.add("added"); window.fzConfetti($("tmSY"), "fcb");

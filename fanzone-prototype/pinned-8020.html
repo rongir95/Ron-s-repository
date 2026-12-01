@@ -234,31 +234,27 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   big.addEventListener("pointerup", function (e) { if (sy === null) return; var d = e.clientY - sy; sy = null; big.style.translate = ""; $("vwBg").style.opacity = ""; if (d > 90) closeView(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeView(); });
   // the demo: the card arrives open, then folds to one row so the chat gets its room back
+  // like the Current phone (FanZone.dc pinBeat): the pinned row is there, folded; 300ms after the deck's signal it opens, at 5300ms it folds again
+  function rest() { if (pin._a) pin._a.cancel(); pin.style.height = pin.style.overflow = pin.style.marginTop = pin.style.paddingTop = pin.style.paddingBottom = pin.style.borderWidth = ""; fold(true); pin.classList.add("in"); }
   function play() {
     if (vwOpen) { vwOpen = false; if (vwA) vwA.cancel(); vw.classList.remove("on", "open"); small.style.visibility = ""; pin.classList.remove("viewing"); }
     T.forEach(clearTimeout); T = [];
-    pin.classList.remove("in"); fold(false); void pin.offsetWidth;
-    if (pin._a) pin._a.cancel();
-    pin.style.height = "0px"; pin.style.overflow = "hidden"; pin.style.marginTop = "0px"; pin.style.paddingTop = pin.style.paddingBottom = "0px"; pin.style.borderWidth = "0px";
-    // wait until the picture is decoded, then grow the card open in one smooth move (no jump, no hitch)
-    var im = pin.querySelector(".im img"), ready = Promise.all([im && im.decode ? im.decode().catch(function () {}) : 0, document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : 0]);
+    rest();
+    var im = pin.querySelector(".im img"), ready = im && im.decode ? im.decode().catch(function () {}) : Promise.resolve();
     var my = {}; play.cur = my; play.at = Date.now();
     var t0 = Date.now();
     ready.then(function () {
       if (play.cur !== my) return;
-      // same clock as the Current phone (FanZone.dc pinBeat): opens 300ms after the deck's signal, folds at 5300ms
-      T.push(setTimeout(function () {
-        pin.style.height = pin.style.overflow = pin.style.marginTop = pin.style.paddingTop = pin.style.paddingBottom = pin.style.borderWidth = "";
-        var h = pin.offsetHeight, cs = getComputedStyle(pin);
-        pin._a = pin.animate([{ height: "0px", marginTop: "0px", paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px", overflow: "hidden" }, { height: h + "px", marginTop: cs.marginTop, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, borderWidth: cs.borderTopWidth, overflow: "hidden" }], { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" });
-        pin.classList.add("in");
-        T.push(setTimeout(function () { fold(true); }, Math.max(0, 5300 - (Date.now() - t0))));
-      }, Math.max(0, 300 - (Date.now() - t0))));
+      T.push(setTimeout(function () { fold(false); }, Math.max(0, 300 - (Date.now() - t0))));
+      T.push(setTimeout(function () { fold(true); }, Math.max(0, 5300 - (Date.now() - t0))));
     });
   }
+  rest();   // the folded row shows from the start, like the Current phone
   // in the deck both phones run on the deck's signal ("shown" / "sync"), exactly like the Current phone; on its own it starts at once
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
-  if (window.parent === window) play(); else setTimeout(function () { if (!play.at) play(); }, 3000);
+  // the first start waits for the deck's "sync" (all phones on the slide loaded), so a fast-loading phone doesn't open early and then restart
+  var synced = false;
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync") { synced = true; play(); } else if (d.fz === "shown" && synced) play(); });
+  if (window.parent === window) play(); ;   // in the deck: no timer of its own (it may be preloaded while another slide shows); the deck's sync starts it
 })();
 </script>
 </body>
