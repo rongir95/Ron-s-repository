@@ -162,7 +162,12 @@ body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
 /* the DAZN DS button (as Watch now): white, 48 high, radius 8, 16px bold; no timer on it (it still goes in by itself after 10s) */
 .go { height: auto; min-height: 48px; padding: 12px; border-radius: 8px; background: #F9FAFA; color: #080E12; gap: 4px; font-size: 16px; box-shadow: none; }
 .go svg { width: 24px; height: 24px; }
-.go em, .go .bar { display: none !important; }
+.go em { display: none !important; }
+/* the time left: a soft grey gradient sweeps across the white button; when it reaches the end you go into FanZone */
+.go { overflow: hidden; }
+.go .bar { display: block !important; position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, rgba(197,199,202,.15) 0%, rgba(197,199,202,.55) 85%, rgba(197,199,202,.9) 100%); border-radius: 0; }
+body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
+.go > span, .go > svg { position: relative; }
 /* once in FanZone, the page underneath draws its own home indicator */
 body.go .home { display: none; }
 html, body { overflow: hidden; }
@@ -188,7 +193,7 @@ html, body { overflow: hidden; }
   </div>
   <div class="tl" id="tl"><div class="ln"><i id="lnf"></i></div><span class="ball" id="ball"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#F9FAFA"/><path d="M10 5.6l3.2 2.3-1.2 3.8H8L6.8 7.9z" fill="#0C161C"/><path d="M10 5.6V1.5M13.2 7.9l3.7-1.6M12 11.7l2.2 3.4M8 11.7l-2.2 3.4M6.8 7.9L3.1 6.3" stroke="#0C161C" stroke-width="1.2"/></svg></span></div>
   <div class="mo" id="mo"></div>
-  <div class="ft"><button type="button" class="go" id="go"><span>Enter FanZone</span><em id="sec" hidden>10</em><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="ft"><button type="button" class="go" id="go"><i class="bar"></i><span>Enter FanZone</span><em id="sec" hidden>10</em><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
 <div class="home"></div>
 <script>
