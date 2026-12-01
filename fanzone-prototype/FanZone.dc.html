@@ -4719,7 +4719,7 @@ class Component extends DCLogic {
         else if (m === "blocked") this.setState({ fzBlocked: true });
         else if (m === "team") this.setState({ fzChoose: true });
         else if (this._onShellMsg) this._onShellMsg({ data: { fz: m, on: true } });
-      }, 1200);
+      }, m === "pin" && /[?&]fp=1/.test(location.search) ? 0 : 1200);   // in the deck the pin is ready at once, so it opens on the deck's signal with the 80-20 phone
     }
     if (this.P.startScreen === "FanZone" && (this.P.autoPoll || this.P.presetTeam)) {
       const P = this.P;
@@ -4736,7 +4736,8 @@ class Component extends DCLogic {
       if (d && d.fz === "light") { this.setState({ fzLightLive: !!d.on, fzTyping: false, gzOpen: false }); return; }
       if (d && d.fz === "battle") { if (d.on) this.startBattle(); else this.stopBattle(); return; }
       // in the deck (?fp=1) the pinned image keeps the same beat as Pinned 80-20 next to it: opens right away, folds after ~5 s; "shown"/"sync" replay it
-      if (d && d.fz === "pin") { this.setState({ pinOn: !!d.on, pinExpanded: false }); if (d.on && /[?&]fp=1/.test(location.search)) this.pinBeat(); return; }
+      if (d && d.fz === "pin") { this.setState({ pinOn: !!d.on, pinExpanded: false }); if (d.on && /[?&]fp=1/.test(location.search) && this._lastSync) this.pinBeat(Date.now() - this._lastSync); /* no signal yet: wait for it, like the 80-20 phone */ return; }
+      if (d && (d.fz === "shown" || d.fz === "sync")) this._lastSync = Date.now();
       if (d && (d.fz === "shown" || d.fz === "sync") && this.state.pinOn && /[?&]fp=1/.test(location.search)) this.pinBeat();
       if (d && d.fz === "quiz") { if (d.on) this.startQuiz(); else this.closeQuiz(); return; }
       if (!d || d.fz !== "poll") return;
@@ -5119,7 +5120,7 @@ class Component extends DCLogic {
     };
   }
   // Pinned image (from the shell)
-  pinBeat = () => { clearTimeout(this._pinA); clearTimeout(this._pinB); this.setState({ pinExpanded: false }); this._pinA = setTimeout(() => this.setState({ pinExpanded: true, pollCollapsed: true }), 300); this._pinB = setTimeout(() => this.setState({ pinExpanded: false }), 5300); };
+  pinBeat = (late = 0) => { clearTimeout(this._pinA); clearTimeout(this._pinB); this.setState({ pinExpanded: false }); if (late >= 5300) return; /* same clock as the 80-20 phone: open 300ms after the deck's signal, fold at 5300ms */ this._pinA = setTimeout(() => this.setState({ pinExpanded: true, pollCollapsed: true }), Math.max(0, 300 - late)); this._pinB = setTimeout(() => this.setState({ pinExpanded: false }), 5300 - late); };
   pinVals() {
     const s = this.state;
     const on = !!s.pinOn && s.screen === "fanzone";
