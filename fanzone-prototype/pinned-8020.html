@@ -175,8 +175,21 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function play() {
     T.forEach(clearTimeout); T = [];
     pin.classList.remove("in"); fold(false); void pin.offsetWidth;
-    T.push(setTimeout(function () { pin.classList.add("in"); }, 250));
-    T.push(setTimeout(function () { fold(true); }, 5200));
+    if (pin._a) pin._a.cancel();
+    pin.style.height = "0px"; pin.style.overflow = "hidden"; pin.style.marginTop = "0px"; pin.style.paddingTop = pin.style.paddingBottom = "0px"; pin.style.borderWidth = "0px";
+    // wait until the picture is decoded, then grow the card open in one smooth move (no jump, no hitch)
+    var im = pin.querySelector(".im img"), ready = im && im.decode ? im.decode().catch(function () {}) : Promise.resolve();
+    var my = {}; play.cur = my;
+    ready.then(function () {
+      if (play.cur !== my) return;
+      T.push(setTimeout(function () {
+        pin.style.height = pin.style.overflow = pin.style.marginTop = pin.style.paddingTop = pin.style.paddingBottom = pin.style.borderWidth = "";
+        var h = pin.offsetHeight, cs = getComputedStyle(pin);
+        pin._a = pin.animate([{ height: "0px", marginTop: "0px", paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px", overflow: "hidden" }, { height: h + "px", marginTop: cs.marginTop, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, borderWidth: cs.borderTopWidth, overflow: "hidden" }], { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" });
+        pin.classList.add("in");
+        T.push(setTimeout(function () { fold(true); }, 4950));
+      }, 250));
+    });
   }
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
   play();
