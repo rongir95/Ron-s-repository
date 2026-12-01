@@ -131,6 +131,9 @@ body.pk.v-sug .sg { display: block; position: relative; z-index: 1; overflow: hi
 body.pk.sgon .sg { max-height: 190px; opacity: 1; transform: none; margin-bottom: 12px; }
 body.pk.done.sgon .bar::before { opacity: 1; transform: none; }
 body.pk.done.sgon .toast { display: none; }
+/* while the toast shows, the chat moves up above it so it never covers a message (e.g. the HOST line) */
+.chat { transition: padding-bottom .35s cubic-bezier(.2,.8,.2,1); }
+body.tst:not(.pk) .chat, body.tst.pk.done:not(.sgon) .chat { padding-bottom: 76px; }
 .sg .rx { all: unset; position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
 .sg .rx svg { width: 16px; height: 16px; display: block; }
 .sgh { display: flex; align-items: center; gap: 12px; padding: 16px 40px 0 12px; }
@@ -265,11 +268,11 @@ body.pk.sgon .sg { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity
     f.style.setProperty("--dx", (Math.random() * 40 - 20) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
     document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
   }, 3800);
-  function hideToast() { $("toast").classList.add("out"); }
+  function hideToast() { $("toast").classList.add("out"); document.body.classList.remove("tst"); }
   function reset() {
-    var t = $("toast"); t.classList.remove("out"); t.style.animation = "none"; void t.offsetWidth; t.style.animation = "";
+    var t = $("toast"); t.classList.remove("out"); t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; document.body.classList.add("tst");
     [].forEach.call(document.querySelectorAll(".trx"), function (x) { x.classList.remove("hi"); void x.offsetWidth; x.classList.add("hi"); });
-    clearTimeout(toastT); toastT = setTimeout(hideToast, 7000);
+    clearTimeout(toastT); toastT = setTimeout(hideToast, 4000);
     if (document.body.classList.contains("pk")) hideToast();
   }
 
@@ -306,12 +309,12 @@ body.pk.sgon .sg { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity
       if (t === "bvb") { tb.textContent = "You're with Dortmund today"; ti.src = "assets/poll/logo-bvb.png"; }
       else { tb.textContent = "Tap to react with your team's emojis"; ti.src = "assets/vec/bayern.svg"; }
       if (V === "sug" && t === "bayern") { suggest(); return; }
-      var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = "";
-      clearTimeout(toastT); toastT = setTimeout(hideToast, 6000);
+      var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = ""; document.body.classList.add("tst");
+      clearTimeout(toastT); toastT = setTimeout(hideToast, 4000);
     }, 2800);
   }
   // ?v=sug: the 5th time you back Bayern, FanZone offers to make it your favorite team
-  function showToast() { var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = ""; clearTimeout(toastT); toastT = setTimeout(hideToast, 6000); }
+  function showToast() { var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = ""; document.body.classList.add("tst"); clearTimeout(toastT); toastT = setTimeout(hideToast, 4000); }
   function endSuggest(added) {
     var sg = $("sg");
     if (added) { document.body.classList.add("fav"); sg.classList.add("added"); $("sgT").textContent = "Bayern München is your team"; $("sgS").textContent = "Your ring and reactions stay in Bayern colours"; }
