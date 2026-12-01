@@ -153,7 +153,7 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
   function close() { body.classList.remove("open"); setTimeout(() => { if (!body.classList.contains("open") && game) { game.remove(); game = null; } }, 650); }
   window.addEventListener("message", e => {
     const d = e.data || {};
-    if (d.pred === "sheet" && d.pick >= 0) open(d.pick);
+    if (d.pred === "sheet" && typeof d.pick === "number") open(d.pick);
     if (d.eng === "open" && d.k) open(-1, d.k);
     if (d.pred === "flash") { brand.classList.remove("flash"); void brand.offsetWidth; brand.classList.add("flash"); }
   });
