@@ -124,6 +124,9 @@ body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine",
     const soft = "cubic-bezier(.22,1,.36,1)";
     $("#t2").animate([{ opacity: 0, transform: "translateX(-36px)" }, { opacity: 1, transform: "none" }], { duration: 700 * D, delay: 720 * D, easing: soft, fill: "both" });
     $("#more").animate([{ opacity: 0, transform: "translateX(-36px)" }, { opacity: 1, transform: "none" }], { duration: 700 * D, delay: 880 * D, easing: soft, fill: "both" });
+    // then the pick opens the game in the drawer by itself (as Predict more does)
+    await sleep(reduce ? 0 : 1700); if (my !== run) return;
+    sheet();
   }
   // tap the picked card: back to the question
   async function reset() {
@@ -137,6 +140,11 @@ body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine",
     box.animate([{ opacity: 0, transform: "translateX(14px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,1,.36,1)" });
   }
   // More: the FanZone sheet opens at this game's second question, with this pick already in the strip
+  function sheet() {
+    const msg = { pred: "sheet", pick: picked };
+    try { parent.parent.postMessage(msg, "*"); } catch (e) {}
+    try { if (parent.parent !== parent) parent.postMessage(msg, "*"); } catch (e) {}
+  }
   $("#more").addEventListener("click", () => {
     const msg = { pred: "sheet", pick: picked };
     try { parent.parent.postMessage(msg, "*"); } catch (e) {}
