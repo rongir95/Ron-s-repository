@@ -163,6 +163,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip .t .dq { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #A9AEB1; font-style: italic; quotes: "\201C" "\201D"; }
 .tostrip .t .dl .dsep { flex: none; display: inline; margin: 0; }
 .tostrip .t .dl .gl { flex: none; }
+/* the whole deleted message, wrapping if it needs to (the strip grows a little) */
+.tostrip .t .dl { display: block; white-space: normal; }
+.tostrip .t .dq { display: inline; overflow: visible; text-overflow: clip; }
+.tostrip .t .dl .dsep { margin: 0 3px; }
 </style>
 </head>
 <body>
