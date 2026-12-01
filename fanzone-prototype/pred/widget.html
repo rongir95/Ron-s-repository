@@ -101,7 +101,7 @@ body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine",
     w.className = "w";
     box.innerHTML = OPTS.map(card).join("");
     [$("#t1"), $("#t2"), $("#more")].forEach(n => n.getAnimations().forEach(a => a.cancel()));
-    box.querySelectorAll(".c").forEach(b => b.addEventListener("click", () => tap(+b.dataset.i)));
+    box.querySelectorAll(".c").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); picked = +b.dataset.i; sheet(); }));
   }
   async function tap(i) {
     if (w.classList.contains("done")) { if (i === picked) reset(); return; }
@@ -150,6 +150,9 @@ body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine",
     try { parent.parent.postMessage(msg, "*"); } catch (e) {}
     try { if (parent.parent !== parent) parent.postMessage(msg, "*"); } catch (e) {}
   });
+  // the whole widget is one tap target: it opens the game in the drawer (no picked state on the page)
+  w.style.cursor = "pointer";
+  w.addEventListener("click", () => { picked = -1; sheet(); });
   build();
 }
 </script>
