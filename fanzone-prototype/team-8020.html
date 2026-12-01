@@ -356,14 +356,14 @@ window.fzConfetti = function (el, team) {
   var C = { bayern: ["#DC052D", "#FFFFFF", "#A8001F"], fcb: ["#DC052D", "#FFFFFF", "#A8001F"], bvb: ["#FDE100", "#0C161C", "#FFF06A"], fio: ["#5B2A86", "#FFFFFF", "#8A5FBF"], udi: ["#0C161C", "#FFFFFF", "#7A7F83"] }[team] || ["#FFFA00", "#FFFFFF"];
   if (!el) return;
   var r = el.getBoundingClientRect(), host = document.body;
-  for (var i = 0; i < 50; i++) {
-    var p = document.createElement("i"), w = 6 + Math.random() * 4, h = w * (1.3 + Math.random() * .9);
-    var x0 = r.left + r.width * (.2 + Math.random() * .6), y0 = r.top + r.height * .4;
+  for (var i = 0; i < 30; i++) {
+    var p = document.createElement("i"), w = 4 + Math.random() * 3, h = w * (1.3 + Math.random() * .8);
+    var x0 = r.left + r.width * (.3 + Math.random() * .4), y0 = r.top + r.height * .4;
     p.style.cssText = "position:fixed;left:" + x0 + "px;top:" + y0 + "px;width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + C[i % C.length] + ";border-radius:1.5px;pointer-events:none;z-index:9999;will-change:transform,opacity;box-shadow:0 0 0 .5px rgba(0,0,0,.18)";
     host.appendChild(p);
     // up and out in a cone, then gravity: the path is sampled so it curves like a real throw
-    var ang = (-90 + (Math.random() * 2 - 1) * 60) * Math.PI / 180, v = 330 + Math.random() * 250, vx = Math.cos(ang) * v, vy = Math.sin(ang) * v;
-    var vt = 150 + Math.random() * 60, drag = .6, dur = 2.2 + Math.random() * .8, spin = (Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 540), fl = 3 + Math.random() * 3, kf = [];
+    var ang = (-90 + (Math.random() * 2 - 1) * 42) * Math.PI / 180, v = 230 + Math.random() * 170, vx = Math.cos(ang) * v, vy = Math.sin(ang) * v;
+    var vt = 150 + Math.random() * 60, drag = .6, dur = 1.7 + Math.random() * .6, spin = (Math.random() < .5 ? -1 : 1) * (360 + Math.random() * 540), fl = 3 + Math.random() * 3, kf = [];
     for (var s = 0; s <= 16; s++) {
       var t = s / 16 * dur, k = (1 - Math.exp(-drag * t * 3)) / (drag * 3);
       var x = vx * k + Math.sin(t * fl * 2) * 12 * (t / dur), y = (vy - vt) * k + vt * t;   // air drag: it slows, then drifts down at a steady speed
