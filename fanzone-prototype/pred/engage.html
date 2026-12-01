@@ -79,9 +79,8 @@ button.k::before { opacity: .9; }
 .go { height: 30px; padding: 0 10px 0 12px; border-radius: 8px; background: #F9FAFA; color: #080E12; font-size: 12px; font-weight: 700; gap: 2px; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 /* poll: three faces in a row, the leader in front */
 .pf { display: flex; align-items: center; }
-.pf img { width: 34px; height: 34px; border-radius: 50%; display: block; object-fit: cover; box-shadow: 0 0 0 2.5px #121B20; background: #1B2326; }
-.pf img + img { margin-left: -11px; }
-.pf img:nth-child(2) { width: 40px; height: 40px; position: relative; z-index: 1; }
+.pf img { width: 28px; height: 28px; border-radius: 50%; display: block; object-fit: cover; box-shadow: 0 0 0 2.5px #121B20; background: #1B2326; }
+.pf img + img { margin-left: -8px; }
 /* mini game: the three player cards fanned out */
 .fan { position: relative; width: 70px; height: 56px; }
 .fan img { position: absolute; top: 6px; width: 34px; height: auto; border-radius: 5px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); transform-origin: 50% 100%; animation: fanIn 4.4s ease-in-out infinite; }
@@ -100,7 +99,7 @@ button.k::before { opacity: .9; }
   <div class="k w0"><iframe src="widget.html" title="Predictions: who will win?" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><button type="button" class="hit" data-k="pred" aria-label="Open Predictions: who will win?"></button></div>
   <button type="button" class="k" data-k="poll" style="--bg:radial-gradient(80% 170% at 0% 50%, rgba(247,255,26,.14), rgba(27,35,38,0) 100%)" aria-label="Open the poll">
     <span class="t"><h3>Most clinical finisher?</h3><p><span class="live"></span><span><b>Live</b> · 5.7K voted</span></p></span>
-    <span class="slot"><span class="pf"><img src="../assets/poll80/kane.png" alt=""><img src="../assets/poll80/haaland.png" alt=""><img src="../assets/poll80/mbappe.png" alt=""></span></span>
+    <span class="slot"><span class="pf"><img src="../assets/poll80/kane.png" alt=""><img src="../assets/poll80/martinez.png" alt=""><img src="../assets/poll80/mbappe.png" alt=""><img src="../assets/poll80/haaland.png" alt=""></span></span>
     <span class="go">Vote<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </button>
   <button type="button" class="k" data-k="game" style="--bg:radial-gradient(80% 170% at 0% 50%, rgba(46,200,120,.18), rgba(27,35,38,0) 100%)" aria-label="Play the mini game">
