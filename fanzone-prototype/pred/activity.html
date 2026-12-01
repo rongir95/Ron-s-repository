@@ -99,7 +99,7 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
   <small class="k">Bundesliga · Poll</small>
   <h2>Who is the most clinical finisher?</h2>
   <div id="ops"></div>
-  <div class="meta"><span id="pv">5.7K fans voted</span><span>Closes in <em id="pt">01:24</em></span></div>
+  <div class="meta"><span id="pv">5.7K fans voted</span><span>Open until <em id="pt">kick-off</em></span></div>
 </section>
 <section class="v" id="game" hidden>
   <div class="pb">
@@ -136,7 +136,7 @@ h2 { margin: 4px 0 16px; font-size: 18px; line-height: 1.3; }
       };
       box.appendChild(b); return b;
     });
-    var left = 84; setInterval(function () { left = left <= 0 ? 90 : left - 1; $("pt").textContent = "0" + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); }, 1000);
+    // not live: no countdown, the poll stays open until kick-off
   }
   if (k === "game") {
     var PL = ["Messi", "Ronaldo", "Mbapp\u00e9"], PIMG = ["messi", "ronaldo", "mbappe"], VOTE = [["60%", "30%", "10%"], ["22%", "58%", "20%"], ["18%", "12%", "70%"]], sel = null, placed = 0;
