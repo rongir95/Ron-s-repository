@@ -288,6 +288,8 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .lpin-ad .adimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 #pn .lpin-ad.pn-same { height: auto !important; aspect-ratio: 1.6; padding: 0 !important; }
 #pn .lpin-ad.pn-same > .adimg { position: absolute !important; }
+/* pre-promote the overlay layers so the first frame does not have to build them */
+#sm, #pm, #bm, #pn, #tm, #sm *, #pm *, #bm *, #pn *, #tm * { backface-visibility: hidden; }
 </style></head>
 <body>
 <div class="stage">
@@ -376,6 +378,20 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   </div>
 </div>
 <script>
+// the 80-20 overlays start only once the match video is playing and their pictures are decoded, then on a fresh frame:
+// starting while the video was still spinning up made the first beat (the icon popping in) hitch
+window.__ready = function (root, cb) {
+  // "shown" and "sync" often land a moment apart: one start, not a start and a restart
+  var now = Date.now(); if (root.__pending || (root.__t && now - root.__t < 900)) return; root.__pending = true;
+  var cb0 = cb; cb = function () { root.__pending = false; root.__t = Date.now(); cb0(); };
+  var v = document.querySelector("video"), w = [];
+  [].forEach.call(root.querySelectorAll("img"), function (i) { if (i.decode) w.push(i.decode().catch(function () {})); });
+  if (v && (v.paused || v.readyState < 3)) w.push(new Promise(function (r) { v.addEventListener("playing", r, { once: true }); setTimeout(r, 1500); }));
+  var done = false, go = function () { if (done) return; done = true; requestAnimationFrame(function () { requestAnimationFrame(cb); }); };
+  Promise.all(w).then(go); setTimeout(go, 2000);
+};
+</script>
+<script>
 (function () {
   var q = new URLSearchParams(location.search), v = q.get("v") || "current";
   if (v !== "share") return;
@@ -429,7 +445,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
-  })(function () { sm.style.visibility = ""; play(); });
+  })(function () { __ready(sm, function () { sm.style.visibility = ""; play(); }); });
 })();
 </script>
 
@@ -642,7 +658,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
-  })(function () { pm.style.visibility = ""; play(); });
+  })(function () { __ready(pm, function () { pm.style.visibility = ""; play(); }); });
 })();
 </script>
 
@@ -771,7 +787,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
-  })(function () { bm.style.visibility = ""; play(); });
+  })(function () { __ready(bm, function () { bm.style.visibility = ""; play(); }); });
 })();
 </script>
 
@@ -837,7 +853,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
-  })(function () { box.style.visibility = ""; play(); });
+  })(function () { __ready(box, function () { box.style.visibility = ""; play(); }); });
 })();
 </script>
 </body></html>
