@@ -183,7 +183,8 @@ body.late .sc, body.late .dots { display: none; }
 .mg .lg { width: 92px; }
 .mg > small { display: none; }
 .mg .cards { width: 190px; margin: 2px 0 0; }
-.mg .cd { flex-direction: row !important; justify-content: center; gap: 10px; padding: 5px 0; }
+.mg .cd { flex-direction: row !important; justify-content: center; align-items: center; gap: 20px; padding: 5px 0; }
+.mg .cd > span { white-space: nowrap; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.18); line-height: 30px; }
 .mg .cd i b { font-size: 16px; }
 .mg .cd em { font-size: 15px; }
 .mg .go { height: 34px; margin-top: 4px; }
@@ -220,6 +221,8 @@ body.late .sc, body.late .dots { display: none; }
 .tvx .tvl { position: static; display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #FFC21A; }
 .tvh + .tva { margin-top: 4px; }
 .tvh ~ .tva span { height: 48px !important; font-size: 15px !important; }
+/* no half-cut chat line peeking out under the card: the top of the chat fades out fully before any text shows */
+.chat { -webkit-mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; }
 </style>
 </head>
 <body>
@@ -260,7 +263,7 @@ body.late .sc, body.late .dots { display: none; }
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var chat = $("chat"), sc = $("sc"), T = [], auto = true, cur = -1, secs = 892;
+  var chat = $("chat"), sc = $("sc"), T = [], auto = true, cur = -1, secs = 90;
   function msg(m, live) {
     var el = document.createElement("div");
     el.className = "msg" + (live ? " live" : ""); el.style.setProperty("--ring", m[2]);
@@ -300,10 +303,10 @@ body.late .sc, body.late .dots { display: none; }
 
   var BARS = '<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>';
   var QIC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>';
-  var P = [["Harry Kane", "assets/poll80/kane.png", 41], ["Lautaro Martínez", "assets/poll80/martinez.png", 22], ["Kylian Mbappé", "assets/poll80/mbappe.png", 24], ["Erling Haaland", "assets/poll80/haaland.png", 13]];
+  var P = [["Harry Kane", "assets/poll80/kane.png", 40], ["Lautaro Martínez", "assets/poll80/martinez.png", 22], ["Kylian Mbappé", "assets/poll80/mbappe.png", 23], ["Erling Haaland", "assets/poll80/haaland.png", 15]];
   var KINDS = [
     { id: "poll", hl: BARS + '<b>Poll is open</b>', tm: true, pv: "Who is the most clinical finisher?", th: "",
-      bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '" data-motion-part="option"><i class="fl" data-motion-part="result" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" data-motion-part="me" src="assets/poll80/me.png" alt=""><b data-motion-part="result">' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.7K fans voted</div>' },
+      bd: '<div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl">Open</span></div><div class="ops" id="ops">' + P.map(function (p, k) { return '<div class="op' + (k ? '' : ' mine') + '" data-motion-part="option"><i class="fl" data-motion-part="result" data-w="' + p[2] + '"></i><img class="av" src="' + p[1] + '" alt=""><span>' + p[0] + '</span><img class="me" data-motion-part="me" src="assets/poll80/me.png" alt=""><b data-motion-part="result">' + p[2] + '%</b></div>'; }).join("") + '</div><div class="ft"><img src="assets/poll80/fans.png" alt="">5.8K fans voted</div>' },
     { id: "pin", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M14.93 6.27C14.70 6.04 14.36 5.94 14.04 6.02C13.72 6.10 13.46 6.33 13.36 6.65L12.84 8.37L10.75 10.45C8.48 9.94 7.96 10.45 7.27 11.15C6.90 11.52 6.90 12.170 7.27 12.54L8.67 13.95L6.28 16.34C5.91 16.71 5.90 17.35 6.27 17.72C6.64 18.09 7.29 18.09 7.66 17.72L10.05 15.32L11.45 16.72C11.82 17.09 12.47 17.09 12.84 16.72C13.53 16.02 14.050 15.50 13.53 13.24L15.62 11.15L17.34 10.63C17.66 10.53 17.89 10.27 17.97 9.95C18.05 9.63 17.95 9.29 17.72 9.06L14.93 6.27Z" fill="#F9FAFA" transform="translate(-2.4 -2.4) scale(1.2)"/></svg><b class="who">Takumi</b><span class="tag">Host</span>', tm: false, pv: "Vote on the next poll for a chance to win a £10 Just Eat gift card", th: "assets/landscape/justeat-ad.jpg",
       bd: '<span class="im pvx-im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"><i class="pvx-ex" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M12 3.5h4.5V8M16.5 3.5 11.5 8.5M8 16.5H3.5V12M3.5 16.5l5-5" stroke="#F9FAFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span><div class="pvx-msr"><p class="ms">Vote on the next poll for a chance<br>to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p><button type="button" class="pvx-cta">Vote now</button></div>' },
     { id: "team", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" fill="#F9FAFA"/></svg><b>Who are you rooting for?</b>', tm: false, pv: "Pick your team for this match", th: "",
@@ -317,7 +320,7 @@ body.late .sc, body.late .dots { display: none; }
     bd: '<div class="ph" style="height:180px"><b>Activation slot</b>Poll, Pinned image, Trivia…</div>' });
   function two(n) { return (n < 10 ? "0" : "") + n; }
   setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);
-  setInterval(function () { secs = secs > 0 ? secs - 1 : 900; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
+  setInterval(function () { secs = secs > 0 ? secs - 1 : 90; if (KINDS[cur] && KINDS[cur].tm) $("tm").textContent = two(Math.floor(secs / 60)) + "m " + two(secs % 60) + "s"; }, 1000);
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   // motion tags: the container carries the activity's role (poll, pinned image); trivia, team and mini game have none yet
   var ROLE = { poll: "live.poll", pin: "live.pin" };

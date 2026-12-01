@@ -381,6 +381,19 @@ body.trv .qbar { display: none; }
 .pvx .vcta { all: unset; box-sizing: border-box; margin-top: 8px; width: 100%; height: 48px; border-radius: 8px; background: #3D4549; color: #F9FAFA; font: 700 16px/1 "DAZN Oscine", sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 /* Current poll: the same chat as the 80-20 screen, under the poll */
 #vPoll .msgs { top: 296px; }
+/* the banner shows tonight's match (Bayern v Dortmund), not other clubs' players */
+.ban .strip.mx { width: 310px; height: 61px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: radial-gradient(70% 140% at 0% 50%, rgba(220,5,45,.55), transparent 70%), radial-gradient(70% 140% at 100% 50%, rgba(253,225,0,.42), transparent 70%), #0C161C; }
+.ban .strip.mx img { width: 36px; height: 36px; object-fit: contain; display: block; flex: none; }
+.ban .strip.mx span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; line-height: 1.2; color: #F9FAFA; text-align: center; }
+.ban .strip.mx b { font-weight: 700; }
+.ban .strip.mx i { font-style: normal; font-size: 11px; color: rgba(249,250,250,.6); }
+.ban .bar { background: #1B2326 !important; }
+.ban .bar img { width: 22px !important; height: 22px !important; object-fit: contain; }
+/* no half-cut chat line peeking out under the card: the top of the chat fades out fully before any text shows */
+.t8 .msgs { -webkit-mask-image: linear-gradient(transparent 0, transparent 40px, #000 96px) !important; mask-image: linear-gradient(transparent 0, transparent 40px, #000 96px) !important; }
+/* team80: while the rooting card is up, the chat ends above it (no line cut under the card) */
+.t8 .msgs { transition: padding-bottom .3s ease; }
+.t8:has(.rf8.on) .msgs { padding-bottom: 84px; }
 </style>
 </head>
 <body>
@@ -451,7 +464,7 @@ body.trv .qbar { display: none; }
 
 <aside class="side" data-fz-root data-slot="fanzone">
   <div class="stabs"><svg class="ic"><use href="#i-panel"/></svg><span class="on">FanZone</span><span>Lineups</span><span>Stats</span><span>Formations</span></div>
-  <div class="ban"><img class="strip" src="assets/desktop/banner.png" alt=""><div class="bar"><img src="assets/desktop/seriea.png" alt=""><svg class="ic"><use href="#i-trophy"/></svg></div></div>
+  <div class="ban"><div class="strip mx"><img src="assets/vec/bayern.svg" alt=""><span><b>Bayern München</b><i>v</i><b>Borussia Dortmund</b></span><img src="assets/poll/logo-bvb.png" alt=""></div><div class="bar"><img src="assets/vec/bundesliga.svg" alt="Bundesliga"><svg class="ic"><use href="#i-trophy"/></svg></div></div>
 
   <!-- Choose your team -->
   <section class="fz team" id="vTeam">
@@ -525,7 +538,7 @@ body.trv .qbar { display: none; }
     <div class="qp" id="qzP"><span>1</span><span>2</span><span>3</span></div>
   </section>
   <section class="fz trv" id="vTrivia" hidden><iframe id="trvF" title="DAZN Trivia" data-src="trivia/game.html?fz&still"></iframe></section>
-  <div class="qbar" id="qbar"><div class="qin">Start typing...<img src="assets/icons/face-sticker.svg" alt=""></div><img class="qrx" src="assets/reactions-bar/r2.png" alt=""><span id="qbtn" hidden></span></div>
+  <div class="qbar" id="qbar"><div class="qin">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="qrx" src="assets/reactions-bar/r2.png" alt=""><span id="qbtn" hidden></span></div>
 </aside>
 <script>
 (function () {
@@ -571,8 +584,8 @@ body.trv .qbar { display: none; }
   }
 
   if (t80) {
-    var box = $("t8m"), rf = $("rf8"), ps = $("rf8p"), T = [], done = false, k = 0;
-    var MS = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Mia san mia!!"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Guirassy needs to finish that. Third big chance he wastes tonight and we will regret it later"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Who's scoring next? Drop your picks"], ["uploads/19.png", "#DC052D", "Dodo", "What a save from Kobel! Full stretch to his left, I thought that one was in for sure"]];
+    var box = $("t8m"), rf = $("rf8"), ps = $("rf8p"), T = [], done = false, k = 10;
+    var MS = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Mia san mia!!"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Guirassy needs to finish that. Third big chance he wastes tonight and we will regret it later"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Who's scoring next? Drop your picks"], ["uploads/19.png", "#DC052D", "Dodo", "What a save from Kobel! Full stretch to his left, I thought that one was in for sure"], ["uploads/15-0b0a6991.png", "#FDE100", "Mats", "Brandt finds so much space between the lines"], ["uploads/12.png", "#DC052D", "Leon_09", "Musiala again!! Nobody can take the ball off him"], ["uploads/9-244c1b8c.png", "#FDE100", "Emre", "Ref is letting a lot go tonight"], ["uploads/8.png", "#DC052D", "Giulia", "That was never a foul, he went down way too easy and the ref bought it completely"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Gelbe Wand is so loud right now"], ["uploads/19.png", "#DC052D", "Dodo", "Kimmich switching play like it's nothing"], ["uploads/14.png", "#FDE100", "Luca", "Adeyemi has the pace to hurt them on the break, just play it early"], ["uploads/11.png", "#DC052D", "Jonas", "1-0 before half time, calling it"], ["uploads/17.png", "#FDE100", "Nico", "Kobel keeping us in this game"], ["uploads/18.png", "#DC052D", "Marie", "Olise with the curler, so close!"]];
     function msg(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; box.appendChild(el); while (box.children.length > 14) box.firstChild.remove(); }
     for (var i = 0; i < 10; i++) msg(MS[i % MS.length], false);
     setInterval(function () { msg(MS[k++ % MS.length], true); }, 2600);

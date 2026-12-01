@@ -83,11 +83,11 @@ button { font: inherit; }
 .lb-note { display: flex; flex-direction: column; align-items: center; gap: 9px; margin-top: 36px; color: #9EA2A4; font-size: 14px; line-height: 18px; }
 .lb-note img { width: 32px; height: 32px; }
 /* the player's own row, pinned at the bottom */
-.lb-me { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 24px 16px 26px; background: linear-gradient(180deg, rgba(12,17,20,0), #0C1114 40%); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.lb-me { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 24px 16px 26px; background: linear-gradient(180deg, rgba(12,17,20,0) 0, #0C1114 16px); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
 .lb-me.ready { opacity: 1; visibility: visible; transition: opacity .35s ease .1s, visibility 0s; }
 .lb-me .lr { height: 62px; pointer-events: auto; border: 2px solid #FFFA00; background: radial-gradient(60% 120% at 0% 50%, rgba(255,217,0,.16), rgba(255,217,0,0)), #202426; }
 .lb-me .lr .rk { margin-left: 2px; }
-.lb-me .up { position: absolute; left: -8px; top: -5px; width: 32px; height: 16px; }
+.lb-me .up { position: absolute; right: 46px; top: 50%; margin-top: -8px; width: 32px; height: 16px; }
 .lb-me .you { width: 31px; height: 13px; flex: none; }
 /* loading */
 .lb-sk .lr { background: rgba(27,35,38,.73); }
