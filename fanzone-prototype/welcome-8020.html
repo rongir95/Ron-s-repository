@@ -163,6 +163,9 @@ body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
 .go { height: auto; min-height: 48px; padding: 12px; border-radius: 8px; background: #F9FAFA; color: #080E12; gap: 4px; font-size: 16px; box-shadow: none; }
 .go svg { width: 24px; height: 24px; }
 .go em, .go .bar { display: none !important; }
+/* once in FanZone, the page underneath draws its own home indicator */
+body.go .home { display: none; }
+html, body { overflow: hidden; }
 </style>
 </head>
 <body data-fz-root>
