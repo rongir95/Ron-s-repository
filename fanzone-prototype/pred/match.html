@@ -71,6 +71,14 @@ body.eng .tabs button.on .tf { display: block; }
 body.eng .tabs button.seen:not(.on) { background: none; box-shadow: inset 0 0 0 1.5px #F9FAFA; }
 body.eng .tabs button.done:not(.on) { background: #6FD39B; color: #0C161C; }
 body.eng .tabs button:not(.on) { width: 48px; min-width: 48px; padding: 0; }
+/* Figma 160:102952 (update): the open pill is plain white (no progress fill); 16px grabber band + a 32px row, pills from x16 (311 wide, fading), X at x327 */
+body.eng .head { height: 56px; }
+body.eng .head::before { top: 5px; height: 5px; border-radius: 3px; }
+body.eng .tabs { left: 16px; right: 48px; height: 56px; padding: 16px 0 8px; gap: 8px; }
+body.eng .x { right: 16px; top: 16px; }
+body.eng .tabs button.on { background: #F9FAFA; color: #0C161C; padding: 0 14px 0 12px; }
+body.eng .tabs button.on .tf { display: none; }
+body.eng .game { top: 56px; height: calc(100% - 56px); }
 </style>
 </head>
 <body data-fz-root>
