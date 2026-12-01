@@ -894,7 +894,6 @@ window.__ready = function (root, cb) {
         later(function () { b.classList.add("burst"); }, 380);
         if (LS === "sug" && b.getAttribute("data-t") === "fcb") {
           later(function () { $("tmP").hidden = true; $("tmS").hidden = false; $("tmTitle").textContent = "Favorite team"; }, 1900);
-          later(addFav, 5200);
           return;
         }
         later(function () { out(4000); }, 3000);

@@ -320,12 +320,7 @@ body.pk.sgon .sg { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity
   function suggest() {
     var sg = $("sg"); sg.classList.remove("added"); $("sgT").textContent = "Make Bayern München your favorite team?"; $("sgS").textContent = "You've backed Bayern 5 times";
     document.body.classList.add("sgon");
-    later(function () {
-      var b = $("sgYes"), r = b.getBoundingClientRect(), h = document.createElement("i");
-      h.className = "tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px";
-      document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000);
-      later(function () { endSuggest(true); }, 380);
-    }, 3200);
+    // no demo tap here: Add to favorites waits for you
   }
   $("sgYes").addEventListener("click", function (e) { if (e.isTrusted) clearPick(); endSuggest(true); });
   $("sgX").addEventListener("click", function (e) { if (e.isTrusted) clearPick(); endSuggest(false); });
