@@ -52,7 +52,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .note .fl { width: 15px; height: 10px; border-radius: 2px; }
 
 /* the tip, once: points at the Local button */
-.tip { position: absolute; left: 16px; top: 46px; z-index: 5; padding: 9px 12px; border-radius: 12px; background: #F9FAFA; color: #0C161C; font-size: 13px; line-height: 17px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s cubic-bezier(.3,1.4,.5,1); pointer-events: none; white-space: nowrap; }
+.tip { position: absolute; left: 16px; top: 8px; z-index: 5; padding: 9px 12px; border-radius: 12px; background: #F9FAFA; color: #0C161C; font-size: 13px; line-height: 17px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s cubic-bezier(.3,1.4,.5,1); pointer-events: none; white-space: nowrap; }
 .tip::before { content: ""; position: absolute; left: var(--ax, 120px); top: -5px; width: 12px; height: 12px; margin-left: -6px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
 .tip span { font-weight: 400; color: #4A5155; }
 .tip.on { opacity: 1; transform: none; }
