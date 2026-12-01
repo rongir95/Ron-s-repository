@@ -350,6 +350,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .ent .tx { align-self: center; margin-top: -2px; font-size: 13px; line-height: 16px; padding-right: 8px; }
 .ent.toast .pill, .ent.ready .pill { width: 209px; }
 .ent .bar .cr { top: 9px; } .ent .bar .h { left: 9px; } .ent .bar .a { right: 9px; }
+.ent .bar .cr img { position: static !important; margin: 0 !important; } /* the crest sits in the middle of its circle */
 .fl { bottom: 26px; }
 .fl-ic { position: relative; flex: none; width: 32px; height: 32px; margin: -1px 0 0 -1px; align-self: flex-start; }
 .fl-ic-pop { animation: fzPop .8s cubic-bezier(.2,.8,.2,1) both; }
@@ -491,7 +492,7 @@ window.__ready = function (root, cb) {
     if (exit) { exit.cancel(); exit = null; }
     sm.style.pointerEvents = "";
     anims.forEach(function (a) { a.cancel(); });
-    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
     var mv = $("momentVid"); try { mv.currentTime = 12; mv.play(); } catch (e) {}
   }
   // the X closes it; it comes back a few seconds later so the page keeps showing the feature
@@ -650,14 +651,14 @@ window.__ready = function (root, cb) {
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); }
     });
-  })(show);
+  })((function () { var st = document.querySelector(".stage") || document.body; __ready(st, show); }));   // the same start gate as the 80-20 screen beside it, so both icons pop together
   } else if (v === "battle" || v === "pin") {
   // in the deck, start with the other screens of the slide (on "sync"); on its own, right away
   (function (start) {
     if (window.parent === window) { start(); return; }
     var synced = false, fb = setTimeout(function () { synced = true; start(); }, 3000);
     window.addEventListener("message", function (e) { var d = e.data; if (!d) return; if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; start(); } });
-  })(enter);
+  })((function () { var st = document.querySelector(".stage") || document.body; __ready(st, enter); }));   // the same start gate as the 80-20 screen beside it, so both icons pop together
   } else setTimeout(show, 700);
 })();
 </script>
@@ -683,8 +684,8 @@ window.__ready = function (root, cb) {
     ["pmBtn", [{ width: "32px" }, { width: "252px" }], 2800, 400, STD],
     ["pmClip", [{ maxWidth: "0px" }, { maxWidth: "160px" }], 2800, 400, STD],
     ["pmLabel", [{ opacity: 0 }, { opacity: 1 }], 2950, 250, "linear"],
-    ["pmBtn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD],
-    ["pmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear"],
+    ["pmBtn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD, "forwards"],
+    ["pmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear", "forwards"],
     ["pmCard", [{ opacity: 0 }, { opacity: 1 }], 4000, 240, "linear"],
     ["pmCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 4000, 380, OUT],
     ["pmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 4120, 280, OUT],
@@ -706,7 +707,7 @@ window.__ready = function (root, cb) {
     pm.style.pointerEvents = "";
     reset();
     anims.forEach(function (a) { a.cancel(); });
-    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   ops.forEach(function (o, i) {
     o.addEventListener("click", function () {
@@ -739,7 +740,7 @@ window.__ready = function (root, cb) {
 (function () {
   var v = new URLSearchParams(location.search).get("v");
   if (v !== "poll" && v !== "team") return;
-  var box = document.getElementById(v === "poll" ? "lp2" : "lt2"); box.hidden = false;
+  var box = document.getElementById(v === "poll" ? "lp2" : "lt2"); box.hidden = false; box.style.visibility = "hidden";   // nothing shows until the start, like the 80-20 screen
   var q = box.querySelector(".fl-q"), ic = q.querySelector("svg"), bar = box.querySelector(".fl-bar"), btns = [].slice.call(box.querySelectorAll(".fl-a button"));
   var T = [], barA = null, iv = 0;
   function later(fn, ms) { T.push(setTimeout(fn, ms)); }
@@ -793,7 +794,7 @@ window.__ready = function (root, cb) {
       var d = e.data; if (!d) return;
       if (d.fz === "sync" || (d.fz === "shown" && synced)) { clearTimeout(fb); synced = true; go(); }
     });
-  })(start);
+  })((function () { var st = document.querySelector(".stage") || document.body; __ready(st, start); }));   // the same start gate as the 80-20 screen beside it, so both icons pop together
 })();
 </script>
 
@@ -818,8 +819,8 @@ window.__ready = function (root, cb) {
     ["bmBtn", [{ width: "32px" }, { width: "196px" }], 2800, 400, STD],
     ["bmClip", [{ maxWidth: "0px" }, { maxWidth: "160px" }], 2800, 400, STD],
     ["bmLabel", [{ opacity: 0 }, { opacity: 1 }], 2950, 250, "linear"],
-    ["bmBtn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD],
-    ["bmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear"],
+    ["bmBtn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD, "forwards"],
+    ["bmBtn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear", "forwards"],
     ["bmCard", [{ opacity: 0 }, { opacity: 1 }], 4000, 240, "linear"],
     ["bmCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 4000, 380, OUT],
     ["bmHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 4120, 280, OUT],
@@ -838,7 +839,7 @@ window.__ready = function (root, cb) {
     // the other fans keep sending gifts: the bar sways
     amb = setInterval(function () { setShare(share + (Math.random() * 6 - 3.2)); }, 1300);
     anims.forEach(function (a) { a.cancel(); });
-    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   // the pool of the team's reactions: 3 on show, the one you send makes way for the next one not on show
   var BMP = ["flag", "scarf", "wow", "shush", "sad"];
@@ -904,8 +905,8 @@ window.__ready = function (root, cb) {
     [k + "Btn", [{ width: "32px" }, { width: "209px" }], 2800, 400, STD],
     [k + "Clip", [{ maxWidth: "0px" }, { maxWidth: "160px" }], 2800, 400, STD],
     [k + "Label", [{ opacity: 0 }, { opacity: 1 }], 2950, 250, "linear"],
-    [k + "Btn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD],
-    [k + "Btn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear"],
+    [k + "Btn", [{ opacity: 1 }, { opacity: 0 }], 4000, 160, STD, "forwards"],
+    [k + "Btn", [{ height: "32px", marginTop: "0px" }, { height: "0px", marginTop: "-4px" }], 4160, 1, "linear", "forwards"],
     [k + "Card", [{ opacity: 0 }, { opacity: 1 }], 4000, 240, "linear"],
     [k + "Card", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 4000, 380, OUT],
     [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 4120, 280, OUT]
@@ -925,7 +926,7 @@ window.__ready = function (root, cb) {
     box.style.pointerEvents = ""; picked = false;
     if (k === "tm") { var ps = $("tmP"); ps.className = "tm-ps"; [].forEach.call(ps.children, function (b) { b.classList.remove("on", "burst"); }); tmState(); }
     anims.forEach(function (a) { a.cancel(); });
-    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
+    anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: t[5] || "both" }); });
   }
   // states, as on mobile: fav = FanZone knows your team (its reactions, no question); none = who are you rooting for; sug = after Bayern, make it your favorite?
   var LS = (location.search.match(/[?&]st=(fav|none|sug)/) || [])[1] || "none";
