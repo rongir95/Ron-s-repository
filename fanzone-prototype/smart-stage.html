@@ -100,11 +100,11 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 <section class="dir" id="sync">
   <div class="ph" style="left:30px;top:48px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
   <div class="ph" style="left:474px;top:48px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
-  <div class="ph" style="left:918px;top:48px"><iframe data-src="smart-8020.html?s=team&bare=1" title="Choose your team"></iframe></div>
+  <div class="ph" style="left:918px;top:48px"><iframe data-src="smart-8020.html?s=tv&bare=1" title="Trivia"></iframe></div>
   <div class="ph" style="left:1362px;top:48px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
   <span class="cap" style="left:184px;top:4px">Poll</span>
   <span class="cap" style="left:628px;top:4px">Pinned image</span>
-  <span class="cap" style="left:1072px;top:4px">Choose your team</span>
+  <span class="cap" style="left:1072px;top:4px">Trivia</span>
   <span class="cap" style="left:1516px;top:4px">Mini game</span>
 </section>
 
@@ -182,7 +182,7 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
   // 2. sync: the three containers fold and open on the same beat
   function sync() {
     var frs = [].slice.call($("sync").querySelectorAll("iframe"));
-    var SY = ["poll", "pin", "team", "game"];
+    var SY = ["poll", "pin", "tv", "game"];
     frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: SY[k] }); }; post(f, { fz: "hold", id: SY[k] }); });
     function beat() {
             frs.forEach(function (f) { post(f, { fz: "fold" }); });

@@ -129,6 +129,18 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .mg .cd i b { font-size: 20px; line-height: 1.1; color: #F9FAFA; font-variant-numeric: tabular-nums; }
 .mg .cd em { font-style: normal; font-weight: 700; font-size: 18px; line-height: 1.1; }
 .mg .go { width: 100%; height: 38px; margin-top: 6px; border-radius: 8px; background: #F9FAFA; color: #0C161C; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+/* DAZN Trivia (80-20) in the same container */
+.tvq { position: relative; height: 112px; border-radius: 10px; overflow: hidden; }
+.tvi { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tvq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,18,0) 45%, rgba(8,14,18,.85)); }
+.tvl { position: absolute; left: 8px; bottom: 6px; z-index: 1; display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; color: #FFC21A; }
+.tvl img { width: 14px; height: 14px; }
+.tvl i { width: 1px; height: 10px; background: rgba(249,250,250,.4); margin: 0 3px; }
+.tvt { font-size: 15px; line-height: 1.25; }
+.tva { display: flex; flex-direction: column; gap: 6px; }
+.tva span { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px; background: #1B2326; font-size: 14px; transition: background-color .3s ease, box-shadow .3s ease; }
+.tva span img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; display: block; }
+.tva span.ok { background: rgba(114,238,155,.18); box-shadow: inset 0 0 0 1.5px #72EE9B; }
 /* the type dots under the card: which activation the container holds */
 .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
 .dots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); transition: width .35s ease, background-color .35s ease; }
@@ -231,6 +243,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       bd: '<span class="im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"></span><p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>' },
     { id: "team", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Who are you rooting for?</b>', tm: false, pv: "Pick your team for this match", th: "",
       bd: '<div class="tp8" id="tp8"><span class="fcb"><img src="assets/vec/bayern.svg" alt="">Bayern München</span><span class="bvb"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</span></div><p class="tsub" id="tsub">Your ring and reactions take your team\u2019s colours.</p>' },
+    { id: "tv", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg><b>DAZN Trivia</b>', tm: false, pv: "Who won the 2026 World Cup?", th: "trivia/img/q1.jpg",
+      bd: '<div class="tvq"><img class="tvi" src="trivia/img/q1.jpg" alt=""><span class="tvl"><img src="trivia/img/lvl-easy.png" alt="">EASY <i></i>10 Points + Speed Bonus</span></div><b class="tvt">Who won the 2026 World Cup?</b><div class="tva"><span data-k="0"><img src="trivia/img/flag-argentina.png" alt="">Argentina</span><span data-k="1"><img src="trivia/img/flag-spain.png" alt="">Spain</span><span data-k="2"><img src="trivia/img/flag-france.png" alt="">France</span><span data-k="3"><img src="trivia/img/flag-england.png" alt="">England</span></div>' },
     { id: "game", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6" fill="none" stroke="#F9FAFA" stroke-width="1.6"/><path d="M7.5 10v4M5.5 12h4" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.2" fill="#FFFA00"/><circle cx="17.8" cy="13.4" r="1.2" fill="#F9FAFA"/></svg><b>Mini game</b>', tm: false, pv: "Play, bench or sell? 5h 24m left", th: "assets/minigames/pbc-logo.png",
       bd: '<div class="mg"><img class="lg" src="assets/minigames/pbc-logo.png" alt="Play Bench Cut"><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt="Messi: play, Ronaldo: bench, Mbapp\u00e9: sell"><div class="cd"><span>New game starts in</span><div><i><b>05</b>HRS</i><em>:</em><i><b>24</b>MINS</i><em>:</em><i><b id="mgS">48</b>SECS</i></div></div><span class="go">Play now</span></div>' },
   ];
@@ -248,6 +262,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     if (K.th) $("th").src = K.th; else $("th").removeAttribute("src");
     $("th").style.display = K.th ? "" : "none";
     [].forEach.call($("dots").children, function (d, i) { d.classList.toggle("on", i === k); });
+    if (K.id === "tv") later(function () { var o = document.querySelector(".tva span[data-k=\"1\"]"); if (o) o.classList.add("ok"); }, 2600);
     if (K.id === "team") later(function () { var t = $("tp8"); if (t) { t.classList.add("chosen"); $("tsub").textContent = "You\u2019re with Bayern today. Mia san mia!"; } }, 2200);
     if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
   }
