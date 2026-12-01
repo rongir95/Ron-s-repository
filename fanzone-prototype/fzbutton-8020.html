@@ -295,7 +295,7 @@ html.pulse .pz { display: block; }
 /* colour, like the live FanZone card in a fan battle: team wash + a light running round the border */
 .pz { background: linear-gradient(90deg, rgba(220,5,45,.24), rgba(220,5,45,0) 46%, rgba(253,225,0,0) 54%, rgba(253,225,0,.17)), #0C161C; box-shadow: none; }
 .pz::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a), #3D4549 0 62%, rgba(255,250,0,.15) 70%, #FFFA00 82%, rgba(255,250,0,.15) 92%, #3D4549 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 3.2s linear infinite; pointer-events: none; }
-.pz .gm8 img.pbc { flex: none; width: 128px; height: auto; display: block; }
+.pz .gm8 img.pbc { flex: none; width: 96px; height: auto; display: block; } /* small enough for the question to stay on one line */
 .pz .kk img.pbl { height: 22px; width: auto; display: block; margin: -4px 0; }
 /* shared FanZone card style with the engagements carousel */
 .pz { border-radius: 16px; }
@@ -329,7 +329,7 @@ html.pulse .pz { display: block; }
    who is in, one line of what is happening (rotates), one CTA. ---------- */
 .pzl { display: none; }
 html.lite .fzc, html.lite .fly { display: none; }
-html.lite .pzl { all: unset; position: relative; box-sizing: border-box; display: block; width: 343px; padding: 12px 12px 12px 14px; border-radius: 16px; cursor: pointer; background: linear-gradient(90deg, rgba(220,5,45,.22), rgba(220,5,45,0) 46%, rgba(253,225,0,0) 54%, rgba(253,225,0,.15)), #0C161C; -webkit-tap-highlight-color: transparent; transition: transform .18s ease; }
+html.lite .pzl { all: unset; position: relative; box-sizing: border-box; display: block; width: 343px; height: 87px; padding: 12px 12px 12px 16px; border-radius: 17px; /* the same box as the Who will win? widget beside it */ cursor: pointer; background: linear-gradient(90deg, rgba(220,5,45,.22), rgba(220,5,45,0) 46%, rgba(253,225,0,0) 54%, rgba(253,225,0,.15)), #0C161C; -webkit-tap-highlight-color: transparent; transition: transform .18s ease; }
 html.lite .pzl:active { transform: scale(.98); }
 .pzl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a), #3D4549 0 62%, rgba(255,250,0,.15) 70%, #FFFA00 82%, rgba(255,250,0,.15) 92%, #3D4549 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 3.2s linear infinite; pointer-events: none; }
 .pzl .r1 { display: flex; align-items: center; gap: 6px; height: 24px; }
@@ -341,7 +341,7 @@ html.lite .pzl:active { transform: scale(.98); }
 .pzl .ppl img { width: 24px; height: 24px; margin-left: -8px; clip-path: circle(34% at 50% 50%); }
 .pzl .ppl img:first-child { margin-left: 0; }
 .pzl .ppl b { color: #F9FAFA; font-variant-numeric: tabular-nums; }
-.pzl .r2 { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.pzl .r2 { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
 .pzl .tk2 { position: relative; flex: 1; min-width: 0; height: 20px; overflow: hidden; }
 .pzl .tk2 > span { position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; color: #CED0D2; white-space: nowrap; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
 .pzl .tk2 > span b { color: #F9FAFA; }
