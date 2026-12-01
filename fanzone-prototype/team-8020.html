@@ -104,7 +104,8 @@ body.pk.done.t-bayern .grx { display: none; }
 @keyframes trxIn { from { opacity: 0; transform: scale(.4) translateY(8px); } to { opacity: 1; transform: none; } }
 /* your ring: Bayern red when it is already your favourite; the default no-team gradient (as in FanZone) until you pick one */
 body.pk .compose .me { color: #D1013B !important; transition: color .4s ease; }
-body.pk.v-none:not(.done) .compose .me circle[stroke], body.pk.v-sug:not(.done) .compose .me circle[stroke] { stroke: url(#meNoTeam); }
+/* picking a side for tonight is not a favorite team: in "none" the ring keeps the no-team gradient; in "sug" it turns red only once Bayern is added as a favorite */
+body.pk.v-none .compose .me circle[stroke], body.pk.v-sug:not(.fav) .compose .me circle[stroke] { stroke: url(#meNoTeam); }
 body.pk.done.t-bayern .compose .me { color: #D1013B !important; }
 body.pk.done.t-bvb .compose .me { color: #FDE100 !important; }
 body.pk .toast { display: none; }
@@ -265,7 +266,7 @@ body.pk.done.sgon .toast { display: none; }
   // ---- Who are you rooting for? ----
   var V = (location.search.match(/[?&]v=(fav|none|sug)/) || [])[1], pickT = [], picked = false;
   function applyV() {
-    document.body.classList.remove("pk", "v-fav", "v-none", "v-sug", "ask", "done", "sgon", "t-bayern", "t-bvb");
+    document.body.classList.remove("pk", "v-fav", "v-none", "v-sug", "ask", "done", "sgon", "fav", "t-bayern", "t-bvb");
     if (V) document.body.classList.add("pk", "v-" + V);
     document.querySelector('.pl[data-t="bayern"] .st').hidden = V !== "fav";
   }
@@ -301,7 +302,7 @@ body.pk.done.sgon .toast { display: none; }
   function showToast() { var to = $("toast"); to.classList.remove("out"); to.style.animation = "none"; void to.offsetWidth; to.style.animation = ""; clearTimeout(toastT); toastT = setTimeout(hideToast, 6000); }
   function endSuggest(added) {
     var sg = $("sg");
-    if (added) { sg.classList.add("added"); $("sgT").textContent = "Bayern München is your team"; $("sgS").textContent = "Your ring and reactions stay in Bayern colours"; }
+    if (added) { document.body.classList.add("fav"); sg.classList.add("added"); $("sgT").textContent = "Bayern München is your team"; $("sgS").textContent = "Your ring and reactions stay in Bayern colours"; }
     later(function () { document.body.classList.remove("sgon"); later(showToast, 450); }, added ? 1900 : 0);
   }
   function suggest() {
@@ -321,7 +322,7 @@ body.pk.done.sgon .toast { display: none; }
     if (!V) return; clearPick(); picked = false;
     var pills = $("pills"); pills.className = "pills";
     [].forEach.call(document.querySelectorAll(".pl"), function (x) { x.classList.remove("on", "burst"); });
-    document.body.classList.remove("ask", "done", "sgon", "t-bayern", "t-bvb");
+    document.body.classList.remove("ask", "done", "sgon", "fav", "t-bayern", "t-bvb");
     later(function () { document.body.classList.add("ask"); }, 900);
     // the demo taps for you if you don't
     later(function () {

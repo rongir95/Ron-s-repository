@@ -4,84 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=375, initial-scale=1">
 <title>Welcome to FanZone · Run of show</title>
-<!-- New: right before FanZone opens, a Welcome screen shows the run of show for this match: what happens when (predictions, polls,
-     mini game, trivia, fan battle, leaderboard). A white "Enter FanZone" button carries a 10s countdown that fills across it;
-     tap it, or let the time run out, and the screen slides away into FanZone (smart-8020.html underneath).
-     The deck replays it on {fz:"shown"}. -->
+<!-- New: right before FanZone opens, a Welcome screen walks you through tonight's run of show.
+     Hero: the two crests clash in, fans inside count up, tonight's prizes. Then a match bar 0'..90' with a glowing ball that
+     travels from moment to moment (Predictions, Poll, Mini game, Trivia, Fan Battle, Leaderboard) while a card below shows each
+     one with its own visual. The host waves you in. A white Enter FanZone button fills with a 10s countdown; tap it or let it run out
+     and the screen lifts away into FanZone (smart-8020.html underneath). The deck replays it on {fz:"shown"}. -->
 <style>
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
 html, body { margin: 0; height: 100%; background: #000; }
 body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
 .fz { position: absolute; inset: 0; width: 375px; height: 812px; border: 0; display: block; background: #000; }
-/* the welcome sheet sits where the FanZone panel will be, under the video */
-.wl { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; z-index: 2; background: #080E12; display: flex; flex-direction: column; transition: transform .6s cubic-bezier(.65,0,.25,1), opacity .45s ease .15s; }
-.wl::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 60% at 0% 0%, rgba(220,5,45,.22), transparent 70%), radial-gradient(90% 60% at 100% 0%, rgba(253,225,0,.14), transparent 70%); pointer-events: none; }
+.wl { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; z-index: 2; background: #080E12; display: flex; flex-direction: column; overflow: hidden; transition: transform .65s cubic-bezier(.65,0,.25,1), opacity .4s ease .2s; }
 body.go .wl { transform: translateY(100%); opacity: 0; pointer-events: none; }
-.wl > * { position: relative; }
-.hd { flex: none; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); display: flex; align-items: center; padding: 0 16px 0 12px; }
+.hd { flex: none; position: relative; z-index: 2; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); display: flex; align-items: center; padding: 0 16px 0 12px; }
 .hd img { display: block; }
 .hd .sp { flex: 1; }
-.top { flex: none; padding: 12px 16px 4px; display: flex; align-items: center; gap: 12px; }
-.top .tt { flex: 1; min-width: 0; }
-.top small { display: block; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FFFA00; }
-.top h1 { margin: 2px 0 0; font-size: 20px; line-height: 24px; font-weight: 700; }
-.top p { margin: 2px 0 0; font-size: 13px; line-height: 18px; color: #A9AEB1; }
-.host { flex: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #C5C7CA; }
-.host img { width: 40px; height: 40px; border-radius: 50%; display: block; }
-.host b { font-size: 9px; padding: 1px 5px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; letter-spacing: .04em; }
-/* the run of show: a vertical timeline */
-.ros { flex: 1; min-height: 0; overflow: hidden; margin: 4px 16px 0; padding: 4px 0 0; list-style: none; position: relative; }
-.ros::before { content: ""; position: absolute; left: 46px; top: 18px; bottom: 18px; width: 2px; border-radius: 1px; background: rgba(249,250,250,.12); }
-.ros li { position: relative; display: flex; align-items: center; height: 40px; opacity: 0; transform: translateY(8px); }
-body.in .ros li { animation: rowIn .45s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(.25s + var(--i) * .08s); }
-@keyframes rowIn { to { opacity: 1; transform: none; } }
-.ros .tm { flex: none; width: 36px; text-align: right; font-size: 12px; font-weight: 700; color: #8D9295; font-variant-numeric: tabular-nums; }
-.ros .ic { flex: none; position: relative; z-index: 1; width: 22px; height: 22px; margin: 0 14px 0 9px; border-radius: 7px; background: #FFFA00; display: grid; place-items: center; box-shadow: 0 0 0 4px #080E12; }
-.ros .ic svg { width: 14px; height: 14px; display: block; }
-.ros .tx { flex: 1; min-width: 0; }
-.ros .tx b { display: block; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ros .tx span { display: block; font-size: 12px; line-height: 16px; color: #A9AEB1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ros .pz { flex: none; margin-left: 8px; display: flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 999px; background: rgba(251,237,125,.12); color: #FBED7D; font-size: 11px; font-weight: 700; }
-.ros .pz img { width: 14px; height: 14px; display: block; }
-/* the next one up glows */
-.ros li.now .tm { color: #FFFA00; }
-.ros li.now .ic { animation: nowP 1.8s ease-out infinite; }
-@keyframes nowP { 0% { box-shadow: 0 0 0 4px #080E12, 0 0 0 4px rgba(255,250,0,.5); } 80%, 100% { box-shadow: 0 0 0 4px #080E12, 0 0 0 12px rgba(255,250,0,0); } }
-.ros li.now .tx b::after { content: "Up next"; margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: #FFFA00; color: #0C161C; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; }
-/* the button: white, the countdown fills across it */
-.ft { flex: none; padding: 6px 16px 30px; background: linear-gradient(180deg, rgba(8,14,18,0), #080E12 30%); }
-.go { all: unset; box-sizing: border-box; position: relative; overflow: hidden; width: 100%; height: 52px; border-radius: 999px; background: #F9FAFA; color: #0C161C; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; cursor: pointer; transition: transform .15s ease; }
+
+/* ---- hero: the two sides clash in ---- */
+.hero { flex: none; position: relative; height: 122px; overflow: hidden; }
+.hero .side { position: absolute; top: 0; bottom: 0; width: 60%; }
+.hero .side.h { left: 0; background: linear-gradient(105deg, #B0001F 0%, #DC052D 55%, rgba(220,5,45,0) 100%); clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); transform: translateX(-100%); }
+.hero .side.a { right: 0; background: linear-gradient(255deg, #E8C900 0%, #FDE100 50%, rgba(253,225,0,0) 100%); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%); transform: translateX(100%); opacity: .9; }
+body.in .hero .side { animation: sideIn .7s cubic-bezier(.22,1,.36,1) .1s forwards; }
+@keyframes sideIn { to { transform: none; } }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,18,0) 40%, #080E12 100%), repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 10px, transparent 10px 22px); pointer-events: none; }
+.hero .cr { position: absolute; top: 18px; width: 58px; height: 58px; z-index: 1; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); opacity: 0; }
+.hero .cr.h { left: 26px; transform: translateX(-40px) scale(.6); }
+.hero .cr.a { right: 26px; transform: translateX(40px) scale(.6); }
+body.in .hero .cr { animation: crIn .6s cubic-bezier(.3,1.5,.5,1) .45s forwards; }
+@keyframes crIn { to { opacity: 1; transform: none; } }
+.hero .vs { position: absolute; left: 50%; top: 30px; z-index: 1; transform: translateX(-50%) scale(0); font-size: 30px; font-weight: 800; font-style: italic; letter-spacing: -.02em; color: #F9FAFA; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+body.in .hero .vs { animation: vsIn .5s cubic-bezier(.3,1.8,.5,1) .85s forwards; }
+@keyframes vsIn { to { transform: translateX(-50%) scale(1); } }
+.hero .vs::after { content: ""; position: absolute; left: 50%; top: 50%; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 2px solid rgba(255,255,255,.7); opacity: 0; }
+body.in .hero .vs::after { animation: ring .7s ease-out .95s; }
+@keyframes ring { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+.hero .wt { position: absolute; left: 0; right: 0; bottom: 8px; z-index: 1; text-align: center; opacity: 0; transform: translateY(6px); }
+body.in .hero .wt { animation: up .5s ease 1.1s forwards; }
+@keyframes up { to { opacity: 1; transform: none; } }
+.hero .wt small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #FFFA00; }
+.hero .wt b { display: block; margin-top: 1px; font-size: 18px; line-height: 22px; }
+
+/* ---- stats row: fans inside + prizes tonight ---- */
+.st { flex: none; display: flex; justify-content: center; gap: 8px; margin: 2px 16px 0; opacity: 0; }
+body.in .st { animation: up .5s ease 1.3s forwards; }
+.st > span { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 6px; border-radius: 999px; background: rgba(249,250,250,.08); font-size: 12px; color: #C5C7CA; }
+.st b { color: #F9FAFA; font-variant-numeric: tabular-nums; }
+.st .avs { display: flex; }
+.st .avs img { width: 18px; height: 18px; border-radius: 50%; display: block; box-shadow: 0 0 0 1.5px #121A1F; }
+.st .avs img + img { margin-left: -6px; }
+.st .gf { width: 18px; height: 18px; display: block; }
+.st .dot { width: 6px; height: 6px; border-radius: 50%; background: #FF3B4E; animation: pl 1.6s ease-out infinite; margin-left: 4px; }
+@keyframes pl { 0% { box-shadow: 0 0 0 0 rgba(255,59,78,.55); } 80%, 100% { box-shadow: 0 0 0 5px rgba(255,59,78,0); } }
+
+/* ---- the match bar: 0' .. 90', a ball travels to each moment ---- */
+.tl { flex: none; position: relative; height: 54px; margin: 12px 22px 0; opacity: 0; }
+body.in .tl { animation: up .5s ease 1.5s forwards; }
+.tl .ln { position: absolute; left: 0; right: 0; top: 18px; height: 4px; border-radius: 2px; background: rgba(249,250,250,.12); overflow: hidden; }
+.tl .ln i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: linear-gradient(90deg, #DC052D, #FFFA00); transition: width .7s cubic-bezier(.65,0,.25,1); }
+.tl .mk { position: absolute; top: 9px; width: 22px; height: 22px; margin-left: -11px; border-radius: 7px; background: #1B2326; box-shadow: 0 0 0 2px #080E12, inset 0 0 0 1px rgba(249,250,250,.15); display: grid; place-items: center; transition: background-color .3s ease, transform .3s cubic-bezier(.3,1.6,.5,1); }
+.tl .mk svg { width: 13px; height: 13px; display: block; }
+.tl .mk svg * { stroke: #8D9295; } .tl .mk svg [fill="#0C161C"] { fill: #8D9295; stroke: none; }
+.tl .mk.on, .tl .mk.past { background: #FFFA00; box-shadow: 0 0 0 2px #080E12; }
+.tl .mk.on svg *, .tl .mk.past svg * { stroke: #0C161C; } .tl .mk.on svg [fill="#0C161C"], .tl .mk.past svg [fill="#0C161C"] { fill: #0C161C; }
+.tl .mk.on { transform: scale(1.25); box-shadow: 0 0 0 2px #080E12, 0 0 16px rgba(255,250,0,.6); }
+.tl .mk em { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10px; font-weight: 700; color: #6D7377; white-space: nowrap; transition: color .3s ease; }
+.tl .mk.on em { color: #FFFA00; }
+.tl .ball { position: absolute; top: 10px; left: 0; width: 20px; height: 20px; margin-left: -10px; z-index: 2; transition: left .7s cubic-bezier(.65,0,.25,1); pointer-events: none; }
+.tl .ball svg { width: 20px; height: 20px; display: block; animation: spin 0.7s linear infinite paused; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.tl .ball.mv svg { animation-play-state: running; }
+.tl .ball { opacity: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- the moment card: changes with the ball ---- */
+.mo { flex: 1; min-height: 0; position: relative; margin: 6px 16px 0; }
+.card { position: absolute; inset: 0 0 6px; border-radius: 16px; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); overflow: hidden; display: flex; align-items: center; padding: 0 14px 0 16px; gap: 12px; opacity: 0; transform: translateX(24px) scale(.98); transition: opacity .35s ease, transform .5s cubic-bezier(.22,1,.36,1); }
+.card::before { content: ""; position: absolute; inset: 0; background: var(--bg); pointer-events: none; }
+.card > * { position: relative; }
+.card.on { opacity: 1; transform: none; }
+.card.out { opacity: 0; transform: translateX(-24px) scale(.98); }
+.card .t { flex: 1; min-width: 0; }
+.card .k { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FFFA00; }
+.card h3 { margin: 4px 0 0; font-size: 17px; line-height: 21px; font-weight: 700; }
+.card p { margin: 3px 0 0; font-size: 12px; line-height: 16px; color: #A9AEB1; }
+.card .pz { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px 2px 4px; border-radius: 999px; background: rgba(251,237,125,.12); color: #FBED7D; font-size: 11px; font-weight: 700; }
+.card .pz img { width: 16px; height: 16px; display: block; }
+.card .vz { flex: none; width: 112px; height: 84px; position: relative; display: grid; place-items: center; }
+/* the visuals */
+.vz .flip { display: flex; gap: 5px; }
+.vz .flip img { width: 30px; height: 38px; border-radius: 5px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,.4); }
+.card.on .vz .flip img { animation: bob 2.2s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: none; } 15% { transform: translateY(-4px); } 30% { transform: none; } }
+.vz .faces { display: grid; grid-template-columns: repeat(2, 36px); gap: 6px; }
+.vz .faces span { position: relative; width: 36px; height: 36px; }
+.vz .faces img { width: 36px; height: 36px; border-radius: 50%; display: block; }
+.vz .faces i { position: absolute; right: -4px; bottom: -3px; padding: 0 3px; border-radius: 4px; background: #0C161C; font-style: normal; font-size: 9px; font-weight: 800; color: #F9FAFA; }
+.card.on .vz .faces span { animation: pop .4s cubic-bezier(.3,1.6,.5,1) backwards; }
+.card.on .vz .faces span:nth-child(2) { animation-delay: .07s; } .card.on .vz .faces span:nth-child(3) { animation-delay: .14s; } .card.on .vz .faces span:nth-child(4) { animation-delay: .21s; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } }
+.vz .fan { position: relative; width: 96px; height: 70px; }
+.vz .fan img { position: absolute; top: 6px; width: 44px; border-radius: 6px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+.vz .fan img:nth-child(1) { left: 2px; transform: rotate(-14deg); } .vz .fan img:nth-child(2) { left: 26px; top: 0; z-index: 1; } .vz .fan img:nth-child(3) { left: 50px; transform: rotate(14deg); }
+.card:not(.on) .vz .fan img { transform: none; }
+.vz .tq { width: 104px; height: 66px; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(249,250,250,.14), 0 6px 14px rgba(0,0,0,.4); }
+.vz .tq img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.15); transition: transform 1.6s ease; }
+.card.on .vz .tq img { transform: scale(1); }
+.vz .bt { width: 104px; }
+.vz .bt .cs { display: flex; justify-content: space-between; align-items: center; }
+.vz .bt .cs img { width: 32px; height: 32px; display: block; }
+.vz .bt .cs b { font-size: 14px; font-weight: 800; font-style: italic; }
+.vz .bt .br { margin-top: 8px; height: 8px; border-radius: 4px; background: #FDE100; overflow: hidden; }
+.vz .bt .br i { display: block; height: 100%; width: 50%; background: #DC052D; transition: width 1.2s cubic-bezier(.22,1,.36,1) .2s; }
+.card.on .vz .bt .br i { width: 61%; }
+.vz .md { display: flex; align-items: flex-end; gap: 4px; }
+.vz .md img { width: 34px; display: block; }
+.vz .md img:nth-child(2) { width: 44px; }
+.card.on .vz .md img { animation: pop .45s cubic-bezier(.3,1.6,.5,1) backwards; }
+.card.on .vz .md img:nth-child(2) { animation-delay: .1s; } .card.on .vz .md img:nth-child(3) { animation-delay: .2s; }
+/* sparkle on the prediction cards */
+.vz .flip img:nth-child(2) { animation-delay: .15s !important; } .vz .flip img:nth-child(3) { animation-delay: .3s !important; }
+
+/* ---- the host waves you in ---- */
+.hs { flex: none; display: flex; align-items: center; gap: 8px; margin: 2px 16px 0; height: 34px; opacity: 0; }
+body.in .hs { animation: up .5s ease 1.9s forwards; }
+.hs img { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.hs .bb { position: relative; padding: 6px 10px; border-radius: 12px 12px 12px 4px; background: #1B2326; font-size: 12px; line-height: 16px; color: #E1E3E4; white-space: nowrap; overflow: hidden; }
+.hs .bb b { color: #F9FAFA; }
+.hs .host { padding: 1px 4px; border-radius: 3px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 8px; font-weight: 800; letter-spacing: .04em; vertical-align: 1px; margin-left: 3px; }
+
+/* ---- the button: white, the countdown fills across it ---- */
+.ft { flex: none; padding: 8px 16px 28px; }
+.go { all: unset; box-sizing: border-box; position: relative; overflow: hidden; width: 100%; height: 52px; border-radius: 999px; background: #F9FAFA; color: #0C161C; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; cursor: pointer; transition: transform .15s ease; box-shadow: 0 8px 24px -8px rgba(255,250,0,.35); }
 .go:active { transform: scale(.98); }
 .go .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #FFFA00; transform-origin: left; transform: scaleX(0); }
 body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
 @keyframes fill { to { transform: scaleX(1); } }
-.go > span, .go > svg { position: relative; }
+.go > span, .go > svg, .go > em { position: relative; }
 .go svg { width: 16px; height: 16px; display: block; }
 .go em { font-style: normal; min-width: 20px; padding: 2px 7px; border-radius: 999px; background: rgba(12,22,28,.1); font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
-.ft p { margin: 8px 0 0; text-align: center; font-size: 12px; color: #8D9295; }
 .home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; z-index: 3; pointer-events: none; }
+/* confetti when you go in */
+.cf { position: absolute; z-index: 4; width: 7px; height: 10px; border-radius: 2px; pointer-events: none; animation: cf 1.1s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes cf { from { transform: translate(0, 0) rotate(0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); opacity: 0; } }
+
+/* polish */
+.st > span { white-space: nowrap; flex: none; }
+.st .dot { flex: none; }
+.st .gf { width: 30px; height: 30px; margin: -6px -6px -6px -4px; }
+.card .pz img { width: 26px; height: 26px; margin: -6px -4px -6px -6px; }
+.tl { height: 64px; margin-top: 10px; }
+.tl .ln { top: 28px; } .tl .mk { top: 19px; }
+.tl .ball { top: -2px; width: 16px; height: 16px; margin-left: -8px; }
+.tl .ball svg { width: 16px; height: 16px; }
 </style>
 </head>
 <body data-fz-root>
 <iframe class="fz" id="fz" title="FanZone" src="smart-8020.html?s=poll" tabindex="-1"></iframe>
 <section class="wl" id="wl" aria-label="Welcome to FanZone">
   <div class="hd"><img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24"><span class="sp"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
-  <div class="top">
-    <div class="tt"><small>Welcome to FanZone</small><h1>Bayern v Dortmund</h1><p>Here's what's on tonight. Play along, win points.</p></div>
-    <div class="host"><img src="assets/pinned/host-avatar.png" alt=""><span>Misaki</span><b>HOST</b></div>
+  <div class="hero">
+    <i class="side h"></i><i class="side a"></i>
+    <img class="cr h" src="assets/vec/bayern.svg" alt="Bayern"><span class="vs">VS</span><img class="cr a" src="assets/poll/logo-bvb.png" alt="Dortmund">
+    <div class="wt"><small>Welcome to FanZone</small><b>Here's what's on tonight</b></div>
   </div>
-  <ol class="ros" id="ros"></ol>
-  <div class="ft">
-    <button type="button" class="go" id="go"><i class="bar"></i><span>Enter FanZone</span><em id="sec">10</em><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <p>You'll go in automatically when the time runs out</p>
+  <div class="st">
+    <span><span class="dot"></span><span class="avs"><img src="uploads/12.png" alt=""><img src="uploads/13.png" alt=""><img src="uploads/18.png" alt=""></span><b id="fans">26,940</b>&nbsp;fans inside</span>
+    <span><img class="gf" src="pred/img/w-gift.png" alt=""><b>€2,500</b>&nbsp;in prizes</span>
   </div>
+  <div class="tl" id="tl"><div class="ln"><i id="lnf"></i></div><span class="ball" id="ball"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#F9FAFA"/><path d="M10 5.6l3.2 2.3-1.2 3.8H8L6.8 7.9z" fill="#0C161C"/><path d="M10 5.6V1.5M13.2 7.9l3.7-1.6M12 11.7l2.2 3.4M8 11.7l-2.2 3.4M6.8 7.9L3.1 6.3" stroke="#0C161C" stroke-width="1.2"/></svg></span></div>
+  <div class="mo" id="mo"></div>
+  <div class="hs"><img src="assets/pinned/host-avatar.png" alt=""><span class="bb"><b>Misaki</b><span class="host">HOST</span> · See you inside, I'll be hosting tonight 👋</span></div>
+  <div class="ft"><button type="button" class="go" id="go"><i class="bar"></i><span>Enter FanZone</span><em id="sec">10</em><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </section>
 <div class="home"></div>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var SEC = 10, T = [], left = SEC;
+  var SEC = 10, T = [], IV = [];
   function ic(g) { return '<svg viewBox="0 0 16 16" aria-hidden="true">' + g + '</svg>'; }
   var I = {
     pred: ic('<path d="M8 2.2l1.75 3.6 3.95.55-2.86 2.77.69 3.93L8 11.2l-3.53 1.85.69-3.93L2.3 6.35l3.95-.55z" fill="#0C161C"/>'),
@@ -92,35 +192,61 @@ body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
     lb: ic('<path d="M5 2.5h6v3.2a3 3 0 0 1-6 0zM5 3.5H3a2 2 0 0 0 2 2.6M11 3.5h2a2 2 0 0 1-2 2.6M8 8.8v2.4M5.5 13.2h5" fill="none" stroke="#0C161C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>')
   };
   var GIFT = '<img src="pred/img/w-gift.png" alt="">';
-  // the run of show for this match
-  var ROWS = [
-    ["Now", "pred", "Who will win?", "Predict before kick-off", "Prizes"],
-    ["10'", "poll", "Most clinical finisher?", "Live poll with the host"],
-    ["25'", "game", "Play, bench or sell?", "Mini game · 3 rounds"],
-    ["HT", "trivia", "DAZN Trivia", "15 questions at half-time", "+Points"],
-    ["60'", "battle", "Fan Battle", "Bayern fans v Dortmund fans"],
-    ["80'", "poll", "Player of the match", "Vote before the whistle"],
-    ["FT", "lb", "Leaderboard", "Top fans win prizes", "Prizes"]
+  // tonight's run of show: where on the match bar (0..1), label, kicker, title, line, visual, prize, card wash
+  var M = [
+    { x: 0, at: "KO", ic: "pred", k: "Before kick-off", h: "Who will win?", p: "Call the result, win prizes", pz: "€1,000 prize pot", bg: "radial-gradient(90% 140% at 0% 50%, rgba(220,5,45,.28), transparent 70%)",
+      vz: '<span class="flip"><img src="pred/img/card-bayern.jpg" alt=""><img src="pred/img/card-draw.jpg" alt=""><img src="pred/img/card-dortmund.jpg" alt=""></span>' },
+    { x: .11, at: "10'", ic: "poll", k: "Live poll · 10'", h: "Most clinical finisher?", p: "Vote with the host", bg: "radial-gradient(90% 140% at 0% 50%, rgba(247,255,26,.16), transparent 70%)",
+      vz: '<span class="faces"><span><img src="assets/poll80/kane.png" alt=""><i>41%</i></span><span><img src="assets/poll80/martinez.png" alt=""><i>22%</i></span><span><img src="assets/poll80/mbappe.png" alt=""><i>24%</i></span><span><img src="assets/poll80/haaland.png" alt=""><i>13%</i></span></span>' },
+    { x: .28, at: "25'", ic: "game", k: "Mini game · 25'", h: "Play, bench or sell?", p: "Three stars, three calls", bg: "radial-gradient(90% 140% at 0% 50%, rgba(46,200,120,.22), transparent 70%)",
+      vz: '<span class="fan"><img src="assets/minigames/card-messi.png" alt=""><img src="assets/minigames/card-ronaldo.png" alt=""><img src="assets/minigames/card-mbappe.png" alt=""></span>' },
+    { x: .5, at: "HT", ic: "trivia", k: "Half-time", h: "DAZN Trivia", p: "15 questions, speed bonus", pz: "+ points", bg: "radial-gradient(90% 140% at 0% 50%, rgba(124,92,255,.28), transparent 70%)",
+      vz: '<span class="tq"><img src="trivia/img/q1.jpg" alt=""></span>' },
+    { x: .67, at: "60'", ic: "battle", k: "Fan Battle · 60'", h: "Bayern fans v Dortmund fans", p: "Send gifts, push your side", bg: "linear-gradient(90deg, rgba(220,5,45,.22), rgba(253,225,0,.14))",
+      vz: '<span class="bt"><span class="cs"><img src="assets/vec/bayern.svg" alt=""><b>VS</b><img src="assets/poll/logo-bvb.png" alt=""></span><span class="br"><i></i></span></span>' },
+    { x: 1, at: "FT", ic: "lb", k: "Full time", h: "Leaderboard", p: "Top fans take the prizes", pz: "Prizes", bg: "radial-gradient(90% 140% at 0% 50%, rgba(255,200,40,.22), transparent 70%)",
+      vz: '<span class="md"><img src="assets/lbpred/m2.svg" alt=""><img src="assets/lbpred/m1.svg" alt=""><img src="assets/lbpred/m3.svg" alt=""></span>' }
   ];
-  $("ros").innerHTML = ROWS.map(function (r, i) {
-    return '<li style="--i:' + i + '"' + (i === 0 ? ' class="now"' : '') + '><span class="tm">' + r[0] + '</span><span class="ic">' + I[r[1]] + '</span><span class="tx"><b>' + r[2] + '</b><span>' + r[3] + '</span></span>' + (r[4] ? '<span class="pz">' + (r[4] === "Prizes" ? GIFT : '') + r[4] + '</span>' : '') + '</li>';
+  $("tl").insertAdjacentHTML("beforeend", M.map(function (m, i) { return '<span class="mk" style="left:' + (m.x * 100) + '%">' + I[m.ic] + '<em>' + m.at + '</em></span>'; }).join(""));
+  $("mo").innerHTML = M.map(function (m) {
+    return '<div class="card" style="--bg:' + m.bg + '"><div class="t"><span class="k">' + m.k + '</span><h3>' + m.h + '</h3><p>' + m.p + '</p>' + (m.pz ? '<span class="pz">' + GIFT + m.pz + '</span>' : '') + '</div><div class="vz">' + m.vz + '</div></div>';
   }).join("");
+  var mks = [].slice.call(document.querySelectorAll(".tl .mk")), cards = [].slice.call(document.querySelectorAll(".card"));
   function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function step(i) {
+    var m = M[i], ball = $("ball");
+    ball.style.opacity = 1; ball.classList.add("mv"); ball.style.left = (m.x * 100) + "%"; $("lnf").style.width = (m.x * 100) + "%";
+    later(function () { ball.classList.remove("mv"); }, 700);
+    mks.forEach(function (k, j) { k.classList.toggle("on", j === i); k.classList.toggle("past", j < i); });
+    cards.forEach(function (c, j) { if (c.classList.contains("on") && j !== i) { c.classList.remove("on"); c.classList.add("out"); setTimeout(function () { c.classList.remove("out"); }, 500); } });
+    later(function () { cards[i].classList.add("on"); }, 120);
+  }
+  function confetti() {
+    var r = $("go").getBoundingClientRect(), C = ["#FFFA00", "#DC052D", "#FDE100", "#F9FAFA", "#72EE9B"];
+    for (var k = 0; k < 26; k++) { var c = document.createElement("i"); c.className = "cf"; c.style.left = (r.left + r.width / 2) + "px"; c.style.top = (r.top + 10) + "px"; c.style.background = C[k % C.length]; c.style.setProperty("--dx", (Math.random() * 300 - 150) + "px"); c.style.setProperty("--dy", (-120 - Math.random() * 260) + "px"); c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg"); document.body.appendChild(c); setTimeout(function (c) { c.remove(); }.bind(null, c), 1200); }
+  }
   function enter() {
     if (document.body.classList.contains("go")) return;
-    T.forEach(clearTimeout); T = [];
-    document.body.classList.add("go");
+    T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
+    confetti();
+    setTimeout(function () { document.body.classList.add("go"); }, 180);
     try { $("fz").contentWindow.postMessage({ fz: "shown" }, "*"); } catch (e) {}
   }
   function start() {
-    T.forEach(clearTimeout); T = [];
+    T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
     document.body.classList.remove("go", "in"); void document.body.offsetWidth;
-    document.body.style.setProperty("--dur", SEC + "s");
-    left = SEC; $("sec").textContent = left;
+    cards.forEach(function (c) { c.classList.remove("on", "out"); }); mks.forEach(function (k) { k.classList.remove("on", "past"); });
+    $("ball").style.opacity = 0; $("ball").style.left = "0%"; $("lnf").style.width = "0";
+    document.body.style.setProperty("--dur", SEC + "s"); $("sec").textContent = SEC;
     document.body.classList.add("in");
-    for (var k = 1; k <= SEC; k++) (function (k) { later(function () { left = SEC - k; $("sec").textContent = left; if (!left) enter(); }, k * 1000); })(k);
+    // the ball tours tonight's moments
+    M.forEach(function (m, i) { later(function () { step(i); }, 1700 + i * 1350); });
+    // fans keep arriving
+    var fans = 26940; IV.push(setInterval(function () { fans += Math.round(Math.random() * 24) + 6; $("fans").textContent = fans.toLocaleString("en-US"); }, 700));
+    for (var k = 1; k <= SEC; k++) (function (k) { later(function () { var left = SEC - k; $("sec").textContent = left; if (!left) enter(); }, k * 1000); })(k);
   }
   $("go").addEventListener("click", enter);
+  mks.forEach(function (k, i) { k.style.cursor = "pointer"; k.addEventListener("click", function () { step(i); }); });
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start(); });
   start();
 })();
