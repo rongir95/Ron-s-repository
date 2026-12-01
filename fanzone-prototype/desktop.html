@@ -170,6 +170,23 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 @keyframes tap8 { 0% { opacity: 0; transform: scale(1.6); } 35% { opacity: 1; transform: scale(1); } 60% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.4); } }
 .tst8 { position: absolute; left: 12px; right: 12px; bottom: 62px; z-index: 3; height: 40px; border-radius: 999px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 6px; background: #5B2B8E; color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.45); opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
 .tst8.on { opacity: 1; transform: none; }
+/* Choose your team states (as on mobile): fav = no card, the team toast; sug = after Bayern, the same card asks to make it your favorite */
+.rf8 .sg8 { display: none; }
+.rf8.sgon .t, .rf8.sgon .ps { display: none; }
+.rf8.sgon .sg8 { display: block; animation: sg8in .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sg8in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sg8 .h { display: flex; align-items: center; gap: 10px; padding-right: 22px; }
+.sg8 .c { position: relative; width: 36px; height: 36px; flex: none; }
+.sg8 .c img { width: 36px; height: 36px; display: block; object-fit: contain; }
+.sg8 .c i { position: absolute; right: -4px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: #FFFA00; display: grid; place-items: center; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.sg8.added .c i { transform: none; }
+.sg8 .c i svg { width: 10px; height: 10px; display: block; }
+.sg8 b { display: block; font-size: 13px; line-height: 18px; color: #F9FAFA; }
+.sg8 span { display: block; font-size: 12px; line-height: 16px; color: #C5C7CA; margin-top: 2px; }
+.sg8 .yes { all: unset; box-sizing: border-box; margin-top: 10px; width: 100%; height: 36px; border-radius: 8px; background: #F9FAFA; color: #0C161C; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; overflow: hidden; transition: opacity .2s ease, height .35s cubic-bezier(.2,.8,.2,1), margin-top .35s cubic-bezier(.2,.8,.2,1); }
+.sg8 .yes svg { width: 12px; height: 12px; display: block; }
+.sg8.added .yes { opacity: 0; height: 0; margin-top: 0; pointer-events: none; }
+
 .tst8 i { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none; }
 .tst8 i img { width: 20px; height: 20px; display: block; }
 
@@ -467,6 +484,7 @@ body.trv .qbar { display: none; }
         <button class="pl" type="button" data-t="udi" style="--pb:#DC052D;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button>
         <button class="pl" type="button" data-t="fio" style="--pb:#FDE100;--pc:#0C161C;--sc:#0C161C"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button>
       </div>
+      <div class="sg8" id="sg8"><div class="h"><span class="c"><img src="assets/vec/bayern.svg" alt=""><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg></i></span><div><b id="sg8T">Make Bayern München your favorite team?</b><span id="sg8S">You've backed Bayern 5 times</span></div></div><button type="button" class="yes" id="sg8Y"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg>Add to favorites</button></div>
     </div>
     <div class="tst8" id="tst8"><i><img id="tst8i" src="assets/poll/logo-bvb.png" alt=""></i><span id="tst8t">You're with Dortmund today. Echte Liebe!</span></div>
   </section>
@@ -546,11 +564,32 @@ body.trv .qbar { display: none; }
     });
     function clear() { T.forEach(clearTimeout); T = []; }
     function later(f, ms) { T.push(setTimeout(f, ms)); }
+    var DS = (location.search.match(/[?&]st=(fav|none|sug)/) || [])[1] || "none";
+    function teamToast(fio, text) {
+      $("tst8").style.background = fio ? "#FDE100" : "#DC052D"; $("tst8").style.color = fio ? "#0C161C" : "#fff";
+      $("tst8i").src = fio ? "assets/poll/logo-bvb.png" : "assets/vec/bayern.svg";
+      $("tst8t").textContent = text; $("tst8").classList.add("on");
+      var q = document.querySelector(".qbar .qrx"); if (q) { q.src = fio ? "assets/gifts/yellow-flag.png" : "assets/teamrx/bay-flag.png"; q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); }
+      later(function () { $("tst8").classList.remove("on"); }, 3700);
+    }
+    function tapOn(el) { var r = el.getBoundingClientRect(), sr = document.querySelector(".side").getBoundingClientRect(), h = document.createElement("i"); h.className = "tap8"; h.style.left = (r.left - sr.left + r.width / 2) + "px"; h.style.top = (r.top - sr.top + r.height / 2) + "px"; document.querySelector(".side").appendChild(h); setTimeout(function () { h.remove(); }, 900); }
+    function addFav() {
+      var g = $("sg8"); if (g.classList.contains("added")) return; g.classList.add("added");
+      $("sg8T").textContent = "Bayern München is your team"; $("sg8S").textContent = "Your reactions stay in Bayern colours";
+      later(function () { rf.classList.remove("on"); }, 1700);
+      later(function () { teamToast(false, "Tap to react with your team's emojis"); }, 2150);
+    }
+    $("sg8Y").addEventListener("click", function (e) { if (e.isTrusted) clear(); addFav(); });
     function choose(pl) {
       if (done) return; done = true; var fio = pl.getAttribute("data-t") === "fio";
       pl.classList.add("on"); ps.classList.add("chosen");
       later(function () { pl.classList.add("burst"); }, 380);
       later(function () { ps.classList.add("fade"); }, 1900);
+      if (DS === "sug" && !fio) {
+        later(function () { rf.classList.add("sgon"); }, 1900);
+        later(function () { tapOn($("sg8Y")); later(addFav, 380); }, 4600);
+        return;
+      }
       later(function () { rf.classList.remove("on"); }, 2350);
       later(function () {
         $("tst8").style.background = fio ? "#FDE100" : "#DC052D"; $("tst8").style.color = fio ? "#0C161C" : "#fff";
@@ -564,11 +603,14 @@ body.trv .qbar { display: none; }
     $("rf8x").addEventListener("click", function () { clear(); done = true; rf.classList.remove("on"); });
     function start() {
       clear(); done = false; ps.className = "ps"; [].forEach.call(ps.querySelectorAll(".pl"), function (x) { x.classList.remove("on", "burst"); });
-      rf.classList.remove("on"); $("tst8").classList.remove("on"); var q0 = document.querySelector(".qbar .qrx"); if (q0) q0.src = "assets/reactions-bar/r2.png";
+      rf.classList.remove("on", "sgon"); $("sg8").classList.remove("added"); $("sg8T").textContent = "Make Bayern München your favorite team?"; $("sg8S").textContent = "You've backed Bayern 5 times";
+      $("tst8").classList.remove("on"); var q0 = document.querySelector(".qbar .qrx"); if (q0) q0.src = "assets/reactions-bar/r2.png";
+      // fav: FanZone already knows your team, so there is no card: the toast and your team's reactions
+      if (DS === "fav") { if (q0) q0.src = "assets/teamrx/bay-flag.png"; later(function () { teamToast(false, "Tap to react with your team's emojis"); }, 900); return; }
       later(function () { rf.classList.add("on"); }, 900);
       later(function () { var pl = ps.querySelector('[data-t="udi"]'), r = pl.getBoundingClientRect(), sr = document.querySelector(".side").getBoundingClientRect(), h = document.createElement("i"); h.className = "tap8"; h.style.left = (r.left - sr.left + r.width / 2) + "px"; h.style.top = (r.top - sr.top + r.height / 2) + "px"; document.querySelector(".side").appendChild(h); setTimeout(function () { h.remove(); }, 1000); later(function () { choose(pl); }, 380); }, 3600);
     }
-    window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });
+    window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start(); if (d.fz === "state" && /^(fav|none|sug)$/.test(d.id)) { DS = d.id; start(); } });
     start();
   }
 

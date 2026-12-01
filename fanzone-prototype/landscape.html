@@ -231,6 +231,29 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .pn-by i { width: 16px; height: 16px; border-radius: 50%; background: #FFFA00 url(assets/pinned/host-avatar.svg) center/cover; flex: none; }
 .pn-by b { color: #F9FAFA; }
 .pn-by em { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .04em; padding: 1px 4px; border-radius: 3px; background: rgba(255,250,0,.16); color: #FFFA00; }
+/* Choose your team states (as on mobile): fav = your team's reactions, no question; sug = after Bayern, the card asks to make it your favorite */
+.tm-sg, .tm-fv { display: flex; flex-direction: column; gap: 8px; }
+.tm-sg[hidden], .tm-fv[hidden], .tm-ps[hidden] { display: none !important; }
+.tm-sg { animation: tmIn .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes tmIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tm-sg .h { display: flex; align-items: center; gap: 8px; }
+.tm-sg .c { position: relative; width: 30px; height: 30px; flex: none; }
+.tm-sg .c img { width: 30px; height: 30px; display: block; object-fit: contain; }
+.tm-sg .c i { position: absolute; right: -4px; bottom: -2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFA00; display: grid; place-items: center; transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.tm-sg.added .c i { transform: none; }
+.tm-sg .c i svg { width: 8px; height: 8px; display: block; }
+.tm-sg b { display: block; font-size: 12px; line-height: 16px; color: #F9FAFA; }
+.tm-sg span { display: block; font-size: 11px; line-height: 14px; color: #C5C7CA; margin-top: 2px; }
+.tm-sg .yes { all: unset; box-sizing: border-box; width: 100%; height: 32px; border-radius: 8px; background: #F9FAFA; color: #0C161C; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; overflow: hidden; transition: opacity .2s ease, height .35s cubic-bezier(.2,.8,.2,1), margin-top .35s cubic-bezier(.2,.8,.2,1); }
+.tm-sg .yes svg { width: 10px; height: 10px; display: block; }
+.tm-sg.added .yes { opacity: 0; height: 0; margin-top: -8px; pointer-events: none; }
+.tm-fv p { margin: 0; font-size: 11px; line-height: 14px; color: #C5C7CA; }
+.tm-fv .g { display: flex; gap: 4px; }
+.tm-fv .g button { all: unset; flex: 1; height: 36px; border-radius: 8px; background: rgba(249,250,250,.08); display: grid; place-items: center; cursor: pointer; transition: transform .15s ease; }
+.tm-fv .g button:active { transform: scale(.92); }
+.tm-fv .g img { width: 28px; height: 28px; display: block; object-fit: contain; }
+.tm-fv .g button.hi img { animation: tmHi 1.2s ease-in-out; }
+@keyframes tmHi { 0%, 100% { transform: none; } 25% { transform: translateY(-4px) rotate(-8deg) scale(1.12); } 50% { transform: none; } }
 .tm-ps { display: flex; gap: 6px; }
 .tm-ps button { all: unset; box-sizing: border-box; position: relative; flex: 1 1 0; min-width: 0; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; overflow: hidden; white-space: nowrap; font-size: 13px; font-weight: 700; background: var(--pb); color: var(--pc); transition: flex-grow .5s cubic-bezier(.2,.8,.2,1), flex-basis .5s cubic-bezier(.2,.8,.2,1), opacity .35s ease, margin .5s cubic-bezier(.2,.8,.2,1), transform .15s ease; }
 .tm-ps button:active { transform: scale(.97); }
@@ -350,8 +373,8 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
   </div>
   <div class="pm" id="tm" hidden>
     <div class="card" id="tmCard">
-      <div class="card-head" id="tmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2 2 3.8l1.2 3 1.6-.6V14h6.4V6.2l1.6.6 1.2-3L10.5 2c-.4 1-1.3 1.6-2.5 1.6S5.9 3 5.5 2z"/></svg><b style="color:#F9FAFA;font-size:12px">Who are you rooting for?</b></span><button class="close-btn" id="tmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-      <div class="tm-ps" id="tmP"><button type="button" data-t="fcb" style="--pb:#DC052D;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button><button type="button" data-t="bvb" style="--pb:#FDE100;--pc:#0C161C;--sc:#0C161C"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button></div>
+      <div class="card-head" id="tmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2 2 3.8l1.2 3 1.6-.6V14h6.4V6.2l1.6.6 1.2-3L10.5 2c-.4 1-1.3 1.6-2.5 1.6S5.9 3 5.5 2z"/></svg><b id="tmTitle" style="color:#F9FAFA;font-size:12px">Who are you rooting for?</b></span><button class="close-btn" id="tmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <div class="tm-ps" id="tmP"><button type="button" data-t="fcb" style="--pb:#DC052D;--pc:#fff;--sc:#fff"><span class="cr"><img src="assets/vec/bayern.svg" alt=""></span>Bayern</button><button type="button" data-t="bvb" style="--pb:#FDE100;--pc:#0C161C;--sc:#0C161C"><span class="cr"><img src="assets/poll/logo-bvb.png" alt=""></span>Dortmund</button></div><div class="tm-sg" id="tmS" hidden><div class="h"><span class="c"><img src="assets/vec/bayern.svg" alt=""><i><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg></i></span><div><b id="tmST">Make Bayern München your favorite team?</b><span id="tmSS">You've backed Bayern 5 times</span></div></div><button type="button" class="yes" id="tmSY"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg>Add to favorites</button></div><div class="tm-fv" id="tmF" hidden><div class="g"><button type="button" aria-label="React: Bayern flag"><img src="assets/teamrx/bay-flag.png" alt=""></button><button type="button" aria-label="React: Bayern scarf"><img src="assets/teamrx/bay-scarf.png" alt=""></button><button type="button" aria-label="React: Bayern wow"><img src="assets/teamrx/bay-wow.png" alt=""></button><button type="button" aria-label="React: Bayern shush"><img src="assets/teamrx/bay-shush.png" alt=""></button><button type="button" aria-label="React: Bayern sad"><img src="assets/teamrx/bay-sad.png" alt=""></button></div><p>Tap to react with your team's emojis</p></div>
     </div>
     <button class="btn" id="tmBtn" type="button" aria-label="Pick your team"><span class="btn-inner"><span class="label-clip" id="tmClip"><span class="label" id="tmLabel">Pick your team</span></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2 2 3.8l1.2 3 1.6-.6V14h6.4V6.2l1.6.6 1.2-3L10.5 2c-.4 1-1.3 1.6-2.5 1.6S5.9 3 5.5 2z"/></svg></span></button>
   </div>
@@ -808,7 +831,7 @@ window.__ready = function (root, cb) {
     for (var i = 0; i <= 30; i++) { var t = i / 30 * .8; kf.push({ transform: "scale(" + (i === 30 ? 1 : 1 + A * Math.exp(-z * w * t) * Math.sin(wd * t)).toFixed(4) + ")", offset: i / 30 }); }
     return kf;
   }
-  var body = k === "pn" ? ["pnAd"] : ["tmP"];
+  var body = k === "pn" ? ["pnAd"] : ["tmP", "tmF"];
   var T = [
     [k + "Btn", [{ opacity: 0 }, { opacity: 1 }], 120, 900, "linear"],
     [k + "Btn", bounce(.25, .5, .6), 900, 800, "linear"],
@@ -831,10 +854,37 @@ window.__ready = function (root, cb) {
     clearTimeout(again); Q.forEach(clearTimeout); Q = [];
     if (exit) { exit.cancel(); exit = null; }
     box.style.pointerEvents = ""; picked = false;
-    if (k === "tm") { var ps = $("tmP"); ps.className = "tm-ps"; [].forEach.call(ps.children, function (b) { b.classList.remove("on", "burst"); }); }
+    if (k === "tm") { var ps = $("tmP"); ps.className = "tm-ps"; [].forEach.call(ps.children, function (b) { b.classList.remove("on", "burst"); }); tmState(); }
     anims.forEach(function (a) { a.cancel(); });
     anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
   }
+  // states, as on mobile: fav = FanZone knows your team (its reactions, no question); none = who are you rooting for; sug = after Bayern, make it your favorite?
+  var LS = (location.search.match(/[?&]st=(fav|none|sug)/) || [])[1] || "none";
+  function tmState() {
+    var fav = LS === "fav";
+    $("tmP").hidden = fav; $("tmF").hidden = !fav; $("tmS").hidden = true; $("tmS").classList.remove("added");
+    $("tmST").textContent = "Make Bayern München your favorite team?"; $("tmSS").textContent = "You've backed Bayern 5 times";
+    $("tmTitle").textContent = fav ? "Your team: Bayern München" : "Who are you rooting for?";
+    $("tmLabel").textContent = fav ? "Bayern reactions" : "Pick your team";
+    if (fav) later(function () { [].forEach.call($("tmF").querySelectorAll("button"), function (x, i) { setTimeout(function () { x.classList.remove("hi"); void x.offsetWidth; x.classList.add("hi"); }, i * 120); }); }, 2600);
+    if (LS === "sug") later(function () { if (!picked) $("tmP").querySelector('[data-t="fcb"]').click(); }, 3600);
+  }
+  function addFav() {
+    var g = $("tmS"); if (g.classList.contains("added")) return; g.classList.add("added");
+    $("tmST").textContent = "Bayern München is your team"; $("tmSS").textContent = "Your reactions stay in Bayern colours";
+    later(function () { out(5000); }, 2200);
+  }
+  if (k === "tm") $("tmSY").addEventListener("click", function (e) { if (e.isTrusted) { Q.forEach(clearTimeout); Q = []; } addFav(); });
+  if (k === "tm") [].forEach.call($("tmF").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      var r = b.getBoundingClientRect(), st = document.querySelector(".stage").getBoundingClientRect(), f = document.createElement("img");
+      f.className = "bm-fly"; f.src = b.querySelector("img").src; f.alt = "";
+      f.style.left = (r.left - st.left + r.width / 2 - 15) + "px"; f.style.top = (r.top - st.top) + "px";
+      document.querySelector(".stage").appendChild(f);
+      f.animate([{ opacity: 0, transform: "translateY(10px) scale(.6)" }, { opacity: 1, transform: "translateY(-20px) scale(1.15)", offset: .3 }, { opacity: 0, transform: "translate(" + (Math.random() * 30 - 15) + "px,-110px) scale(.9)" }], { duration: 1200, easing: "cubic-bezier(.2,.7,.3,1)" }).onfinish = function () { f.remove(); };
+    });
+  });
+  if (k === "tm") window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(fav|none|sug)$/.test(d.id)) { LS = d.id; play(); } });
   if (k === "tm") {
     [].forEach.call($("tmP").children, function (b) {
       for (var j = 0; j < 10; j++) { var d = document.createElement("i"); d.className = "sp"; d.style.setProperty("--a", (j * 36 + (j % 2) * 12) + "deg"); d.style.setProperty("--d", (16 + (j % 3) * 6) + "px"); b.querySelector(".cr").appendChild(d); }
@@ -842,6 +892,11 @@ window.__ready = function (root, cb) {
         if (picked) return; picked = true;
         b.classList.add("on"); $("tmP").classList.add("chosen");
         later(function () { b.classList.add("burst"); }, 380);
+        if (LS === "sug" && b.getAttribute("data-t") === "fcb") {
+          later(function () { $("tmP").hidden = true; $("tmS").hidden = false; $("tmTitle").textContent = "Favorite team"; }, 1900);
+          later(addFav, 5200);
+          return;
+        }
         later(function () { out(4000); }, 3000);
       });
     });
