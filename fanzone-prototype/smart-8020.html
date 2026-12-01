@@ -164,7 +164,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
 /* trivia: taller answers, a smaller picture (the card may rise over the message field) */
 .tvq { height: 84px; }
-.tvi { object-position: 50% 42%; }
+.tvi { object-position: 50% 30%; }
 .tva { gap: 8px; }
 .tva span { height: 48px; font-size: 15px; padding: 0 14px; border-radius: 12px; }
 .tva span img { width: 26px; height: 18px; }
@@ -174,6 +174,19 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 body.late .sc, body.late .dots { display: none; }
 .sc.arrive { animation: scArrive .55s cubic-bezier(.22,1,.36,1) both; }
 @keyframes scArrive { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: none; } }
+/* trivia and mini game stay above the message field (no overlap) */
+.tvq { height: 64px; }
+.tva { gap: 6px; }
+.tva span { height: 40px; font-size: 14px; }
+.tvt { margin: 2px 0; }
+.mg { gap: 2px; padding: 4px 10px 10px; }
+.mg .lg { width: 92px; }
+.mg > small { display: none; }
+.mg .cards { width: 190px; margin: 2px 0 0; }
+.mg .cd { flex-direction: row !important; justify-content: center; gap: 10px; padding: 5px 0; }
+.mg .cd i b { font-size: 16px; }
+.mg .cd em { font-size: 15px; }
+.mg .go { height: 34px; margin-top: 4px; }
 </style>
 </head>
 <body>
