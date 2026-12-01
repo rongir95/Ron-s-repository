@@ -156,6 +156,12 @@ body.pk.done.sgon .toast { display: none; }
 .sg.added .sgb { opacity: 0; max-height: 0; pointer-events: none; }
 .sg.added .sgd { height: 44px; opacity: 1; margin-top: 6px; }
 .sg.added .sgh span { color: #F9FAFA; }
+/* sug: one sheet morphs from the pills into the suggestion */
+body.pk.sgon .bar::before { opacity: 1; transform: none; }
+body.pk.v-sug .rf { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity .2s ease, transform .45s cubic-bezier(.2,.8,.2,1), margin .45s ease; }
+body.pk.v-sug.sgon .rf { transform: none; }
+body.pk.sgon .sg { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease .15s, transform .45s cubic-bezier(.2,.8,.2,1), margin .45s ease; }
+.sgb .yes { flex: 1 1 100%; }
 </style>
 </head>
 <body>
@@ -189,8 +195,8 @@ body.pk.done.sgon .toast { display: none; }
     </div>
     <div class="sg" id="sg" aria-live="polite">
       <button type="button" class="rx" id="sgX" aria-label="Not now"><svg viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
-      <div class="sgh"><span class="sgc"><img src="assets/vec/bayern.svg" alt=""><i style="color:#0C161C"><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="currentColor"/></svg></i></span><div><b id="sgT">You've backed Bayern 5 times</b><span id="sgS">Make Bayern München your favorite team?</span><span class="cnt" aria-hidden="true"><em></em><em></em><em></em><em></em><em></em></span></div></div>
-      <div class="sgb"><button type="button" class="no" id="sgNo">Not now</button><button type="button" class="yes" id="sgYes"><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg>Add to favorites</button></div>
+      <div class="sgh"><span class="sgc"><img src="assets/vec/bayern.svg" alt=""><i style="color:#0C161C"><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="currentColor"/></svg></i></span><div><b id="sgT">Make Bayern München your favorite team?</b><span id="sgS">You've backed Bayern 5 times</span><span class="cnt" aria-hidden="true"><em></em><em></em><em></em><em></em><em></em></span></div></div>
+      <div class="sgb"><button type="button" class="yes" id="sgYes"><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#0C161C"/></svg>Add to favorites</button></div>
       <div class="sgd"><span style="color:#FFFA00"><svg viewBox="0 0 10 10"><path d="M5 .8l1.25 2.7 2.95.33-2.2 2 .62 2.9L5 7.25 2.38 8.73 3 5.83l-2.2-2 2.95-.33z" fill="#FFFA00"/></svg></span>Added to My Favorites</div>
     </div>
     <div class="toast" id="toast" role="status"><i><img src="assets/vec/bayern.svg" alt=""></i><b>Tap to react with your team's emojis</b></div>
@@ -287,7 +293,9 @@ body.pk.done.sgon .toast { display: none; }
     pl.classList.add("on"); pills.classList.add("chosen");
     later(function () { pl.classList.add("burst"); }, 380);
     later(function () { pills.classList.add("fade"); }, 1900);
-    later(function () { document.body.classList.remove("ask"); }, 2350);
+    // ?v=sug: the same sheet turns into the favorite suggestion (no close and reopen)
+    if (V === "sug" && t === "bayern") later(function () { document.body.classList.add("sgon"); document.body.classList.remove("ask"); }, 1900);
+    else later(function () { document.body.classList.remove("ask"); }, 2350);
     later(function () {
       document.body.classList.add("done", "t-" + t);
       var tb = $("toast").querySelector("b"), ti = $("toast").querySelector("img");
@@ -306,7 +314,7 @@ body.pk.done.sgon .toast { display: none; }
     later(function () { document.body.classList.remove("sgon"); later(showToast, 450); }, added ? 1900 : 0);
   }
   function suggest() {
-    var sg = $("sg"); sg.classList.remove("added"); $("sgT").textContent = "You've backed Bayern 5 times"; $("sgS").textContent = "Make Bayern München your favorite team?";
+    var sg = $("sg"); sg.classList.remove("added"); $("sgT").textContent = "Make Bayern München your favorite team?"; $("sgS").textContent = "You've backed Bayern 5 times";
     document.body.classList.add("sgon");
     later(function () {
       var b = $("sgYes"), r = b.getBoundingClientRect(), h = document.createElement("i");
@@ -316,7 +324,6 @@ body.pk.done.sgon .toast { display: none; }
     }, 3200);
   }
   $("sgYes").addEventListener("click", function (e) { if (e.isTrusted) clearPick(); endSuggest(true); });
-  $("sgNo").addEventListener("click", function (e) { if (e.isTrusted) clearPick(); endSuggest(false); });
   $("sgX").addEventListener("click", function (e) { if (e.isTrusted) clearPick(); endSuggest(false); });
   function startPick() {
     if (!V) return; clearPick(); picked = false;
