@@ -912,6 +912,14 @@ window.__ready = function (root, cb) {
     [k + "Head", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 4120, 280, OUT]
   ];
   body.forEach(function (id, i) { T.push([id, [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 4180 + i * 80, 320, OUT]); });
+  // the pinned image opens straight into the full card: no icon, no pill
+  if (k === "pn") T = [
+    ["pnBtn", [{ opacity: 0, height: "0px", marginTop: "-4px" }, { opacity: 0, height: "0px", marginTop: "-4px" }], 0, 1, "linear"],
+    ["pnCard", [{ opacity: 0 }, { opacity: 1 }], 900, 240, "linear"],
+    ["pnCard", [{ transform: "translateY(16px) scale(.94)" }, { transform: "none" }], 900, 380, OUT],
+    ["pnHead", [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], 1020, 280, OUT],
+    ["pnAd", [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], 1080, 320, OUT]
+  ];
   var anims = [], exit = null, again = 0, picked = false, Q = [];
   function later(f, ms) { Q.push(setTimeout(f, ms)); }
   function out(replayIn) {
