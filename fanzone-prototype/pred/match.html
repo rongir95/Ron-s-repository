@@ -122,7 +122,7 @@ body.eng .tabs { touch-action: pan-x; }
     game.title = named ? TTL[kind] : "Predictions";
     brand.hidden = named; brand.style.display = named ? "none" : ""; const t = document.getElementById("ttl"); t.hidden = !named; t.textContent = named ? TTL[kind] : "";
     sheet.appendChild(game);
-    const PROG = { trivia: [12, 16], pred: [0, 3], poll: [0, 1], game: [0, 3] };
+    const PROG = { trivia: [12, 16], pred: [1, 3], poll: [1, 1], game: [1, 3] };
     document.querySelectorAll("#tabs button").forEach(b => { const p = PROG[b.dataset.k]; b.querySelector(".tc").innerHTML = p[0] + "<small>of</small>" + p[1]; b.style.setProperty("--p", (p[0] / p[1] * 100) + "%"); if (b.classList.contains("on") && b.dataset.k !== cur) b.classList.add(b.dataset.k === "pred" ? "done" : "seen"); });
     document.querySelectorAll("#tabs button").forEach(b => { const on = b.dataset.k === cur; b.classList.toggle("on", on); if (on) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); });
   }
