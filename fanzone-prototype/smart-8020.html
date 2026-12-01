@@ -162,6 +162,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 
 /* chat: no ring around other fans' avatars (your own keeps it) */
 .msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
+/* trivia: taller answers, a smaller picture (the card may rise over the message field) */
+.tvq { height: 84px; }
+.tvi { object-position: 50% 42%; }
+.tva { gap: 8px; }
+.tva span { height: 48px; font-size: 15px; padding: 0 14px; border-radius: 12px; }
+.tva span img { width: 26px; height: 18px; }
 </style>
 </head>
 <body>
