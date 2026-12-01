@@ -321,7 +321,7 @@ body.trv .qbar { display: none; }
 .p8d .sm-tq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,18,0) 45%, rgba(8,14,18,.85)); }
 .p8d .sm-tq span { position: absolute; left: 8px; bottom: 7px; z-index: 1; display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #FFC21A; }
 .p8d .sm-tq span img { width: 14px; height: 14px; } .p8d .sm-tq span i { width: 1px; height: 9px; background: rgba(249,250,250,.4); margin: 0 2px; }
-.p8d .sm-tt { font-size: 15px; line-height: 1.3; margin: 4px 0 2px; }
+.p8d .sm-tt { font-size: 17px; line-height: 1.3; margin: 4px 0 2px; }
 .p8d .sm-ta { display: flex; flex-direction: column; gap: 8px; }
 .p8d .sm-ta span { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 10px; background: #1B2326; font-size: 14px; transition: background-color .3s ease, box-shadow .3s ease; }
 .p8d .sm-ta span img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; }
@@ -395,6 +395,10 @@ body.trv .qbar { display: none; }
 /* team80: while the rooting card is up, the chat ends above it (no line cut under the card) */
 .t8 .msgs { transition: padding-bottom .3s ease; }
 .t8:has(.rf8.on) .msgs { padding-bottom: 84px; }
+.tv-tap { position: fixed; z-index: 50; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.4); pointer-events: none; animation: tvTap .7s ease-out forwards; }
+@keyframes tvTap { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+#vTrivia.tv-in { animation: tvIn .42s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 20%; }
+@keyframes tvIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -704,6 +708,27 @@ body.trv .qbar { display: none; }
       $("p8hd").innerHTML = '<span class="t">' + SM[SMART][0] + '</span><span class="r">' + CH + '</span>';
       $("p8bd").innerHTML = SM[SMART][1];
       setTimeout(fitChat, 50);
+    }
+    if (SMART === "tv" && /[?&]tvopen=1/.test(location.search)) {
+      // Quiz / Trivia Desktop 80-20: the trivia arrives in the Smart container, a tap opens the full game in the panel
+      var tf = $("trvF"); tf.src = tf.dataset.src;   // loads behind, so it is settled when it opens
+      var OT = [];
+      var tvTap = function () {
+        var r = card.getBoundingClientRect(), h = document.createElement("i");
+        h.className = "tv-tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px";
+        document.body.appendChild(h); setTimeout(function () { h.remove(); }, 800);
+      };
+      var tvOpen = function () {
+        try { tf.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (x) {}
+        $("vPoll80").hidden = true; $("vTrivia").hidden = false; document.body.classList.add("trv");
+        $("vTrivia").classList.remove("tv-in"); void $("vTrivia").offsetWidth; $("vTrivia").classList.add("tv-in");
+      };
+      var tvBack = function () { OT.forEach(clearTimeout); OT = []; $("vTrivia").hidden = true; document.body.classList.remove("trv"); $("vPoll80").hidden = false; setTimeout(fitChat, 0); };
+      var tvPlay = function () { tvBack(); OT.push(setTimeout(tvTap, 2600), setTimeout(tvOpen, 3000)); };
+      card.style.cursor = "pointer";
+      card.addEventListener("click", function () { OT.forEach(clearTimeout); OT = []; tvOpen(); });
+      window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") tvPlay(); });
+      tvPlay();
     }
     if (SMART) {
       // driven by the deck stage: fold / open on the same beat as the other screens

@@ -82,8 +82,8 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 #layers .lab:not(.y) b::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #D0D3D6; margin-right: 8px; vertical-align: 1px; }
 #layers .lead { position: absolute; left: 0; top: 0; width: 1250px; height: 720px; pointer-events: none; }
 #layers .lead line { stroke: #9BA0A4; stroke-width: 1; stroke-dasharray: 3 4; }
-#desk .dk { position: absolute; width: 355px; height: 640px; border-radius: 12px; overflow: hidden; background: #080E12; box-shadow: 0 0 0 1px rgba(17,17,17,.12); }
-#desk .dk iframe { position: absolute; left: 0; top: 0; width: 400px; height: 720px; border: 0; transform: scale(.8875); transform-origin: 0 0; }
+#desk .dk { position: absolute; width: 400px; height: 640px; border-radius: 12px; overflow: hidden; background: #080E12; box-shadow: 0 0 0 1px rgba(17,17,17,.12); }
+#desk .dk iframe { position: absolute; left: 0; top: 0; width: 451px; height: 720px; border: 0; transform: scale(.8875); transform-origin: 0 0; }
 /* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
 .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
 </style>
@@ -130,14 +130,14 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 
 <!-- desktop: four desktop screens, the FanZone side panel's container carries a different activation, same beat -->
 <section class="dir" id="desk">
-  <div class="dk" style="left:40px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=poll&amp;crop=1" title="Poll"></iframe></div>
-  <div class="dk" style="left:460px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=pin&amp;crop=1" title="Pinned image"></iframe></div>
-  <div class="dk" style="left:880px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=tv&amp;crop=1" title="Trivia"></iframe></div>
-  <div class="dk" style="left:1300px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
-  <span class="cap" style="left:217px;top:6px">Poll</span>
-  <span class="cap" style="left:637px;top:6px">Pinned image</span>
-  <span class="cap" style="left:1057px;top:6px">Trivia</span>
-  <span class="cap" style="left:1477px;top:6px">Mini game</span>
+  <div class="dk" style="left:18px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=poll&amp;crop=1" title="Poll"></iframe></div>
+  <div class="dk" style="left:438px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=pin&amp;crop=1" title="Pinned image"></iframe></div>
+  <div class="dk" style="left:858px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=tv&amp;crop=1" title="Trivia"></iframe></div>
+  <div class="dk" style="left:1278px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
+  <span class="cap" style="left:218px;top:6px">Poll</span>
+  <span class="cap" style="left:638px;top:6px">Pinned image</span>
+  <span class="cap" style="left:1058px;top:6px">Trivia</span>
+  <span class="cap" style="left:1478px;top:6px">Mini game</span>
 </section>
 <script>
 (function () {
