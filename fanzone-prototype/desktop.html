@@ -746,6 +746,7 @@ body.trv .qbar { display: none; }
       if (SMART === "poll") { left = 181; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
       teamPick(); tvRun();
       window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); tvRun(); } });
+      if (SMART === "tv") window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { fold(false); tvRun(); } });   // replay when you come back to the slide
       return;
     }
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") pstart(); });
