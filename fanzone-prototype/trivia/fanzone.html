@@ -80,7 +80,7 @@ body.big .x { border-radius: 50%; background: rgba(8,14,18,.4); }
   function goAt5() {
     var g = document.getElementById("game").contentWindow; clearTimeout(goT);
     try { g.postMessage({ tr: "replay" }, "*"); } catch (e) {}
-    goT = setTimeout(function () { try { g.postMessage({ tr: "go" }, "*"); } catch (e) {} }, 4750);   // the question lands 250 ms later
+    goT = setTimeout(function () { try { g.postMessage({ tr: "go" }, "*"); } catch (e) {} }, 5000);   // question 1 is on screen; its timer starts at 5 s
   }
   document.getElementById("game").addEventListener("load", goAt5);
   // preview shortcut from the board: forward "jump to result" to the game

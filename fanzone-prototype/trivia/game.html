@@ -506,6 +506,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     raf = requestAnimationFrame(tick);
   };
   const startQuestion = () => {
+    if (HOLD && !released) { state = "held"; cur.classList.add("open"); return; }   // held: shown, the timer has not started
     state = "open"; cur.classList.add("open");
     t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   };
@@ -1076,7 +1077,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
   let released = false;
   const start = withLoader => {
     reset();
-    if (HOLD && !released) { loader.classList.remove("out"); return; }
+    if (HOLD && !released) { loader.classList.add("out"); advance(); return; }   // hold: question 1 is shown, its timer waits for "go" (never the loading screen)
     withLoader = false;   // no loading screen for now (2026-11-30)
     if (withLoader) {
       loader.classList.remove("out");
@@ -1120,7 +1121,7 @@ body.full #sheet .list.has-me { padding-bottom: calc(36px + env(safe-area-inset-
     if (!e.data) return;
     if (e.data.tr === "sound") setSound(!!e.data.on);
     if (e.data.tr === "replay" || e.data.fz === "shown") { released = false; start(false); }
-    if (e.data.tr === "go" && HOLD) { released = true; reset(); loader.classList.add("out"); later(() => advance(), 250); }
+    if (e.data.tr === "go" && HOLD) { released = true; loader.classList.add("out"); if (state === "held") startQuestion(); else if (state !== "open") { reset(); advance(); } }
     if (e.data.tr === "result") jumpTo(e.data.kind);
     if (e.data.tr === "fx" && FXS.includes(e.data.v)) FX = e.data.v;
     if (e.data.tr === "fxdemo") {   // preview: show the chosen effect right away — question 1, answered correctly within the speed-bonus window
