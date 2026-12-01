@@ -5059,6 +5059,8 @@ class Component extends DCLogic {
   startQuiz = () => {
     if (this.state.screen !== "fanzone") return;
     this.clearQuiz();
+    // ?qz=ask (the deck): straight into the first question, no toast and no countdown
+    if (/[?&]qz=ask/.test(location.search)) { this.setState({ lbOpen: false, fzTyping: false, qzPhase: "ask", qzQ: 0, qzPick: null, qzGoodN: 0, qzClockS: 60, qzT0: Date.now() }); this._qzClock = setInterval(() => this.setState(s => ({ qzClockS: Math.max(0, (s.qzClockS || 0) - 1) })), 1000); return; }
     this.setState({ qzPhase: "count", qzLeft: 5, lbOpen: false, fzTyping: false });
     this._qzTick = setInterval(() => {
       const left = (this.state.qzLeft || 0) - 1;
