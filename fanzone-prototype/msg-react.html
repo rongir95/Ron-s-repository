@@ -221,7 +221,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     MODE = m;
   }
   // the deck's state menu switches the demo: {fz:"state", id:"react"|"report"|"reply"}
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(react|report|reply)$/.test(d.id)) { setMode(d.id); demo = true; play(); } });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" && /^(react|report|reply)$/.test(d.id)) { rsClose(); setMode(d.id); demo = true; play(); /* a new state closes the report drawer first */ } });
   if (MODE === "reply") setMode("reply");
   function reactSeq(t) {
     var target = document.getElementById("target"), heart = pill.querySelector('[data-rx="like"]');
