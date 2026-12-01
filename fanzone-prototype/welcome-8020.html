@@ -179,7 +179,7 @@ html, body { overflow: hidden; }
 </style>
 </head>
 <body data-fz-root>
-<iframe class="fz" id="fz" title="FanZone" src="smart-8020.html?s=poll" tabindex="-1"></iframe>
+<iframe class="fz" id="fz" title="FanZone" src="smart-8020.html?s=poll&late=1" tabindex="-1"></iframe>
 <section class="wl" id="wl" aria-label="Welcome to FanZone">
   <div class="hd"><img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24"><span class="sp"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
   <div class="hero">
@@ -248,11 +248,13 @@ html, body { overflow: hidden; }
     T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
     confetti();
     setTimeout(function () { document.body.classList.add("entered"); }, 180);
-    try { $("fz").contentWindow.postMessage({ fz: "shown" }, "*"); } catch (e) {}
+    // FanZone opens on the chat; the poll arrives a few seconds later
+    try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 3500 }, "*"); } catch (e) {}
   }
   function start() {
     T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
     document.body.classList.remove("entered", "in"); void document.body.offsetWidth;
+    try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
     cards.forEach(function (c) { c.classList.remove("on", "out"); }); mks.forEach(function (k) { k.classList.remove("on", "past"); });
     $("ball").style.opacity = 0; $("ball").style.left = "0%"; $("lnf").style.width = "0";
     document.body.style.setProperty("--dur", SEC + "s"); $("sec").textContent = SEC;

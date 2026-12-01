@@ -170,6 +170,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tva span img { width: 26px; height: 18px; }
 /* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
 .host, .sc .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+/* ?late (Welcome slide): FanZone opens on the chat; the activation container arrives a few seconds later */
+body.late .sc, body.late .dots { display: none; }
+.sc.arrive { animation: scArrive .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes scArrive { from { opacity: 0; transform: translateY(-14px) scale(.97); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -310,10 +314,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     else if (d.fz === "fold") fold(true);
     else if (d.fz === "open") fold(false);
     else if (d.fz === "glow") sc.classList.toggle("swap", !!d.on);
+    else if (d.fz === "late") { T.forEach(clearTimeout); T = []; clearTimeout(arriveT); document.body.classList.add("late"); }
+    else if (d.fz === "arrive") { clearTimeout(arriveT); arriveT = setTimeout(function () { document.body.classList.remove("late"); cur = -1; start(q || "auto"); sc.classList.remove("arrive"); void sc.offsetWidth; sc.classList.add("arrive"); }, d.delay || 0); }
     else if (d.fz === "shown") { var id = auto ? "auto" : KINDS[cur].id; cur = -1; start(id); }
   });
-  var q = (location.search.match(/[?&]s=(\w+)/) || [])[1];
-  start(q || "auto");
+  var q = (location.search.match(/[?&]s=(\w+)/) || [])[1], arriveT = 0;
+  if (/[?&]late/.test(location.search)) document.body.classList.add("late");
+  else start(q || "auto");
 })();
 </script>
 </body>
