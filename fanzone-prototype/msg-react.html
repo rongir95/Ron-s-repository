@@ -127,6 +127,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .rsheet .ft { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 16px 34px; }
 .rsheet .go { all: unset; display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 8px; background: #CED0D2; color: #8D9295; font-size: 16px; font-weight: 700; width: 100%; box-sizing: border-box; transition: background-color .2s ease, color .2s ease; }
 .rsheet .go.ok { background: #F9FAFA; color: #080E12; cursor: pointer; }
+
+/* chat: no ring around other fans' avatars (your own keeps it) */
+.msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
 </style>
 </head>
 <body>

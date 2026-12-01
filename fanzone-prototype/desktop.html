@@ -306,6 +306,9 @@ body.trv .qbar { display: none; }
 .p8d .sm-ta span { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px; border-radius: 10px; background: #1B2326; font-size: 14px; transition: background-color .3s ease, box-shadow .3s ease; }
 .p8d .sm-ta span img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; }
 .p8d .sm-ta.done span[data-ok] { background: rgba(114,238,155,.18); box-shadow: inset 0 0 0 1.5px #72EE9B; }
+
+/* chat: no ring around other fans' avatars */
+.t8 .m img:not([src*="avatar-charlie"]) { border: 0; padding: 0; }
 </style>
 </head>
 <body>

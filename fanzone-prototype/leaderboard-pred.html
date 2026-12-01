@@ -46,7 +46,7 @@ body.on-lb .lb { opacity: 1; visibility: visible; transition: opacity .25s ease,
 .lb-md b { flex: 1; font-size: 14px; line-height: 20px; }
 .lb-md i { font-style: normal; height: 17px; padding: 0 4px; border-radius: 4px; background: #043820; color: #79E99C; font-weight: 700; font-size: 12px; line-height: 17px; text-transform: uppercase; }
 .lb-md svg { width: 24px; height: 24px; margin-left: 4px; }
-.lb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.lb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 0; }
 .lr { position: relative; height: 64px; box-sizing: border-box; display: flex; align-items: center; border-radius: 12px; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.04)), rgba(27,35,38,.73); }
 .lr.m1, .lr.m2, .lr.m3 { border: 1px solid transparent; background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.04)) padding-box, linear-gradient(#141B1E, #141B1E) padding-box, var(--rim) border-box; }
 .lr.m1 { --rim: linear-gradient(180deg, #FFDA6A, #9E6500); } .lr.m2 { --rim: linear-gradient(180deg, #CED0D2, #5F5755); } .lr.m3 { --rim: linear-gradient(180deg, #EDB8A2, #763C1D); }
@@ -124,7 +124,7 @@ body.on-lb .lb-me.ready { opacity: 1; visibility: visible; transition: opacity .
       <span class="who"><span class="nm"><span>${name}</span>${extra ? `<img class="you" src="assets/lbpred/you.svg" alt="You">` : ""}</span>
         <span class="pz">${pzIcon(prize[0], extra ? 0 : rank)}<span>${prize[1]}</span></span></span>
       <span class="pt">${pts}</span></div>`;
-  const lbHead = `<div class="lb-md"><b>Matchday 11</b><i>In progress</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
+  const lbHead = "";
   function lbSkeleton() {
     $("#lbIn").innerHTML = lbHead + `<div class="lb-list lb-sk">` + Array.from({ length: 9 }, () => `<div class="lr"><span class="rk"><i style="width:22px;height:14px;margin:0 auto"></i></span><i style="width:40px;height:40px;border-radius:50%;margin-left:2px"></i><span class="who" style="margin-left:12px"><i style="width:96px;height:12px"></i><i style="width:70px;height:10px;margin-top:8px"></i></span><i style="width:28px;height:16px;margin-right:16px"></i></div>`).join("") + `</div>`;
   }
