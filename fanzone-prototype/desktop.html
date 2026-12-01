@@ -379,6 +379,8 @@ body.trv .qbar { display: none; }
 .pvx .cap p { margin: 0; font-size: 14px; line-height: 1.5; color: #CED0D2; }
 .pvx .cap a { color: #77BDFD; text-decoration: none; }
 .pvx .vcta { all: unset; box-sizing: border-box; margin-top: 8px; width: 100%; height: 48px; border-radius: 8px; background: #3D4549; color: #F9FAFA; font: 700 16px/1 "DAZN Oscine", sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+/* Current poll: the same chat as the 80-20 screen, under the poll */
+#vPoll .msgs { top: 296px; }
 </style>
 </head>
 <body>
@@ -477,7 +479,7 @@ body.trv .qbar { display: none; }
   </section>
 
   <!-- poll open over the chat -->
-  <section class="fz chat" id="vPoll" hidden>
+  <section class="fz chat t8" id="vPoll" hidden>
     <div class="pbar"><span class="pchip">NEW POLL</span><span class="ptime"><i></i></span><svg class="ic"><use href="#i-up"/></svg></div>
     <div class="pq">
       <h3>Who is the most clinical finisher?</h3>
@@ -486,8 +488,7 @@ body.trv .qbar { display: none; }
       <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Kylian Mbappé</button>
       <button class="po" type="button"><span class="ck"><svg viewBox="0 0 12 12"><path d="m2.5 6.2 2.3 2.3 4.7-4.9"/></svg></span>Erling Haaland</button>
     </div>
-    <div class="pmsg"><span class="av-a"></span><span class="nm">Ankit</span><span class="host">HOST</span></div>
-    <div class="pimg"><svg class="vcard" viewBox="0 0 227 142" aria-hidden="true"><defs><clipPath id="pc1"><rect x="3" y="4" width="221" height="125" rx="7"/></clipPath><linearGradient id="pc1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A22F2"/><stop offset="1" stop-color="#1C10D9"/></linearGradient></defs><rect x="0" y="0" width="227" height="142" rx="8" fill="#3A4145"/><g clip-path="url(#pc1)"><rect x="3" y="4" width="221" height="125" fill="url(#pc1g)"/><path d="M3 82 113.5 152 224 82V129H3z" fill="#0B1E5C"/><path d="M3 20 113.5 74 224 20" fill="none" stroke="#2C47FF" stroke-width="7" opacity=".55"/><path d="M3 82 113.5 152 224 82" fill="none" stroke="#20E3E3" stroke-width="6"/><path d="M104 4h19l-9.5 7z" fill="#0B1E5C"/></g><rect x="3.75" y="4.75" width="219.5" height="123.5" rx="6.5" fill="none" stroke="#20E3E3" stroke-width="1.5"/><rect x="98" y="15" width="31" height="31" rx="7" fill="#20E3E3"/><rect x="105" y="22" width="15" height="4" rx="1.3" fill="#2A22F2"/><rect x="105" y="28.5" width="11" height="4" rx="1.3" fill="#2A22F2"/><rect x="105" y="35" width="6" height="4" rx="1.3" fill="#2A22F2"/><text x="113.5" y="76" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="700" font-size="19" fill="#fff">投票がはじまるよ!</text></svg></div>
+    <div class="msgs" id="pcm"></div>
   </section>
 
   <!-- 80-20: the chat stays open; who are you rooting for? sits above the bar -->
@@ -536,7 +537,8 @@ body.trv .qbar { display: none; }
   if (v === "trivia") { $("vTeam").hidden = true; $("vTrivia").hidden = false; document.body.classList.add("trv"); var tf = $("trvF"); tf.src = tf.dataset.src; window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") try { tf.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (x) {} }); }
   if (v === "quizcur") {
     $("vTeam").hidden = true; $("vQuizCur").hidden = false;
-    var QZ = [["What is the Bayern v Dortmund fixture called?", ["Der Klassiker", "Revierderby", "El Clásico", "Nordderby"], 0], ["Which stadium is Bayern München's home?", ["Signal Iduna Park", "Allianz Arena", "Olympiastadion", "Volksparkstadion"], 1], ["What is Dortmund's famous south stand called?", ["The Kop", "Südkurve", "Die Gelbe Wand", "Curva Sud"], 2]];
+    // the same questions as the 80-20 DAZN Trivia beside it (trivia/game.html, questions 1-3)
+    var QZ = [["Who won the 2026 World Cup?", ["Argentina", "Spain", "France", "England"], 1], ["Who won the Golden Boot at the 2026 World Cup?", ["Lionel Messi", "Erling Haaland", "Kylian Mbappé", "Jude Bellingham"], 2], ["Harry Kane won the 2026 Ballon d'Or. Which club does he play for?", ["Bayern München", "Borussia Dortmund", "Bayer Leverkusen", "VfB Stuttgart"], 0]];
     var qi = 0, qT = [], tAnim = null, picked = false;
     var qlater = function (f, ms) { qT.push(setTimeout(f, ms)); };
     var pick = function (k) {
@@ -627,6 +629,14 @@ body.trv .qbar { display: none; }
     }
     window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start(); if (d.fz === "state" && /^(fav|none|sug)$/.test(d.id)) { DS = d.id; start(); } });
     start();
+  }
+
+  // the Current poll screen shows the same chat as the 80-20 one (same people, same messages, same pace)
+  if (poll) {
+    var pbox = $("pcm"), PM = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Haaland all day. Nobody in the league finishes like him when he gets even half a chance in the box"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#DC052D", "Dodo", "Mbappé is unreal this season, honestly I think he wins the Golden Boot again if he stays fit"]], pk = 0;
+    function pm(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; pbox.appendChild(el); while (pbox.children.length > 14) pbox.firstChild.remove(); }
+    for (var pi = 0; pi < 12; pi++) pm(PM[pi % PM.length], false);
+    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800);
   }
 
   if (p80) {
