@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=1520, initial-scale=1">
+<meta name="viewport" content="width=1680, initial-scale=1">
 <title>Smart Container Directions</title>
 <!-- Smart component · 80-20, three ways to tell the story (1250 x 720 stage, transparent, for the deck):
      ?d=slot    one phone with an empty slot; three activations float beside it and plug in one by one.
@@ -12,7 +12,7 @@
 <style>
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-html, body { margin: 0; width: 1520px; height: 720px; overflow: hidden; background: transparent; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
+html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; background: transparent; font-family: "DAZN Oscine", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #111; }
 .dir { position: absolute; inset: 0; display: none; }
 .dir.on { display: block; }
 /* a phone */
@@ -50,7 +50,7 @@ html, body { margin: 0; width: 1520px; height: 720px; overflow: hidden; backgrou
 #slot .arrow { position: absolute; left: 480px; top: 300px; width: 140px; height: 40px; }
 
 /* ---- 2. sync ---- */
-#sync .link { position: absolute; left: 0; top: 0; width: 1520px; height: 720px; pointer-events: none; }
+#sync .link { position: absolute; left: 0; top: 0; width: 1680px; height: 720px; pointer-events: none; }
 #sync .link line { stroke: #111; stroke-width: 1.5; stroke-dasharray: 4 5; }
 #sync .link circle { fill: #FFFA00; stroke: #111; stroke-width: 1.5; }
 #sync .beat { position: absolute; left: 625px; top: 14px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 7px 14px 7px 10px; border-radius: 999px; background: #111; color: #fff; }
@@ -98,14 +98,14 @@ html, body { margin: 0; width: 1520px; height: 720px; overflow: hidden; backgrou
 
 <!-- 2. sync -->
 <section class="dir" id="sync">
-  <div class="ph" style="left:58px;top:48px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
-  <div class="ph" style="left:422px;top:48px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
-  <div class="ph" style="left:786px;top:48px"><iframe data-src="smart-8020.html?s=team&bare=1" title="Choose your team"></iframe></div>
-  <div class="ph" style="left:1150px;top:48px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
-  <span class="cap" style="left:212px;top:4px">Poll</span>
-  <span class="cap" style="left:576px;top:4px">Pinned image</span>
-  <span class="cap" style="left:940px;top:4px">Choose your team</span>
-  <span class="cap" style="left:1304px;top:4px">Mini game</span>
+  <div class="ph" style="left:30px;top:48px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
+  <div class="ph" style="left:474px;top:48px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
+  <div class="ph" style="left:918px;top:48px"><iframe data-src="smart-8020.html?s=team&bare=1" title="Choose your team"></iframe></div>
+  <div class="ph" style="left:1362px;top:48px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
+  <span class="cap" style="left:184px;top:4px">Poll</span>
+  <span class="cap" style="left:628px;top:4px">Pinned image</span>
+  <span class="cap" style="left:1072px;top:4px">Choose your team</span>
+  <span class="cap" style="left:1516px;top:4px">Mini game</span>
 </section>
 
 <!-- 3. layers -->
@@ -127,14 +127,14 @@ html, body { margin: 0; width: 1520px; height: 720px; overflow: hidden; backgrou
 
 <!-- desktop: four desktop screens, the FanZone side panel's container carries a different activation, same beat -->
 <section class="dir" id="desk">
-  <div class="dk" style="left:20px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=poll&amp;crop=1" title="Poll"></iframe></div>
-  <div class="dk" style="left:395px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=pin&amp;crop=1" title="Pinned image"></iframe></div>
-  <div class="dk" style="left:770px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=team&amp;crop=1" title="Choose your team"></iframe></div>
-  <div class="dk" style="left:1145px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
-  <span class="cap" style="left:197px;top:6px">Poll</span>
-  <span class="cap" style="left:572px;top:6px">Pinned image</span>
-  <span class="cap" style="left:947px;top:6px">Choose your team</span>
-  <span class="cap" style="left:1322px;top:6px">Mini game</span>
+  <div class="dk" style="left:40px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=poll&amp;crop=1" title="Poll"></iframe></div>
+  <div class="dk" style="left:460px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=pin&amp;crop=1" title="Pinned image"></iframe></div>
+  <div class="dk" style="left:880px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=team&amp;crop=1" title="Choose your team"></iframe></div>
+  <div class="dk" style="left:1300px;top:52px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
+  <span class="cap" style="left:217px;top:6px">Poll</span>
+  <span class="cap" style="left:637px;top:6px">Pinned image</span>
+  <span class="cap" style="left:1057px;top:6px">Choose your team</span>
+  <span class="cap" style="left:1477px;top:6px">Mini game</span>
 </section>
 <script>
 (function () {
