@@ -309,6 +309,26 @@ body.trv .qbar { display: none; }
 
 /* chat: no ring around other fans' avatars */
 .t8 .m img:not([src*="avatar-charlie"]) { border: 0; padding: 0; }
+
+/* ?v=quizcur: Quiz / Trivia, Current (Figma Quiz 6269:414996): the quiz takes the whole panel under the banner. X, the question, a yellow time bar, four frosted answers, a 1 2 3 pager */
+.fz.qzc { bottom: 0; overflow: hidden; background: #0B161D; }
+.fz.qzc::before { content: ""; position: absolute; inset: -40px; background: radial-gradient(40% 30% at 10% 35%, rgba(120,80,160,.35), transparent 70%), radial-gradient(40% 30% at 15% 75%, rgba(40,140,110,.35), transparent 70%), radial-gradient(35% 25% at 95% 95%, rgba(150,140,40,.35), transparent 70%), radial-gradient(40% 30% at 85% 20%, rgba(60,90,120,.3), transparent 70%); filter: blur(10px); pointer-events: none; }
+.qzc > * { position: relative; }
+.qzc .qx { position: absolute; right: 10px; top: 10px; width: 26px; height: 26px; border-radius: 50%; border: 0; padding: 0; background: rgba(249,250,250,.14); display: grid; place-items: center; cursor: pointer; }
+.qzc .qx svg { width: 14px; height: 14px; display: block; }
+.qzc .qq { margin: 44px 22px 0; min-height: 32px; text-align: center; font-size: 12px; line-height: 16px; color: #F9FAFA; display: flex; align-items: center; justify-content: center; }
+.qzc .qt { margin: 10px 13px 0; height: 3px; border-radius: 2px; background: rgba(249,250,250,.25); overflow: hidden; }
+.qzc .qt i { display: block; height: 100%; width: 100%; background: #FFFA00; transform-origin: left; }
+.qzc .qa { margin: 14px 13px 0; display: flex; flex-direction: column; gap: 10px; }
+.qzc .qa button { all: unset; box-sizing: border-box; height: 66px; border-radius: 6px; background: rgba(249,250,250,.11); box-shadow: inset 0 0 0 1px rgba(249,250,250,.06); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 10px; font-weight: 700; font-size: 13px; letter-spacing: .02em; text-transform: uppercase; color: #F9FAFA; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .15s ease; }
+.qzc .qa button:active { transform: scale(.98); }
+.qzc .qa button.ok { background: #72EE9B; color: #0C161C; }
+.qzc .qa button.no { background: #FF5B5B; color: #0C161C; }
+.qzc .qa.in button { animation: qaIn .4s cubic-bezier(.22,1,.36,1) backwards; }
+.qzc .qa.in button:nth-child(2) { animation-delay: .05s; } .qzc .qa.in button:nth-child(3) { animation-delay: .1s; } .qzc .qa.in button:nth-child(4) { animation-delay: .15s; }
+@keyframes qaIn { from { opacity: 0; transform: translateY(8px); } }
+.qzc .qp { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; padding: 3px 8px; border-radius: 6px; background: rgba(249,250,250,.12); font-size: 11px; font-weight: 700; color: #8D9295; }
+.qzc .qp b { color: #F9FAFA; }
 </style>
 </head>
 <body>
@@ -444,6 +464,14 @@ body.trv .qbar { display: none; }
     </div>
   </section>
   <!-- ?v=trivia: DAZN Trivia 80-20 inside the FanZone side panel -->
+  <!-- Quiz / Trivia, Current (Figma Quiz 6269:414996) -->
+  <section class="fz qzc" id="vQuizCur" hidden>
+    <button class="qx" type="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg></button>
+    <div class="qq" id="qzQ"></div>
+    <div class="qt"><i id="qzT"></i></div>
+    <div class="qa" id="qzA"></div>
+    <div class="qp" id="qzP"><span>1</span><span>2</span><span>3</span></div>
+  </section>
   <section class="fz trv" id="vTrivia" hidden><iframe id="trvF" title="DAZN Trivia" data-src="trivia/game.html?fz"></iframe></section>
   <div class="qbar" id="qbar"><div class="qin">Start typing...<img src="assets/icons/face-sticker.svg" alt=""></div><img class="qrx" src="assets/reactions-bar/r2.png" alt=""><span id="qbtn" hidden></span></div>
 </aside>
@@ -455,6 +483,30 @@ body.trv .qbar { display: none; }
   $("vTeam").hidden = giphy || poll || t80 || p80;
   $("vPoll80").hidden = !p80;
   if (v === "trivia") { $("vTeam").hidden = true; $("vTrivia").hidden = false; document.body.classList.add("trv"); var tf = $("trvF"); tf.src = tf.dataset.src; window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") try { tf.contentWindow.postMessage({ tr: "replay" }, "*"); } catch (x) {} }); }
+  if (v === "quizcur") {
+    $("vTeam").hidden = true; $("vQuizCur").hidden = false;
+    var QZ = [["What is the Bayern v Dortmund fixture called?", ["Der Klassiker", "Revierderby", "El Clásico", "Nordderby"], 0], ["Which stadium is Bayern München's home?", ["Signal Iduna Park", "Allianz Arena", "Olympiastadion", "Volksparkstadion"], 1], ["What is Dortmund's famous south stand called?", ["The Kop", "Südkurve", "Die Gelbe Wand", "Curva Sud"], 2]];
+    var qi = 0, qT = [], tAnim = null, picked = false;
+    var qlater = function (f, ms) { qT.push(setTimeout(f, ms)); };
+    var pick = function (k) {
+      if (picked) return; picked = true; if (tAnim) tAnim.pause();
+      var bs = $("qzA").children; bs[k].classList.add(k === QZ[qi][2] ? "ok" : "no"); if (k !== QZ[qi][2]) bs[QZ[qi][2]].classList.add("ok");
+      qlater(function () { qi = (qi + 1) % QZ.length; show(); }, 1500);
+    };
+    var show = function () {
+      picked = false; var q = QZ[qi];
+      $("qzQ").textContent = q[0];
+      $("qzA").className = "qa"; void $("qzA").offsetWidth; $("qzA").className = "qa in";
+      $("qzA").innerHTML = q[1].map(function (a, k) { return '<button type="button" data-k="' + k + '">' + a + '</button>'; }).join("");
+      [].forEach.call($("qzA").children, function (b) { b.addEventListener("click", function () { qT.forEach(clearTimeout); qT = []; pick(+b.dataset.k); }); });
+      $("qzP").innerHTML = [1, 2, 3].map(function (n, k) { return k === qi ? "<b>" + n + "</b>" : "<span>" + n + "</span>"; }).join("");
+      if (tAnim) tAnim.cancel(); tAnim = $("qzT").animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: 15000, fill: "forwards" });
+      qlater(function () { pick(q[2]); }, 3200);
+    };
+    var qstart = function () { qT.forEach(clearTimeout); qT = []; qi = 0; show(); };
+    window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") qstart(); });
+    qstart();
+  }
   $("vTeam80").hidden = !t80;
   $("vGiphy").hidden = !giphy;
   $("vPoll").hidden = !poll;
