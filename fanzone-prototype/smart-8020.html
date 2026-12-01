@@ -51,6 +51,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 
 
 
+/* the message bar stays put: a tall activation (Trivia) rises over it instead of pushing it down */
+.panel { padding-bottom: 99px; box-sizing: border-box; }
+.panel > .bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; background: #080E12; }
+.panel > .sc { z-index: 2; }
 /* ---- the smart container ---- */
 .sc { position: relative; flex: none; margin: 11px 8px 0; box-sizing: border-box; border-radius: 8px; background: #0C161C; padding: 12px; color: #F9FAFA; }
 .sc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid rgba(249,250,250,.1); pointer-events: none; transition: border-color .5s ease, box-shadow .5s ease; }
