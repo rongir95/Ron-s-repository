@@ -615,7 +615,7 @@ body.trv .qbar { display: none; }
     function choose(pl) {
       if (done) return; done = true; var fio = pl.getAttribute("data-t") === "fio";
       pl.classList.add("on"); ps.classList.add("chosen");
-      later(function () { pl.classList.add("burst"); }, 380);
+      later(function () { pl.classList.add("burst"); window.fzConfetti(pl, pl.getAttribute("data-t")); }, 380);
       later(function () { ps.classList.add("fade"); }, 1900);
       if (DS === "sug" && !fio) {
         later(function () { rf.classList.add("sgon"); }, 1900);
@@ -756,6 +756,24 @@ body.trv .qbar { display: none; }
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync" || d.fz === "state") window.pvxClose(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
 })();
+</script>
+<script>
+/* a short burst of confetti in the colours of the team you picked */
+window.fzConfetti = function (el, team) {
+  var C = { bayern: ["#DC052D", "#FFFFFF", "#0066B2"], fcb: ["#DC052D", "#FFFFFF", "#0066B2"], bvb: ["#FDE100", "#0C161C", "#FFFFFF"], fio: ["#5B2A86", "#FFFFFF", "#B79AD6"], udi: ["#0C161C", "#FFFFFF", "#9EA2A4"] }[team] || ["#FFFA00", "#FFFFFF"];
+  var r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, host = document.body;
+  for (var i = 0; i < 46; i++) {
+    var p = document.createElement("i"), w = 5 + Math.random() * 5, h = Math.random() < .5 ? w : w * 1.8;
+    p.style.cssText = "position:fixed;left:" + cx + "px;top:" + cy + "px;width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + C[i % C.length] + ";border-radius:" + (Math.random() < .3 ? "50%" : "1.5px") + ";pointer-events:none;z-index:9999;box-shadow:0 0 0 .5px rgba(0,0,0,.15)";
+    host.appendChild(p);
+    var a = Math.random() * Math.PI * 2, v = 70 + Math.random() * 110, dx = Math.cos(a) * v, dy = Math.sin(a) * v - 70, rot = (Math.random() * 2 - 1) * 540, d = 1100 + Math.random() * 700;
+    p.animate([
+      { transform: "translate(0,0) rotate(0) scale(.6)", opacity: 1 },
+      { transform: "translate(" + dx * .8 + "px," + dy * .8 + "px) rotate(" + rot * .4 + "deg) scale(1)", opacity: 1, offset: .3 },
+      { transform: "translate(" + dx + "px," + (dy + 160) + "px) rotate(" + rot + "deg) scale(.9)", opacity: 0 }
+    ], { duration: d, easing: "cubic-bezier(.2,.7,.4,1)", fill: "forwards" }).onfinish = (function (q) { return function () { q.remove(); }; })(p);
+  }
+};
 </script>
 </body>
 </html>
