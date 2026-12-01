@@ -116,6 +116,10 @@ body.dock { width: 355px; background: transparent; }
 body.dock .rail { padding: 0 10px; scroll-padding: 0 10px; }
 body.dock button.k { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
 body.dock .dots { margin-top: 6px; }
+/* every card: the picture first (left), then the texts, then the button */
+.k .slot { order: -1; margin: 0 12px 0 0 !important; }
+button.k { padding-left: 12px; }
+.k[data-k="game"] .slot { margin: 0 10px 0 6px !important; }
 </style>
 </head>
 <body>
