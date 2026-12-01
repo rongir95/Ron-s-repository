@@ -62,12 +62,14 @@ body { width: 343px; height: 87px; overflow: hidden; font-family: "DAZN Oscine",
 .more:focus-visible { outline: 2px solid #F9FAFA; outline-offset: 2px; }
 .w.done .more { pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .c .sway, .c .sheen { animation: none; } }
+.ik { flex: none; width: 20px; height: 20px; border-radius: 6px; background: #FFFA00; display: inline-flex; align-items: center; justify-content: center; vertical-align: -3px; margin-right: 7px; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.ik svg { width: 14px; height: 14px; display: block; }
 </style>
 </head>
 <body>
 <div class="w" id="w">
   <i class="bg home"></i><i class="bg away"></i><i class="bg pick" id="bgPick"></i>
-  <div class="txt" id="t1"><h3>Who will win?</h3><p><span class="gift"><img src="img/w-gift.png" alt=""></span>Predict and win prizes</p></div>
+  <div class="txt" id="t1"><h3><i class="ik" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 2.2l1.75 3.6 3.95.55-2.86 2.77.69 3.93L8 11.2l-3.53 1.85.69-3.93L2.3 6.35l3.95-.55z" fill="#0C161C"/></svg></i>Who will win?</h3><p><span class="gift"><img src="img/w-gift.png" alt=""></span>Predict and win prizes</p></div>
   <div class="txt txt2" id="t2" aria-live="polite"><h3 id="t2h">Bayern to win</h3><p>Results will be available after the game</p></div>
   <div class="cards" id="cards"></div>
   <button class="more" id="more" type="button">Predict more</button>
