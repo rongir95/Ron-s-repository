@@ -213,11 +213,11 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="cur cblk" id="cDis"><span class="badge sm" style="background:#F26B6B;color:#F9FAFA;">!</span><div class="t"><b style="color:#FD7777;">Chat disabled (Can be from earlier activity)</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <!-- time-out (option B): a strip sits where the message field was and hides it; the countdown sits in the caption (no time line) -->
-    <div class="tostrip" id="nMuted" style="--c:#7CC4FF" hidden>
+    <div class="tostrip" id="nMuted" style="--c:#FF9F0A" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/stopwatch.svg);--sz:20px;" aria-hidden="true"></span>
       <div class="t"><b>You're temporarily blocked from chat</b><span>You can chat again in <em id="nLeft">10:00</em> · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
     </div>
-    <div class="tostrip" id="nBlocked" style="--c:#FF9F0A" hidden>
+    <div class="tostrip" id="nBlocked" style="--c:#FF5B5B" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/warning.svg);--sz:20px;" aria-hidden="true"></span>
       <div class="t"><b id="nBlkLbl">Chat is turned off for you</b><span><span id="nBlkCap">You can still read along</span> · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
     </div>
@@ -281,7 +281,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     }
     var off = s === "blocked" || s === "disabled";
     $("cMine").hidden = s !== "removed"; $("nRemoved").hidden = s !== "removed"; $("nRmStrip").hidden = s !== "removed"; $("nMuted").hidden = s !== "muted"; $("nBlocked").hidden = !off;
-    $("nBlocked").style.setProperty("--c", s === "disabled" ? "#FD7777" : "#FF9F0A");
+    $("nBlocked").style.setProperty("--c", s === "disabled" ? "#FD7777" : "#FF5B5B");
     $("compose").hidden = s !== "removed";
     $("nBlkLbl").textContent = s === "disabled" ? "Chat is disabled for now" : "You're blocked from the chat";
     $("nBlkCap").textContent = s === "disabled" ? "From earlier activity" : "You can still read along";
