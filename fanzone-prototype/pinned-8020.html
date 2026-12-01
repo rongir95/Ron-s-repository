@@ -86,6 +86,11 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
 /* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
 .host, .pin8 .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+/* a CTA beside the message (Figma FanZone 80-20 90:105872): 32 high, radius 8, grey, white bold 14, 10px from the text */
+.pin8 .msr { display: flex; align-items: center; gap: 10px; }
+.pin8 .msr .ms { flex: 1; min-width: 0; }
+.pin8 .cta { all: unset; flex: none; box-sizing: border-box; height: 32px; padding: 0 16px; border-radius: 8px; background: #3D4549; color: #F9FAFA; font: 700 14px/1 "DAZN Oscine", sans-serif; display: flex; align-items: center; cursor: pointer; }
+.pin8 .cta:active { transform: scale(.96); }
 /* tap the pinned image: it grows into a full-screen viewer; X, a tap outside or a swipe down closes it */
 .pin8 .im { cursor: zoom-in; }
 .vw { position: absolute; inset: 0; z-index: 20; display: none; }
@@ -123,7 +128,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     </button>
     <div class="bdw"><div class="bd">
       <span class="im"><img src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"></span>
-      <p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>
+      <div class="msr"><p class="ms">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p><button type="button" class="cta">Play</button></div>
     </div></div>
   </section>
   <div class="chat" id="chat">
