@@ -390,7 +390,7 @@ body.trv .qbar { display: none; }
 .ban .bar { background: #1B2326 !important; }
 .ban .bar img { width: 22px !important; height: 22px !important; object-fit: contain; }
 /* no half-cut chat line peeking out under the card: the top of the chat fades out fully before any text shows */
-.t8 .msgs { -webkit-mask-image: linear-gradient(transparent 0, transparent 40px, #000 96px) !important; mask-image: linear-gradient(transparent 0, transparent 40px, #000 96px) !important; }
+.t8 .msgs { -webkit-mask-image: linear-gradient(transparent 0, #000 36px) !important; mask-image: linear-gradient(transparent 0, #000 36px) !important; } /* a short fade only */
 /* team80: while the rooting card is up, the chat ends above it (no line cut under the card) */
 .t8 .msgs { transition: padding-bottom .3s ease; }
 .t8:has(.rf8.on) .msgs { padding-bottom: 84px; }
