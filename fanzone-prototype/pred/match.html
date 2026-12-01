@@ -27,6 +27,8 @@ body.open.anim .sheet { transition: transform .5s cubic-bezier(.22,1,.36,1), top
 .brand { position: absolute; left: 96px; top: 15px; width: 175px; height: 30px; display: block; cursor: pointer; }
 .brand.flash { animation: flash 1.1s ease-out; }
 @keyframes flash { 0% { filter: none; transform: none; } 25% { filter: drop-shadow(0 0 8px rgba(255,255,255,.9)) drop-shadow(0 0 16px rgba(247,255,26,.7)); transform: scale(1.08); } 100% { filter: none; transform: none; } }
+/* the screen with the activity tabs: no DAZN Predictions title */
+body.eng .brand { display: none !important; }
 .ttl { position: absolute; left: 0; right: 0; top: 16px; text-align: center; font: 700 17px/24px "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; pointer-events: none; }
 .ttl[hidden] { display: none; }
 @font-face { font-family: "DAZN Oscine"; src: url("fonts/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 700; }
