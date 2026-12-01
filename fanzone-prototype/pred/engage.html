@@ -13,6 +13,8 @@ html, body { margin: 0; background: transparent; }
 body { width: 375px; height: 102px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sans-serif; color: #F9FAFA; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .rail { display: flex; gap: 10px; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; height: 87px; }
 .rail::-webkit-scrollbar { display: none; }
+.rail { cursor: grab; }
+.rail img { -webkit-user-drag: none; }
 .rail::after { content: ""; flex: 0 0 6px; }
 .k { flex: 0 0 316px; height: 87px; scroll-snap-align: start; position: relative; border-radius: 10px; overflow: hidden; }
 .k.w0 iframe { display: block; width: 343px; height: 87px; border: 0; zoom: .9213; transform-origin: 0 0; background: transparent; }
@@ -122,6 +124,35 @@ button.k::before { opacity: .9; }
   [].forEach.call(document.querySelectorAll("button.k, button.hit"), function (b) { b.addEventListener("click", function () { up({ eng: "open", k: b.dataset.k }); }); });
   // the Predictions widget talks to its grandparent; relay it one more level up to the match page wrapper
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.pred) up(d); });
+  // drag with the mouse (and the wheel) to move between the cards; a drag never counts as a tap
+  var dragX = null, startL = 0, moved = false, lastX = 0, vx = 0, lastT = 0;
+  function snapTo(i) { i = Math.max(0, Math.min(dots.length - 1, i)); rail.scrollTo({ left: i * 326, behavior: "smooth" }); }
+  rail.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "mouse" || e.button) return;
+    dragX = e.clientX; startL = rail.scrollLeft; moved = false; lastX = e.clientX; lastT = performance.now(); vx = 0;
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (dragX === null) return;
+    var dx = e.clientX - dragX;
+    if (!moved && Math.abs(dx) > 5) { moved = true; rail.style.scrollSnapType = "none"; rail.style.cursor = "grabbing"; }
+    if (moved) { var now = performance.now(); vx = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now; rail.scrollLeft = startL - dx; }
+  });
+  window.addEventListener("pointerup", function () {
+    if (dragX === null) return; dragX = null;
+    if (!moved) return;
+    rail.style.cursor = "";
+    var i = Math.round(rail.scrollLeft / 326);
+    if (Math.abs(vx) > .3) i = Math.round(startL / 326) + (vx < 0 ? 1 : -1);
+    snapTo(i); setTimeout(function () { rail.style.scrollSnapType = ""; }, 450);
+  });
+  rail.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  rail.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  var wheelT = 0;
+  rail.addEventListener("wheel", function (e) {
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!d) return;
+    e.preventDefault(); if (Date.now() - wheelT < 350) return; wheelT = Date.now();
+    snapTo(Math.round(rail.scrollLeft / 326) + (d > 0 ? 1 : -1));
+  }, { passive: false });
   // a gentle hint that the rail scrolls, once
   setTimeout(function () { rail.scrollTo({ left: 60, behavior: "smooth" }); setTimeout(function () { rail.scrollTo({ left: 0, behavior: "smooth" }); }, 650); }, 1800);
 })();
