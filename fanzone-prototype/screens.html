@@ -330,6 +330,9 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .fmini { padding-bottom: 10px !important; }
 .fmini .q { margin-top: 2px !important; }
 .fmini .hd img.fans { width: 36px !important; height: 18px !important; }
+/* goal: the Stats and scores goal icon instead of the GOAL tag */
+.gi { background: none !important; padding: 0 !important; }
+.gi svg { display: block; width: var(--gs, 20px); height: var(--gs, 20px); }
 </style></head>
 <body>
 <div class="scr" id="browser" data-fz-root="1" hidden>
@@ -511,7 +514,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     '<span class="bd"></span>' +
     '<span class="ly" data-l="chat"><span class="avs"></span><span class="two"><small><i></i><b class="cnt">5.7K</b> fans in the FanZone</small><span class="tk"></span></span><span class="cta g">Join<i>87’</i></span></span>' +
     '<span class="ly" data-l="poll"><span class="pi"><svg width="14" height="14" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg></span><span class="two"><small>Poll is open · <em class="ptm">01:24</em></small><b>Who is the most clinical finisher?</b></span><span class="cta y">Vote</span></span>' +
-    '<span class="ly" data-l="goal"><span class="gl">GOAL</span><span class="two"><b>Kane 1-0 · 54’</b><small><b class="gcn">1,240</b> fans reacting</small></span><span class="cta">React</span></span>' +
+    '<span class="ly" data-l="goal"><span class="gl gi" style="--gs:20px"><svg viewBox="0 0 16 16" aria-label="Goal" role="img"><circle cx="7.99984" cy="7.99999" r="7.33333" fill="#F9FAFA"/><path d="M8.00017 1.33334C6.68162 1.33334 5.39269 1.72434 4.29636 2.45688C3.20004 3.18942 2.34555 4.23061 1.84097 5.44879C1.33638 6.66696 1.20436 8.0074 1.4616 9.30061C1.71883 10.5938 2.35377 11.7817 3.28612 12.7141C4.21847 13.6464 5.40636 14.2813 6.69956 14.5386C7.99277 14.7958 9.33322 14.6638 10.5514 14.1592C11.7696 13.6546 12.8108 12.8001 13.5433 11.7038C14.2758 10.6075 14.6668 9.31855 14.6668 8.00001C14.6668 7.12453 14.4944 6.25762 14.1594 5.44879C13.8243 4.63995 13.3333 3.90502 12.7142 3.28596C12.0952 2.66691 11.3602 2.17584 10.5514 1.84081C9.74255 1.50578 8.87565 1.33334 8.00017 1.33334V1.33334ZM9.94243 12.9618L8.00017 11.8667L6.05791 12.9618C5.20974 12.6294 4.4604 12.0861 3.88078 11.3833L4.32278 9.19491L2.68266 7.68763C2.73443 6.77681 3.02074 5.89482 3.5138 5.12725L5.72738 4.8718L6.65447 2.84539C7.53578 2.60711 8.46456 2.60711 9.34587 2.84539L10.273 4.8718L12.4865 5.12725C12.9796 5.89482 13.2659 6.77681 13.3177 7.68763L11.6776 9.19488L12.1196 11.3833C11.54 12.0861 10.7906 12.6294 9.94243 12.9618V12.9618Z" fill="#080E12"/><path d="M6.87196 6L5.74463 8L6.87196 10H9.12796L10.2553 8L9.12796 6H6.87196Z" fill="#080E12"/></svg></span><span class="two"><b>Kane 1-0 · 54’</b><small><b class="gcn">1,240</b> fans reacting</small></span><span class="cta">React</span></span>' +
     '<span class="ly" data-l="battle"><span class="two"><small style="justify-content:space-between"><span><b class="bpa">54%</b> Bayern</span>Fan battle<span>BVB <b class="bpb">46%</b></span></small><span class="tug"><i></i></span></span><span class="cta">Join</span></span>' +
     '<span class="pb"><i></i></span><span class="fly"></span>';
   var $ = function (sel) { return strip.querySelector(sel); };
