@@ -166,6 +166,11 @@ body.in .go .bar { animation: fill var(--dur, 10s) linear forwards; }
 /* once in FanZone, the page underneath draws its own home indicator */
 body.go .home { display: none; }
 html, body { overflow: hidden; }
+/* the match bar in white instead of yellow */
+.tl .mk.on, .tl .mk.past { background: #F9FAFA; }
+.tl .mk.on { box-shadow: 0 0 0 2px #080E12, 0 0 16px rgba(249,250,250,.45); }
+.tl .mk.on em { color: #F9FAFA; }
+.tl .ln i { background: #F9FAFA; }
 </style>
 </head>
 <body data-fz-root>
