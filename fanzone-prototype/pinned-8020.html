@@ -180,8 +180,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     if (pin._a) pin._a.cancel();
     pin.style.height = "0px"; pin.style.overflow = "hidden"; pin.style.marginTop = "0px"; pin.style.paddingTop = pin.style.paddingBottom = "0px"; pin.style.borderWidth = "0px";
     // wait until the picture is decoded, then grow the card open in one smooth move (no jump, no hitch)
-    var im = pin.querySelector(".im img"), ready = im && im.decode ? im.decode().catch(function () {}) : Promise.resolve();
-    var my = {}; play.cur = my;
+    var im = pin.querySelector(".im img"), ready = Promise.all([im && im.decode ? im.decode().catch(function () {}) : 0, document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : 0]);
+    var my = {}; play.cur = my; play.at = Date.now();
     ready.then(function () {
       if (play.cur !== my) return;
       T.push(setTimeout(function () {
@@ -193,7 +193,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
       }, 250));
     });
   }
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if ((d.fz === "shown" || d.fz === "sync") && !(Date.now() - (play.at || 0) < 1600)) play(); });
+  // first entry: the deck says "shown" right after load; one run only, so the card never restarts mid-grow
   play();
 })();
 </script>
