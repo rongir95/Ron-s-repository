@@ -1405,7 +1405,7 @@
           </div>
           <!-- FanZone card (shown after FanZone was closed): opens FanZone over the match again -->
           <sc-if value="{{ showFxSlot }}" hint-placeholder-val="{{ false }}">
-            <div style="padding:16px 16px 4px;">
+            <div class="fx-stick" style="padding:16px 16px 4px;">
               <iframe src="{{ fxWidgetSrc }}" title="Predictions" scrolling="no" style="display:block;width:{{ fxWidgetW }}px;height:{{ fxWidgetH }}px;margin-left:{{ fxWidgetML }}px;border:0;border-radius:16px;background:transparent;" allowtransparency="true"></iframe>
             </div>
           </sc-if>
@@ -8025,6 +8025,31 @@ class Component extends DCLogic {
       saveFollowingStyle: enabledBtn,};
   }
 }
+</script>
+<style>
+/* ?eng=1: the activities row pins under the video while the page scrolls, as a slim row without pictures */
+html.eng-stick .fx-stick { position: sticky; top: 0; z-index: 6; background: #0C161C; transition: padding .25s cubic-bezier(.4,0,.2,1), box-shadow .25s ease; }
+html.eng-stick .fx-stick iframe { transition: height .25s cubic-bezier(.4,0,.2,1); }
+html.eng-stick .fx-stick.stuck { padding-top: 8px !important; padding-bottom: 8px !important; box-shadow: 0 8px 16px rgba(0,0,0,.35), 0 1px 0 rgba(249,250,250,.08); }
+html.eng-stick .fx-stick.stuck iframe { height: 52px !important; }
+</style>
+<script>
+(function () {
+  if (!/[?&]eng=1/.test(location.search)) return;
+  document.documentElement.classList.add("eng-stick");
+  var mini = null;
+  function scroller(el) { for (var p = el.parentElement; p; p = p.parentElement) { var o = getComputedStyle(p).overflowY; if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p; } return null; }
+  function check() {
+    var el = document.querySelector(".fx-stick"); if (!el) return;
+    var sc = scroller(el); if (!sc) return;
+    var st = sc.scrollTop > 0 && el.getBoundingClientRect().top - sc.getBoundingClientRect().top <= 1;
+    if (st === mini) return; mini = st;
+    el.classList.toggle("stuck", st);
+    var f = el.querySelector("iframe"); try { f.contentWindow.postMessage({ fxMini: st }, "*"); } catch (e) {}
+  }
+  document.addEventListener("scroll", check, true);
+  setInterval(check, 400);
+})();
 </script>
 </body>
 </html>
