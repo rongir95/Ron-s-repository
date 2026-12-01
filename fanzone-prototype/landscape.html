@@ -213,11 +213,15 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .bm-bar b { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .bm-bar .h b { color: #fff; }
 .bm-bar i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.9); transition: left .6s cubic-bezier(.22,1,.36,1); }
-.bm-g { display: flex; gap: 4px; }
+.bm-g { display: flex; gap: 6px; }
+/* three reactions at a time; the one you send swaps for another of the team's reactions */
+.bm-g img.sw { animation: bmSw .32s cubic-bezier(.3,1.5,.5,1); }
+@keyframes bmSw { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
 .bm-g button { all: unset; position: relative; flex: 1; height: 44px; border-radius: 8px; background: rgba(249,250,250,.08); display: grid; place-items: center; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
 .bm-g button:hover { background: rgba(249,250,250,.14); }
 .bm-g button:active { transform: scale(.94); }
-.bm-g img { width: 32px; height: 32px; display: block; object-fit: contain; }
+.bm-g img { width: 36px; height: 36px; display: block; object-fit: contain; }
 .bm-f { font-size: 11px; line-height: 14px; color: #C5C7CA; }
 .bm-f b { color: #F9FAFA; }
 .bm-fly { position: absolute; width: 30px; height: 30px; pointer-events: none; z-index: 5; }
@@ -360,7 +364,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
     <div class="card" id="bmCard">
       <div class="card-head" id="bmHead"><span class="pm-t"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg>Fan battle · <em id="bmTm">01:00</em></span><button class="close-btn" id="bmX" type="button" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F9FAFA" fill-opacity=".12"/><path d="M8 8l8 8M16 8l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
       <div class="bm-bar" id="bmBar"><span class="h" id="bmH" style="width:50%"><img src="assets/vec/bayern.svg" alt="Bayern"><b id="bmHp">50%</b></span><span class="a" id="bmA" style="width:50%"><b id="bmAp">50%</b><img src="assets/poll/logo-bvb.png" alt="Dortmund"></span><i id="bmMid" style="left:50%"></i></div>
-      <div class="bm-g" id="bmG"><button type="button" data-g="flag" aria-label="React: Bayern flag"><img src="assets/teamrx/bay-flag.png" alt=""></button><button type="button" data-g="scarf" aria-label="React: Bayern scarf"><img src="assets/teamrx/bay-scarf.png" alt=""></button><button type="button" data-g="wow" aria-label="React: Bayern wow"><img src="assets/teamrx/bay-wow.png" alt=""></button><button type="button" data-g="shush" aria-label="React: Bayern shush"><img src="assets/teamrx/bay-shush.png" alt=""></button><button type="button" data-g="sad" aria-label="React: Bayern sad"><img src="assets/teamrx/bay-sad.png" alt=""></button></div>
+      <div class="bm-g" id="bmG"><button type="button" data-g="flag" aria-label="React: Bayern flag"><img src="assets/teamrx/bay-flag.png" alt=""></button><button type="button" data-g="scarf" aria-label="React: Bayern scarf"><img src="assets/teamrx/bay-scarf.png" alt=""></button><button type="button" data-g="wow" aria-label="React: Bayern wow"><img src="assets/teamrx/bay-wow.png" alt=""></button></div>
     </div>
     <button class="btn" id="bmBtn" type="button" aria-label="Fan battle"><span class="btn-inner"><span class="label-clip" id="bmClip"><span class="label" id="bmLabel">Fan battle</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="M5 14l4 4M7 17l-3 3M3 19l2 2"/></svg></span></button>
   </div>
@@ -788,8 +792,21 @@ window.__ready = function (root, cb) {
     anims.forEach(function (a) { a.cancel(); });
     anims = T.map(function (t) { return $(t[0]).animate(t[1], { delay: t[2], duration: t[3], easing: t[4], fill: "both" }); });
   }
+  // the pool of the team's reactions: 3 on show, the one you send makes way for the next one not on show
+  var BMP = ["flag", "scarf", "wow", "shush", "sad"];
+  function bmSwap(btn) {
+    var shown = [].map.call($("bmG").querySelectorAll("button"), function (x) { return x.dataset.g; });
+    var cur = BMP.indexOf(btn.dataset.g), next = null;
+    for (var k = 1; k <= BMP.length; k++) { var c = BMP[(cur + k) % BMP.length]; if (shown.indexOf(c) < 0) { next = c; break; } }
+    if (!next) return;
+    setTimeout(function () {
+      var im = btn.querySelector("img"); btn.dataset.g = next; btn.setAttribute("aria-label", "React: Bayern " + next);
+      im.src = "assets/teamrx/bay-" + next + ".png"; im.classList.remove("sw"); void im.offsetWidth; im.classList.add("sw");
+    }, 260);
+  }
   [].forEach.call($("bmG").querySelectorAll("button"), function (b) {
     b.addEventListener("click", function () {
+      bmSwap(b);
       setShare(share + 4);
       var r = b.getBoundingClientRect(), st = document.querySelector(".stage").getBoundingClientRect(), f = document.createElement("img");
       f.className = "bm-fly"; f.src = b.querySelector("img").src; f.alt = "";
