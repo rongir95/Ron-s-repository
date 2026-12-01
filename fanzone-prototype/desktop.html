@@ -296,6 +296,16 @@ html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0;
 .fz.trv { bottom: 0; overflow: hidden; background: #080E12; }
 .fz.trv iframe { position: absolute; left: 0; top: 0; width: 375px; height: 670px; border: 0; transform: scale(.832); transform-origin: 0 0; background: #080E12; }
 body.trv .qbar { display: none; }
+.p8d .sm-tq { position: relative; height: 92px; border-radius: 8px; overflow: hidden; }
+.p8d .sm-tq > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p8d .sm-tq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,14,18,0) 45%, rgba(8,14,18,.85)); }
+.p8d .sm-tq span { position: absolute; left: 6px; bottom: 5px; z-index: 1; display: flex; align-items: center; gap: 3px; font-size: 9px; font-weight: 700; color: #FFC21A; }
+.p8d .sm-tq span img { width: 12px; height: 12px; } .p8d .sm-tq span i { width: 1px; height: 9px; background: rgba(249,250,250,.4); margin: 0 2px; }
+.p8d .sm-tt { font-size: 13px; line-height: 1.25; }
+.p8d .sm-ta { display: flex; flex-direction: column; gap: 5px; }
+.p8d .sm-ta span { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border-radius: 8px; background: #1B2326; font-size: 12px; transition: background-color .3s ease, box-shadow .3s ease; }
+.p8d .sm-ta span img { width: 20px; height: 13px; object-fit: cover; border-radius: 2px; }
+.p8d .sm-ta.done span[data-ok] { background: rgba(114,238,155,.18); box-shadow: inset 0 0 0 1.5px #72EE9B; }
 </style>
 </head>
 <body>
@@ -521,6 +531,7 @@ body.trv .qbar { display: none; }
     var SM = {
       pin: ['<img class="sm-ua" src="assets/pinned/host-avatar.png" alt=""><span class="sm-who">Takumi</span><span class="sm-tag">HOST</span>', '<img class="sm-img" src="assets/landscape/justeat-ad.jpg" alt=""><p class="sm-msg">Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p>'],
       team: ['<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><path d="M8.5 3 3 6l1.8 4L7 9v12h10V9l2.2 1L21 6l-5.5-3a3.5 3.5 0 0 1-7 0z" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/></svg>Who are you rooting for?', '<div class="sm-pills" id="smP"><span class="fcb"><img src="assets/vec/bayern.svg" alt="">Bayern München</span><span class="bvb"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</span></div><p class="sm-sub" id="smS">Your ring and reactions take your team\u2019s colours.</p>'],
+      tv: ['<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>DAZN Trivia', '<div class="sm-tq"><img src="trivia/img/q1.jpg" alt=""><span><img src="trivia/img/lvl-easy.png" alt="">EASY <i></i>10 Points + Speed Bonus</span></div><b class="sm-tt">Who won the 2026 World Cup?</b><div class="sm-ta" id="smTa"><span><img src="trivia/img/flag-argentina.png" alt="">Argentina</span><span data-ok="1"><img src="trivia/img/flag-spain.png" alt="">Spain</span><span><img src="trivia/img/flag-france.png" alt="">France</span><span><img src="trivia/img/flag-england.png" alt="">England</span></div>'],
       game: ['<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none"><rect x="2" y="6" width="20" height="12" rx="6" stroke="#F9FAFA" stroke-width="1.6"/><path d="M7.5 10v4M5.5 12h4" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.2" fill="#FFFA00"/><circle cx="17.8" cy="13.4" r="1.2" fill="#F9FAFA"/></svg>Mini game', '<div class="sm-game"><img class="lg" src="assets/minigames/pbc-logo.png" alt=""><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt=""><span class="go">Play now</span></div>']
     };
     function fold(sh) { card.classList.toggle("shut", sh); var t0 = Date.now(); (function f() { fitChat(); if (Date.now() - t0 < 450) requestAnimationFrame(f); })(); }
@@ -531,11 +542,12 @@ body.trv .qbar { display: none; }
     }
     if (SMART) {
       // driven by the deck stage: fold / open on the same beat as the other screens
+      var tvRun = function () { var t = $("smTa"); if (t) { t.classList.remove("done"); setTimeout(function () { t.classList.add("done"); }, 2400); } };
       var teamPick = function () { var p = $("smP"); if (p) { p.classList.remove("chosen"); $("smS").textContent = "Your ring and reactions take your team\u2019s colours."; setTimeout(function () { p.classList.add("chosen"); $("smS").textContent = "You\u2019re with Bayern today. Mia san mia!"; }, 2200); } };
       var pollRun = function () { if (SMART !== "poll") return; card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; }); setTimeout(function () { vote(0); }, 1800); };
       if (SMART === "poll") { left = 91; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
-      teamPick();
-      window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); } });
+      teamPick(); tvRun();
+      window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); tvRun(); } });
       return;
     }
     window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") pstart(); });
