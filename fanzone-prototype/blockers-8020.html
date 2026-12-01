@@ -84,7 +84,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tostrip { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 10px 14px 12px; border-radius: 12px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); animation: tagIn .4s cubic-bezier(.22,1,.36,1) both; }
 .tostrip .t { flex: 1; min-width: 0; }
 .tostrip .t b { display: block; font-size: 14px; line-height: 1.3; }
-.tostrip .t em { font-style: normal; font-weight: 700; color: #FFFA00; font-variant-numeric: tabular-nums; }
+.tostrip .t em { font-style: normal; font-weight: 700; color: var(--c, #7CC4FF); font-variant-numeric: tabular-nums; }
 .tostrip .t span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; color: #8D9295; }
 .tostrip .t span span { display: inline; margin: 0; }
 .tostrip .gl { color: #F9FAFA; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
@@ -211,7 +211,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     <div class="cur cblk" id="cDis"><span class="badge sm" style="background:#F26B6B;color:#F9FAFA;">!</span><div class="t"><b style="color:#FD7777;">Chat disabled (Can be from earlier activity)</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <div class="cur cblk" id="cBlk"><span class="badge" style="background:#FF9F0A;color:#080E12;">!</span><div class="t"><b style="color:#FF9F0A;">You've been blocked from the FanZone</b><span>Read our <u>Community guidelines</u> to understand why.</span></div></div>
     <!-- time-out (option B): a strip sits where the message field was and hides it; the countdown sits in the caption (no time line) -->
-    <div class="tostrip" id="nMuted" style="--c:#FFFA00" hidden>
+    <div class="tostrip" id="nMuted" style="--c:#7CC4FF" hidden>
       <span class="dsi" style="--i:url(assets/ds-icons/stopwatch.svg);--sz:20px;" aria-hidden="true"></span>
       <div class="t"><b>You're temporarily blocked from chat</b><span>You can chat again in <em id="nLeft">10:00</em> · <a class="gl" href="#" onclick="return false">Community guidelines</a></span></div>
     </div>
