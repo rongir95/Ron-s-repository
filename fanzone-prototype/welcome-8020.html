@@ -183,7 +183,8 @@ html, body { overflow: hidden; }
 .tl .mk svg { width: 20px; height: 20px; }
 .tl .mk.on { transform: scale(1.18); }
 .tl .mk em { top: 42px; font-size: 12px; }
-.tl .ball { top: 0; width: 20px; height: 20px; margin-left: -10px; }
+/* the ball rolls on the line itself and shows only while it travels; it fades into the moment it reaches */
+.tl .ball { top: 30.5px; width: 20px; height: 20px; margin-left: -10px; z-index: 3; transition: left 0.98s cubic-bezier(.65,0,.25,1), opacity .25s ease; }
 .tl .ball svg { width: 20px; height: 20px; }
 /* timeline icons from the FanZone DS (24px grid), centred in the 22px tiles; grey on dark, dark on the white active tile */
 .tl .mk svg { width: 16px !important; height: 16px !important; color: #8D9295; transition: color .3s ease; }
@@ -247,7 +248,7 @@ html, body { overflow: hidden; }
   function step(i) {
     var m = M[i], ball = $("ball");
     ball.style.opacity = 1; ball.classList.add("mv"); ball.style.left = (m.x * 100) + "%"; $("lnf").style.width = (m.x * 100) + "%";
-    later(function () { ball.classList.remove("mv"); }, 980);
+    later(function () { ball.classList.remove("mv"); ball.style.opacity = 0; }, 980);
     mks.forEach(function (k, j) { k.classList.toggle("on", j === i); k.classList.toggle("past", j < i); });
     cards.forEach(function (c, j) { if (c.classList.contains("on") && j !== i) { c.classList.remove("on"); c.classList.add("out"); setTimeout(function () { c.classList.remove("out"); }, 700); } });
     later(function () { cards[i].classList.add("on"); }, 170);
