@@ -382,6 +382,7 @@ body.trv .qbar { display: none; }
 /* Current poll: the same chat as the 80-20 screen, under the poll */
 #vPoll .msgs { top: 296px; }
 /* the banner shows tonight's match (Bayern v Dortmund), not other clubs' players */
+.ban .strip.bl { width: 310px; height: 61px; display: block; object-fit: cover; object-position: 15% 50%; }
 .ban .strip.mx { width: 310px; height: 61px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: radial-gradient(70% 140% at 0% 50%, rgba(220,5,45,.55), transparent 70%), radial-gradient(70% 140% at 100% 50%, rgba(253,225,0,.42), transparent 70%), #0C161C; }
 .ban .strip.mx img { width: 36px; height: 36px; object-fit: contain; display: block; flex: none; }
 .ban .strip.mx span { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; line-height: 1.2; color: #F9FAFA; text-align: center; }
@@ -464,7 +465,7 @@ body.trv .qbar { display: none; }
 
 <aside class="side" data-fz-root data-slot="fanzone">
   <div class="stabs"><svg class="ic"><use href="#i-panel"/></svg><span class="on">FanZone</span><span>Lineups</span><span>Stats</span><span>Formations</span></div>
-  <div class="ban"><div class="strip mx"><img src="assets/vec/bayern.svg" alt=""><span><b>Bayern München</b><i>v</i><b>Borussia Dortmund</b></span><img src="assets/poll/logo-bvb.png" alt=""></div><div class="bar"><img src="assets/vec/bundesliga.svg" alt="Bundesliga"><svg class="ic"><use href="#i-trophy"/></svg></div></div>
+  <div class="ban"><img class="strip bl" src="assets/desktop/banner-bundesliga.jpg" alt="Bundesliga"><div class="bar"><img src="assets/vec/bundesliga.svg" alt="Bundesliga"><svg class="ic"><use href="#i-trophy"/></svg></div></div>
 
   <!-- Choose your team -->
   <section class="fz team" id="vTeam">
