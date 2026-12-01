@@ -241,20 +241,22 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     // wait until the picture is decoded, then grow the card open in one smooth move (no jump, no hitch)
     var im = pin.querySelector(".im img"), ready = Promise.all([im && im.decode ? im.decode().catch(function () {}) : 0, document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : 0]);
     var my = {}; play.cur = my; play.at = Date.now();
+    var t0 = Date.now();
     ready.then(function () {
       if (play.cur !== my) return;
+      // same clock as the Current phone (FanZone.dc pinBeat): opens 300ms after the deck's signal, folds at 5300ms
       T.push(setTimeout(function () {
         pin.style.height = pin.style.overflow = pin.style.marginTop = pin.style.paddingTop = pin.style.paddingBottom = pin.style.borderWidth = "";
         var h = pin.offsetHeight, cs = getComputedStyle(pin);
         pin._a = pin.animate([{ height: "0px", marginTop: "0px", paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px", overflow: "hidden" }, { height: h + "px", marginTop: cs.marginTop, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, borderWidth: cs.borderTopWidth, overflow: "hidden" }], { duration: 520, easing: "cubic-bezier(.22,1,.36,1)" });
         pin.classList.add("in");
-        T.push(setTimeout(function () { fold(true); }, 4950));
-      }, 250));
+        T.push(setTimeout(function () { fold(true); }, Math.max(0, 5300 - (Date.now() - t0))));
+      }, Math.max(0, 300 - (Date.now() - t0))));
     });
   }
-  window.addEventListener("message", function (e) { var d = e.data || {}; if ((d.fz === "shown" || d.fz === "sync") && !(Date.now() - (play.at || 0) < 1600)) play(); });
-  // first entry: the deck says "shown" right after load; one run only, so the card never restarts mid-grow
-  play();
+  // in the deck both phones run on the deck's signal ("shown" / "sync"), exactly like the Current phone; on its own it starts at once
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
+  if (window.parent === window) play(); else setTimeout(function () { if (!play.at) play(); }, 3000);
 })();
 </script>
 </body>
