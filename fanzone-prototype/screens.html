@@ -338,7 +338,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 <body>
 <div class="scr" id="browser" data-fz-root="1" hidden>
   <img class="status" src="assets/img/status-bar.svg" alt="">
-  <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video class="video" data-src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline preload="none"></video>
   <div class="wv">
     <div class="wv-head">
       <div class="wv-icons">
@@ -371,7 +371,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 </div>
 <div class="scr fx" id="predictfix" data-fz-root="1" hidden>
   <img class="status" src="assets/img/status-bar.svg" alt="">
-  <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video class="video" data-src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline preload="none"></video>
   <div class="body">
     <div class="comp"><div class="l"><span><img src="assets/vec/bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
     <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
@@ -389,7 +389,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 </div>
 <div class="scr fx" id="pollfix" data-fz-root="1" hidden>
   <img class="status" src="assets/img/status-bar.svg" alt="">
-  <video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <video class="video" data-src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline preload="none"></video>
   <div class="body">
     <div class="comp"><div class="l"><span><img src="assets/vec/bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
     <div class="meta"><h1>FC Bayern München - Borussia Dortmund</h1><p>Follow Bundesliga live on DAZN.</p></div>
@@ -552,6 +552,15 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   strip.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") start(); });
   start();
+})();
+</script>
+<script>
+/* load only the video of the view on screen (the page holds several views; each used to download the clip) */
+(function () {
+  function go() { [].forEach.call(document.querySelectorAll("video[data-src]"), function (v) { if (v.offsetParent !== null && !v.getAttribute("src")) { v.src = v.dataset.src; v.preload = "auto"; v.play().catch(function () {}); } }); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  setTimeout(go, 300); setTimeout(go, 1500);
+  window.addEventListener("message", function () { setTimeout(go, 50); });
 })();
 </script>
 </body></html>
