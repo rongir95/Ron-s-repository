@@ -73,6 +73,8 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
 .rl .rr { display: flex; margin-top: 4px; } .rl .rr img { width: 16px; height: 16px; margin-left: -4px; } .rl .rr img:first-child { margin-left: 0; }
 .rx .sum, #rn { cursor: pointer; }
 .hs { position: absolute; cursor: pointer; }
+.cin .me { width: 40px; height: 40px; color: #D1013B; flex: none; }
+.cin .me svg { display: block; width: 40px; height: 40px; }
 </style>
 </head>
 <body>
@@ -80,9 +82,9 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
 <div class="prog" id="prog"><i></i></div>
 <div class="scrim" id="scrim" data-close></div>
 <section class="sh2" id="com" aria-label="Comments"><i class="gr"></i><div class="tt">Comments<span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="cbd"></div>
-  <div class="cin"><span class="av"><img src="assets/lscore/av/me.jpg" alt=""></span><input id="cinp" type="text" placeholder="Add a comment" autocomplete="off"></div></section>
+  <div class="cin"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC2"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC2)"/></svg></span><input id="cinp" type="text" placeholder="Add a comment" autocomplete="off"></div></section>
 <section class="sh2 rxs" id="rxs" aria-label="Reactions"><i class="gr"></i><div class="tt"><span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="rbd"></div></section>
-<div id="avpool" hidden><img data-k="r0" src="assets/lscore/av/r0.jpg" alt=""><img data-k="r1" src="assets/lscore/av/r1.jpg" alt=""><img data-k="r2" src="assets/lscore/av/r2.jpg" alt=""><img data-k="r4" src="assets/lscore/av/r4.jpg" alt=""><img data-k="r5" src="assets/lscore/av/r5.jpg" alt=""><img data-k="r6" src="assets/lscore/av/r6.jpg" alt=""><img data-k="r7" src="assets/lscore/av/r7.jpg" alt=""><img data-k="r8" src="assets/lscore/av/r8.jpg" alt=""><img data-k="r9" src="assets/lscore/av/r9.jpg" alt=""><img data-k="c0" src="assets/lscore/av/c0.jpg" alt=""><img data-k="c3" src="assets/lscore/av/c3.jpg" alt=""></div>
+<div id="avpool" hidden><img data-k="me" src="assets/mycard/avatar-charlie.png" alt=""><img data-k="r0" src="assets/lscore/av/r0.jpg" alt=""><img data-k="r1" src="assets/lscore/av/r1.jpg" alt=""><img data-k="r2" src="assets/lscore/av/r2.jpg" alt=""><img data-k="r4" src="assets/lscore/av/r4.jpg" alt=""><img data-k="r5" src="assets/lscore/av/r5.jpg" alt=""><img data-k="r6" src="assets/lscore/av/r6.jpg" alt=""><img data-k="r7" src="assets/lscore/av/r7.jpg" alt=""><img data-k="r8" src="assets/lscore/av/r8.jpg" alt=""><img data-k="r9" src="assets/lscore/av/r9.jpg" alt=""><img data-k="c0" src="assets/lscore/av/c0.jpg" alt=""><img data-k="c3" src="assets/lscore/av/c3.jpg" alt=""></div>
 <span class="hs" id="hsCom" style="left:315px;top:572px;width:40px;height:52px" role="button" aria-label="Comments"></span>
 <span class="hs" id="hsLik" style="left:12px;top:652px;width:220px;height:24px" role="button" aria-label="Who reacted"></span>
 <script>
