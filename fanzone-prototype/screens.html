@@ -618,11 +618,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   var ifr = ov.querySelector("iframe");
   function hookX() { try { var d = ifr.contentDocument, x = d && d.querySelector('img[src*="fz-close"]'); if (!x || x._fzj) return; x._fzj = 1; x.style.cursor = "pointer"; (x.closest("button") || x).addEventListener("click", function (e) { e.stopPropagation(); close(); }); } catch (e) {} }
   ifr.addEventListener("load", hookX); setTimeout(hookX, 1500);
-  function play() {
-    T.forEach(clearTimeout); T = []; ov.classList.remove("on");
-    T.push(setTimeout(function () { var b = jn || live.querySelector(".strip"); var r = b.getBoundingClientRect(), er = el.getBoundingClientRect(); tap.style.left = (r.left - er.left + r.width / 2) + "px"; tap.style.top = (r.top - er.top + r.height / 2) + "px"; tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go"); }, 2600));
-    T.push(setTimeout(open, 2850));
-  }
+  function play() { T.forEach(clearTimeout); T = []; ov.classList.remove("on"); }   // no auto-tap: you tap Join yourself
+  live.querySelector(".strip").style.cursor = "pointer";
   live.querySelector(".strip").addEventListener("click", function () { T.forEach(clearTimeout); T = []; open(); });
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
   play();
