@@ -209,10 +209,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   var cG = $("cG"), cL = $("cL"), gi = 0, li = 0;
   function seed() {
     cG.innerHTML = ""; cL.innerHTML = "";
-    for (gi = 0; gi < 9; gi++) cG.appendChild(row(G[gi][0], G[gi][1], G[gi][2], G[gi][3], gi));
+    for (gi = 0; gi < 13; gi++) cG.appendChild(row(G[gi][0], G[gi][1], G[gi][2], G[gi][3], gi));
     var note = document.createElement("div"); note.className = "note"; note.innerHTML = flag("de") + "Only fans watching in Germany";
     cL.appendChild(note);
-    for (li = 0; li < 6; li++) cL.appendChild(row(L[li][0], "", L[li][1], L[li][2], li + 3));
+    for (li = 0; li < 9; li++) cL.appendChild(row(L[li][0], "", L[li][1], L[li][2], li + 3));
   }
   function push(c, r) { r.classList.add("live"); c.appendChild(r); while (c.children.length > 14) c.removeChild(c.children[c.firstElementChild.classList.contains("note") ? 1 : 0]); }
   // both rooms keep talking
