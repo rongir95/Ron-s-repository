@@ -97,8 +97,8 @@ html.rail .col .cap { position: static; transform: none; }
 html.rail .col .ph, html.rail .col .dk { position: relative; left: auto !important; top: auto !important; }
 html.rail #sync .col .ph { width: calc(375px * var(--fs, .6)); height: calc(812px * var(--fs, .6)); border-radius: calc(46px * var(--fs, .6)); box-shadow: 0 0 0 calc(9px * var(--fs, .6)) #1c1c20, 0 0 0 calc(11px * var(--fs, .6)) #2c2c31; }
 html.rail #sync .col .ph iframe { transform: scale(var(--fs, .6)); }
-html.rail #desk .col .dk { position: relative; --dz: calc(var(--fs, .6) * 812 / 720); width: calc((433px - 30px) * var(--dz)); height: calc(812px * var(--fs, .6)); border-radius: 12px; }
-html.rail #desk .col .dk iframe { left: calc(-30px * var(--dz)); transform: scale(var(--dz)); }
+html.rail #desk .col .dk { position: relative; --dz: calc(var(--fs, .6) * 812 / 720); width: calc(540px * var(--dz)); height: calc(812px * var(--fs, .6)); border-radius: 12px; }
+html.rail #desk .col .dk iframe { left: 0; width: 540px; transform: scale(var(--dz)); }   /* a wider window: more of the player on the left */
 html.rail #sync .beat { display: none; }
 .rnav { display: none; }
 html.rail .rnav { display: flex; position: fixed; z-index: 5; top: calc(51px + 406px * var(--fs, .6) - 20px); width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,255,255,.92); color: #111; box-shadow: 0 0 0 1px rgba(17,17,17,.08), 0 8px 24px rgba(17,17,17,.22); transition: opacity .25s ease; }
@@ -128,7 +128,7 @@ html.rail .rnav[hidden] { display: flex; opacity: 0; pointer-events: none; }
   <span class="cap" style="left:150px;top:4px">Poll</span>
   <span class="cap" style="left:492px;top:4px">Pinned image</span>
   <span class="cap" style="left:834px;top:4px">Trivia</span>
-  <span class="cap y" style="left:1176px;top:4px">Live odds · DAZN Bet</span>
+  <span class="cap" style="left:1176px;top:4px">Live odds · DAZN Bet</span>
   <span class="cap" style="left:1518px;top:4px">Mini game</span>
 </section>
 
@@ -159,7 +159,7 @@ html.rail .rnav[hidden] { display: flex; opacity: 0; pointer-events: none; }
   <span class="cap" style="left:150px;top:64px">Poll</span>
   <span class="cap" style="left:495px;top:64px">Pinned image</span>
   <span class="cap" style="left:840px;top:64px">Trivia</span>
-  <span class="cap y" style="left:1185px;top:64px">Live odds · DAZN Bet</span>
+  <span class="cap" style="left:1185px;top:64px">Live odds · DAZN Bet</span>
   <span class="cap" style="left:1530px;top:64px">Mini game</span>
 </section>
 <script>
