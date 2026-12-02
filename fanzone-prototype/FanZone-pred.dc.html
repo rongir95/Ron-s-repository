@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/fz-chat.js"></script>
 <script>if (/[?&]fp=/.test(location.search)) window.__resources = {};</script>
 <script src="./support.js"></script>
 <meta name="ext-resource-dependency" content="assets/img/4c35d1c6e3fe3dd7.png" data-resource-id="r_assets_img_4c35d1c6e3fe3dd7_png" />
@@ -4647,6 +4648,8 @@ class Component extends DCLogic {
       dComp: data.favoriteId ? this.compForTeam(data.favoriteId) : "laliga",
       dFollowing: ((saved && saved.following) || ["barcelona", "fiorentina", "bayern", "bundesliga", "mancity"]).slice(),
       feed: (function(){
+        // one chat for the whole deck (assets/js/fz-chat.js): the same messages as every other phone, on the same clock
+        if (window.FZCHAT) return window.FZCHAT.recent(14).map(m => ({ name: m.name, text: m.text, avatar: m.avatar, host: !!m.host, id: "k" + m.key }));
         const base = CHAT.map((m, i) => ({ ...m, id: "seed" + i }));
         const out = [];
         for (let i = 0; i < 14; i++) {
@@ -4742,7 +4745,12 @@ class Component extends DCLogic {
         }, 100);
       });
     }
-    this._feedTimer = setInterval(() => {
+    if (window.FZCHAT) window.FZCHAT.onTick(m => {
+      if (this.state.sheet || !this.state.atBottom) return;
+      const msg = { name: m.name, text: m.text, avatar: m.avatar, host: !!m.host, id: "k" + m.key + "_" + (++this._feedId) };
+      this.setState(st => ({ feed: st.feed.concat(msg).slice(-40) }));
+    });
+    else this._feedTimer = setInterval(() => {
       if (this.state.sheet) return; // pause while a sheet/drawer is open
       if (!this.state.atBottom) return; // pause while user has scrolled up
       const recent = this.state.feed.slice(-4).map(m => m.text);

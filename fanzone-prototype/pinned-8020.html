@@ -160,6 +160,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 </div>
 <div class="vw" id="vw" aria-hidden="true"><div class="bg" id="vwBg"></div><img class="big" id="vwImg" src="assets/landscape/justeat-ad.jpg" alt="Just Eat: win your £10"><button type="button" class="vx" id="vwX" aria-label="Close the image"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cap"><div class="hd"><img src="assets/pinned/host-avatar.png" alt="">Takumi <span class="host">HOST</span></div><p>Vote on the next poll for a chance to win a &pound;10 Just Eat gift card: <a href="#" onclick="return false">justeat.co.uk/dazn</a></p><button type="button" class="vcta">Vote now</button></div></div>
 <div class="home"></div>
+<script src="assets/js/fz-chat.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -188,9 +189,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     ["Takumi", "assets/pinned/host-avatar.png", "#FFFA00", "Who's scoring next? Drop your picks", 1]
   ];
   var i = 0;
-  setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
-  var i = 0;
-  setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
+  // one chat for the whole deck (assets/js/fz-chat.js): the same messages as the phone next to this one, on the same clock
+  if (window.FZCHAT) {
+    var fzA = function (m) { return [m.name, m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.text, m.host ? 1 : 0]; };
+    [].forEach.call(chat.querySelectorAll(".msg"), function (e) { e.remove(); });
+    FZCHAT.recent(9).forEach(function (m) { msg(fzA(m), false); });
+    FZCHAT.onTick(function (m) { msg(fzA(m), true); });
+  } else setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
   [].forEach.call(document.querySelectorAll("[data-rx]"), function (b) {
     b.addEventListener("click", function () {
       var r = b.getBoundingClientRect(), f = document.createElement("img");

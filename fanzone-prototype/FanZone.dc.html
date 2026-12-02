@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/fz-chat.js"></script>
 <script>if (/[?&]fp=/.test(location.search)) window.__resources = {};</script>
 <script src="./support.js"></script>
 <meta name="ext-resource-dependency" content="assets/img/4c35d1c6e3fe3dd7.png" data-resource-id="r_assets_img_4c35d1c6e3fe3dd7_png" />
@@ -315,6 +316,10 @@
   @keyframes fzEbIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
   @keyframes fzPushIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
   @keyframes fzPushOut { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+/* the pinned image opens with the same motion as Pinned 80-20 (height, .45s) */
+.fz-pin-open { overflow: hidden; animation: fzPinOpen .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes fzPinOpen { from { max-height: 48px; } to { max-height: 300px; } }
 </style>
 <script>
 (function(){ try { if (/[?#&]embed=1/.test(location.search + location.hash)) document.documentElement.classList.add('fz-embed'); } catch (e) {} })();
@@ -777,7 +782,7 @@
               </button>
             </sc-if>
             <sc-if value="{{ pinExpanded }}" hint-placeholder-val="{{ false }}">
-              <div style="padding:8px 12px;"><div style="display:flex;align-items:center;gap:6px;height:24px;"><img onClick="{{ openHostCard }}" src="assets/pinned/host-avatar.png" alt="Open Takumi's profile" width="24" height="24" style="display:block;flex-shrink:0;cursor:pointer;"><span onClick="{{ openHostCard }}" style="font-weight:700;font-size:14px;line-height:20px;color:#F9FAFA;cursor:pointer;">Takumi</span><span style="display:inline-flex;align-items:center;height:18px;box-sizing:border-box;padding:2px 6px;border-radius:999px;background:rgba(255,250,0,.2);color:#FFFA00;font-family:'DAZN Oscine',sans-serif;font-weight:700;font-size:12px;line-height:1;letter-spacing:0;text-transform:uppercase;">Host</span><span style="flex:1;"></span><img src="assets/pinned/pin.svg" alt="Pinned" width="24" height="24" style="display:block;"></div>
+              <div class="fz-pin-open" style="padding:8px 12px;"><div style="display:flex;align-items:center;gap:6px;height:24px;"><img onClick="{{ openHostCard }}" src="assets/pinned/host-avatar.png" alt="Open Takumi's profile" width="24" height="24" style="display:block;flex-shrink:0;cursor:pointer;"><span onClick="{{ openHostCard }}" style="font-weight:700;font-size:14px;line-height:20px;color:#F9FAFA;cursor:pointer;">Takumi</span><span style="display:inline-flex;align-items:center;height:18px;box-sizing:border-box;padding:2px 6px;border-radius:999px;background:rgba(255,250,0,.2);color:#FFFA00;font-family:'DAZN Oscine',sans-serif;font-weight:700;font-size:12px;line-height:1;letter-spacing:0;text-transform:uppercase;">Host</span><span style="flex:1;"></span><img src="assets/pinned/pin.svg" alt="Pinned" width="24" height="24" style="display:block;"></div>
                 <div style="position:relative;margin-top:6px;width:351px;height:197px;box-sizing:border-box;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.2);background:#080E12;"><img src="assets/landscape/justeat-ad.jpg" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:3;display:block;"><div style="position:absolute;left:0;top:0;width:351px;height:197px;background:radial-gradient(60% 55% at 50% 38%,#7A0A1C 0%,rgba(122,10,28,0) 100%),radial-gradient(22% 30% at 12% 16%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 100%),radial-gradient(22% 30% at 88% 16%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#1A0508 0%,#3A0710 55%,#160406 100%);overflow:hidden;"><div style="position:absolute;left:-10%;right:-10%;bottom:-38px;height:80px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#3E8E2E 0%,#1D5216 100%);box-shadow:0 -6px 24px rgba(120,200,90,.25);"></div><div style="position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;align-items:center;gap:10px;"><img src="assets/icons/dazn-logo.svg" alt="DAZN" width="34" height="34" style="display:block;"><span style="width:1px;height:28px;background:rgba(255,255,255,.6);"></span><span style="font-family:'DAZN Oscine',sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;color:#FFFFFF;">FANZONE</span></div><div style="position:absolute;left:0;right:0;top:70px;text-align:center;font-family:'DAZN Oscine',sans-serif;font-weight:800;font-size:38px;line-height:40px;color:#FFFFFF;text-shadow:0 3px 0 rgba(0,0,0,.35);">Welcome to<br>FanZone!</div></div>
                   <span style="position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:8px;background:rgba(8,14,18,.64);display:flex;align-items:center;justify-content:center;"><img src="assets/pinned/link.svg" alt="Open link" width="24" height="24" style="display:block;"></span>
                 </div>
@@ -4689,6 +4694,8 @@ class Component extends DCLogic {
       dComp: data.favoriteId ? this.compForTeam(data.favoriteId) : "laliga",
       dFollowing: ((saved && saved.following) || ["barcelona", "fiorentina", "bayern", "bundesliga", "mancity"]).slice(),
       feed: (function(){
+        // one chat for the whole deck (assets/js/fz-chat.js): the same messages as every other phone, on the same clock
+        if (window.FZCHAT) return window.FZCHAT.recent(14).map(m => ({ name: m.name, text: m.text, avatar: m.avatar, host: !!m.host, id: "k" + m.key }));
         const base = CHAT.map((m, i) => ({ ...m, id: "seed" + i }));
         const out = [];
         for (let i = 0; i < 14; i++) {
@@ -4791,7 +4798,14 @@ class Component extends DCLogic {
         }, 100);
       });
     }
-    this._feedTimer = setInterval(() => {
+    if (window.FZCHAT) window.FZCHAT.onTick(m => {
+      if (this.state.sheet || !this.state.atBottom) return;
+      let pick = { name: m.name, text: m.text, avatar: m.avatar, host: !!m.host };
+      if (this.state.focusAvail && this._feedId % 3 === 2) { const seen = this.state.feed.slice(-14).map(x => x.text); for (let k = 0; k < FOCUS_HOST.length; k++) { this._hostI = ((this._hostI || 0) + 1) % FOCUS_HOST.length; if (seen.indexOf(FOCUS_HOST[this._hostI].text) < 0) break; } pick = FOCUS_HOST[this._hostI]; }
+      const msg = { ...pick, id: "k" + m.key + "_" + (++this._feedId) };
+      this.setState(st => ({ feed: st.feed.concat(msg).slice(-40) }));
+    });
+    else this._feedTimer = setInterval(() => {
       if (this.state.sheet) return; // pause while a sheet/drawer is open
       if (!this.state.atBottom) return; // pause while user has scrolled up
       const recent = this.state.feed.slice(-4).map(m => m.text);

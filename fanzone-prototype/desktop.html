@@ -553,6 +553,7 @@ body.trv .qbar { display: none; }
   <section class="fz trv" id="vTrivia" hidden><iframe id="trvF" title="DAZN Trivia" data-src="trivia/game.html?fz&still"></iframe></section>
   <div class="qbar" id="qbar"><div class="qin">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="qrx" src="assets/reactions-bar/r2.png" alt=""><span id="qbtn" hidden></span></div>
 </aside>
+<script src="assets/js/fz-chat.js"></script>
 <script>
 (function () {
   var v = new URLSearchParams(location.search).get("v") || "team";
@@ -600,8 +601,10 @@ body.trv .qbar { display: none; }
     var box = $("t8m"), rf = $("rf8"), ps = $("rf8p"), T = [], done = false, k = 10;
     var MS = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Mia san mia!!"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Guirassy needs to finish that. Third big chance he wastes tonight and we will regret it later"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Who's scoring next? Drop your picks"], ["uploads/19.png", "#DC052D", "Dodo", "What a save from Kobel! Full stretch to his left, I thought that one was in for sure"], ["uploads/15-0b0a6991.png", "#FDE100", "Mats", "Brandt finds so much space between the lines"], ["uploads/12.png", "#DC052D", "Leon_09", "Musiala again!! Nobody can take the ball off him"], ["uploads/9-244c1b8c.png", "#FDE100", "Emre", "Ref is letting a lot go tonight"], ["uploads/8.png", "#DC052D", "Giulia", "That was never a foul, he went down way too easy and the ref bought it completely"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Gelbe Wand is so loud right now"], ["uploads/19.png", "#DC052D", "Dodo", "Kimmich switching play like it's nothing"], ["uploads/14.png", "#FDE100", "Luca", "Adeyemi has the pace to hurt them on the break, just play it early"], ["uploads/11.png", "#DC052D", "Jonas", "1-0 before half time, calling it"], ["uploads/17.png", "#FDE100", "Nico", "Kobel keeping us in this game"], ["uploads/18.png", "#DC052D", "Marie", "Olise with the curler, so close!"]];
     function msg(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; box.appendChild(el); while (box.children.length > 14) box.firstChild.remove(); }
-    for (var i = 0; i < 10; i++) msg(MS[i % MS.length], false);
-    setInterval(function () { msg(MS[k++ % MS.length], true); }, 2600);
+    // one chat for the whole deck (shared fz-chat): the same messages as every other phone, on the same clock
+    if (window.FZCHAT) { FZCHAT.recent(10).forEach(function (m) { msg([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], false); }); FZCHAT.onTick(function (m) { msg([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], true); }); }
+    else { for (var i = 0; i < 10; i++) msg(MS[i % MS.length], false);
+    setInterval(function () { msg(MS[k++ % MS.length], true); }, 2600); }
     [].forEach.call(ps.querySelectorAll(".pl"), function (pl) {
       for (var j = 0; j < 10; j++) { var d = document.createElement("i"); d.className = "sp"; d.style.setProperty("--a", (j * 36 + (j % 2) * 12) + "deg"); d.style.setProperty("--d", (16 + (j % 3) * 6) + "px"); pl.querySelector(".cr").appendChild(d); }
       pl.addEventListener("click", function (e) { if (e.isTrusted) clear(); choose(pl); });
@@ -661,15 +664,17 @@ body.trv .qbar { display: none; }
   if (poll) {
     var pbox = $("pcm"), PM = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Haaland all day. Nobody in the league finishes like him when he gets even half a chance in the box"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#DC052D", "Dodo", "Mbappé is unreal this season, honestly I think he wins the Golden Boot again if he stays fit"]], pk = 0;
     function pm(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; pbox.appendChild(el); while (pbox.children.length > 14) pbox.firstChild.remove(); }
-    for (var pi = 0; pi < 12; pi++) pm(PM[pi % PM.length], false);
-    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800);
+    if (window.FZCHAT) { FZCHAT.recent(12).forEach(function (m) { pm([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], false); }); FZCHAT.onTick(function (m) { pm([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], true); }); }
+    else { for (var pi = 0; pi < 12; pi++) pm(PM[pi % PM.length], false);
+    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800); }
   }
 
   if (p80) {
     var pbox = $("p8m"), PM = [["uploads/12.png", "#DC052D", "Leon_09", "Kane is on fire tonight"], ["uploads/14.png", "#FDE100", "Luca", "BVB pressing this high is so risky, one long ball over the top and Kane is through on goal"], ["uploads/8.png", "#DC052D", "Giulia", "Kane for me, no doubt"], ["uploads/13.png", "#FDE100", "Sven_BVB", "Haaland all day. Nobody in the league finishes like him when he gets even half a chance in the box"], ["assets/pinned/host-avatar.png", "#FFFA00", "Ankit", "Poll is open, cast your vote!"], ["uploads/19.png", "#DC052D", "Dodo", "Mbappé is unreal this season, honestly I think he wins the Golden Boot again if he stays fit"]], pk = 0;
     function pm(m, live) { var el = document.createElement("div"); el.className = "m" + (live ? " new8" : ""); el.style.setProperty("--r", m[1]); el.innerHTML = '<img alt=""><div><b></b><span></span></div>'; el.querySelector("img").src = m[0]; el.querySelector("b").textContent = m[2]; el.querySelector("span").textContent = m[3]; pbox.appendChild(el); while (pbox.children.length > 14) pbox.firstChild.remove(); }
-    for (var pi = 0; pi < 12; pi++) pm(PM[pi % PM.length], false);
-    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800);
+    if (window.FZCHAT) { FZCHAT.recent(12).forEach(function (m) { pm([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], false); }); FZCHAT.onTick(function (m) { pm([m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.name, m.text], true); }); }
+    else { for (var pi = 0; pi < 12; pi++) pm(PM[pi % PM.length], false);
+    setInterval(function () { pm(PM[pk++ % PM.length], true); }, 2800); }
     var card = $("p8d"), ops = [].slice.call(card.querySelectorAll(".op")), BASE = [38, 22, 25, 15], left = 90, ptm = 0, PT = [];
     function ptick() { left = Math.max(0, left - 1); $("p8tm").textContent = "0" + Math.floor(left / 60) + "m " + String(left % 60).padStart(2, "0") + "s"; }
     function vote(i) {

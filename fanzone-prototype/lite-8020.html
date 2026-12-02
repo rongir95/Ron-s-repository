@@ -100,6 +100,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   </div>
 </div>
 <div class="home"></div>
+<script src="assets/js/fz-chat.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -137,14 +138,21 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     var d = document.createElement("div"); d.className = "msg" + (live ? " live" : "");
     d.style.setProperty("--ring", m[2] ? "#FFFA00" : RING[k % RING.length]);
     d.innerHTML = m[3] ? '<span class="av lt"></span><div><div class="nm"></div><div class="tx"></div></div>' : '<span class="av"><img alt=""></span><div><div class="nm"></div><div class="tx"></div></div>';
-    if (m[3]) d.querySelector(".av").textContent = m[3]; else d.querySelector("img").src = m[2] ? "assets/pinned/host-avatar.png" : AV[k % AV.length];
+    if (m[3]) d.querySelector(".av").textContent = m[3]; else d.querySelector("img").src = m[4] || (m[2] ? "assets/pinned/host-avatar.png" : AV[k % AV.length]);
     var n = d.querySelector(".nm"); n.textContent = m[0];
     if (m[2]) n.insertAdjacentHTML("beforeend", '<span class="host">HOST</span>');
     d.querySelector(".tx").textContent = m[1];
     chat.appendChild(d); while (chat.children.length > 12) chat.removeChild(chat.firstChild);
   }
-  for (i = 0; i < 5; i++) row(M[i], i, false);
-  setInterval(function () { row(M[i % M.length], i, true); i++; }, 2800);
+  // one chat for the whole deck (shared fz-chat): the same messages as every other phone, on the same clock
+  if (window.FZCHAT) {
+    var fzA = function (m) { return [m.name, m.text, m.host ? 1 : 0, "", m.avatar]; };
+    FZCHAT.recent(7).forEach(function (m) { row(fzA(m), m.key, false); });
+    FZCHAT.onTick(function (m) { row(fzA(m), m.key, true); });
+  } else {
+    for (i = 0; i < 5; i++) row(M[i], i, false);
+    setInterval(function () { row(M[i % M.length], i, true); i++; }, 2800);
+  }
 })();
 </script>
 </body>

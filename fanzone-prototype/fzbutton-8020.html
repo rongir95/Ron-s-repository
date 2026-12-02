@@ -475,6 +475,7 @@ html.lite .pzl:active { transform: scale(.98); }
   function tickMsg(first) {
     var tk = $("tk"), old = tk.querySelector("div:not(.out)");
     var m = MSGS[msgIdx++ % MSGS.length], d = document.createElement("div");
+    var fzm = window.FZCHAT ? FZCHAT.at(FZCHAT.tick()) : null; if (fzm) m = [fzm.name, fzm.text];   // the same chat as every other phone
     var b = document.createElement("b"); b.textContent = m[0];
     d.appendChild(b); d.appendChild(document.createTextNode(" " + m[1]));
     if (!first) { d.style.transform = "translateY(18px)"; d.style.opacity = "0"; }
@@ -538,6 +539,7 @@ html.lite .pzl:active { transform: scale(.98); }
   start();
 })();
 </script>
+<script src="assets/js/fz-chat.js"></script>
 <script>
 // ---- option B: the pulse card ----
 (function () {
@@ -560,7 +562,9 @@ html.lite .pzl:active { transform: scale(.98); }
   var MS = [["Kenji", "Musiala is cooking tonight", 2], ["Mia", "Neuer with the save of the season", 3], ["Lena", "BVB pressing so high, risky", 4], ["Omar", "That pass from Kimmich though", 5], ["Ravi", "Yellow wall is LOUD today", 6]], mi = 0;
   function msg(first) {
     var box = $("pzMsg"), old = box.querySelector("div:not(.out)"), m = MS[mi++ % MS.length], d = document.createElement("div");
-    var im = document.createElement("img"); im.src = "assets/avatars/avatar" + m[2] + ".png"; im.alt = "";
+    // one chat for the whole deck (shared fz-chat): the card shows the latest message of the same chat
+    var fzm = window.FZCHAT ? FZCHAT.at(FZCHAT.tick()) : null; if (fzm) m = [fzm.name, fzm.text, 0, fzm.avatar];
+    var im = document.createElement("img"); im.src = m[3] || ("assets/avatars/avatar" + m[2] + ".png"); im.alt = "";
     var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = m[0]; sp.appendChild(b); sp.appendChild(document.createTextNode("  " + m[1]));
     d.appendChild(im); d.appendChild(sp);
     if (!first) { d.style.transform = "translateY(24px)"; d.style.opacity = "0"; }
@@ -587,7 +591,8 @@ html.lite .pzl:active { transform: scale(.98); }
   function k(n) { return n >= 1000 ? (n / 1000).toFixed(1) + "K" : String(n); }
   function peekAdd() {
     var box = $("pzPeek"), m = PK[pki++ % PK.length], d = document.createElement("div");
-    var im = document.createElement("img"); im.src = "assets/avatars/avatar" + m[2] + ".png"; im.alt = ""; d.appendChild(im);
+    var fzm = window.FZCHAT ? FZCHAT.at(FZCHAT.tick()) : null; if (fzm) m = [fzm.name, fzm.text, 0, fzm.host ? 1 : 0, fzm.avatar];   // the same chat as every other phone
+    var im = document.createElement("img"); im.src = m[4] || ("assets/avatars/avatar" + m[2] + ".png"); im.alt = ""; d.appendChild(im);
     var sp = document.createElement("span"), b = document.createElement("b"); b.textContent = m[0]; sp.appendChild(b);
     if (m[3]) { var h = document.createElement("em"); h.className = "hst"; h.style.fontStyle = "normal"; h.textContent = "HOST"; sp.appendChild(document.createTextNode(" ")); sp.appendChild(h); }
     sp.appendChild(document.createTextNode("  " + m[1])); d.appendChild(sp); box.appendChild(d);
