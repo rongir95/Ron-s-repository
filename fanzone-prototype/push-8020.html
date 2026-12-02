@@ -69,6 +69,13 @@ body.fol .ntf.open .fpv { display: flex; }
 .fpv { display: none; margin-top: 10px; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.55); }
 .fpv img { width: 48px; height: 48px; border-radius: 50%; display: block; }
 .fpv b { display: block; font-size: 15px; } .fpv small { font-size: 13px; color: rgba(17,17,17,.6); }
+/* tap the notification: the DAZN app opens straight into the FanZone chat (iOS zoom from the notification) */
+.appv { position: absolute; inset: 0; z-index: 20; overflow: hidden; background: #080E12; opacity: 0; pointer-events: none; border-radius: 22px; clip-path: inset(var(--t, 300px) var(--r, 10px) var(--b, 400px) var(--l, 10px) round 22px); transition: clip-path .55s cubic-bezier(.3,.9,.2,1), opacity .2s ease; }
+.appv iframe { position: absolute; inset: 0; width: 375px; height: 812px; border: 0; display: block; transform: scale(.94); transition: transform .55s cubic-bezier(.3,.9,.2,1); }
+body.opened .appv { opacity: 1; pointer-events: auto; clip-path: inset(0 0 0 0 round 0); }
+body.opened .appv iframe { transform: none; }
+.tap.go { animation: tapGo .6s ease-out forwards; }
+@keyframes tapGo { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
 </style>
 </head>
 <body>
@@ -103,21 +110,38 @@ body.fol .ntf.open .fpv { display: flex; }
 <div class="home"></div>
 <img id="pabloSrc" src="assets/others/av-futcrunch.png" alt="" hidden>
 <i class="tap" id="tap"></i>
+<div class="appv" id="appv"><iframe id="appf" title="DAZN · FanZone" tabindex="-1"></iframe></div>
 <script>
 (function () {
   var n = document.getElementById("ntf"), tap = document.getElementById("tap"), T = [];
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   function reset() { T.forEach(clearTimeout); T = []; n.classList.remove("in", "open", "press"); document.body.classList.remove("peek"); void n.offsetWidth; }
   function peek(on) { n.classList.toggle("open", on); document.body.classList.toggle("peek", on); }
-  // the demo: the notification arrives, then a long press opens its preview with Join FanZone
+  // the follow demo: the notification arrives, then a long press opens its preview
+  var FOL = /[?&]v=follow/.test(location.search), appf = document.getElementById("appf"), appv = document.getElementById("appv");
+  // the app behind the notification: FanZone open on the chat (loaded ahead so it is ready on tap)
+  if (!FOL) appf.src = "smart-8020.html?s=poll&late=1";
+  function openApp() {
+    var r = n.getBoundingClientRect();
+    appv.style.setProperty("--t", r.top + "px"); appv.style.setProperty("--l", r.left + "px"); appv.style.setProperty("--r", (innerWidth - r.right) + "px"); appv.style.setProperty("--b", (innerHeight - r.bottom) + "px");
+    void appv.offsetWidth; document.body.classList.add("opened");
+    try { appf.contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
+  }
   function play() {
-    reset();
+    reset(); document.body.classList.remove("opened");
+    if (!FOL) {
+      // the notification arrives; a tap opens DAZN straight into the FanZone chat
+      later(function () { n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
+      later(function () { var r = n.getBoundingClientRect(); tap.style.left = (r.left + r.width / 2) + "px"; tap.style.top = (r.top + r.height / 2) + "px"; tap.classList.remove("hold", "go"); void tap.offsetWidth; tap.classList.add("go"); n.classList.add("press"); }, 3400);
+      later(function () { n.classList.remove("press"); openApp(); }, 3650);
+      return;
+    }
     later(function () { n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
     later(function () { var r = n.getBoundingClientRect(); tap.style.left = (r.left + r.width / 2) + "px"; tap.style.top = (r.top + r.height / 2) + "px"; tap.classList.remove("hold"); void tap.offsetWidth; tap.classList.add("hold"); n.classList.add("press"); }, 3600);
     later(function () { n.classList.remove("press"); peek(true); }, 4300);
     later(function () { peek(false); }, 9300);
   }
-  n.addEventListener("click", function () { T.forEach(clearTimeout); T = []; n.classList.add("in"); peek(!n.classList.contains("open")); });
+  n.addEventListener("click", function () { T.forEach(clearTimeout); T = []; n.classList.add("in"); if (!FOL) { openApp(); return; } peek(!n.classList.contains("open")); });
   var synced = false;
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync") { synced = true; play(); } else if (d.fz === "shown" && synced) play(); });
   if (window.parent === window) play(); else setTimeout(function () { if (!synced) { synced = true; play(); } }, 2500);
