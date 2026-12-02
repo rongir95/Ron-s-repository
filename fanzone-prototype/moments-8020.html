@@ -75,18 +75,63 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
 .hs { position: absolute; cursor: pointer; }
 .cin .me { width: 40px; height: 40px; color: #D1013B; flex: none; }
 .cin .me svg { display: block; width: 40px; height: 40px; }
+
+/* vector moment (Figma 200:180410): video, tabs, reaction panel, side actions, caption, bottom nav */
+video.bg { object-fit: cover; background: #000; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8,14,18,.55) 0, rgba(8,14,18,0) 140px, rgba(8,14,18,0) 480px, rgba(8,14,18,.75) 690px, rgba(8,14,18,.9) 726px); }
+.sbar { position: absolute; left: 0; top: 0; width: 375px; display: block; }
+.top { position: absolute; left: 0; right: 0; top: 62px; display: flex; justify-content: center; gap: 12px; font-size: 18px; font-weight: 700; color: rgba(249,250,250,.6); }
+.top .on { color: #F9FAFA; }
+.pill { position: absolute; left: 312px; top: 272px; width: 46px; height: 290px; border-radius: 23px; background: rgba(12,17,20,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); }
+.rx { left: 312px !important; width: 46px !important; display: grid; place-items: center; }
+.rx img { width: 34px; height: 34px; display: block; transition: transform .2s cubic-bezier(.3,1.6,.5,1); }
+.rx.big img { width: 46px; height: 46px; }
+.rx:hover img, .rx.hit img { transform: scale(1.15); }
+.side { position: absolute; left: 311px; width: 48px; top: 574px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sbtn { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; cursor: pointer; }
+.sbtn svg { width: 24px; height: 24px; display: block; }
+.sbtn b { font-weight: 400; }
+.cap { position: absolute; left: 16px; right: 72px; top: 580px; }
+.cap > b { font-size: 14px; font-weight: 700; }
+.cap p { margin: 8px 0 0; font-size: 14px; line-height: 21px; color: #E1E3E4; }
+.liked { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C5C7CA; cursor: pointer; }
+.liked b { color: #F9FAFA; font-weight: 700; }
+.lav { display: flex; }
+.lav > * { width: 20px; height: 20px; border-radius: 50%; margin-left: -6px; box-shadow: 0 0 0 1.5px #0C1114; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; background: #FFFFFF; color: #000; object-fit: cover; }
+.lav > *:first-child { margin-left: 0; }
+.prog { top: 697px; }
+.bnav { position: absolute; left: 0; right: 0; top: 726px; height: 86px; background: #0C1114; display: flex; justify-content: space-between; padding: 8px 24px 0; box-sizing: border-box; }
+.bnav span { width: 65px; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #8D9295; }
+.bnav span img { width: 24px; height: 24px; display: block; opacity: .6; }
+.bnav span.on { color: #F9FAFA; font-weight: 700; } .bnav span.on img { opacity: 1; }
+.hind { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #F9FAFA; }
 </style>
 </head>
 <body>
-<img class="bg" src="assets/moments/moment-kane.png" alt="Moments: Harry Kane, Bayern" data-fz-root>
+<video class="bg" id="vid" src="assets/moment/goal-moment.mp4" muted loop playsinline autoplay preload="auto" data-fz-root></video>
+<div class="shade"></div>
+<img class="sbar" src="assets/img/status-bar.svg" alt="">
+<div class="top"><span>News</span><span class="on">Moments</span></div>
+<div class="pill" aria-hidden="true"></div>
+<div class="side">
+  <span class="sbtn" id="sCom"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.98 3c4.35 0 7.88 3.02 7.88 6.75s-3.53 6.75-7.88 6.75c-.99 0-1.93-.16-2.8-.44l-5.07 1.57 1.08-4.46A6.2 6.2 0 0 1 3.1 9.75C3.1 6.02 6.63 3 10.98 3Z"/><path d="M10.1 19.6c.92.3 1.93.46 2.98.46.95 0 1.86-.14 2.71-.39L21.1 21l-1.22-4c.64-.86 1.22-2 1.22-3"/></svg><b id="cCnt">68</b></span>
+  <span class="sbtn"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 19.5c0-8.6 7.3-10.8 10.5-11.3V4.7L21.5 12 13 19.3v-3.6c-4.2-.2-7.6 1-10.5 3.8z"/></svg><b>233</b></span>
+</div>
+<div class="cap">
+  <b>Bundesliga</b>
+  <p>Watch FC Bayern's Top 10 Goals vs. Borussia Dortmund from last season</p>
+  <div class="liked" id="sLik"><span class="lav"><img src="assets/lscore/av/r1.jpg" alt=""><img src="assets/lscore/av/r2.jpg" alt=""><i>B</i></span><span>Liked by <b>Bernardo</b> and others</span></div>
+</div>
+<nav class="bnav">
+  <span><img src="assets/icons/nav-home.svg" alt="">Home</span><span><img src="assets/icons/nav-scores.svg" alt="">Scores</span><span class="on"><img src="assets/icons/nav-foryou.svg" alt="">For you</span><span><img src="assets/icons/nav-schedule.svg" alt="">Schedule</span>
+</nav>
+<i class="hind"></i>
 <div class="prog" id="prog"><i></i></div>
 <div class="scrim" id="scrim" data-close></div>
 <section class="sh2" id="com" aria-label="Comments"><i class="gr"></i><div class="tt">Comments<span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="cbd"></div>
   <div class="cin"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC2"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC2)"/></svg></span><input id="cinp" type="text" placeholder="Add a comment" autocomplete="off"></div></section>
 <section class="sh2 rxs" id="rxs" aria-label="Reactions"><i class="gr"></i><div class="tt"><span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="rbd"></div></section>
-<div id="avpool" hidden><img data-k="me" src="assets/mycard/avatar-charlie.png" alt=""><img data-k="r0" src="assets/lscore/av/r0.jpg" alt=""><img data-k="r1" src="assets/lscore/av/r1.jpg" alt=""><img data-k="r2" src="assets/lscore/av/r2.jpg" alt=""><img data-k="r4" src="assets/lscore/av/r4.jpg" alt=""><img data-k="r5" src="assets/lscore/av/r5.jpg" alt=""><img data-k="r6" src="assets/lscore/av/r6.jpg" alt=""><img data-k="r7" src="assets/lscore/av/r7.jpg" alt=""><img data-k="r8" src="assets/lscore/av/r8.jpg" alt=""><img data-k="r9" src="assets/lscore/av/r9.jpg" alt=""><img data-k="c0" src="assets/lscore/av/c0.jpg" alt=""><img data-k="c3" src="assets/lscore/av/c3.jpg" alt=""></div>
-<span class="hs" id="hsCom" style="left:315px;top:572px;width:40px;height:52px" role="button" aria-label="Comments"></span>
-<span class="hs" id="hsLik" style="left:12px;top:652px;width:220px;height:24px" role="button" aria-label="Who reacted"></span>
+<div id="avpool" hidden><img data-k="u19" src="uploads/19.png" alt=""><img data-k="me" src="assets/mycard/avatar-charlie.png" alt=""><img data-k="r0" src="assets/lscore/av/r0.jpg" alt=""><img data-k="r1" src="assets/lscore/av/r1.jpg" alt=""><img data-k="r2" src="assets/lscore/av/r2.jpg" alt=""><img data-k="r4" src="assets/lscore/av/r4.jpg" alt=""><img data-k="r5" src="assets/lscore/av/r5.jpg" alt=""><img data-k="r6" src="assets/lscore/av/r6.jpg" alt=""><img data-k="r7" src="assets/lscore/av/r7.jpg" alt=""><img data-k="r8" src="assets/lscore/av/r8.jpg" alt=""><img data-k="r9" src="assets/lscore/av/r9.jpg" alt=""><img data-k="c0" src="assets/lscore/av/c0.jpg" alt=""><img data-k="c3" src="assets/lscore/av/c3.jpg" alt=""></div>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -96,7 +141,7 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
   var TEAM_INI = { A: ["#FDB927", "#0C161C"], D: ["#FFFFFF", "#000000"], B: ["#552583", "#FFFFFF"] };  // initials take the fan's team colour (Lakers gold, Nets white, Lakers purple)
   function av(img, letter, rg) { var t = !img && TEAM_INI[letter]; return '<span class="av" style="--rg:' + rg + (t ? ';background:' + t[0] + ';color:' + t[1] : '') + '">' + (img ? '<img src="' + document.querySelector('#avpool [data-k="' + img + '"]').src + '" alt="">' : letter) + '</span>'; }
   var C = [["c0", "", "#2E8BFF", "Scarlet82", "2d", "Hoffentlich wird der Schiedsrichter heute Abend nicht die Hauptfigur sein.", 1, "5.6K", 48],
-           ["", "A", "#F5B800", "Adam173", "3d", "Ich bin seit gestern nervös wegen dieses Spiels 😅", 1, "5.6K", 0],
+           ["u19", "", "#F5B800", "Adam173", "3d", "Ich bin seit gestern nervös wegen dieses Spiels 😅", 1, "5.6K", 0],
            ["", "D", "#2E8BFF", "Demian990", "4d", "Hope the referee doesn't become the main character tonight", 1, "5.6K", 48],
            ["c3", "", "#F5B800", "MisterFotball12", "4d", "Tough loss but I'm honestly proud of the team", 0, "2.1K", 2]];
   function cmHTML(c, isNew) {
@@ -122,13 +167,13 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
   $("rbd").innerHTML = R.map(function (r) { return '<div class="rl">' + av(r[0], r[1], r[2]) + '<div><b>' + r[3] + '</b><span class="rr">' + rxs(r[4]) + '</span></div></div>'; }).join("");
   function open(w) { b.classList.remove("s-com", "s-rx"); if (w) b.classList.add(w === "com" ? "s-com" : "s-rx"); }
   document.querySelectorAll("[data-close]").forEach(function (x) { x.addEventListener("click", function () { open(null); }); });
-  $("hsCom").addEventListener("click", function () { open("com"); });
-    $("hsLik").addEventListener("click", function () { open("rx"); });
+  $("sCom").addEventListener("click", function () { open("com"); });
+    $("sLik").addEventListener("click", function () { open("rx"); });
 
   var RX = [["sad", 293], ["angry", 339], ["wow", 389], ["happy", 442], ["cheer", 492], ["like", 537]];
   var b = document.body, T = [];
   RX.forEach(function (r) {
-    var d = document.createElement("div"); d.className = "rx"; d.style.top = r[1] + "px"; d.title = r[0]; d.setAttribute("role", "button"); d.setAttribute("aria-label", r[0]);
+    var d = document.createElement("div"); d.className = "rx" + (r[0] === "cheer" ? " big" : ""); d.style.top = r[1] + "px"; d.innerHTML = '<img src="assets/reactions/' + r[0] + '.png" alt="">'; d.title = r[0]; d.setAttribute("role", "button"); d.setAttribute("aria-label", r[0]);
     d.addEventListener("click", function () { react(r, d); });
     b.appendChild(d); r.el = d;
   });
@@ -144,7 +189,7 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
     })(i);
   }
   function tapAt(x, y) { var t = document.createElement("i"); t.className = "tap"; t.style.left = x + "px"; t.style.top = y + "px"; b.appendChild(t); setTimeout(function () { t.remove(); }, 800); }
-  function play() {
+  function play() { try { var v = document.getElementById("vid"); v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
     T.forEach(clearTimeout); T = [];
     var p = document.getElementById("prog"); p.classList.remove("run"); void p.offsetWidth; p.classList.add("run");
     T.push(setTimeout(function () { tapAt(335, 492); react(RX[4], RX[4].el); }, 1500));
