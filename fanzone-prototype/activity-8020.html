@@ -123,6 +123,33 @@ body.ad .adr { transform: none; }
 .tap2 { position: absolute; z-index: 30; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.4); pointer-events: none; opacity: 0; }
 .tap2.go { animation: tap2 .7s ease-out forwards; }
 @keyframes tap2 { 0% { opacity: 0; transform: scale(.4) } 25% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.3) } }
+
+/* the activity opens in the Comments sheet (the same sheet as Moments and News) */
+#adr { top: 270px; padding: 0; display: flex; flex-direction: column; background: #0C1114; }
+#adr .gr { position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(249,250,250,.3); }
+#adr .tt { flex: none; height: 60px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; position: relative; }
+#adr .x { position: absolute; right: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.16); display: grid; place-items: center; cursor: pointer; }
+#adr .x svg { width: 14px; height: 14px; }
+#adr .bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+#adr .bd::-webkit-scrollbar { display: none; }
+#adr .av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; display: block; }
+#adr .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#adr .cm { display: flex; gap: 12px; padding: 16px 16px 4px; }
+#adr .cm.hl { background: linear-gradient(90deg, rgba(255,250,0,.08), transparent 70%); box-shadow: inset 3px 0 0 #FFFA00; padding-bottom: 12px; }
+#adr .cm .u { font-size: 12px; color: #C5C7CA; } #adr .cm .u b { color: #F9FAFA; font-weight: 700; margin-right: 4px; }
+#adr .cm p { margin: 6px 0 0; font-size: 14px; line-height: 22px; }
+#adr .cm .ab { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; color: #C5C7CA; }
+#adr .cm .ab .lk { display: flex; align-items: center; gap: 4px; cursor: pointer; } #adr .cm .ab .lk svg { width: 18px; height: 18px; }
+#adr .cm .ab .lk.on svg path { fill: #E5484D; stroke: #E5484D; }
+#adr .cm .ab .vr { width: 1px; height: 18px; background: rgba(249,250,250,.2); }
+#adr .cm .ab .s { display: flex; align-items: center; gap: 6px; color: #F9FAFA; }
+#adr .rxs { display: flex; } #adr .rxs img { width: 18px; height: 18px; margin-left: -5px; display: block; } #adr .rxs img:first-child { margin-left: 0; }
+#adr .cm .rp { margin: 10px 0 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #C5C7CA; }
+#adr .cm .rp::before { content: ""; width: 22px; height: 10px; border: 1px solid #6B7175; border-top: 0; border-right: 0; border-radius: 0 0 0 4px; margin-top: -8px; }
+#adr .cin { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px 34px; border-top: 1px solid rgba(249,250,250,.1); }
+#adr .cin .av { width: 36px; height: 36px; box-shadow: inset 0 0 0 1.5px #1E50E6; }
+#adr .cin input { flex: 1; height: 44px; border: 0; outline: 0; border-radius: 22px; background: #242D33; color: #F9FAFA; font: inherit; font-size: 14px; padding: 0 14px; }
+#adr .cin input::placeholder { color: #C5C7CA; }
 </style>
 </head>
 <body>
@@ -165,17 +192,7 @@ body.ad .adr { transform: none; }
   </div>
 </section>
 <div class="adscrim" id="adscrim"></div>
-<section class="adr" id="adr" aria-label="Activity" data-motion="surface.sheet"><i class="grab"></i>
-  <div class="adh"><b>Bessandro commented</b><span class="ib x" id="adx" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></span></div>
-  <div class="adv"><img src="assets/activity/act1.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></span><span class="lv">LIVE</span></div>
-  <div class="adm"><b>Getafe vs. Celta Vigo</b><small>LaLiga · Matchday 14</small></div>
-  <div class="adc me"><img class="av" src="assets/activity/bessandro.jpg" alt=""><div><span class="nm">Bessandro<i>1h</i></span><p>Hope the referee doesn't become the main character tonight</p><span class="rx"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt="">24<u>Reply</u></span></div></div>
-  <div class="adr2">
-    <div class="adc"><img class="av" src="assets/activity/pablito.jpg" alt=""><div><span class="nm">Pablito<i>52m</i></span><p>Already two yellows in 10 minutes 😅</p></div></div>
-    <div class="adc"><img class="av" src="assets/avatars/avatar3.png" alt=""><div><span class="nm">Marta<i>40m</i></span><p>He's having a great game honestly</p></div></div>
-  </div>
-  <div class="adin"><span>Reply to Bessandro…</span><b>View match</b></div>
-</section>
+<section class="adr" id="adr" aria-label="Comments" data-motion="surface.sheet"><i class="gr"></i><div class="tt">Comments<span class="x" id="adx" role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd"><div class="cm hl"><span class="av"><img src="assets/activity/bessandro.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Bessandro</b>· 1h</div><p>Hope the referee doesn't become the main character tonight</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>24</span><span>Reply</span></div><div class="rp">View 3 replies</div></div></div><div class="cm"><span class="av"><img src="assets/activity/pablito.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Pablito</b>· 52m</div><p>Already two yellows in 10 minutes 😅</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>318</span><span>Reply</span></div></div></div><div class="cm"><span class="av"><img src="assets/avatars/avatar3.png" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Marta</b>· 40m</div><p>He's having a great game honestly</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>1.1K</span><span>Reply</span></div><div class="rp">View 6 replies</div></div></div><div class="cm"><span class="av"><img src="assets/lscore/av/r1.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>LenaFCB</b>· 35m</div><p>Getafe pressing high from the first whistle, love it</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>204</span><span>Reply</span></div></div></div><div class="cm"><span class="av"><img src="uploads/19.png" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Adam173</b>· 28m</div><p>Ich bin seit gestern nervös wegen dieses Spiels 😅</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>5.6K</span><span>Reply</span></div><div class="rp">View 48 replies</div></div></div><div class="cm"><span class="av"><img src="assets/lscore/av/r4.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Kofi_10</b>· 20m</div><p>That free kick was so close!</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>96</span><span>Reply</span></div><div class="rp">View 2 replies</div></div></div></div><div class="cin"><span class="av me"><img src="assets/mycard/avatar-charlie.png" alt=""></span><input type="text" placeholder="Add a comment" autocomplete="off"></div></section>
 <div class="home"></div>
 <script>
 (function () {
@@ -192,6 +209,7 @@ body.ad .adr { transform: none; }
   acts.addEventListener("click", function (e) { if (e.target.closest(".ac")) { T.forEach(clearTimeout); T = []; ad(true); } });
   document.getElementById("adscrim").addEventListener("click", function () { ad(false); });
   document.getElementById("adx").addEventListener("click", function () { ad(false); });
+  document.getElementById("adr").addEventListener("click", function (e) { var lk = e.target.closest(".lk"); if (lk) lk.classList.toggle("on"); });
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
   if (window.parent === window) play();
 })();
