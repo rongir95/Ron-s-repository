@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>FanZone × DAZN Bet</title>
+<!-- FanZone × DAZN Bet: every place a DAZN Bet element can sit in FanZone, one state each (?v= or the deck's state menu).
+     Built from the DAZN Bet integration prototype (Social & Interactive, owner Ron) and the FanZone – DAZN Bet Figma file.
+     All prices, balances and bets are simulated. Polls and Predictions stay free and never link to betting. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 274px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+/* chat */
+.chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 40px); mask-image: linear-gradient(transparent 0, #000 40px); }
+.chat > * { flex-shrink: 0; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.msg .rxm { display: block; width: 40px; height: 40px; margin-top: 2px; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+/* the message bar: your ring and your quick reactions in team colours */
+.bar { flex: none; position: relative; padding: 8px 16px 34px; }
+.compose { display: flex; align-items: center; gap: 10px; }
+.compose .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #DC052D; padding: 2px; flex: none; }
+.compose .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.compose .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; font-size: 16px; color: #8D9295; }
+.compose .in img { width: 24px; height: 24px; display: block; }
+.trx { all: unset; flex: none; width: 38px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; transition: transform .15s ease; }
+.trx img { width: 34px; height: 34px; display: block; object-fit: contain; }
+.trx:active { transform: scale(.88); }
+.trx.hi { animation: hi 1.6s ease-in-out .9s 2; }
+@keyframes hi { 0%, 100% { transform: none; } 20% { transform: translateY(-5px) rotate(-8deg) scale(1.1); } 40% { transform: none; } }
+/* a reaction flies up from the bar */
+.fly { position: absolute; width: 44px; height: 44px; z-index: 4; pointer-events: none; animation: fly 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.8); opacity: 1; } 100% { transform: translate(var(--dx), -260px) scale(1.15) rotate(var(--r)); opacity: 0; } }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+
+
+/* the pinned card: the Poll 80-20 container */
+.pin8 { flex: none; margin: 11px 8px 0; box-sizing: border-box; border: 2px solid rgba(249,250,250,.1); border-radius: 8px; background: #0C161C; padding: 12px; color: #F9FAFA; opacity: 0; transform: translateY(-10px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+.pin8.in { opacity: 1; transform: none; }
+.pin8 .hd { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; width: 100%; height: 24px; cursor: pointer; }
+.pin8 .ua { flex: none; width: 24px; height: 24px; border-radius: 50%; display: block; object-fit: cover; }
+.pin8 .who { flex: none; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .14px; color: #F9FAFA; }
+.pin8 .tag { flex: none; padding: 2px 6px; border-radius: 999px; background: #6D7377; color: #F9FAFA; font-size: 12px; line-height: 13px; font-weight: 800; text-transform: uppercase; }
+.pin8 .pv { flex: 1; min-width: 0; font-size: 14px; line-height: 1; color: #CED0D2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .25s ease; }
+.pin8 .th { flex: none; width: 40px; height: 24px; border-radius: 4px; object-fit: cover; display: block; opacity: 0; width: 0; transition: opacity .25s ease, width .3s ease; }
+.pin8 .cv { flex: none; width: 20px; height: 20px; display: block; margin-left: auto; transition: transform .3s ease; }
+.pin8.shut .pv { opacity: 1; }
+.pin8.shut .th { opacity: 1; width: 40px; }
+.pin8.shut .cv { transform: rotate(180deg); margin-left: 0; }
+.pin8 .bdw { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.pin8.shut .bdw { grid-template-rows: 0fr; }
+.pin8 .bd { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
+.pin8 .bd::before { content: ""; height: 0; }
+.pin8 .im { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10.5px; overflow: hidden; background: #1B2326; }
+.pin8 .im img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pin8 .ms { margin: 0; font-size: 14px; line-height: 1.5; color: #CED0D2; }
+.pin8 .ms a { color: #77BDFD; text-decoration: none; }
+.chat { transition: none; }
+/* your avatar by the message field (FanZone 80-20 Profile states 1:44062): 40px, a 2px ring in team colour, then the avatar */
+.me { width: 40px !important; height: 40px !important; border: 0 !important; padding: 0 !important; background: none !important; color: #D1013B; flex: none; }
+.me svg { display: block; width: 40px; height: 40px; }
+/* message input (FanZone 80-20, Message input 1:44063): 57 high, #242D33, 1px #3D4549, radius 24, padding 16/12, Message 16/1.55, 24px face sticker */
+.compose, .bar .compose, body > .panel .bar:not(:has(.compose)) { gap: 12px; }
+.compose .in, .bar > .in, .lock .pill { flex: 1 1 0; min-width: 0; height: 57px !important; box-sizing: border-box; border-radius: 24px !important; background: #242D33 !important; box-shadow: none !important; border: 1px solid #3D4549; padding: 16px 12px !important; gap: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 16px !important; line-height: 1.55; font-weight: 400; color: #CED0D2 !important; }
+.compose .in img, .bar > .in img { width: 24px; height: 24px; display: block; flex: none; }
+.lock .pill { opacity: .9; }
+.bar { padding-left: 12px !important; padding-right: 12px !important; }
+
+/* chat: no ring around other fans' avatars (your own keeps it) */
+.msg .av:not(:has(img[src*="avatar-charlie"])) { border: 0 !important; padding: 0 !important; }
+/* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
+.host, .pin8 .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+/* a CTA beside the message (Figma FanZone 80-20 90:105872): 32 high, radius 8, grey, white bold 14, 10px from the text */
+.pin8 .msr { display: flex; align-items: center; gap: 10px; }
+.pin8 .msr .ms { flex: 1; min-width: 0; }
+.pin8 .cta { all: unset; flex: none; box-sizing: border-box; height: 32px; padding: 0 16px; border-radius: 8px; background: #3D4549; color: #F9FAFA; font: 700 14px/1 "DAZN Oscine", sans-serif; display: flex; align-items: center; cursor: pointer; }
+.pin8 .cta:active { transform: scale(.96); }
+/* tap the pinned image: it grows into a full-screen viewer; X, a tap outside or a swipe down closes it */
+.pin8 .im { cursor: pointer; }
+/* an expand icon on the picture itself (no hover on mobile): bottom-right, as in Figma FanZone 80-20 90:105869 */
+.pin8 .im .ex { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 8px; background: rgba(8,14,18,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.pin8 .im .ex svg { width: 20px; height: 20px; display: block; }
+.vw { position: absolute; inset: 0; z-index: 20; display: none; }
+.vw.on { display: block; }
+.vw .bg { position: absolute; inset: 0; background: rgba(0,0,0,.92); opacity: 0; transition: opacity .3s ease; }
+.vw.open .bg { opacity: 1; }
+.vw img.big { position: absolute; left: 0; top: 0; width: 375px; height: auto; display: block; transform-origin: 0 0; border-radius: 0; will-change: transform; }
+.vw .vx { all: unset; position: absolute; right: 16px; top: 58px; width: 40px; height: 40px; border-radius: 50%; background: rgba(249,250,250,.16); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity .25s ease; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.vw.open .vx, .vw.open .cap { opacity: 1; }
+.vw .vx svg { width: 20px; height: 20px; display: block; }
+.vw .cap { position: absolute; left: 16px; right: 16px; bottom: 60px; display: flex; flex-direction: column; gap: 8px; color: #F9FAFA; opacity: 0; transition: opacity .25s ease; }
+.vw .cap .hd { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.vw .cap .hd img { width: 24px; height: 24px; border-radius: 50%; display: block; }
+.vw .cap p { margin: 0; font-size: 14px; line-height: 1.5; color: #CED0D2; }
+.vw .cap a { color: #77BDFD; text-decoration: none; }
+.vw .vcta { all: unset; box-sizing: border-box; margin-top: 8px; width: 100%; height: 48px; border-radius: 8px; background: #3D4549; color: #F9FAFA; font: 700 16px/1 "DAZN Oscine", sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.vw .vcta:active { transform: scale(.98); }
+.pin8.viewing .im .ex { visibility: hidden; }
+
+/* no half-cut chat line peeking out under the card */
+.chat { -webkit-mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; }
+
+/* ---------- DAZN Bet in FanZone ---------- */
+.bet-hide { display: none !important; }
+.tm { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #F9FAFA; }
+.tm img { width: 20px; height: 20px; display: block; object-fit: contain; }
+.o3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ob { all: unset; box-sizing: border-box; height: 40px; border-radius: 8px; background: rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 13px; color: #C5C7CA; cursor: pointer; transition: background .2s, color .2s; }
+.ob b { font-size: 15px; color: #F9FAFA; font-weight: 700; }
+.ob.on { background: #F9FAFA; color: #080E12; }
+.ob.on b { color: #080E12; }
+.ob.up b::before { content: "▲ "; font-size: 9px; color: #34C759; vertical-align: 2px; }
+.ob.on.up b::before { color: #1E8E3E; }
+.lvb { border: 1.5px solid #F9FAFA; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 1px 5px; }
+.betby { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #8D9295; }
+.betby b { color: #C5C7CA; font-weight: 700; }
+.dzb { display: inline-flex; align-items: center; justify-content: center; height: 16px; padding: 0 5px; border-radius: 3px; background: #F7FF1A; color: #080E12; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.rg18 { font-size: 10px; color: #8D9295; }
+/* 1 · pinned odds card, under the header (existing DAZN Bet design) */
+.fzo { flex: none; padding: 14px 12px 12px; border-bottom: 1px solid rgba(255,255,255,.1); background: radial-gradient(60% 130% at 0% 50%, rgba(220,5,45,.42), transparent 75%), radial-gradient(55% 150% at 100% 50%, rgba(253,225,0,.32), transparent 75%), #10181C; }
+.fzo .tms { position: relative; display: grid; gap: 8px; margin-bottom: 12px; }
+.fzo .tms .lvb { position: absolute; right: 0; top: 0; }
+.fzo .ft { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+/* 2 · odds card as a message */
+.msg .card { margin-top: 8px; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: radial-gradient(60% 130% at 0% 30%, rgba(220,5,45,.34), transparent 75%), radial-gradient(55% 150% at 100% 70%, rgba(253,225,0,.24), transparent 75%), #1B2326; width: 287px; box-sizing: border-box; }
+.msg .card .tms { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; }
+.msg .card .o3 { gap: 6px; }
+.msg .card .ob { height: 36px; padding: 0 8px; font-size: 12px; }
+.msg .card .ob b { font-size: 14px; }
+.msg .card .ft { margin-top: 8px; display: flex; justify-content: space-between; }
+/* 3 · Odds button in the header, opens the odds sheet */
+.oddsbtn { all: unset; height: 30px; padding: 0 12px; margin-right: 12px; border-radius: 15px; background: rgba(249,250,250,.12); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #F9FAFA; cursor: pointer; }
+.oddsbtn svg { display: block; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; padding: 8px 16px 34px; border-radius: 16px 16px 0 0; background: #1B2326; box-shadow: 0 -12px 40px rgba(0,0,0,.5); transform: translateY(105%); transition: transform .42s cubic-bezier(.2,.9,.2,1); }
+.sheet.on { transform: none; }
+.scrim { position: absolute; inset: 0; z-index: 19; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet .grab { width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.3); margin: 0 auto 14px; }
+.sheet .ev { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.sheet .ev .t { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: #C5C7CA; }
+.sheet .ev .t img { width: 32px; height: 32px; object-fit: contain; }
+.sheet .ev .sc { text-align: center; font-size: 24px; font-weight: 800; }
+.sheet .ev .sc small { display: block; font-size: 11px; font-weight: 700; color: #FF3B4E; letter-spacing: .04em; }
+.sheet h4 { margin: 16px 0 10px; font-size: 14px; font-weight: 700; }
+.sheet .more { all: unset; box-sizing: border-box; width: 100%; margin-top: 16px; height: 44px; border-radius: 8px; border: 1px solid rgba(249,250,250,.2); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.sheet .rg { margin-top: 12px; text-align: center; }
+/* 4 · collapsible match strip */
+.strip { flex: none; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-bottom: 1px solid rgba(255,255,255,.1); background: #10181C; font-size: 13px; cursor: pointer; }
+.strip .sc { font-weight: 800; }
+.strip .mn { color: #FF3B4E; font-weight: 700; font-size: 12px; }
+.strip .px { margin-left: auto; display: flex; gap: 6px; }
+.strip .px span { min-width: 38px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 6px; background: rgba(249,250,250,.08); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.strip .cv { width: 16px; height: 16px; transition: transform .3s; }
+.stripx { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); flex: none; }
+.stripx > div { overflow: hidden; }
+.stripx.on { grid-template-rows: 1fr; }
+.stripx.on + .strip .cv, .strip.open .cv { transform: rotate(180deg); }
+/* 5 · betslip docked over the composer (existing DAZN Bet design) */
+.fzslip { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(255,255,255,.2); padding-bottom: 30px; background: radial-gradient(60% 120% at 0% 50%, rgba(220,5,45,.42), transparent 75%), radial-gradient(55% 150% at 100% 50%, rgba(253,225,0,.3), transparent 75%), #10181C; transform: translateY(105%); transition: transform .45s cubic-bezier(.3,1.25,.5,1); }
+.fzslip.on { transform: none; }
+.fzslip .top { position: relative; height: 56px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.fzslip .grb { position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: rgba(255,255,255,.3); }
+.fzslip .tl { position: absolute; left: 16px; top: 18px; display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; }
+.fzslip .cnt { min-width: 24px; height: 24px; border-radius: 12px; background: rgba(249,250,250,.08); display: grid; place-items: center; font-size: 13px; }
+.fzslip .tr { position: absolute; right: 16px; top: 16px; }
+.fzslip .bd { padding: 12px 16px 0; display: grid; gap: 8px; }
+.fzslip .nm { font-size: 15px; }
+.fzslip .nm small { display: block; font-size: 12px; color: #8D9295; margin-top: 2px; }
+.fzslip .row { display: flex; gap: 8px; }
+.fzslip .stake { flex: 1; height: 40px; border-radius: 10px; background: rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 15px; }
+.fzslip .stake span { color: #C5C7CA; }
+.fzslip .pb { all: unset; width: 180px; height: 40px; border-radius: 8px; background: #F9FAFA; color: #080E12; font-size: 14px; font-weight: 700; display: grid; place-items: center; cursor: pointer; }
+.fzslip .ret { font-size: 12px; color: #C5C7CA; }
+.fzslip .ret b { color: #F9FAFA; }
+/* 6 · key moment from another match, with what is true now */
+.km { margin-top: 8px; width: 287px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #1B2326; }
+.km .vid { position: relative; height: 120px; background: #000 center/cover no-repeat; }
+.km .vid .ago { position: absolute; left: 8px; top: 8px; padding: 3px 8px; border-radius: 999px; background: rgba(8,14,18,.75); font-size: 11px; font-weight: 700; }
+.km .vid .pl { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: rgba(8,14,18,.6); display: grid; place-items: center; }
+.km .bd { padding: 10px 12px 12px; }
+.km .h { font-size: 14px; font-weight: 700; }
+.km .now { margin-top: 4px; font-size: 12px; color: #C5C7CA; }
+.km .now b { color: #F9FAFA; }
+.km .lbl { margin: 10px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8D9295; }
+.km .o3 .ob { height: 34px; font-size: 12px; padding: 0 8px; }
+.km .o3 .ob b { font-size: 13px; }
+/* 7 · a pick shared as information */
+.pick { margin-top: 8px; width: 270px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(249,250,250,.04); }
+.pick .k { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8D9295; }
+.pick .n { margin-top: 6px; font-size: 14px; font-weight: 700; }
+.pick .m { font-size: 12px; color: #C5C7CA; margin-top: 2px; }
+.pick .i { margin-top: 8px; font-size: 11px; color: #8D9295; }
+/* 8 · your bet, a live mini ticket */
+.mybet { flex: none; display: flex; align-items: center; gap: 10px; margin: 8px 12px 0; padding: 10px 12px; border-radius: 10px; background: #1B2326; border: 1px solid rgba(52,199,89,.35); cursor: pointer; }
+.mybet .ic { width: 28px; height: 28px; border-radius: 8px; background: rgba(52,199,89,.16); display: grid; place-items: center; flex: none; }
+.mybet .t { flex: 1; min-width: 0; }
+.mybet .t small { display: block; font-size: 11px; color: #8D9295; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.mybet .t b { display: block; font-size: 14px; margin-top: 1px; }
+.mybet .st { text-align: right; font-size: 12px; color: #C5C7CA; }
+.mybet .st b { display: block; font-size: 14px; color: #34C759; }
+/* 9 · FanZone presented by DAZN Bet (sponsor header) */
+.spons { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; height: 28px; background: #0C161C; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 11px; color: #8D9295; letter-spacing: .02em; }
+.spons .dzb { height: 18px; font-size: 11px; }
+.msg.sp { animation: spIn .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes spIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* the tap */
+.tap { position: absolute; z-index: 30; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.35); pointer-events: none; opacity: 0; transform: scale(.4); }
+.tap.go { animation: tapA .7s ease-out forwards; }
+@keyframes tapA { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" autoplay muted loop playsinline preload="auto"></video>
+<div class="panel" data-fz-root data-slot="fanzone">
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><button type="button" class="oddsbtn bet-hide" data-show="button" id="oddsBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 7.8 4.5"/><path d="M19.8 16.5A9 9 0 0 1 4.2 16.5"/><path d="M4.2 7.5A9 9 0 0 1 12 3" opacity=".5"/><path d="m9 12 2 2 4-4"/></svg>Odds</button><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="spons bet-hide" data-show="sponsor">FanZone presented by <span class="dzb">DAZN BET</span><span class="rg18">18+ · Play responsibly</span></div>
+  <div class="mybet bet-hide" data-show="mybet"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="t"><small>Your bet</small><b>Bayern to win · €10</b></span><span class="st">Winning<b>€14.50</b></span></div>
+  <section class="fzo bet-hide" data-show="pinned" aria-label="Match odds">
+    <div class="tms"><span class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern München</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt="">Borussia Dortmund</span><span class="lvb">LIVE</span></div>
+    <div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b></button><button type="button" class="ob" data-sel="x">X<b>4.20</b></button><button type="button" class="ob" data-sel="2">2<b>6.50</b></button></div>
+    <div class="ft"><span class="betby">Odds by <span class="dzb">DAZN BET</span></span><span class="rg18">18+ · Play responsibly</span></div>
+  </section>
+  <div class="strip bet-hide" data-show="strip" id="strip"><span class="tm"><img src="assets/poll/logo-fcb.png" alt=""></span><span class="sc">1 – 0</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt=""></span><span class="mn">67'</span><span class="px"><span>1.45</span><span>4.20</span><span>6.50</span></span><svg class="cv" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="#F9FAFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="stripx bet-hide" data-show="strip" id="stripx"><div><div style="padding:12px;border-bottom:1px solid rgba(255,255,255,.1);background:#10181C"><div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b></button><button type="button" class="ob" data-sel="x">X<b>4.20</b></button><button type="button" class="ob" data-sel="2">2<b>6.50</b></button></div><div class="ft" style="display:flex;justify-content:space-between;margin-top:10px"><span class="betby">Odds by <span class="dzb">DAZN BET</span></span><span class="rg18">18+</span></div></div></div></div>
+  <div class="chat" id="chat">
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
+    <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Mai</div><div class="tx">I hope they keep it up like this!</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">The defense is doing well too. They're not giving the opponent any chances.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Bessandro</div><div class="tx">Definitely. The defense is focused.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="uploads/8.png" alt=""></span><div><div class="nm">Chihiro</div><div class="tx">The midfielders are also playing well. Their passes are accurate.</div></div></div>
+    <div class="msg" style="--ring:#FFFA00"><span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Takumi <span class="host">HOST</span></div><div class="tx">Another good chance! Shoot!</div></div></div>
+    <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/19.png" alt=""></span><div><div class="nm">Mirai</div><div class="tx">Ah, so close! The goalkeeper stopped it.</div></div></div>
+  </div>
+  <div class="bar" id="bar">
+    <div class="compose">
+      <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span>
+      <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx" data-rx="assets/reactions-bar/r1.png" aria-label="Cheer"><img src="assets/reactions-bar/r1.png" alt=""></button>
+      <button type="button" class="trx" data-rx="assets/reactions-bar/r2.png" aria-label="Like"><img src="assets/reactions-bar/r2.png" alt=""></button>
+    </div>
+  </div>
+  <div class="fzslip" id="slip"><div class="top"><span class="grb"></span><div class="tl"><span class="cnt">1</span>selection<b>@1.45</b></div><div class="tr"><span class="dzb">DAZN BET</span></div></div>
+    <div class="bd"><div class="nm">Bayern München<small>Match result · Bayern v Dortmund · LIVE 67'</small></div><div class="row"><div class="stake"><span>€</span><b>10.00</b></div><button type="button" class="pb" id="place">Place bet in DAZN Bet</button></div><div class="ret">Returns <b>€14.50</b> · 18+ · Play responsibly</div></div></div>
+</div>
+<div class="home"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Odds"><div class="grab"></div>
+  <div class="ev"><div class="t"><img src="assets/poll/logo-fcb.png" alt="">Bayern München</div><div class="sc">1 – 0<small>LIVE · 67'</small></div><div class="t"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</div></div>
+  <h4>Match result</h4><div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b></button><button type="button" class="ob" data-sel="x">X<b>4.20</b></button><button type="button" class="ob" data-sel="2">2<b>6.50</b></button></div>
+  <h4>Both teams to score</h4><div class="o3" style="grid-template-columns:1fr 1fr"><button type="button" class="ob" data-sel="y">Yes<b>2.10</b></button><button type="button" class="ob" data-sel="n">No<b>1.70</b></button></div>
+  <button type="button" class="more">More markets in <span class="dzb">DAZN BET</span></button>
+  <div class="rg"><span class="rg18">18+ · Odds are simulated · Play responsibly</span></div>
+</div>
+<div class="tap" id="tap"></div>
+<script src="assets/js/fz-chat.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var chat = $("chat"), pin = $("pin"), hd = $("pinHd"), T = [];
+  function msg(m, live) {
+    var el = document.createElement("div");
+    el.className = "msg" + (live ? " live" : ""); el.style.setProperty("--ring", m[2]);
+    el.innerHTML = '<span class="av"><img alt=""></span><div><div class="nm"></div></div>';
+    el.querySelector("img").src = m[1];
+    var nm = el.querySelector(".nm"); nm.textContent = m[0];
+    if (m[4]) { var h = document.createElement("span"); h.className = "host"; h.textContent = "HOST"; nm.appendChild(document.createTextNode(" ")); nm.appendChild(h); }
+    var body = el.children[1];
+    if (m[5]) { var r = document.createElement("img"); r.className = "rxm"; r.src = m[5]; r.alt = ""; body.appendChild(r); }
+    else { var t = document.createElement("div"); t.className = "tx"; t.textContent = m[3]; body.appendChild(t); }
+    chat.appendChild(el);
+    var all = chat.querySelectorAll(".msg"); if (all.length > 16) all[0].remove();
+  }
+  var POOL = [
+    ["Leon_09", "uploads/12.png", "#DC052D", "Mia san mia! Let's go Bayern"],
+    ["Marta", "uploads/14.png", "#FFFA00", "Nervous times, 10 minutes left and one goal in it. I can’t watch, I’m hiding behind the sofa 😅"],
+    ["Jonas", "uploads/14.png", "#DC052D", "Musiala is everywhere tonight, dropping deep, then popping up in the box a second later. Dortmund can’t pick him up"],
+    ["Misaki", "assets/pinned/host-avatar.png", "#FFFA00", "What a pass from Kimmich!", 1],
+    ["Hina", "uploads/13.png", "#DC052D", "That save from Neuer, unreal. 39 years old and still making reflex stops like that"],
+    ["Daniel432", "uploads/18.png", "#FFFA00", "Ref needs to check that one, it looked like a shirt pull on the edge of the box to me"],
+    ["Aiko", "uploads/8.png", "#7CC4FF", "The noise in the stadium right now is unbelievable, you can hear it through the TV"],
+    ["Takumi", "assets/pinned/host-avatar.png", "#FFFA00", "Who's scoring next? Drop your picks", 1]
+  ];
+  var i = 0;
+  // one chat for the whole deck (assets/js/fz-chat.js): the same messages as the phone next to this one, on the same clock
+  if (window.FZCHAT) {
+    var fzA = function (m) { return [m.name, m.avatar, m.host ? "#FFFA00" : "#7CC4FF", m.text, m.host ? 1 : 0]; };
+    [].forEach.call(chat.querySelectorAll(".msg"), function (e) { e.remove(); });
+    FZCHAT.recent(9).forEach(function (m) { msg(fzA(m), false); });
+    FZCHAT.onTick(function (m) { msg(fzA(m), true); });
+  } else setInterval(function () { msg(POOL[i++ % POOL.length], true); }, 2600);
+  [].forEach.call(document.querySelectorAll("[data-rx]"), function (b) {
+    b.addEventListener("click", function () {
+      var r = b.getBoundingClientRect(), f = document.createElement("img");
+      f.className = "fly"; f.src = b.getAttribute("data-rx"); f.alt = "";
+      f.style.left = r.left + "px"; f.style.top = r.top + "px";
+      f.style.setProperty("--dx", (Math.random() * 60 - 40) + "px"); f.style.setProperty("--r", (Math.random() * 30 - 15) + "deg");
+      document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
+    });
+  });
+
+  // ---------- DAZN Bet placements: one state at a time ----------
+  var ODDS = '<div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b></button><button type="button" class="ob" data-sel="x">X<b>4.20</b></button><button type="button" class="ob" data-sel="2">2<b>6.50</b></button></div>';
+  var extra = [];   // messages added for a state, removed when the state changes
+  function special(html) { var el = document.createElement("div"); el.className = "msg sp"; el.innerHTML = html; chat.appendChild(el); extra.push(el); return el; }
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function tapAt(el) { if (!el) return; var r = el.getBoundingClientRect(), t = $("tap"); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
+  function sheet(on) { $("sheet").classList.toggle("on", on); $("scrim").classList.toggle("on", on); }
+  function slip(on) { $("slip").classList.toggle("on", on); }
+  function pick(btn) { [].forEach.call(document.querySelectorAll(".ob.on"), function (b) { b.classList.remove("on"); }); if (btn) btn.classList.add("on"); }
+  document.addEventListener("click", function (e) {
+    var ob = e.target.closest && e.target.closest(".ob");
+    if (ob && e.isTrusted) { clear(); pick(ob); sheet(false); slip(true); return; }
+    if (e.target.closest && e.target.closest("#oddsBtn") && e.isTrusted) { clear(); sheet(true); return; }
+    if (e.target.id === "scrim") { sheet(false); return; }
+    if (e.target.closest && e.target.closest("#strip")) { $("stripx").classList.toggle("on"); $("strip").classList.toggle("open"); return; }
+    if (e.target.closest && e.target.closest("#place")) { slip(false); pick(null); }
+  });
+  function clear() { T.forEach(clearTimeout); T = []; }
+  var STATES = {
+    pinned: function () { later(function () { var b = document.querySelector('.fzo .ob[data-sel="1"]'); tapAt(b); later(function () { pick(b); slip(true); }, 250); }, 3200); },
+    message: function () {
+      later(function () {
+        special('<span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">1–0 Bayern! Here are the odds right now:</div><div class="card"><div class="tms"><span class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern</span><span class="lvb">LIVE 67\'</span><span class="tm">Dortmund<img src="assets/poll/logo-bvb.png" alt=""></span></div>' + ODDS + '<div class="ft"><span class="betby">Odds by <span class="dzb">DAZN BET</span></span><span class="rg18">18+</span></div></div></div>');
+      }, 600);
+    },
+    button: function () { later(function () { tapAt($("oddsBtn")); later(function () { sheet(true); }, 250); }, 1600); },
+    strip: function () { later(function () { tapAt($("strip")); later(function () { $("stripx").classList.add("on"); $("strip").classList.add("open"); }, 250); }, 2200); },
+    betslip: function () { STATES.pinned.call(); },
+    moment: function () {
+      later(function () {
+        special('<span class="av"><img src="assets/pinned/host-avatar.png" alt=""></span><div><div class="nm">Misaki <span class="host">HOST</span></div><div class="tx">Meanwhile in Leipzig 👀</div><div class="km"><div class="vid" style="background-image:url(pred/img/card-leipzig.jpg);background-position:center 30%"><span class="ago">Goal · 58\' · 4 min ago</span><span class="pl"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="#F9FAFA"/></svg></span></div><div class="bd"><div class="h">Leipzig 1–1 Leverkusen</div><div class="now">Now: <b>1–1 · 62\'</b></div><div class="lbl">Current odds · now, not at the goal</div><div class="o3"><button type="button" class="ob">1<b>2.60</b></button><button type="button" class="ob">X<b>2.90</b></button><button type="button" class="ob up">2<b>3.10</b></button></div></div></div></div>');
+      }, 600);
+    },
+    share: function () {
+      later(function () {
+        special('<span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Called it before kick-off 😎</div><div class="pick"><div class="k"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8D9295" stroke-width="2"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4Z"/></svg>Leon_09\'s pick</div><div class="n">Kane to score anytime</div><div class="m">Bayern v Dortmund · placed before kick-off</div><div class="i">Shared as information · no stake, no price</div></div></div>');
+      }, 600);
+    },
+    mybet: function () {},
+    sponsor: function () {}
+  };
+  var SHOWS = { pinned: "pinned", betslip: "pinned", button: "button", strip: "strip", mybet: "mybet", sponsor: "sponsor" };
+  function set(id) {
+    clear(); sheet(false); slip(false); pick(null); $("stripx").classList.remove("on"); $("strip").classList.remove("open");
+    extra.forEach(function (e) { e.remove(); }); extra = [];
+    if (!STATES[id]) id = "pinned";
+    [].forEach.call(document.querySelectorAll("[data-show]"), function (el) { el.classList.toggle("bet-hide", el.getAttribute("data-show") !== SHOWS[id]); });
+    STATES[id]();
+  }
+  var q = (location.search.match(/[?&]v=(\w+)/) || [])[1] || "pinned";
+  set(q);
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") { q = d.id; set(q); } else if (d.fz === "shown") set(q); });
+})();
+</script>
+</body>
+</html>
