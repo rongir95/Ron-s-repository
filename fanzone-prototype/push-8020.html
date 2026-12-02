@@ -149,8 +149,12 @@ body.opened .appv iframe { transform: none; }
   }
   n.addEventListener("click", function () { T.forEach(clearTimeout); T = []; n.classList.add("in"); if (!FOL) { openApp(); return; } peek(!n.classList.contains("open")); });
   var synced = false;
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync") { synced = true; play(); } else if (d.fz === "shown" && synced) play(); });
-  if (window.parent === window) play(); else setTimeout(function () { if (!synced) { synced = true; play(); } }, 2500);
+  // ?wait=1 (in the deck): the phone joins the slide later and plays when told ({fz:"reveal"})
+  var WAIT = /[?&]wait=1/.test(location.search) && window.parent !== window;
+  window.addEventListener("message", function (e) { var d = e.data || {};
+    if (WAIT) { if (d.fz === "reveal") play(); else if (d.fz === "shown") reset(); return; }
+    if (d.fz === "sync") { synced = true; play(); } else if (d.fz === "shown" && synced) play(); });
+  if (window.parent === window) play(); else if (!WAIT) setTimeout(function () { if (!synced) { synced = true; play(); } }, 2500);
 })();
 </script>
 <script>

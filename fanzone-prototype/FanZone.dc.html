@@ -8147,7 +8147,7 @@ class Component extends DCLogic {
     var r = b.getBoundingClientRect(), t = document.createElement("i");
     t.style.cssText = "position:fixed;z-index:99999;left:" + (r.left + r.width / 2 - 22) + "px;top:" + (r.top + r.height / 2 - 22) + "px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none;transition:transform .5s ease-out,opacity .5s ease-out;transform:scale(.4);opacity:0";
     document.body.appendChild(t); requestAnimationFrame(function () { t.style.transform = "scale(1)"; t.style.opacity = "1"; setTimeout(function () { t.style.transform = "scale(1.3)"; t.style.opacity = "0"; }, 250); });
-    setTimeout(function () { t.remove(); set(b, true); if (/[?&#]fnotif=1/.test(location.href)) setTimeout(fzReplyNotif, 2600); }, 300);
+    setTimeout(function () { t.remove(); set(b, true); try { parent.postMessage({ fz: "followed" }, "*"); } catch (e) {} if (/[?&#]fnotif=1/.test(location.href)) setTimeout(fzReplyNotif, 2600); }, 300);
     return true;
   };
   // ?fnotif=1: after the follow, the fan replies and a DAZN notification drops in over the app
