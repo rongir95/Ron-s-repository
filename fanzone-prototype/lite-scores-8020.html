@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Social on Lite Fixtures · Scores</title>
+<!-- New: Social on Lite Fixtures (Figma Scores Redesign 2379:384257). A Lite fixture (no stream, here NBA) still carries the social layer:
+     reactions, comments and share under the score. Scroll and the big score folds into a compact bar with the live score. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #080E12; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 6; }
+.sc { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; padding-bottom: 40px; }
+.sc::-webkit-scrollbar { display: none; }
+/* hero: score */
+.hero { position: relative; height: 302px; padding-top: 44px; background: radial-gradient(80% 60% at 0% 30%, rgba(120,130,140,.28), transparent 70%), radial-gradient(70% 70% at 100% 40%, rgba(200,150,20,.32), transparent 70%), #0C1114; }
+.hd { height: 40px; display: flex; align-items: center; justify-content: center; position: relative; font-weight: 700; font-size: 14px; }
+.hd .bk { position: absolute; left: 16px; top: 8px; width: 24px; height: 24px; }
+.sb { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 14px 16px 0; }
+.tm { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; line-height: 18px; text-align: center; }
+.tm img { width: 56px; height: 56px; display: block; }
+.mid { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 6px; min-width: 110px; }
+.mid b { font-size: 24px; line-height: 28px; font-variant-numeric: tabular-nums; }
+.mid small { font-size: 11px; color: #C5C7CA; }
+.clock { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px; background: rgba(249,250,250,.12); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.clock i { width: 6px; height: 6px; border-radius: 50%; background: #E5484D; animation: blink 1.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.qt { margin: 12px 30px 0; font-size: 11px; color: #C5C7CA; font-variant-numeric: tabular-nums; }
+.qt .r { display: grid; grid-template-columns: 1fr 36px 36px 36px 36px 40px; text-align: center; line-height: 22px; }
+.qt .r span:first-child { text-align: left; }
+.qt .r.h { color: #6B7175; }
+.qt .r .t { color: #F9FAFA; }
+.qt .r .t.g { color: #4ADE80; }
+/* competition + follow */
+.cmp { height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(249,250,250,.12); }
+.cmp .l { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.nba { width: 32px; height: 32px; border-radius: 50%; background: #1D428A; display: grid; place-items: center; overflow: hidden; }
+.fol { all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 16px; background: #F9FAFA; color: #0C1114; font-weight: 700; font-size: 14px; display: flex; align-items: center; transition: background .2s, color .2s; }
+.fol.on { background: rgba(249,250,250,.12); color: #F9FAFA; }
+/* social action bar */
+.act { display: flex; gap: 8px; padding: 16px 16px 0; overflow: hidden; }
+.pill { all: unset; flex: none; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 16px; background: #1B2326; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; user-select: none; }
+.pill svg { width: 20px; height: 20px; display: block; }
+.rx { padding: 0 12px 0 0; gap: 0; }
+.rx .me { width: 44px; height: 32px; display: grid; place-items: center; }
+.rx .me img { width: 22px; height: 22px; display: none; }
+.rx.on .me img { display: block; animation: pop .45s cubic-bezier(.3,1.7,.5,1); }
+.rx.on .me svg { display: none; }
+@keyframes pop { from { transform: scale(.3); } }
+.rx .sep { width: 1px; height: 18px; background: rgba(249,250,250,.2); margin-right: 10px; }
+.rx .sum { display: flex; margin-right: 6px; }
+.rx .sum img { width: 20px; height: 20px; margin-left: -6px; display: block; }
+.rx .sum img:first-child { margin-left: 0; }
+.tick { animation: tick .35s ease; }
+@keyframes tick { from { transform: translateY(5px); opacity: .3; } }
+.fly { position: absolute; z-index: 9; width: 30px; height: 30px; pointer-events: none; animation: fly 1.3s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { to { transform: translate(var(--dx), -200px) scale(1.2) rotate(var(--r)); opacity: 0; } }
+/* tabs */
+.tabs { display: flex; gap: 24px; padding: 0 16px; margin-top: 20px; border-bottom: 1px solid rgba(249,250,250,.12); font-size: 14px; color: #C5C7CA; white-space: nowrap; overflow: hidden; background: #080E12; }
+.tabs span { padding: 10px 0 12px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs span.on { color: #F9FAFA; border-color: #FFFA00; }
+/* cards */
+.card { margin: 16px 16px 0; border-radius: 12px; background: linear-gradient(160deg, #1F282D, #11181C); padding: 18px 16px 18px; }
+.card h4 { margin: 0; text-align: center; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.card h4 small { display: block; font-size: 12px; font-weight: 400; color: #C5C7CA; }
+.wp { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; font-size: 20px; font-weight: 700; }
+.wp span { display: flex; align-items: center; gap: 10px; }
+.wp img { width: 34px; height: 34px; }
+.bars { margin-top: 16px; display: flex; gap: 6px; }
+.bars i { height: 6px; border-radius: 3px; background: #F9FAFA; transition: flex-grow 1.2s cubic-bezier(.2,.8,.2,1); }
+.bars i + i { background: #F5B800; }
+.h2h { margin-top: 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; font-size: 13px; font-weight: 700; }
+.h2h .t { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.h2h .t img { width: 48px; height: 48px; }
+.h2h .w { display: flex; align-items: center; gap: 14px; }
+.h2h .w div { display: flex; flex-direction: column; font-size: 22px; line-height: 24px; }
+.h2h .w div small { font-size: 12px; font-weight: 400; color: #C5C7CA; }
+.h2h .w div.lo { color: #8D9295; }
+.h2h .w em { width: 14px; height: 2px; background: #6B7175; display: block; }
+.see { margin: 16px -16px -18px; border-top: 1px solid rgba(249,250,250,.1); height: 48px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.ld { margin-top: 16px; display: grid; grid-template-columns: 44px 1fr auto 1fr 44px; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+.ld + .ld { border-top: 1px solid rgba(249,250,250,.1); padding-top: 16px; }
+.ld .c { font-size: 11px; font-weight: 400; color: #C5C7CA; text-align: center; }
+.ld .r { text-align: right; }
+.ld svg { width: 40px; height: 48px; display: block; }
+.nm { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-top: 6px; }
+.nm small { display: block; font-size: 11px; font-weight: 400; color: #C5C7CA; }
+.nm div:last-child { text-align: right; }
+/* compact bar (scrolled) */
+.cb { position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding-top: 44px; background: #080E12; transform: translateY(-100%); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+body.compact .cb { transform: none; }
+.cb .row { height: 40px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; font-size: 15px; position: relative; font-variant-numeric: tabular-nums; }
+.cb .row img { width: 22px; height: 22px; }
+.cb .row .bk { position: absolute; left: 16px; top: 8px; width: 24px; height: 24px; }
+.cb .row .q { color: #C5C7CA; font-weight: 400; }
+.cb .tabs { margin-top: 4px; }
+.home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #F9FAFA; z-index: 7; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<div class="cb" aria-hidden="true">
+  <div class="row"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><img src="assets/lscore/nets.png" alt=""><span class="sh">36</span><span class="q">Q2 · <span class="ck">08:31</span></span><span class="sa">54</span><img src="assets/lscore/lakers.png" alt=""></div>
+  <div class="tabs"><span class="on">Overview</span><span>H2H</span><span>Box score</span><span>Stats</span><span>Live updates</span></div>
+</div>
+<main class="sc" id="sc" data-fz-root>
+  <section class="hero">
+    <div class="hd"><svg class="bk" viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>NBA</div>
+    <div class="sb">
+      <div class="tm"><img src="assets/lscore/nets.png" alt="">Brooklyn<br>Nets</div>
+      <div class="mid"><b><span class="sh">36</span> - <span class="sa">54</span></b><small>Q2</small><span class="clock"><i></i><span class="ck">08:31</span></span></div>
+      <div class="tm"><img src="assets/lscore/lakers.png" alt="">Los Angeles<br>Lakers</div>
+    </div>
+    <div class="qt">
+      <div class="r h"><span></span><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Total</span></div>
+      <div class="r"><span>BKN</span><span class="t">19</span><span class="t q2h">17</span><span>-</span><span>-</span><span class="t sh">36</span></div>
+      <div class="r"><span>LAL</span><span class="t">28</span><span class="t q2a">26</span><span>-</span><span>-</span><span class="t g sa">54</span></div>
+    </div>
+  </section>
+  <div class="cmp"><span class="l"><span class="nba"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><rect width="7" height="26" fill="#1D428A"/><rect x="7" width="7" height="26" fill="#C8102E"/><circle cx="7" cy="5" r="2.4" fill="#fff"/><path d="M5 8h4l1 7-2 1 1 9H7l-1-8-2-1z" fill="#fff"/></svg></span>NBA</span><button type="button" class="fol" id="fol">Follow</button></div>
+  <div class="act">
+    <button type="button" class="pill rx" id="rx" aria-label="React"><span class="me"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg><img src="assets/reactions/like.png" alt=""></span><span class="sep"></span><span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span><span id="rn">2.1K</span></button>
+    <button type="button" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.98 3c4.35 0 7.88 3.02 7.88 6.75s-3.53 6.75-7.88 6.75c-.99 0-1.93-.16-2.8-.44l-5.07 1.57 1.08-4.46A6.2 6.2 0 0 1 3.1 9.75C3.1 6.02 6.63 3 10.98 3Z"/><path d="M10.1 19.6c.92.3 1.93.46 2.98.46.95 0 1.86-.14 2.71-.39L21.1 21l-1.22-4c.64-.86 1.22-2 1.22-3"/></svg><span id="cn">3.4K</span></button>
+    <button type="button" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 19.5c0-8.6 7.3-10.8 10.5-11.3V4.7L21.5 12 13 19.3v-3.6c-4.2-.2-7.6 1-10.5 3.8z"/></svg>Share</button>
+    <button type="button" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9z"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/></svg></button>
+  </div>
+  <div class="tabs"><span class="on">Overview</span><span>H2H</span><span>Box score</span><span>Stats</span><span>Live updates</span></div>
+  <div class="card">
+    <h4>Win probabilities <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2V11M8 5v.1" stroke-linecap="round"/></svg></h4>
+    <div class="wp"><span><img src="assets/lscore/nets.png" alt=""><span id="wpa">42%</span></span><span><span id="wpb">58%</span><img src="assets/lscore/lakers.png" alt=""></span></div>
+    <div class="bars"><i id="ba" style="flex-grow:42"></i><i id="bb" style="flex-grow:58"></i></div>
+  </div>
+  <div class="card">
+    <h4>Head to head</h4>
+    <div class="h2h"><div class="t"><img src="assets/lscore/nets.png" alt="">Nets</div><div class="w"><div class="lo">5<small>Wins</small></div><em></em><div>7<small>Wins</small></div></div><div class="t"><img src="assets/lscore/lakers.png" alt="">Lakers</div></div>
+    <div class="see">See all <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></div>
+  </div>
+  <div class="card" style="background:linear-gradient(110deg,#2A1A12,#11181C 45%,#11181C 60%,#13281A)">
+    <h4><span>Season leaders<small>(Avg. per game)</small></span></h4>
+    <div class="ld"><svg viewBox="0 0 40 48"><path d="M10 2h6a4 4 0 0 0 8 0h6l1 10 7 3-3 31H5L2 15l7-3z" fill="#E8622A"/><text x="20" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DAZN Oscine,sans-serif">30</text></svg><span>18.7</span><span class="c">Points</span><span class="r">24.3</span><svg viewBox="0 0 40 48"><path d="M10 2h6a4 4 0 0 0 8 0h6l1 10 7 3-3 31H5L2 15l7-3z" fill="#2F6B3A"/><text x="20" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DAZN Oscine,sans-serif">21</text></svg></div>
+    <div class="nm"><div>Jordan Rivers<small>Point Guard</small></div><div>Jordan Rivers<small>Point Guard</small></div></div>
+    <div class="ld"><svg viewBox="0 0 40 48"><path d="M10 2h6a4 4 0 0 0 8 0h6l1 10 7 3-3 31H5L2 15l7-3z" fill="#E8622A"/><text x="20" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DAZN Oscine,sans-serif">88</text></svg><span>9.0</span><span class="c">Rebounds</span><span class="r">4.2</span><svg viewBox="0 0 40 48"><path d="M10 2h6a4 4 0 0 0 8 0h6l1 10 7 3-3 31H5L2 15l7-3z" fill="#2F6B3A"/><text x="20" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="DAZN Oscine,sans-serif">7</text></svg></div>
+    <div class="nm"><div>Lilard Yammy<small>Center</small></div><div>Marcus Thompson<small>Forward</small></div></div>
+  </div>
+</main>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, sc = $("sc"), b = document.body;
+  // the compact score bar comes in once the big score has scrolled away
+  sc.addEventListener("scroll", function () { b.classList.toggle("compact", sc.scrollTop > 230); });
+  // reactions: tap the heart to love it; the count and others' reactions keep coming
+  var rc = 2140, cc = 3400, mine = false;
+  function k(n) { return (n / 1000).toFixed(1) + "K"; }
+  function bump(el, txt) { el.textContent = txt; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+  function fly(src, from) {
+    var r = from.getBoundingClientRect();
+    for (var i = 0; i < 3; i++) (function (j) { setTimeout(function () { var f = document.createElement("img"); f.className = "fly"; f.src = src; f.style.left = (r.left + 10 + j * 6) + "px"; f.style.top = (r.top - 4) + "px"; f.style.setProperty("--dx", (Math.random() * 60 - 20) + "px"); f.style.setProperty("--r", (Math.random() * 40 - 20) + "deg"); b.appendChild(f); setTimeout(function () { f.remove(); }, 1400); }, j * 120); })(i);
+  }
+  $("rx").addEventListener("click", function () { mine = !mine; $("rx").classList.toggle("on", mine); rc += mine ? 1 : -1; bump($("rn"), k(rc)); if (mine) fly("assets/reactions/like.png", $("rx")); });
+  $("fol").addEventListener("click", function () { var on = $("fol").classList.toggle("on"); $("fol").textContent = on ? "Following" : "Follow"; });
+  setInterval(function () { rc += 1 + Math.floor(Math.random() * 4); $("rn").textContent = k(rc); if (Math.random() < .5) { cc += 1 + Math.floor(Math.random() * 3); $("cn").textContent = k(cc); } }, 1800);
+  // the game clock runs; now and then a basket moves the score and the win probability
+  var t = 8 * 60 + 31, h = 36, a = 54;
+  setInterval(function () {
+    t = Math.max(0, t - 1); var s = String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0");
+    document.querySelectorAll(".ck").forEach(function (e) { e.textContent = s; });
+    if (t % 9 === 0) {
+      var home = Math.random() < .45, pts = Math.random() < .3 ? 3 : 2;
+      if (home) h += pts; else a += pts;
+      document.querySelectorAll(".sh").forEach(function (e) { e.textContent = h; });
+      document.querySelectorAll(".sa").forEach(function (e) { e.textContent = a; });
+      var p = Math.round(Math.min(70, Math.max(30, 42 + (h - 36 - (a - 54)) * 1.5)));
+      $("wpa").textContent = p + "%"; $("wpb").textContent = (100 - p) + "%"; $("ba").style.flexGrow = p; $("bb").style.flexGrow = 100 - p;
+    }
+  }, 1000);
+  function show(id) { sc.scrollTo({ top: id === "scrolled" ? 395 : 0, behavior: "smooth" }); }
+  var start = /[?&]v=scrolled/.test(location.search) ? "scrolled" : "top";
+  if (start === "scrolled") { sc.scrollTop = 395; b.classList.add("compact"); }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") show(d.id); });
+})();
+</script>
+</body>
+</html>
