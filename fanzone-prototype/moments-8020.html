@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Social on moments</title>
+<!-- New: Social on moments (Figma FanZone 80-20 200:180410 "Moments - Interact with reaction panel").
+     The moment plays full screen; the reaction panel on the right is open: tap a reaction and it flies up, the comment and share counts tick. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.bg { position: absolute; inset: 0; width: 375px; height: 812px; display: block; }
+/* the moment's progress bar runs */
+.prog { position: absolute; left: 16px; width: 343px; top: 697px; height: 3px; border-radius: 2px; background: rgba(249,250,250,.32); overflow: hidden; }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 25%; background: #F9FAFA; border-radius: 2px; }
+.prog.run i { animation: run 12s linear infinite; }
+@keyframes run { from { width: 25%; } to { width: 100%; } }
+/* tap targets over the reaction panel */
+.rx { position: absolute; left: 311px; width: 48px; height: 46px; margin-top: -23px; border-radius: 50%; cursor: pointer; }
+.rx.hit::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: rgba(255,250,0,.28); box-shadow: 0 0 0 2px #FFFA00; animation: hit .9s ease-out forwards; }
+@keyframes hit { 0% { transform: scale(.6); opacity: 0; } 25% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.fly { position: absolute; z-index: 5; width: 40px; height: 40px; margin: -20px 0 0 -20px; pointer-events: none; animation: fly 1.4s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes fly { 0% { transform: translate(0, 0) scale(.6); opacity: 1; } 100% { transform: translate(var(--dx), -260px) scale(1.3) rotate(var(--r)); opacity: 0; } }
+.cnt { position: absolute; left: 311px; width: 48px; text-align: center; font-size: 14px; line-height: 18px; background: transparent; }
+.cnt span { display: inline-block; padding: 0 4px; border-radius: 4px; background: rgba(0,0,0,.35); }
+.cnt.tick span { animation: tick .35s ease; }
+@keyframes tick { from { transform: translateY(5px); opacity: .3; } }
+.mine { position: absolute; left: 16px; top: 650px; display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: rgba(12,17,20,.72); font-size: 12px; opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease; }
+.mine img { width: 18px; height: 18px; display: block; }
+.mine.on { opacity: 1; transform: none; }
+.tap { position: absolute; z-index: 6; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(255,255,255,.5); pointer-events: none; animation: tapA .7s ease-out forwards; }
+@keyframes tapA { 0% { transform: scale(.4); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+</style>
+</head>
+<body>
+<img class="bg" src="assets/moments/moment-kane.png" alt="Moments: Harry Kane, Bayern" data-fz-root>
+<div class="prog" id="prog"><i></i></div>
+<script>
+(function () {
+  var RX = [["sad", 293], ["angry", 339], ["wow", 389], ["happy", 442], ["cheer", 492], ["like", 537]];
+  var b = document.body, T = [];
+  RX.forEach(function (r) {
+    var d = document.createElement("div"); d.className = "rx"; d.style.top = r[1] + "px"; d.title = r[0]; d.setAttribute("role", "button"); d.setAttribute("aria-label", r[0]);
+    d.addEventListener("click", function () { react(r, d); });
+    b.appendChild(d); r.el = d;
+  });
+  function react(r, d) {
+    d.classList.remove("hit"); void d.offsetWidth; d.classList.add("hit");
+    for (var i = 0; i < 4; i++) (function (k) {
+      setTimeout(function () {
+        var f = document.createElement("img"); f.className = "fly"; f.src = "assets/reactions/" + r[0] + ".png"; f.alt = "";
+        f.style.left = (335 - k * 6) + "px"; f.style.top = r[1] + "px";
+        f.style.setProperty("--dx", (-30 - Math.random() * 70) + "px"); f.style.setProperty("--r", (Math.random() * 40 - 20) + "deg");
+        b.appendChild(f); setTimeout(function () { f.remove(); }, 1500);
+      }, k * 110);
+    })(i);
+  }
+  function tapAt(x, y) { var t = document.createElement("i"); t.className = "tap"; t.style.left = x + "px"; t.style.top = y + "px"; b.appendChild(t); setTimeout(function () { t.remove(); }, 800); }
+  function play() {
+    T.forEach(clearTimeout); T = [];
+    var p = document.getElementById("prog"); p.classList.remove("run"); void p.offsetWidth; p.classList.add("run");
+    T.push(setTimeout(function () { tapAt(335, 492); react(RX[4], RX[4].el); }, 1500));
+    T.push(setTimeout(function () { tapAt(335, 537); react(RX[5], RX[5].el); }, 3600));
+  }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
+  if (window.parent === window) play();
+})();
+</script>
+</body>
+</html>
