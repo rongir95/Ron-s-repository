@@ -191,12 +191,25 @@ html, body { overflow: hidden; }
 .tl .mk svg { width: 16px !important; height: 16px !important; color: #8D9295; transition: color .3s ease; }
 .tl .mk svg path { fill: currentColor !important; stroke: none !important; }
 .tl .mk.on svg, .tl .mk.past svg { color: #0C161C; }
+
+/* ?v=chat: the run of show from a button in the FanZone header; it opens without the Enter / countdown button, the X closes it */
+.rosb { display: none; position: absolute; left: 245px; top: 290px; z-index: 1; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: rgba(249,250,250,.12); cursor: pointer; align-items: center; justify-content: center; }
+.rosb svg { width: 20px; height: 20px; display: block; }
+.rosb i { position: absolute; right: 1px; top: 1px; width: 7px; height: 7px; border-radius: 50%; background: #FFFA00; box-shadow: 0 0 0 2px #1B2326; }
+body.rosv .rosb { display: flex; }
+body.rosv .ft { display: none; }
+body.rosv #wlx { cursor: pointer; }
+body.rosv.noanim .wl { transition: none; }
+.rtap { position: absolute; z-index: 30; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.4); pointer-events: none; opacity: 0; }
+.rtap.go { animation: rtap .7s ease-out forwards; }
+@keyframes rtap { 0% { opacity: 0; transform: scale(.4) } 25% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.3) } }
 </style>
 </head>
 <body data-fz-root>
 <iframe class="fz" id="fz" title="FanZone" src="smart-8020.html?s=poll&late=1" tabindex="-1"></iframe>
+<button type="button" class="rosb" id="rosb" aria-label="Tonight's run of show"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="5.5" cy="12" r="2.4" fill="#F9FAFA"/><circle cx="12" cy="12" r="2.4" fill="#F9FAFA"/><circle cx="18.5" cy="12" r="2.4" fill="#0C161C" stroke="#F9FAFA" stroke-width="1.6"/><path d="M12 5.2v2.3M12 16.5v2.3" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button>
 <section class="wl" id="wl" aria-label="Welcome to FanZone">
-  <div class="hd"><img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24"><span class="sp"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  <div class="hd"><img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24"><span class="sp"></span><img id="wlx" src="assets/icons/fz-close.svg" alt="Close" width="20" height="20"></div>
   <div class="hero">
     <i class="side h"></i><i class="side a"></i>
     <img class="cr h" src="assets/vec/bayern.svg" alt="Bayern"><span class="vs">VS</span><img class="cr a" src="assets/poll/logo-bvb.png" alt="Dortmund">
@@ -266,8 +279,33 @@ html, body { overflow: hidden; }
     // FanZone opens on the chat; the poll arrives a few seconds later
     try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 3500 }, "*"); } catch (e) {}
   }
+  var CHAT = /[?&]v=chat/.test(location.search);
+  if (CHAT) document.body.classList.add("rosv");
+  function rtap(el) { var t = document.querySelector(".rtap"); if (!t) { t = document.createElement("i"); t.className = "rtap"; document.body.appendChild(t); } var r = el.getBoundingClientRect(); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
+  // open the run of show over the chat: the ball tours tonight's moments, no countdown
+  function openRos() {
+    T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
+    cards.forEach(function (c) { c.classList.remove("on", "out"); }); mks.forEach(function (k) { k.classList.remove("on", "past"); });
+    $("ball").style.opacity = 0; $("ball").style.left = "0%"; $("lnf").style.width = "0";
+    document.body.classList.remove("noanim", "in"); void document.body.offsetWidth;
+    document.body.classList.remove("entered"); document.body.classList.add("in");
+    M.forEach(function (m, i) { later(function () { step(i); }, 2380 + i * 1890); });
+    var fans = 26940; IV.push(setInterval(function () { fans += Math.round(Math.random() * 24) + 6; $("fans").textContent = fans.toLocaleString("en-US"); }, 700));
+  }
+  function closeRos() { T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = []; document.body.classList.add("entered"); }
+  if (CHAT) {
+    $("rosb").addEventListener("click", function () { openRos(); });
+    $("wlx").addEventListener("click", function () { if (document.body.classList.contains("in") && !document.body.classList.contains("entered")) closeRos(); });
+  }
   function start() {
     T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
+    if (CHAT) {
+      // the chat first; a tap on the header button opens the run of show
+      try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
+      document.body.classList.add("noanim", "entered"); document.body.classList.remove("in");
+      later(function () { rtap($("rosb")); later(openRos, 250); }, 2600);
+      return;
+    }
     document.body.classList.remove("entered", "in"); void document.body.offsetWidth;
     try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
     cards.forEach(function (c) { c.classList.remove("on", "out"); }); mks.forEach(function (k) { k.classList.remove("on", "past"); });

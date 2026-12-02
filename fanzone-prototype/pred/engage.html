@@ -205,7 +205,7 @@ if (/[?&]bet=1/.test(location.search)) { (function () { var r = document.getElem
   [].forEach.call(document.querySelectorAll("button.k, button.hit"), function (b) { b.addEventListener("click", function () { up({ eng: "open", k: b.dataset.k }); }); });
   // the Predictions widget talks to its grandparent; relay it one more level up to the match page wrapper
   window.addEventListener("message", function (e) { var d = e.data || {};
-    if (d.betGo) { var bk = document.querySelector('button.k[data-k="bet"]'); if (!bk) return; rail.scrollTo({ left: bk.offsetLeft - 16, behavior: "smooth" }); setTimeout(function () { bk.classList.add("tapd"); setTimeout(function () { bk.classList.remove("tapd"); up({ eng: "open", k: "bet" }); }, 180); }, 1100); return; }
+    if (d.betGo) { var bk = document.querySelector('button.k[data-k="bet"]'); if (!bk) return; rail.scrollLeft = 0; setTimeout(function () { bk.classList.add("tapd"); setTimeout(function () { bk.classList.remove("tapd"); up({ eng: "open", k: "bet" }); }, 180); }, 1100); return; }
     if (d.pred) up(d); if ("fxMini" in d) { document.body.classList.toggle("mini", !!d.fxMini); if (d.fxMini) rail.scrollLeft = Math.min(rail.scrollLeft, 326 * 3); } });
   // drag with the mouse (and the wheel) to move between the cards; a drag never counts as a tap
   var dragX = null, startL = 0, moved = false, lastX = 0, vx = 0, lastT = 0;
@@ -237,7 +237,9 @@ if (/[?&]bet=1/.test(location.search)) { (function () { var r = document.getElem
     snapTo(Math.round(rail.scrollLeft / 326) + (d > 0 ? 1 : -1));
   }, { passive: false });
   // a gentle hint that the rail scrolls, once
-  setTimeout(function () { rail.scrollTo({ left: 60, behavior: "smooth" }); setTimeout(function () { rail.scrollTo({ left: 0, behavior: "smooth" }); }, 650); }, 1800);
+  // ?bet=1: the row sits still on the first card (DAZN Bet); otherwise a small peek hints that it scrolls
+  if (/[?&]bet=1/.test(location.search)) { rail.style.scrollBehavior = "auto"; rail.scrollLeft = 0; window.addEventListener("load", function () { rail.scrollLeft = 0; }); }
+  else setTimeout(function () { rail.scrollTo({ left: 60, behavior: "smooth" }); setTimeout(function () { rail.scrollTo({ left: 0, behavior: "smooth" }); }, 650); }, 1800);
 })();
 </script>
 </body>
