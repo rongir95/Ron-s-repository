@@ -74,6 +74,8 @@ body.fol .ntf.open .fpv { display: flex; }
 .appv iframe { position: absolute; inset: 0; width: 375px; height: 812px; border: 0; display: block; transform: scale(.94); transition: transform .55s cubic-bezier(.3,.9,.2,1); }
 body.opened .appv { opacity: 1; pointer-events: auto; clip-path: inset(0 0 0 0 round 0); }
 body.opened .appv iframe { transform: none; }
+.appv .appk { transition: transform .55s cubic-bezier(.3,.9,.2,1), opacity .45s ease; }
+.appv .appk.done { opacity: 0; pointer-events: none; }
 .tap.go { animation: tapGo .6s ease-out forwards; }
 @keyframes tapGo { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
 </style>
@@ -110,7 +112,7 @@ body.opened .appv iframe { transform: none; }
 <div class="home"></div>
 <img id="pabloSrc" src="assets/others/av-futcrunch.png" alt="" hidden>
 <i class="tap" id="tap"></i>
-<div class="appv" id="appv"><iframe id="appf" title="DAZN · FanZone" tabindex="-1"></iframe></div>
+<div class="appv" id="appv"><iframe id="appf" title="DAZN · FanZone" tabindex="-1"></iframe><iframe id="appk" class="appk" title="FanZone loading" tabindex="-1"></iframe></div>
 <script>
 (function () {
   var n = document.getElementById("ntf"), tap = document.getElementById("tap"), T = [];
@@ -120,15 +122,19 @@ body.opened .appv iframe { transform: none; }
   // the follow demo: the notification arrives, then a long press opens its preview
   var FOL = /[?&]v=follow/.test(location.search), appf = document.getElementById("appf"), appv = document.getElementById("appv");
   // the app behind the notification: FanZone open on the chat (loaded ahead so it is ready on tap)
-  if (!FOL) appf.src = "smart-8020.html?s=poll&late=1";
+  var appk = document.getElementById("appk");
+  if (!FOL) { appf.src = "smart-8020.html?s=poll&late=1"; appk.src = "skeleton.html?v=new"; }
   function openApp() {
     var r = n.getBoundingClientRect();
     appv.style.setProperty("--t", r.top + "px"); appv.style.setProperty("--l", r.left + "px"); appv.style.setProperty("--r", (innerWidth - r.right) + "px"); appv.style.setProperty("--b", (innerHeight - r.bottom) + "px");
+    appk.classList.remove("done");
     void appv.offsetWidth; document.body.classList.add("opened");
+    // FanZone loads: the skeleton first, then the chat
+    later(function () { appk.classList.add("done"); }, 2600);
     try { appf.contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
   }
   function play() {
-    reset(); document.body.classList.remove("opened");
+    reset(); document.body.classList.remove("opened"); appk.classList.remove("done");
     if (!FOL) {
       // the notification arrives; a tap opens DAZN straight into the FanZone chat
       later(function () { n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
