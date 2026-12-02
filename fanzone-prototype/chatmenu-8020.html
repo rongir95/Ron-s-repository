@@ -245,16 +245,17 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     else if (id === "focus") { mode = "global"; focus = true; paint(); open(false); }
     else { mode = id; focus = false; paint(); open(false); }
   }
-  // the demo: tap the pill, the menu opens, Focus goes on, the menu closes; later the same back to everyone
+  // the demo: open the menu and switch Global -> Local (Germany); then open it again and turn Focus on
   function demo() {
     set("global");
+    var lc = items.filter(function (b) { return b.dataset.m === "local"; })[0];
     later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 1400);
-    later(function () { tapAt($("fcs").querySelector(".tg")); later(function () { focus = true; paint(); }, 200); }, 3200);
-    later(function () { open(false); }, 4400);
-    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 9400);
-    later(function () { tapAt($("fcs").querySelector(".tg")); later(function () { focus = false; paint(); }, 200); }, 11000);
-    later(function () { open(false); }, 12200);
-    later(demo, 15000);
+    later(function () { tapAt(lc); later(function () { mode = "local"; paint(); }, 200); }, 3000);
+    later(function () { open(false); }, 3900);
+    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 7000);
+    later(function () { tapAt($("fcs").querySelector(".tg")); later(function () { focus = true; paint(); }, 200); }, 8600);
+    later(function () { open(false); }, 9800);
+    later(demo, 16000);
   }
   var q = (location.search.match(/[?&]v=(menu|global|local|focus)/) || [])[1];
   seed();
