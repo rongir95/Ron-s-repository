@@ -223,6 +223,15 @@ body.late .sc, body.late .dots { display: none; }
 .tvh ~ .tva span { height: 48px !important; font-size: 15px !important; }
 /* no half-cut chat line peeking out under the card: the top of the chat fades out fully before any text shows */
 .chat { -webkit-mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; mask-image: linear-gradient(transparent 0, transparent 22px, #000 70px) !important; }
+
+/* DAZN Bet live odds as an activation */
+.btm { display: grid; gap: 10px; }
+.btm span { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.btm img { width: 20px; height: 20px; object-fit: contain; }
+.bo3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bo3 .ob { position: relative; height: 40px; border-radius: 8px; background: rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px; color: #8D9295; overflow: hidden; }
+.bo3 .ob b { font-size: 15px; color: #F9FAFA; }
+.bo3 .ob i { position: absolute; left: 14px; bottom: 7px; width: calc(var(--w) * .45); height: 2px; border-radius: 1px; background: var(--c); }
 </style>
 </head>
 <body>
@@ -240,7 +249,7 @@ body.late .sc, body.late .dots { display: none; }
     <button type="button" class="hd" id="hd" aria-expanded="true"><span class="hl" id="hl"></span><span class="pv" id="pv"></span><img class="th" id="th" alt=""><span class="hr"><span class="tm" id="tm"></span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
     <div class="bdw"><div class="bd"><div class="in" id="bd"></div></div></div>
   </section>
-  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="chat" id="chat">
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
     <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Mai</div><div class="tx">I hope they keep it up like this!</div></div></div>
@@ -321,6 +330,7 @@ body.late .sc, body.late .dots { display: none; }
     { id: "game", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.20511 8.82586L3.04324 14.9708C2.74467 16.5499 4.03019 18 5.72863 18C6.92066 18 7.5748 17.4597 8.28338 16.8744C9.1206 16.1829 10.0338 15.4286 12 15.4286C13.9592 15.4286 14.8611 16.1775 15.6913 16.867C16.3995 17.4551 17.0556 18 18.2714 18C19.9698 18 21.2553 16.5499 20.9568 14.9708L19.7949 8.82586C19.4857 7.19068 17.9799 6 16.2211 6C15.3325 6 14.6947 6.21883 14.0636 6.43535C13.4456 6.64735 12.8342 6.85714 12 6.85714C11.1658 6.85714 10.5544 6.64735 9.93644 6.43535C9.30535 6.21883 8.66753 6 7.77887 6C6.0201 6 4.51429 7.19068 4.20511 8.82586ZM17 11C17.5523 11 18 10.5523 18 10C18 9.44772 17.5523 9 17 9C16.4477 9 16 9.44772 16 10C16 10.5523 16.4477 11 17 11ZM16 12C16 12.5523 15.5523 13 15 13C14.4477 13 14 12.5523 14 12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM8.46893 9.26725C8.30785 8.83194 7.69215 8.83194 7.53107 9.26725L7.26951 9.97411C7.21887 10.111 7.11097 10.2189 6.97411 10.2695L6.26725 10.5311C5.83194 10.6922 5.83194 11.3078 6.26725 11.4689L6.97411 11.7305C7.11097 11.7811 7.21887 11.889 7.26952 12.0259L7.53107 12.7327C7.69215 13.1681 8.30785 13.1681 8.46893 12.7327L8.73049 12.0259C8.78113 11.889 8.88903 11.7811 9.02589 11.7305L9.73275 11.4689C10.1681 11.3078 10.1681 10.6922 9.73275 10.5311L9.02589 10.2695C8.88903 10.2189 8.78113 10.111 8.73048 9.97411L8.46893 9.26725Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F9FAFA"/></svg><b>Mini game</b>', tm: false, pv: "Play, bench or sell? 5h 24m left", th: "assets/minigames/pbc-logo.png",
       bd: '<div class="mg"><img class="lg" src="assets/minigames/pbc-logo.png" alt="Play Bench Cut"><b>Bayern vs. Dortmund</b><small>Top picks based on global fan votes</small><img class="cards" src="assets/minigames/pbc-cards.png" alt="Messi: play, Ronaldo: bench, Mbapp\u00e9: sell"><div class="cd"><span>New game starts in</span><div><i><b>05</b>HRS</i><em>:</em><i><b>24</b>MINS</i><em>:</em><i><b id="mgS">48</b>SECS</i></div></div><span class="go">Play now</span></div>' },
   ];
+  KINDS.push({ id: "bet", hl: '<svg class="ic" style="width:48px" viewBox="0 0 48 24" aria-label="DAZN Bet" role="img"><rect width="24" height="24" rx="3" fill="#F7FF1A"/><text x="12" y="11" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="9" letter-spacing=".3" fill="#080E12">DA</text><text x="12" y="20" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="9" letter-spacing=".3" fill="#080E12">ZN</text><text x="27" y="16" font-family="DAZN Oscine, sans-serif" font-weight="800" font-style="italic" font-size="10.5" fill="#F9FAFA">BET</text></svg><b>Live odds</b>', tm: false, pv: "Bayern 1.45 · Draw 4.20 · Dortmund 6.50", th: "", bd: '<div class="btm"><span><img src="assets/poll/logo-fcb.png" alt="">Bayern München</span><span><img src="assets/poll/logo-bvb.png" alt="">Borussia Dortmund</span></div><div class="bo3"><span class="ob">1<b>1.45</b><i style="--w:60%;--c:#F9FAFA"></i></span><span class="ob">X<b>4.20</b><i style="--w:30%;--c:#8D9295"></i></span><span class="ob">2<b>6.50</b><i style="--w:22%;--c:#E5484D"></i></span></div>' });
   KINDS.push({ id: "empty", hl: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#6D7377" stroke-width="1.6" stroke-dasharray="3 3"/></svg><b style="color:#8D9295">Activation</b>', tm: false, pv: "Waiting for an activation", th: "",
     bd: '<div class="ph" style="height:180px"><b>Activation slot</b>Poll, Pinned image, Trivia…</div>' });
   function two(n) { return (n < 10 ? "0" : "") + n; }
@@ -356,7 +366,7 @@ body.late .sc, body.late .dots { display: none; }
     }
     if (auto) {
       later(function () { fold(true); }, first ? 5200 : 6200);
-      later(function () { swapTo((k + 1) % 4); }, first ? 6600 : 7600);
+      later(function () { swapTo((k + 1) % 5); }, first ? 6600 : 7600);
     }
   }
   $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });

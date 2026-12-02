@@ -227,7 +227,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .pin8 .pbo .tms { position: relative; display: grid; gap: 10px; margin-bottom: 14px; }
 .pin8 .pbo .tms .lvb { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
 /* DAZN Bet as an activation of the smart component (One container, every activation) */
-.pin8 .bic { flex: none; width: 24px; height: 24px; display: block; }
+.pin8 .bic { flex: none; width: 48px; height: 24px; display: block; }
 .pin8 .bt { flex: none; font-weight: 700; font-size: 14px; line-height: 1; letter-spacing: .14px; }
 .pin8 .blv { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 12px; font-weight: 700; color: #F9FAFA; }
 .pin8 .blv i { width: 6px; height: 6px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 3px rgba(229,72,77,.2); }
@@ -237,6 +237,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .sdots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
 .sdots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); }
 .sdots i.on { width: 18px; background: #FFFA00; }
+.fzslip { z-index: 21 !important; }
+.msg .bav { padding: 0 !important; border: 0 !important; }
+.msg .bav svg { display: block; width: 32px; height: 32px; }
+.btag { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px; background: rgba(247,255,26,.2); color: #F7FF1A; font-size: 12px; font-weight: 700; text-transform: uppercase; }
 /* ===== aligned with the DAZN Bet integration prototype (Social & Interactive) ===== */
 .ob { position: relative; overflow: hidden; height: 40px; padding: 0 14px; font-size: 13px; color: #8D9295; }
 .ob b { font-size: 15px; }
@@ -328,7 +332,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   </div>
   <div class="spons bet-hide" data-show="sponsor">FanZone presented by <span class="dzb">DAZN BET</span><span class="rg18">18+ · Play responsibly</span></div>
   <div class="mybet bet-hide" data-show="mybet"><div class="l"><span class="ic" style="display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6l6 6z" fill="#34C759"/><path d="M9 14h12l-6 6z" fill="#F0384B"/></svg></span><div><div class="k">Your bet · 2<em>LIVE 67' · 1–0</em></div><div class="n">Bayern to win</div><div class="w">Winning as it stands</div></div><div class="pg"><i></i></div></div><div class="r">Could return<b>€14.50</b></div></div>
-  <section class="pin8 in bet-hide" id="pin" data-show="pinned" aria-label="Live odds" data-motion="live.pin"><button type="button" class="hd" id="pinHd" aria-expanded="true"><svg class="bic" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#F7FF1A"/><text x="12" y="10.6" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="7" fill="#080E12">DAZN</text><text x="12" y="18.4" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="7" fill="#080E12">BET</text></svg><b class="bt">Live odds</b><span class="pv">Bayern 1.45 · Draw 4.20 · Dortmund 6.50</span><span class="blv"><i></i>LIVE 67'</span><img class="cv" src="assets/poll80/chev.svg" alt=""></button><div class="bdw"><div class="bd"><div class="pbo"><div class="tms"><span class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern München</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt="">Borussia Dortmund</span><span class="lvb">LIVE</span></div><div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b><i style="--w:60%;--c:#F9FAFA"></i></button><button type="button" class="ob" data-sel="x">X<b>4.20</b><i style="--w:30%;--c:#8D9295"></i></button><button type="button" class="ob" data-sel="2">2<b>6.50</b><i style="--w:22%;--c:#E5484D"></i></button></div></div></div></div></section>
+  <section class="pin8 in bet-hide" id="pin" data-show="pinned" aria-label="Live odds" data-motion="live.pin"><button type="button" class="hd" id="pinHd" aria-expanded="true"><svg class="bic" viewBox="0 0 48 24" aria-label="DAZN Bet" role="img"><rect width="24" height="24" rx="3" fill="#F7FF1A"/><text x="12" y="11" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="9" letter-spacing=".3" fill="#080E12">DA</text><text x="12" y="20" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="9" letter-spacing=".3" fill="#080E12">ZN</text><text x="27" y="16" font-family="DAZN Oscine, sans-serif" font-weight="800" font-style="italic" font-size="10.5" fill="#F9FAFA">BET</text></svg><b class="bt">Live odds</b><span class="pv">Bayern 1.45 · Draw 4.20 · Dortmund 6.50</span><span class="blv"><i></i>LIVE 67'</span><img class="cv" src="assets/poll80/chev.svg" alt=""></button><div class="bdw"><div class="bd"><div class="pbo"><div class="tms"><span class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern München</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt="">Borussia Dortmund</span><span class="lvb">LIVE</span></div><div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b><i style="--w:60%;--c:#F9FAFA"></i></button><button type="button" class="ob" data-sel="x">X<b>4.20</b><i style="--w:30%;--c:#8D9295"></i></button><button type="button" class="ob" data-sel="2">2<b>6.50</b><i style="--w:22%;--c:#E5484D"></i></button></div></div></div></div></section>
   <div class="sdots bet-hide" data-show="pinned"><i></i><i></i><i></i><i class="on"></i></div>
   <div class="strip bet-hide" data-show="strip" id="strip"><span class="tm"><img src="assets/poll/logo-fcb.png" alt=""></span><span class="sc">1–0</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt=""></span><span class="mn">67'</span><span class="op"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 9 6l6 6z" fill="#34C759"/><path d="M9 14h12l-6 6z" fill="#F0384B"/></svg>Odds<svg class="cv" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="#F9FAFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
   <div class="stripx bet-hide" data-show="strip" id="stripx"><div><div class="fzo"><div class="tms"><span class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern München</span><span class="tm"><img src="assets/poll/logo-bvb.png" alt="">Borussia Dortmund</span><span class="lvb">LIVE</span></div><div class="o3"><button type="button" class="ob" data-sel="1">1<b>1.45</b><i style="--w:60%;--c:#F9FAFA"></i></button><button type="button" class="ob" data-sel="x">X<b>4.20</b><i style="--w:30%;--c:#8D9295"></i></button><button type="button" class="ob" data-sel="2">2<b>6.50</b><i style="--w:22%;--c:#E5484D"></i></button></div></div></div></div>
@@ -419,14 +423,14 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   function tapAt(el) { if (!el) return; var r = el.getBoundingClientRect(), t = $("tap"); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
   function sheet(on) { $("sheet").classList.toggle("on", on); $("scrim").classList.toggle("on", on); }
-  function slip(on) { $("slip").classList.toggle("on", on); }
+  function slip(on) { $("slip").classList.toggle("on", on); $("scrim").classList.toggle("on", on || $("sheet").classList.contains("on")); }
   function pick(btn) { [].forEach.call(document.querySelectorAll(".ob.on"), function (b) { b.classList.remove("on"); }); if (btn) btn.classList.add("on"); }
   $("pinHd").addEventListener("click", function () { $("pin").classList.toggle("shut"); });
   document.addEventListener("click", function (e) {
     var ob = e.target.closest && e.target.closest(".ob");
     if (ob && e.isTrusted) { clear(); pick(ob); sheet(false); slip(true); return; }
     if (e.target.closest && e.target.closest("#oddsBtn") && e.isTrusted) { clear(); sheet(true); return; }
-    if (e.target.id === "scrim") { sheet(false); return; }
+    if (e.target.id === "scrim") { sheet(false); slip(false); pick(null); return; }
     if (e.target.closest && e.target.closest("#strip")) { $("stripx").classList.toggle("on"); $("strip").classList.toggle("open"); return; }
     if (e.target.closest && e.target.closest("#place")) { slip(false); pick(null); }
   });
@@ -434,7 +438,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   var STATES = {
     pinned: function () { later(function () { var b = document.querySelector('#pin .ob[data-sel="1"]'); tapAt(b); later(function () { pick(b); slip(true); }, 250); }, 3200); },
     message: function () {
-      later(function () { var el = special(CARDI); el.classList.add("wide"); }, 600);
+      later(function () { special('<span class="av bav" aria-label="DAZN Bet"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#F7FF1A"/><text x="16" y="14.5" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-size="7.5" fill="#080E12">DAZN</text><text x="16" y="23" text-anchor="middle" font-family="DAZN Oscine, sans-serif" font-weight="800" font-style="italic" font-size="8" fill="#080E12">BET</text></svg></span>' + '<div style="flex:1;min-width:0"><div class="nm">DAZN Bet <span class="btag">Official</span></div><div class="tx">Bayern lead 1–0. The odds right now:</div><div style="margin-top:8px">' + CARDI + '</div></div>'); }, 600);
     },
     button: function () { later(function () { tapAt($("oddsBtn")); later(function () { sheet(true); }, 250); }, 1600); },
     strip: function () { later(function () { tapAt($("strip")); later(function () { $("stripx").classList.add("on"); $("strip").classList.add("open"); }, 250); }, 2200); },
