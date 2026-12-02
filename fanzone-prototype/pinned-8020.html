@@ -253,7 +253,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   // in the deck both phones run on the deck's signal ("shown" / "sync"), exactly like the Current phone; on its own it starts at once
   // the first start waits for the deck's "sync" (all phones on the slide loaded), so a fast-loading phone doesn't open early and then restart
   var synced = false;
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync") { synced = true; play(); } else if (d.fz === "shown" && synced) play(); });
+  var lastPlay = 0;   // a second signal right after the first ("shown" then "sync") does not restart the card
+  function playOnce() { if (Date.now() - lastPlay < 1500) return; lastPlay = Date.now(); play(); }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync") { synced = true; playOnce(); } else if (d.fz === "shown" && synced) playOnce(); });
   if (window.parent === window) play(); ;   // in the deck: no timer of its own (it may be preloaded while another slide shows); the deck's sync starts it
 })();
 </script>

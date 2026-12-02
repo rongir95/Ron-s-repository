@@ -4757,9 +4757,13 @@ class Component extends DCLogic {
       if (d && d.fz === "light") { this.setState({ fzLightLive: !!d.on, fzTyping: false, gzOpen: false }); return; }
       if (d && d.fz === "battle") { if (d.on) this.startBattle(); else this.stopBattle(); return; }
       // in the deck (?fp=1) the pinned image keeps the same beat as Pinned 80-20 next to it: opens right away, folds after ~5 s; "shown"/"sync" replay it
-      if (d && d.fz === "pin") { this.setState({ pinOn: !!d.on, pinExpanded: false }); if (d.on && /[?&]fp=1/.test(location.search) && this._lastSync) this.pinBeat(Date.now() - this._lastSync); /* no signal yet: wait for it, like the 80-20 phone */ return; }
+      if (d && d.fz === "pin") { this.setState({ pinOn: !!d.on, pinExpanded: false }); if (d.on && /[?&]fp=1/.test(location.search) && this._pinSynced && this._lastSync) { this._pinAt = Date.now(); this.pinBeat(Date.now() - this._lastSync); } /* no signal yet: wait for it, like the 80-20 phone */ return; }
       if (d && (d.fz === "shown" || d.fz === "sync")) this._lastSync = Date.now();
-      if (d && (d.fz === "shown" || d.fz === "sync") && this.state.pinOn && /[?&]fp=1/.test(location.search)) this.pinBeat();
+      // the same rule as Pinned 80-20: the first start waits for the deck's "sync" (every phone on the slide loaded), and a second signal right after does not restart it
+      if (d && (d.fz === "shown" || d.fz === "sync") && this.state.pinOn && /[?&]fp=1/.test(location.search)) {
+        if (d.fz === "sync") this._pinSynced = true;
+        if (this._pinSynced && !(this._pinAt && Date.now() - this._pinAt < 1500)) { this._pinAt = Date.now(); this.pinBeat(); }
+      }
       if (d && d.fz === "quiz") { if (d.on) this.startQuiz(); else this.closeQuiz(); return; }
       if (!d || d.fz !== "poll") return;
       if (d.on) { this._pollKind = (d.kind === "current" || d.kind === "v3") ? d.kind : "v2"; if (this.state.pinExpanded) this.setState({ pinExpanded: false }); this.pollStart(); } else this.pollEnd();
