@@ -37,7 +37,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 /* competition + follow */
 .cmp { height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(249,250,250,.12); }
 .cmp .l { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.nba { width: 32px; height: 32px; border-radius: 50%; background: #1D428A; display: grid; place-items: center; overflow: hidden; }
+.nba { width: 32px; height: 32px; border-radius: 50%; background: #0253A4; display: grid; place-items: center; overflow: hidden; }
+.nba img { width: 32px; height: 32px; display: block; }
 .fol { all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 16px; background: #F9FAFA; color: #0C1114; font-weight: 700; font-size: 14px; display: flex; align-items: center; transition: background .2s, color .2s; }
 .fol.on { background: rgba(249,250,250,.12); color: #F9FAFA; }
 /* social action bar */
@@ -159,7 +160,7 @@ body.s-com #com, body.s-rx #rxs { transform: none; }
       <div class="r"><span>LAL</span><span class="t">28</span><span class="t q2a">26</span><span>-</span><span>-</span><span class="t g sa">54</span></div>
     </div>
   </section>
-  <div class="cmp"><span class="l"><span class="nba"><svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><rect width="7" height="26" fill="#1D428A"/><rect x="7" width="7" height="26" fill="#C8102E"/><circle cx="7" cy="5" r="2.4" fill="#fff"/><path d="M5 8h4l1 7-2 1 1 9H7l-1-8-2-1z" fill="#fff"/></svg></span>NBA</span><button type="button" class="fol" id="fol">Follow</button></div>
+  <div class="cmp"><span class="l"><span class="nba"><img src="assets/lscore/nba.png" alt="NBA"></span>NBA</span><button type="button" class="fol" id="fol">Follow</button></div>
   <div class="act">
     <button type="button" class="pill rx" id="rx" aria-label="React"><span class="me"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg><img src="assets/reactions/like.png" alt=""></span><span class="sep"></span><span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span><span id="rn">2.1K</span></button>
     <button type="button" class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.98 3c4.35 0 7.88 3.02 7.88 6.75s-3.53 6.75-7.88 6.75c-.99 0-1.93-.16-2.8-.44l-5.07 1.57 1.08-4.46A6.2 6.2 0 0 1 3.1 9.75C3.1 6.02 6.63 3 10.98 3Z"/><path d="M10.1 19.6c.92.3 1.93.46 2.98.46.95 0 1.86-.14 2.71-.39L21.1 21l-1.22-4c.64-.86 1.22-2 1.22-3"/></svg><span id="cn">3.4K</span></button>
