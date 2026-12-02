@@ -100,6 +100,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .mi.on .tg { background: #34C759; }
 .mi.on .tg::after { transform: translateX(19px); }
 .msg .av { border: 0 !important; padding: 0 !important; }
+/* See translation (Figma [DEV] Comments 15384:66992): under messages that are not in German */
+.tr { all: unset; display: block; margin-top: 10px; font-size: 12px; line-height: 12px; font-weight: 700; color: #C5C7CA; cursor: pointer; }
+.tr:active { opacity: .6; }
 /* HOST tag (Figma 214:178395 / 23:66791) */
 .host { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 18px; padding: 0 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0 !important; text-transform: uppercase; }
 .host::before { content: ""; display: block; height: 0; }
@@ -201,6 +204,35 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     ["Mia", "Das war knapp!"],
     ["Misaki", "Was für ein Moment! Jetzt schießen!", 1]
   ];
+  // the viewer is in Germany: anything not in German offers a translation
+  var TR = {
+    "Ah, so close! The goalkeeper stopped it. すごい!": "Ah, so knapp! Der Torwart hat ihn gehalten. Wahnsinn!",
+    "Musiala is playing samba football tonight": "Musiala spielt heute Abend Samba-Fußball",
+    "Another good chance! Shoot!": "Wieder eine gute Chance! Schieß!",
+    "Allez Bayern! Olise is everywhere": "Auf geht's, Bayern! Olise ist überall",
+    "Watching from London, what a game": "Ich schaue aus London zu, was für ein Spiel",
+    "Che partita! This is better than Serie A": "Was für ein Spiel! Das ist besser als die Serie A",
+    "Vamos! Kane needs to finish that": "Los! Kane muss das machen",
+    "The midfielders are also playing well. Their passes are accurate.": "Auch das Mittelfeld spielt gut. Die Pässe kommen genau.",
+    "Dortmund look tired already": "Dortmund wirkt schon müde",
+    "Qué golazo casi! So close": "Fast ein Traumtor! So knapp",
+    "What a thrilling moment! Take your shot!": "Was für ein spannender Moment! Jetzt schießen!",
+    "Good morning from Tokyo, it's 3am here": "Guten Morgen aus Tokio, hier ist es 3 Uhr nachts",
+    "Half of you are watching outside Germany tonight. Say hi!": "Die Hälfte von euch schaut heute außerhalb Deutschlands zu. Sagt Hallo!",
+    "Welcome to FanZone! Bayern v Dortmund, Der Klassiker is on.": "Willkommen in der FanZone! Bayern gegen Dortmund, Der Klassiker läuft.",
+    "Kick-off! Who are you backing tonight? Drop your team below.": "Anpfiff! Für wen seid ihr heute? Schreibt euer Team.",
+    "Early pressure from Bayern, Dortmund can't get out.": "Früher Druck von Bayern, Dortmund kommt nicht raus.",
+    "Poll is open: who scores first? Vote now.": "Die Umfrage ist offen: wer trifft zuerst? Jetzt abstimmen.",
+    "Kane with the first shot on target. Kobel holds it.": "Kane mit dem ersten Schuss aufs Tor. Kobel hält.",
+    "Yellow card for Dortmund. That's a tactical foul.": "Gelb für Dortmund. Das war ein taktisches Foul.",
+    "Musiala is everywhere tonight. Rate his first half!": "Musiala ist heute überall. Wie bewertet ihr seine erste Halbzeit?",
+    "Corner for Bayern. Big chance here!": "Ecke für Bayern. Große Chance!"
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".tr"); if (!b) return;
+    var tx = b.parentNode.querySelector(".tx"), on = b.dataset.on !== "1";
+    tx.textContent = on ? TR[b.dataset.src] : b.dataset.src; b.textContent = on ? "See original" : "See translation"; b.dataset.on = on ? "1" : "";
+  });
   function row(nm, fl, tx, host, i) {
     var d = document.createElement("div"); d.className = "msg" + (host ? " h" : "");
     var av = host ? "assets/pinned/host-avatar.png" : AV[i % AV.length];
@@ -210,6 +242,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     if (host) n.insertAdjacentHTML("beforeend", '<span class="host">HOST</span>');
     if (fl) n.insertAdjacentHTML("beforeend", flag(fl));
     d.querySelector(".tx").textContent = tx;
+    if (TR[tx]) { var t = document.createElement("button"); t.type = "button"; t.className = "tr"; t.textContent = "See translation"; t.dataset.src = tx; d.querySelector(".tx").parentNode.appendChild(t); }
     return d;
   }
   var cG = $("cG"), cL = $("cL"), gi = 0, li = 0;
