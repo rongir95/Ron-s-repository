@@ -78,6 +78,8 @@ body.opened .appv iframe { transform: none; }
 .appv .appk.done { opacity: 0; pointer-events: none; }
 .tap.go { animation: tapGo .6s ease-out forwards; }
 @keyframes tapGo { 0% { opacity: 0; transform: scale(.5); } 25% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
+.ntf { transition: top .5s cubic-bezier(.3,.9,.2,1); }
+#ntf0.down { opacity: .92; }
 </style>
 </head>
 <body>
@@ -142,12 +144,13 @@ body.opened .appv iframe { transform: none; }
       later(function () { n.classList.remove("press"); openApp(); }, 3650);
       return;
     }
-    later(function () { n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
-    later(function () { var r = n.getBoundingClientRect(); tap.style.left = (r.left + r.width / 2) + "px"; tap.style.top = (r.top + r.height / 2) + "px"; tap.classList.remove("hold"); void tap.offsetWidth; tap.classList.add("hold"); n.classList.add("press"); }, 3600);
-    later(function () { n.classList.remove("press"); peek(true); }, 4300);
-    later(function () { peek(false); }, 9300);
+    // follow: first "followed you back", then the reply lands on top and pushes it down (an iOS stack)
+    var z = document.getElementById("ntf0");
+    if (z) { z.classList.remove("in", "down"); z.style.top = ""; void z.offsetWidth; }
+    later(function () { var n0 = document.getElementById("ntf0"); (n0 || n).classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
+    later(function () { var n0 = document.getElementById("ntf0"); if (!n0) return; n0.style.top = (300 + n.offsetHeight + 8) + "px"; n0.classList.add("down"); n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 3600);
   }
-  n.addEventListener("click", function () { T.forEach(clearTimeout); T = []; n.classList.add("in"); if (!FOL) { openApp(); return; } peek(!n.classList.contains("open")); });
+  n.addEventListener("click", function () { T.forEach(clearTimeout); T = []; n.classList.add("in"); if (!FOL) { openApp(); return; } });
   var synced = false;
   // ?wait=1 (in the deck): the phone joins the slide later and plays when told ({fz:"reveal"})
   var WAIT = /[?&]wait=1/.test(location.search) && window.parent !== window;
@@ -169,6 +172,10 @@ body.opened .appv iframe { transform: none; }
   document.querySelector(".ntf .th").src = src;
   var f = document.getElementById("fpv"); f.innerHTML = '<img alt=""><div><b>Futcrunch</b><small>Followed by 128 fans · Borussia Dortmund</small></div>'; f.querySelector("img").src = src;
   var a = document.querySelectorAll(".ntf .act span"); a[0].firstChild.textContent = "Follow back"; a[1].textContent = "View profile";
+  var n = document.getElementById("ntf"), n0 = n.cloneNode(true); n0.id = "ntf0";
+  n0.querySelector(".hd b").textContent = "Futcrunch followed you back";
+  n0.querySelector(".tx p").textContent = "You follow each other now \u00b7 Borussia Dortmund fan";
+  n.parentNode.insertBefore(n0, n);
 })();
 </script>
 </body>
