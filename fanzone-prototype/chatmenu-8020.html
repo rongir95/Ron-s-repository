@@ -101,10 +101,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .mi.on .tg::after { transform: translateX(19px); }
 .msg .av { border: 0 !important; padding: 0 !important; }
 /* intro tooltip, in the style of the FanZone tooltips (focus tooltip, Figma 23:98112) */
-.intro { position: absolute; left: 8px; top: 8px; z-index: 7; display: flex; align-items: center; gap: 24px; padding: 16px; border-radius: 8px; background: #F0F2F2; box-shadow: 0 2px 4px rgba(17,24,39,.08); opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .35s cubic-bezier(.3,1.3,.5,1); pointer-events: none; }
+.intro { position: absolute; left: 8px; top: 8px; z-index: 7; display: flex; align-items: flex-start; gap: 16px; padding: 14px 14px 14px 16px; border-radius: 8px; background: #F0F2F2; box-shadow: 0 2px 4px rgba(17,24,39,.08); opacity: 0; transform: translateY(-6px); transition: opacity .25s ease, transform .35s cubic-bezier(.3,1.3,.5,1); pointer-events: none; }
 .intro.on { opacity: 1; transform: none; pointer-events: auto; }
 .intro::before { content: ""; position: absolute; left: var(--ax, 120px); top: -10px; margin-left: -12px; border: solid transparent; border-width: 0 12px 10px; border-bottom-color: #F0F2F2; }
-.intro .in2 { display: flex; align-items: center; gap: 8px; }
+.intro .in2 { display: flex; flex-direction: column; gap: 4px; width: 236px; }
+.intro .r1 { display: flex; align-items: center; gap: 8px; }
+.intro .d { font-size: 13px; line-height: 1.4; color: #4A5155; }
 .intro .new { height: 20px; padding: 0 6px; border-radius: 9999px; background: #FFFA00; display: inline-flex; align-items: center; font-weight: 700; font-size: 12px; letter-spacing: .12px; text-transform: uppercase; color: #060606; }
 .intro .t { font-weight: 700; font-size: 14px; line-height: 1.5; color: #080E12; white-space: nowrap; }
 .intro .x { all: unset; width: 24px; height: 24px; border-radius: 9999px; background: rgba(8,14,18,.06); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
@@ -145,7 +147,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   <div class="rooms">
     <div class="chat" id="cG" aria-label="Global chat"></div>
     <div class="chat off" id="cL" aria-label="Fans in Germany"></div>
-    <div class="intro" id="intro" role="status" aria-label="New chat menu"><div class="in2"><span class="new">New</span><span class="t">Global, Local and Focus are here</span></div><button type="button" class="x" id="introX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#080E12"/></svg></button></div>
+    <div class="intro" id="intro" role="status" aria-label="New chat menu"><div class="in2"><div class="r1"><span class="new">New</span><span class="t">Choose your chat</span></div><span class="d">Talk to fans in Germany, or turn on Focus to see only the host.</span></div><button type="button" class="x" id="introX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.3333 3.79566L12.2046 2.66699L7.99996 6.87961L3.79529 2.66699L2.66663 3.79566L6.87924 8.00033L2.66663 12.205L3.79529 13.3337L7.99996 9.12104L12.2046 13.3337L13.3333 12.205L9.12068 8.00033L13.3333 3.79566Z" fill-rule="evenodd" clip-rule="evenodd" fill="#080E12"/></svg></button></div>
     <div class="fbar" id="fbar"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 4.2 8.3 8H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h.6l1.3 4.2a1 1 0 0 0 1 .8h1.4a.8.8 0 0 0 .8-1L9.2 15h-.9l9.2 3.8a.8.8 0 0 0 1.1-.7V4.9a.8.8 0 0 0-1.1-.7Z" fill="currentColor"/></svg>Focus · host messages only</div>
   </div>
   <div class="bar">
