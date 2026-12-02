@@ -339,10 +339,17 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .sc.fzj .pred { display: none !important; }
 .sc.fzj .card .tile { border-bottom: 1px solid rgba(249,250,250,.06); }
 .sc.fzj .card:not(.lv) .tile { border-radius: 12px; }
-.sc .lvtag { position: absolute; right: 8px; top: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; height: 16px; padding: 0 6px; border-radius: 3px; background: #D12424; color: #fff; font-size: 10px; font-weight: 700; }
-.sc .lvtag i { width: 4px; height: 4px; border-radius: 50%; background: #fff; }
-.sc.fzj .strip .join { width: auto; padding: 0 10px 0 14px; display: flex; align-items: center; gap: 4px; }
+.sc .lvtag { position: absolute; left: 272px; top: 0; z-index: 1; display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 0 0 3px 3px; background: #D12424; color: #F9FAFA; font-size: 10px; line-height: 7px; font-weight: 400; }
+.sc .lvtag span { display: inline-flex; align-items: center; gap: 2px; font-weight: 700; }
+.sc .lvtag i { width: 4px; height: 4px; border-radius: 50%; background: #F9FAFA; }
+/* Join (Figma 19735:159946): 73 x 26 pill, 12px from the right, centred in the 50px strip */
+.sc.fzj .strip .join { position: absolute; right: 12px; top: 11px; width: 73px; height: 26px; box-sizing: border-box; padding: 0 0 0 16px; border-radius: 9999px; background: rgba(249,250,250,.12); display: flex; align-items: center; gap: 2px; line-height: 1; }
+.sc.fzj .strip .join b { position: static; font-size: 14px; line-height: 21px; font-weight: 700; color: #F9FAFA; }
+.sc.fzj .strip .join svg { width: 12px; height: 12px; display: block; }
 .sc.fzj .strip .join i { display: none; }
+.sc.fzj .strip .fans img { width: 24px; height: 24px; }
+.sc.fzj .strip p { font-size: 14px; color: #C5C7CA; }
+.sc.fzj .wt { font-size: 12px; font-weight: 400; }
 .sc.fzj .strip { cursor: pointer; }
 .fzjv { position: absolute; inset: 0; z-index: 60; transform: translateX(100%); transition: transform .5s cubic-bezier(.32,.72,0,1); background: #080E12; box-shadow: -20px 0 40px rgba(0,0,0,.5); }
 .fzjv.on { transform: none; }
@@ -590,8 +597,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   // the live match: Live 87' and Match info (no stream), the FanZone strip with Join
   var wt = live.querySelector(".wt"); if (wt) wt.innerHTML = "Match info";
   live.querySelector(".tile").style.position = "relative";
-  live.querySelector(".tile").insertAdjacentHTML("afterbegin", '<span class="lvtag">Live<i></i>87\u2019</span>');
-  var jn = live.querySelector(".strip .join"); if (jn) jn.innerHTML = '<b>Join</b><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="#F9FAFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  live.querySelector(".tile").insertAdjacentHTML("afterbegin", '<span class="lvtag">Live<span><i></i>87\u2019</span></span>');
+  var jn = live.querySelector(".strip .join"); if (jn) jn.innerHTML = '<b>Join</b><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#F9FAFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // stack the cards again now the Predict rows are gone
   var y = parseInt(live.style.top, 10);
   cards.forEach(function (c) { c.style.top = y + "px"; y += c.offsetHeight + 16; });
