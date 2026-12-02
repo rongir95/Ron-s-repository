@@ -41,7 +41,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .pm .card { gap: 6px; }
 .pm-t { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #C5C7CA; white-space: nowrap; }
 .pm-t svg { display: block; flex: none; }
-.pm-t em { font-style: normal; font-weight: 700; color: #FFFA00; font-variant-numeric: tabular-nums; }
+.pm-t em { font-style: normal; font-weight: 700; color: #F9FAFA; font-variant-numeric: tabular-nums; }
 .pm-q { margin: 0; font-weight: 700; font-size: 14px; line-height: 17px; }
 .pm-o { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } /* 2 x 2: half the height of a list */
 .pm-o button { all: unset; position: relative; overflow: hidden; box-sizing: border-box; height: 28px; padding: 0 8px 0 4px; border-radius: 8px; background: rgba(249,250,250,.10); display: flex; align-items: center; gap: 6px; cursor: pointer; transition: background-color .2s ease; }
@@ -65,7 +65,7 @@ html, body { margin: 0; width: 812px; height: 375px; overflow: hidden; backgroun
 .pm.voted .pm-o .pc { opacity: 1; }
 .pm-o button.mine { box-shadow: inset 0 0 0 1.5px #FFFA00; }
 .pm-o button.mine .f { background: rgba(255,250,0,.22); }
-.pm-bar { height: 2px; border-radius: 2px; background: rgba(249,250,250,.1); overflow: hidden; }
+.pm-bar { display: none !important; height: 2px; border-radius: 2px; background: rgba(249,250,250,.1); overflow: hidden; }
 .pm-bar i { display: block; height: 100%; background: #FFFA00; transform-origin: left; transition: transform 1s linear; }
 .pm .btn .pm-ic { width: 16px; height: 16px; display: block; flex: none; }
 .pm-f { display: none; font-size: 12px; line-height: 15px; color: #C5C7CA; }

@@ -82,17 +82,17 @@ body.open .bub { opacity: 1; transform: none; }
 .ac small { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 12px; color: #C5C7CA; }
 .ac small i { width: 3px; height: 3px; border-radius: 50%; background: #8D9295; }
 .ac small u { text-decoration: none; cursor: pointer; }
-.ac.new { animation: acIn .6s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes acIn { from { opacity: 0; transform: translateY(-10px); max-height: 0; padding: 0; } to { opacity: 1; transform: none; max-height: 120px; } }
-.ac.new .k { color: #FFFA00; }
+.ac.new { animation: acIn 1s ease both; }
+@keyframes acIn { from { opacity: 0; max-height: 0; padding: 0; } to { opacity: 1; max-height: 120px; } }
+.ac.new .k { color: #C5C7CA; }
 
 /* focus on the Activity feed: the rest of the profile dims, the feed lifts on a spotlight card */
-.feed { position: relative; margin: 20px 8px 0; padding: 4px 0 6px; border-radius: 16px; transition: background .5s ease, box-shadow .5s ease; }
+.feed { position: relative; margin: 20px 8px 0; padding: 4px 0 6px; border-radius: 16px; transition: background 1.2s ease, box-shadow 1.2s ease; }
 .feed .sec { margin-top: 12px !important; display: flex; align-items: center; gap: 8px; }
-.newtag { padding: 2px 6px; border-radius: 999px; background: rgba(255,250,0,.2); color: #FFFA00; font-size: 11px; font-weight: 700; letter-spacing: .12px; line-height: 14px; opacity: 0; transition: opacity .4s ease; }
-.dim { position: absolute; inset: 0; z-index: 3; background: rgba(4,7,9,.62); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.newtag { padding: 2px 6px; border-radius: 999px; background: rgba(249,250,250,.12); color: #F9FAFA; font-size: 11px; font-weight: 700; letter-spacing: .12px; line-height: 14px; opacity: 0; transition: opacity .4s ease; }
+.dim { position: absolute; inset: 0; z-index: 3; background: rgba(4,7,9,.45); opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
 body.focus .dim { opacity: 1; }
-body.focus .feed { z-index: 4; background: #161E22; box-shadow: 0 0 0 1px rgba(255,250,0,.45), 0 18px 40px rgba(0,0,0,.5); }
+body.focus .feed { z-index: 4; background: #161E22; box-shadow: 0 12px 32px rgba(0,0,0,.35); }
 body.focus .newtag { opacity: 1; }
 .scr > *:not(.feed):not(.dim) { position: relative; z-index: 1; }
 .acts { padding: 0 8px !important; }
@@ -147,7 +147,7 @@ body.focus .newtag { opacity: 1; }
   // new activity lands at the top of Latest activity while you look
   function play() {
     T.forEach(clearTimeout); T = []; if (added) { added.remove(); added = null; } scr.scrollTop = 0; document.body.classList.remove("focus");
-    T.push(setTimeout(function () { scr.scrollTo({ top: document.getElementById("feed").offsetTop - 120, behavior: "smooth" }); }, 1200));
+    T.push(setTimeout(function () { scr.scrollTo({ top: document.getElementById("feed").offsetTop - 120, behavior: "smooth" }); }, 1500));
     T.push(setTimeout(function () { var d = document.querySelector(".dim"); d.style.height = scr.scrollHeight + "px"; d.style.bottom = "auto"; document.body.classList.add("focus"); }, 1900));
     T.push(setTimeout(function () {
       added = document.createElement("div"); added.className = "ac new";
