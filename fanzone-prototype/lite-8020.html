@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Social on Lite Fixtures</title>
+<!-- New: Social on Lite Fixtures (Figma Presentations 2026 19393:75416). A Lite fixture has no video stream: the top of the page is a live
+     match tracker (the pitch with both teams and the ball), and FanZone sits under it as usual, so fans still chat around the match. -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.panel { position: absolute; left: 0; right: 0; top: 288px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; margin-top: 8px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+
+/* the region switch, under the header */
+
+/* chat: two rooms; the switch cross-fades them */
+.chat { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 36px); mask-image: linear-gradient(transparent 0, #000 36px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+.chat > * { flex-shrink: 0; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg.live { animation: liveIn .5s cubic-bezier(.2,.8,.2,1) both; overflow: hidden; }
+@keyframes liveIn { from { max-height: 0; opacity: 0; transform: translateY(10px); margin-bottom: -16px; } to { max-height: 120px; opacity: 1; transform: none; margin-bottom: 0; } }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--ring, #8D9295); padding: 2px; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+.host { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .04em; }
+
+/* the tip, once: points at the Local button */
+
+.bar { flex: none; position: relative; padding: 8px 16px 34px; }
+.compose { display: flex; align-items: center; gap: 10px; }
+.compose .me { width: 36px; height: 36px; border-radius: 50%; box-sizing: border-box; border: 2px solid #DC052D; padding: 2px; flex: none; }
+.compose .me img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.compose .in { flex: 1; height: 44px; border-radius: 22px; background: #1B2326; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 16px; font-size: 15px; color: #8D9295; }
+.compose .in img { width: 24px; height: 24px; display: block; }
+.trx { flex: none; width: 44px; height: 44px; display: block; object-fit: contain; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; }
+/* the message bar, the same as every other FanZone screen (Message input 1:44063) */
+.me { width: 40px !important; height: 40px !important; border: 0 !important; padding: 0 !important; background: none !important; color: #D1013B; flex: none; }
+.me svg { display: block; width: 40px; height: 40px; }
+.compose { gap: 12px; }
+.compose .in { flex: 1 1 0; min-width: 0; height: 57px !important; box-sizing: border-box; border-radius: 24px !important; background: #242D33 !important; box-shadow: none !important; border: 1px solid #3D4549; padding: 16px 12px !important; gap: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 16px !important; line-height: 1.55; font-weight: 400; color: #CED0D2 !important; white-space: nowrap; overflow: hidden; }
+.compose .in img { width: 24px; height: 24px; display: block; flex: none; }
+.trx { all: unset; flex: none; width: 38px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 50%; transition: transform .15s ease; }
+.trx img { width: 34px; height: 34px; display: block; object-fit: contain; }
+.trx:active { transform: scale(.88); }
+.bar { padding-left: 12px !important; padding-right: 12px !important; }
+
+/* Lite fixture: no video, the live match tracker (Figma Presentations 2026 19393:75416) */
+.trk { position: absolute; left: 0; top: 44px; width: 375px; height: 252px; background: #0C1114; }
+.pitch { position: absolute; left: 24px; top: 16px; width: 328px; height: 212px; box-sizing: border-box; border-radius: 6px; background: #2A3236; box-shadow: inset 0 0 0 1.5px #4A5458; overflow: hidden; }
+.pitch svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pl { position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; box-sizing: border-box; transition: left 2.2s cubic-bezier(.45,0,.55,1), top 2.2s cubic-bezier(.45,0,.55,1); }
+.pl.h { background: #9EA4A7; box-shadow: 0 0 0 1px rgba(12,17,20,.5); }
+.pl.a { border: 1.5px solid #F9FAFA; background: transparent; }
+.pl.sel { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; border: 2.5px solid #FFFA00; }
+.pl.ball { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: #fff; box-shadow: 0 0 0 1px #0C1114, 0 0 6px rgba(255,255,255,.6); transition: left 1.1s cubic-bezier(.3,0,.3,1), top 1.1s cubic-bezier(.3,0,.3,1); z-index: 2; }
+.pl.ball::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: radial-gradient(circle, #0C1114 0 30%, transparent 32%); }
+.pl.dot::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: #F9FAFA; }
+.msg .av.lt { display: grid; place-items: center; padding: 0; background: #0C1114; font-weight: 700; font-size: 13px; color: #F9FAFA; }
+</style>
+</head>
+<body>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<div class="trk" aria-label="Live match tracker">
+  <div class="pitch" id="pitch">
+    <svg class="lines" viewBox="0 0 328 212" fill="none" stroke="#4A5458" stroke-width="1.5" aria-hidden="true">
+      <line x1="164" y1="0" x2="164" y2="212"/><circle cx="164" cy="106" r="27"/><circle cx="164" cy="106" r="2" fill="#4A5458"/>
+      <rect x="0" y="46" width="52" height="120"/><rect x="0" y="80" width="18" height="52"/><path d="M52 86a24 24 0 0 1 0 40"/>
+      <rect x="276" y="46" width="52" height="120"/><rect x="310" y="80" width="18" height="52"/><path d="M276 86a24 24 0 0 0 0 40"/>
+    </svg>
+  </div>
+</div>
+<div class="panel">
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="chat" id="chat"></div>
+  <div class="bar">
+    <div class="compose">
+      <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="16.29"/></clipPath></defs><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="16.29" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="3.71" y="3.71" width="32.58" height="32.58" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span>
+      <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx" data-rx="assets/reactions-bar/r1.png" aria-label="Cheer"><img src="assets/reactions-bar/r1.png" alt=""></button>
+      <button type="button" class="trx" data-rx="assets/reactions-bar/r2.png" aria-label="Like"><img src="assets/reactions-bar/r2.png" alt=""></button>
+    </div>
+  </div>
+</div>
+<div class="home"></div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // the tracker: Bayern (grey) defend left, Dortmund (white rings) right; the yellow ring is the player on the ball
+  var P = $("pitch");
+  var H = [[30,90],[38,76],[32,100],[27,145],[87,57],[96,60],[72,123],[83,72]], A = [[260,58],[275,48],[268,83],[262,102],[279,128],[294,123],[302,111]];
+  var pls = [];
+  function add(cls, x, y) { var e = document.createElement("i"); e.className = "pl " + cls; e.style.left = x + "px"; e.style.top = y + "px"; P.appendChild(e); pls.push({ e: e, x: x, y: y }); return e; }
+  H.forEach(function (p) { add("h", p[0], p[1]); });
+  A.forEach(function (p, i) { add("a" + (i === 2 || i === 6 ? " dot" : ""), p[0], p[1]); });
+  var sel = add("a sel", 256, 141), ball = add("ball", 22, 135);
+  var t = 0;
+  setInterval(function () {
+    t++;
+    pls.forEach(function (p) { if (p.e === ball || p.e === sel) return; p.e.style.left = (p.x + Math.sin(t * .7 + p.x) * 7) + "px"; p.e.style.top = (p.y + Math.cos(t * .6 + p.y) * 6) + "px"; });
+    sel.style.left = (256 + Math.sin(t * .5) * 10) + "px"; sel.style.top = (141 + Math.cos(t * .5) * 8) + "px";
+    var spots = [[22,135],[70,118],[118,92],[180,104],[236,128],[256,141],[200,80],[120,120]];
+    var s = spots[t % spots.length]; ball.style.left = s[0] + "px"; ball.style.top = s[1] + "px";
+  }, 2200);
+  // the chat around the match
+  var AV = ["uploads/13.png", "uploads/18.png", "uploads/8.png", "assets/avatars/avatar5.png", "uploads/19.png", "uploads/11.png", "assets/avatars/avatar2.png"];
+  var RING = ["#C04BD9", "#7CC4FF", "#6EDB98", "#FF8A3D", "#E5484D"];
+  var M = [
+    ["Chihiro", "The midfielders are also playing well. Their passes are accurate."],
+    ["Bessandro", "No stream for me tonight, but this tracker is all I need 🔥", 0, "B"],
+    ["Mirai", "You can see Dortmund pushing everyone forward now, look at the right side"],
+    ["Misaki", "The energy in the Allianz Arena is absolutely insane tonight!", 1],
+    ["Yu", "This game is way closer than it should be."],
+    ["Leon_09", "Kane drifting wide again, that's where the space is"],
+    ["Takumi", "Following on Lite? Tell us where you're watching from!", 1],
+    ["Aiko", "Ball's back with Bayern, here we go"]
+  ];
+  var chat = $("chat"), i = 0;
+  function row(m, k, live) {
+    var d = document.createElement("div"); d.className = "msg" + (live ? " live" : "");
+    d.style.setProperty("--ring", m[2] ? "#FFFA00" : RING[k % RING.length]);
+    d.innerHTML = m[3] ? '<span class="av lt"></span><div><div class="nm"></div><div class="tx"></div></div>' : '<span class="av"><img alt=""></span><div><div class="nm"></div><div class="tx"></div></div>';
+    if (m[3]) d.querySelector(".av").textContent = m[3]; else d.querySelector("img").src = m[2] ? "assets/pinned/host-avatar.png" : AV[k % AV.length];
+    var n = d.querySelector(".nm"); n.textContent = m[0];
+    if (m[2]) n.insertAdjacentHTML("beforeend", '<span class="host">HOST</span>');
+    d.querySelector(".tx").textContent = m[1];
+    chat.appendChild(d); while (chat.children.length > 12) chat.removeChild(chat.firstChild);
+  }
+  for (i = 0; i < 5; i++) row(M[i], i, false);
+  setInterval(function () { row(M[i % M.length], i, true); i++; }, 2800);
+})();
+</script>
+</body>
+</html>
