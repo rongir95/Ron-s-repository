@@ -441,6 +441,15 @@ body.xp .sbn { transform: none; pointer-events: auto; }
 @keyframes sbnBar { to { transform: scaleX(1); } }
 .sbn-18 { position: absolute; right: 72px; top: 6px; font-size: 8px; font-weight: 700; color: #6D7377; letter-spacing: .04em; }
 .sbn-w, .sbn-d, .sbn-18 { transition: opacity .35s ease .45s; } body:not(.xp) .sbn-w, body:not(.xp) .sbn-d, body:not(.xp) .sbn-18 { opacity: 0; transition-delay: 0s; }
+
+/* Smart component header: the Live odds line and "Presented by DAZN Bet" take turns every few seconds (open and folded) */
+.pin8 .hfl { position: relative; flex: 1; min-width: 0; height: 24px; overflow: hidden; }
+.pin8 .hfa, .pin8 .hfb { position: absolute; inset: 0; display: flex; align-items: center; gap: 6px; transition: transform .7s cubic-bezier(.65,0,.25,1), opacity .5s ease, filter .5s ease; }
+.pin8 .hfb { justify-content: flex-start; gap: 8px; font-size: 12px; color: #8D9295; letter-spacing: .02em; white-space: nowrap; transform: translateY(110%); opacity: 0; filter: blur(3px); }
+.pin8 .hfb .spl { display: block; height: 18px; width: auto; }
+.pin8 .hfb .rg18 { margin-left: auto; font-size: 11px; color: #6D7377; }
+.pin8.alt .hfa { transform: translateY(-110%); opacity: 0; filter: blur(3px); }
+.pin8.alt .hfb { transform: none; opacity: 1; filter: none; }
 </style>
 </head>
 <body>
@@ -616,6 +625,21 @@ body.xp .sbn { transform: none; pointer-events: auto; }
   var q = (location.search.match(/[?&]v=(\w+)/) || [])[1] || "pinned";
   set(q);
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") { q = d.id; set(q); } else if (d.fz === "shown") set(q); });
+})();
+</script>
+<script>
+// the smart component's top line swaps between Live odds and "Presented by DAZN Bet"
+(function () {
+  var hd = document.getElementById("pinHd"), pin = document.getElementById("pin"); if (!hd || !pin) return;
+  var cv = hd.querySelector(".cv"), wrap = document.createElement("span"), a = document.createElement("span"), b = document.createElement("span");
+  wrap.className = "hfl"; a.className = "hfa"; b.className = "hfb";
+  [].slice.call(hd.childNodes).forEach(function (n) { if (n !== cv) a.appendChild(n); });
+  b.innerHTML = '<span>Presented by</span><img class="spl" src="assets/icons/dazn-bet-logo.svg" alt="DAZN Bet"><span class="rg18">18+</span>';
+  wrap.appendChild(a); wrap.appendChild(b); hd.insertBefore(wrap, cv);
+  var t = null;
+  function run() { clearInterval(t); pin.classList.remove("alt"); t = setInterval(function () { pin.classList.toggle("alt"); }, 3500); }
+  run();
+  addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "state" || d.fz === "sync") run(); });
 })();
 </script>
 </body>
