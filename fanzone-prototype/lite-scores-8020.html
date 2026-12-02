@@ -365,5 +365,32 @@ body.fp-open .fp-sheet { transform: none; } body.fp-open .fp-scrim { opacity: 1;
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" || d.fz === "shown") close(); });
 })();
 </script>
+<style>.dmTap{position:absolute;z-index:999;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(249,250,250,.4);pointer-events:none;animation:dmTap .7s ease-out forwards}@keyframes dmTap{0%{transform:scale(.4);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(1.4);opacity:0}}</style>
+<script>
+// ?demo=1 (the deck): tap Comments, the drawer opens and scrolls, closes; tap the reactions, that drawer opens and scrolls, closes; again
+(function () {
+  if (!/[?&]demo=1/.test(location.search)) return;
+  var T = [];
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function tap(el, then) { if (!el) return; var r = el.getBoundingClientRect(), t = document.createElement("i"); t.className = "dmTap"; t.style.position = "fixed"; t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 800); setTimeout(function () { el.click(); }, 220); if (then) setTimeout(then, 220); }
+  function scr(id, y) { var e = document.getElementById(id); if (e) e.scrollTo({ top: y, behavior: "smooth" }); }
+  function closeAll() { tap(document.querySelector(document.body.classList.contains("s-rx") ? "#rxs .x" : "#com .x")); }
+  function cycle() {
+    T.forEach(clearTimeout); T = [];
+    document.body.classList.remove("s-com", "s-rx"); scr("cbd", 0); scr("rbd", 0);
+    later(function () { tap(document.getElementById("cn").parentNode); }, 1500);
+    later(function () { scr("cbd", 260); }, 3300);
+    later(function () { scr("cbd", 0); }, 5600);
+    later(closeAll, 7000);
+    later(function () { tap(document.querySelector(".rx .sum")); }, 8600);
+    later(function () { scr("rbd", 220); }, 10400);
+    later(function () { scr("rbd", 0); }, 12400);
+    later(closeAll, 13800);
+    later(cycle, 15600);
+  }
+  addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") cycle(); });
+  cycle();
+})();
+</script>
 </body>
 </html>
