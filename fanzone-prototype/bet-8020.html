@@ -387,10 +387,10 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .bavd .oi .oau { fill: #12A150; stroke: #12A150; } .bavd .oi .oad { fill: #E5242B; stroke: #E5242B; } .bavd .oi .oas { fill: #080E12; }
 
 /* ---------- 11 · Sponsored: DAZN Bet header, expanded FanZone with an offers banner on top ---------- */
-.panel { transition: top .55s cubic-bezier(.3,.9,.2,1); z-index: 3; }
+.panel { transition: top .75s cubic-bezier(.6,0,.2,1); z-index: 3; }
 .head .sbh { display: none; }
 .head .sblogo { display: block; height: 24px; width: auto; }
-.xpi { transition: transform .45s cubic-bezier(.3,.9,.2,1); cursor: pointer; }
+.xpi { transition: transform .6s cubic-bezier(.6,0,.2,1); cursor: pointer; }
 body.spn .head { background: #F7FF1A; box-shadow: none; }
 body.spn .head .fzlt { display: none !important; }
 body.spn .head .sbh { display: block; }
@@ -400,8 +400,12 @@ body.spn .head .sep { background: rgba(8,14,18,.45); }
 body.xp .panel { top: 134px; }
 body.xp .xpi { transform: rotate(180deg); }
 .sbn { position: absolute; left: 0; top: 62px; width: 375px; height: 72px; z-index: 2; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 14px; box-sizing: border-box;
-  background: radial-gradient(90% 160% at 100% 0%, rgba(247,255,26,.22), transparent 60%), linear-gradient(100deg, #0C161C 0%, #16232A 60%, #1E2C1A 100%); opacity: 0; transform: translateY(-14px); transition: opacity .4s ease .15s, transform .55s cubic-bezier(.3,.9,.2,1) .1s; pointer-events: none; }
-body.xp .sbn { opacity: 1; transform: none; pointer-events: auto; }
+  background: radial-gradient(90% 160% at 100% 0%, rgba(247,255,26,.22), transparent 60%), linear-gradient(100deg, #0C161C 0%, #16232A 60%, #1E2C1A 100%); visibility: hidden; transform: translateY(358px); transition: transform .75s cubic-bezier(.6,0,.2,1); pointer-events: none; }
+/* the banner waits behind FanZone (Figma: y 420) and rises with it to the top */
+body.spn .sbn { visibility: visible; }
+body.xp .sbn { transform: none; pointer-events: auto; }
+.video { transition: filter .75s ease; } body.xp .video { filter: brightness(.55); }
+.sbn-w, .sbn-l { transition: opacity .35s ease .45s; } body:not(.xp) .sbn-w, body:not(.xp) .sbn-l { opacity: 0; transition-delay: 0s; }
 .sbn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #F7FF1A; }
 .sbn-sw { position: absolute; top: -20px; bottom: -20px; width: 60px; left: -80px; background: linear-gradient(90deg, transparent, rgba(247,255,26,.18), transparent); transform: skewX(-20deg); animation: sbnSw 4.2s ease-in-out infinite 1s; pointer-events: none; }
 @keyframes sbnSw { 0% { left: -80px } 40%, 100% { left: 420px } }
