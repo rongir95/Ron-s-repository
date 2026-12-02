@@ -216,7 +216,7 @@ body.ad .adr { transform: none; }
   function play() {
     T.forEach(clearTimeout); T = []; ad(false); scr.scrollTop = 0;
     T.push(setTimeout(function () { scr.scrollTo({ top: document.getElementById("feed").offsetTop - 160, behavior: "smooth" }); }, 1500));
-    T.push(setTimeout(function () { var a = acts.querySelector(".ac"); tapAt(a); a.classList.add("press"); T.push(setTimeout(function () { a.classList.remove("press"); ad(true); }, 260)); }, 3300));
+    T.push(setTimeout(function () { var a = acts.querySelector(".ac"); tapAt(a); a.classList.add("press"); T.push(setTimeout(function () { a.classList.remove("press"); ad(true); }, 260)); }, 5200));
   }
   document.querySelector(".mwl").addEventListener("click", function (e) { var b = e.target.closest(".mwb"); if (!b) return; b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Following" : "Follow"; });
   acts.addEventListener("click", function (e) { if (e.target.closest(".ac")) { T.forEach(clearTimeout); T = []; ad(true); } });
