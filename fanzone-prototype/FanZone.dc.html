@@ -1750,6 +1750,15 @@
                   </div>
                 </sc-if>
               </div>
+              <!-- Follow fans (New, Figma FanZone 80-20 195:180006): Follow button and follower counts; shown with ?follow=1 -->
+              <div class="fz-follow-ui">
+                <div style="height:64px;display:flex;align-items:center;padding:0 24px;">
+                  <button class="fz-follow-btn" type="button" data-name="{{ op.name }}" style="all:unset;box-sizing:border-box;flex:1;min-height:48px;padding:12px;border-radius:16px;background:#F3F4F6;color:#060606;font-family:'DAZN Oscine',sans-serif;font-weight:700;font-size:16px;line-height:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;"><svg class="fz-fck" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8"></path></svg><span class="fz-ftx">Follow {{ op.name }}</span></button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;gap:36px;height:32px;font-family:'DAZN Oscine',sans-serif;font-size:12px;letter-spacing:.12px;color:#C5C7CA;">
+                  <span>Following <b>263</b> fans</span><i style="width:1px;height:31px;background:rgba(249,250,250,.2);display:block;"></i><span>Followed by <b class="fz-fby">127</b> Fans</span>
+                </div>
+              </div>
               <!-- DAZN BET membership banner (Figma 14127:233216 "Privacy row"): shown instead of the label when the Tweak picks the banner style -->
               <sc-if value="{{ op.showBetBanner }}" hint-placeholder-val="{{ false }}">
                 <div style="padding:12px 16px;">
@@ -2251,6 +2260,15 @@
                     </div>
                   </div>
                 </sc-if>
+              </div>
+              <!-- Follow fans (New, Figma FanZone 80-20 195:180006): Follow button and follower counts; shown with ?follow=1 -->
+              <div class="fz-follow-ui">
+                <div style="height:64px;display:flex;align-items:center;padding:0 24px;">
+                  <button class="fz-follow-btn" type="button" data-name="{{ op.name }}" style="all:unset;box-sizing:border-box;flex:1;min-height:48px;padding:12px;border-radius:16px;background:#F3F4F6;color:#060606;font-family:'DAZN Oscine',sans-serif;font-weight:700;font-size:16px;line-height:16px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;"><svg class="fz-fck" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8"></path></svg><span class="fz-ftx">Follow {{ op.name }}</span></button>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:center;gap:36px;height:32px;font-family:'DAZN Oscine',sans-serif;font-size:12px;letter-spacing:.12px;color:#C5C7CA;">
+                  <span>Following <b>263</b> fans</span><i style="width:1px;height:31px;background:rgba(249,250,250,.2);display:block;"></i><span>Followed by <b class="fz-fby">127</b> Fans</span>
+                </div>
               </div>
               <!-- DAZN BET membership banner (Figma 14127:233216 "Privacy row"): shown instead of the label when the Tweak picks the banner style -->
               <sc-if value="{{ op.showBetBanner }}" hint-placeholder-val="{{ false }}">
@@ -4570,7 +4588,8 @@ const FZ_URL_PROPS = (function () {
     if (q.get("slot")) o.fixtureSlot = String(q.get("slot")).slice(0, 60);
     if (["current", "v2", "v3"].indexOf(q.get("poll")) >= 0) o.autoPoll = q.get("poll");
     if (["bayern", "bvb", "neutral"].indexOf(q.get("team")) >= 0) o.presetTeam = q.get("team");
-    if (["quiz", "pin", "battle", "leaderboard", "team", "eb", "typing", "blocked", "liveupdate", "focus"].indexOf(q.get("moment")) >= 0) o.autoMoment = q.get("moment");
+    if (["quiz", "pin", "battle", "leaderboard", "team", "eb", "typing", "blocked", "liveupdate", "focus", "fancard", "mycard"].indexOf(q.get("moment")) >= 0) o.autoMoment = q.get("moment");
+    if (q.get("fan")) o.autoFan = String(q.get("fan")).slice(0, 40);
     if (q.get("sponsor") === "1") o.fzSponsor = true;
     if (q.get("light") === "1") o.fzLight = true;
     if (q.get("fancardtip") === "1") o.fanCardTip = true;
@@ -4711,7 +4730,9 @@ class Component extends DCLogic {
       const m = this.P.autoMoment;
       setTimeout(() => {
         if (this.state.screen !== "fanzone") return;
-        if (m === "leaderboard") this.openLeaderboard(false);
+        if (m === "fancard") { const fp = OTHER_PROFILES.find(o => o.name === (this.P.autoFan || "Futcrunch")) || OTHER_PROFILES[0]; this.openFanCard(fp.name, fp.avatar); }
+        else if (m === "mycard") this.openMeCard();
+        else if (m === "leaderboard") this.openLeaderboard(false);
         else if (m === "eb") this.ebSoon(4000);
         else if (m === "liveupdate") { if (!new URLSearchParams(location.search).get("fp")) this.luSoon(1800); /* in the deck: starts on the deck's "sync" */ }
         else if (m === "focus") this.focusStart();
@@ -8088,6 +8109,34 @@ class Component extends DCLogic {
       saveFollowingStyle: enabledBtn,};
   }
 }
+</script>
+<style>.fz-follow-ui{display:none}html.fz-follow .fz-follow-ui{display:block}.fz-follow-btn .fz-fck{display:none}.fz-follow-btn.on{background:transparent!important;color:#F9FAFA!important;box-shadow:inset 0 0 0 1.5px rgba(249,250,250,.4)!important}.fz-follow-btn.on .fz-fck{display:block;animation:fzFck .4s cubic-bezier(.3,1.7,.5,1)}@keyframes fzFck{from{transform:scale(.3)}}.fz-fby.tick{animation:fzTick .35s ease;color:#F9FAFA}@keyframes fzTick{from{transform:translateY(5px);opacity:.3}}</style>
+<script>
+/* Follow fans (New): ?follow=1 shows a Follow button and the follower counts on another fan's profile */
+(function () {
+  if (!/[?&#]follow=1/.test(location.href)) return;
+  document.documentElement.classList.add("fz-follow");
+  function set(btn, on) {
+    btn.classList.toggle("on", on);
+    var t = btn.querySelector(".fz-ftx"); if (t) t.textContent = on ? "Following" : "Follow " + (btn.getAttribute("data-name") || "");
+    var root = btn.closest(".fz-follow-ui"), n = root && root.querySelector(".fz-fby");
+    if (n) { n.textContent = on ? "128" : "127"; n.classList.remove("tick"); void n.offsetWidth; if (on) n.classList.add("tick"); }
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".fz-follow-btn"); if (!b) return; e.stopPropagation(); set(b, !b.classList.contains("on")); }, true);
+  window.fzFollowDemo = function () {
+    var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (!b) return false;
+    set(b, false);
+    var r = b.getBoundingClientRect(), t = document.createElement("i");
+    t.style.cssText = "position:fixed;z-index:99999;left:" + (r.left + r.width / 2 - 22) + "px;top:" + (r.top + r.height / 2 - 22) + "px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none;transition:transform .5s ease-out,opacity .5s ease-out;transform:scale(.4);opacity:0";
+    document.body.appendChild(t); requestAnimationFrame(function () { t.style.transform = "scale(1)"; t.style.opacity = "1"; setTimeout(function () { t.style.transform = "scale(1.3)"; t.style.opacity = "0"; }, 250); });
+    setTimeout(function () { t.remove(); set(b, true); }, 300);
+    return true;
+  };
+  var played = false;
+  function play() { var n = 0; (function tryIt() { if (n++ > 30) return; var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (b) setTimeout(window.fzFollowDemo, 1300); else setTimeout(tryIt, 400); })(); }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync" && !played) { played = true; play(); } });
+  if (window.parent === window) play();
+})();
 </script>
 </body>
 </html>

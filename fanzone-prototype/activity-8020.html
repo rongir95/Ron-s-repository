@@ -85,6 +85,17 @@ body.open .bub { opacity: 1; transform: none; }
 .ac.new { animation: acIn .6s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes acIn { from { opacity: 0; transform: translateY(-10px); max-height: 0; padding: 0; } to { opacity: 1; transform: none; max-height: 120px; } }
 .ac.new .k { color: #FFFA00; }
+
+/* focus on the Activity feed: the rest of the profile dims, the feed lifts on a spotlight card */
+.feed { position: relative; margin: 20px 8px 0; padding: 4px 0 6px; border-radius: 16px; transition: background .5s ease, box-shadow .5s ease; }
+.feed .sec { margin-top: 12px !important; display: flex; align-items: center; gap: 8px; }
+.newtag { padding: 2px 6px; border-radius: 999px; background: rgba(255,250,0,.2); color: #FFFA00; font-size: 11px; font-weight: 700; letter-spacing: .12px; line-height: 14px; opacity: 0; transition: opacity .4s ease; }
+.dim { position: absolute; inset: 0; z-index: 3; background: rgba(4,7,9,.62); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+body.focus .dim { opacity: 1; }
+body.focus .feed { z-index: 4; background: #161E22; box-shadow: 0 0 0 1px rgba(255,250,0,.45), 0 18px 40px rgba(0,0,0,.5); }
+body.focus .newtag { opacity: 1; }
+.scr > *:not(.feed):not(.dim) { position: relative; z-index: 1; }
+.acts { padding: 0 8px !important; }
 .home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #F9FAFA; z-index: 9; }
 </style>
 </head>
@@ -118,12 +129,14 @@ body.open .bub { opacity: 1; transform: none; }
       <div class="card"><img class="t" src="assets/activity/rec.jpg" alt=""><div><span class="when">TODAY 22:00</span><b>Levante - Sevilla</b><small>La Liga 26/27</small></div><span class="bell"><img src="assets/icons/reminder.svg" alt="" width="16" height="16"></span></div>
       <div class="card"><img class="t" src="assets/home/tile4.jpg" alt=""><div><span class="when">SAT 18:30</span><b>Barcelona - Real Madrid</b><small>LaLiga</small></div><span class="bell"><img src="assets/icons/reminder.svg" alt="" width="16" height="16"></span></div>
     </div>
-    <div class="sec">Latest activity</div>
+    <i class="dim"></i>
+    <section class="feed" id="feed"><div class="sec">Latest activity<span class="newtag">NEW</span></div>
     <div class="acts" id="acts">
       <div class="ac"><img class="t" src="assets/activity/act1.jpg" alt=""><div><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.98 3c4.35 0 7.88 3.02 7.88 6.75s-3.53 6.75-7.88 6.75c-.99 0-1.93-.16-2.8-.44l-5.07 1.57 1.08-4.46A6.2 6.2 0 0 1 3.1 9.75C3.1 6.02 6.63 3 10.98 3Z"/><path d="M10.1 19.6c.92.3 1.93.46 2.98.46.95 0 1.86-.14 2.71-.39L21.1 21l-1.22-4c.64-.86 1.22-2 1.22-3"/></svg>Commented<i></i>1h</span><b>Hope the referee doesn't become the main character tonight</b><small>Getafe vs. Celta Vigo<i></i><u>View</u></small></div></div>
       <div class="ac"><img class="t" src="assets/activity/act2.jpg" alt=""><div><span class="k"><span class="rx2"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""></span>Reacted<i></i>2d</span><b>Taylor vs. Pili: Full Event Highlights</b><small>Matchroom Boxing<i></i><u>View</u></small></div></div>
       <div class="ac"><img class="t" src="assets/home/tile3.jpg" alt=""><div><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.98 3c4.35 0 7.88 3.02 7.88 6.75s-3.53 6.75-7.88 6.75c-.99 0-1.93-.16-2.8-.44l-5.07 1.57 1.08-4.46A6.2 6.2 0 0 1 3.1 9.75C3.1 6.02 6.63 3 10.98 3Z"/><path d="M10.1 19.6c.92.3 1.93.46 2.98.46.95 0 1.86-.14 2.71-.39L21.1 21l-1.22-4c.64-.86 1.22-2 1.22-3"/></svg>Commented<i></i>3d</span><b>Yamal is on another level this season</b><small>Barcelona vs. Girona<i></i><u>View</u></small></div></div>
     </div>
+    </section>
   </div>
 </section>
 <div class="home"></div>
@@ -133,8 +146,9 @@ body.open .bub { opacity: 1; transform: none; }
   document.body.classList.add("open");
   // new activity lands at the top of Latest activity while you look
   function play() {
-    T.forEach(clearTimeout); T = []; if (added) { added.remove(); added = null; } scr.scrollTop = 0;
-    T.push(setTimeout(function () { scr.scrollTo({ top: 360, behavior: "smooth" }); }, 1400));
+    T.forEach(clearTimeout); T = []; if (added) { added.remove(); added = null; } scr.scrollTop = 0; document.body.classList.remove("focus");
+    T.push(setTimeout(function () { scr.scrollTo({ top: document.getElementById("feed").offsetTop - 120, behavior: "smooth" }); }, 1200));
+    T.push(setTimeout(function () { var d = document.querySelector(".dim"); d.style.height = scr.scrollHeight + "px"; d.style.bottom = "auto"; document.body.classList.add("focus"); }, 1900));
     T.push(setTimeout(function () {
       added = document.createElement("div"); added.className = "ac new";
       added.innerHTML = '<img class="t" src="assets/home/tile4.jpg" alt=""><div><span class="k"><span class="rx2"><img src="assets/reactions/cheer.png" alt=""></span>Reacted<i></i>now</span><b>Barcelona - Real Madrid: the line-ups are in</b><small>LaLiga<i></i><u>View</u></small></div>';
