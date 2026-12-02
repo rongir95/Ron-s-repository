@@ -133,6 +133,44 @@ body.mini .slot, body.mini .k p, body.mini .dots { display: none !important; }
 body.mini .k h3 { font-size: 14px; line-height: 18px; }
 body.mini .k h3 .ht { -webkit-line-clamp: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 body.mini .go { height: 28px; font-size: 12px; }
+
+/* DAZN Bet odds mark (Bet integration prototype): up launches green, down answers red */
+.oi { display: block; overflow: visible; flex: none; }
+.oi .oag, .oi .oau, .oi .oad, .oi .oas { transform-box: fill-box; transform-origin: center; }
+.oi .oau, .oi .oad { stroke-width: 1.3; stroke-linejoin: round; }
+.oi .oau { fill: #2fd479; stroke: #2fd479; animation: oaLU 3.6s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oad { fill: #ff5a4a; stroke: #ff5a4a; animation: oaLD 3.6s 1.8s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oat, .oi .oas { opacity: 0; }
+.oi .oas { fill: #fff; stroke: none; }
+.oi .oau.oat.t1 { animation: oaT1U 3.6s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oau.oat.t2 { animation: oaT2U 3.6s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oad.oat.t1 { animation: oaT1D 3.6s 1.8s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oad.oat.t2 { animation: oaT2D 3.6s 1.8s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oag.u .oas { animation: oaSU 3.6s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi .oag.d .oas { animation: oaSD 3.6s 1.8s cubic-bezier(.3,.7,.2,1) infinite; }
+.oi.calm .oat, .oi.calm .oas { display: none; }
+@keyframes oaLU { 0%,34%,100% { transform: none } 6% { transform: translateY(.9px) scale(1.1,.8) } 16% { transform: translateY(-3.4px) scale(.94,1.12) } 25% { transform: translateY(.5px) scale(1.03,.97) } }
+@keyframes oaLD { 0%,34%,100% { transform: none } 6% { transform: translateY(-.9px) scale(1.1,.8) } 16% { transform: translateY(3.4px) scale(.94,1.12) } 25% { transform: translateY(-.5px) scale(1.03,.97) } }
+@keyframes oaT1U { 0%,10%,100% { opacity: 0; transform: none } 15% { opacity: .5; transform: translateY(-2.3px) } 30% { opacity: 0; transform: translateY(-2.3px) } }
+@keyframes oaT2U { 0%,10%,100% { opacity: 0; transform: none } 15% { opacity: .25; transform: translateY(-1.1px) } 28% { opacity: 0; transform: translateY(-1.1px) } }
+@keyframes oaT1D { 0%,10%,100% { opacity: 0; transform: none } 15% { opacity: .5; transform: translateY(2.3px) } 30% { opacity: 0; transform: translateY(2.3px) } }
+@keyframes oaT2D { 0%,10%,100% { opacity: 0; transform: none } 15% { opacity: .25; transform: translateY(1.1px) } 28% { opacity: 0; transform: translateY(1.1px) } }
+@keyframes oaSU { 0%,13%,100% { opacity: 0; transform: translateY(-3.4px) scale(0) rotate(0) } 19% { opacity: 1; transform: translateY(-3.4px) scale(1.25) rotate(45deg) } 33% { opacity: 0; transform: translateY(-4.4px) scale(.2) rotate(110deg) } }
+@keyframes oaSD { 0%,13%,100% { opacity: 0; transform: translateY(3.4px) scale(0) rotate(0) } 19% { opacity: 1; transform: translateY(3.4px) scale(1.25) rotate(45deg) } 33% { opacity: 0; transform: translateY(4.4px) scale(.2) rotate(110deg) } }
+@media (prefers-reduced-motion: reduce) { .oi * { animation: none !important; } }
+
+/* DAZN Bet card: the odds mark on a yellow tile, three live prices as the picture */
+.ik.ikb { background: #F7FF1A; }
+.ik.ikb .oi .oau { fill: #12A150; stroke: #12A150; } .ik.ikb .oi .oad { fill: #E5242B; stroke: #E5242B; } .ik.ikb .oi .oas { fill: #080E12; }
+.bq { display: flex; flex-direction: column; gap: 3px; width: 62px; }
+.bq span { display: flex; align-items: center; justify-content: space-between; height: 16px; padding: 0 6px; border-radius: 4px; background: rgba(249,250,250,.08); font-size: 11px; line-height: 1; }
+.bq small { font-size: 9px; color: #8D9295; }
+.bq b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.bq span:nth-child(1) { animation: bqU 3.6s ease-in-out infinite 1s; } .bq span:nth-child(3) { animation: bqD 3.6s ease-in-out infinite 2.8s; }
+@keyframes bqU { 0%, 30%, 100% { background: rgba(249,250,250,.08) } 8% { background: rgba(47,212,121,.35) } }
+@keyframes bqD { 0%, 30%, 100% { background: rgba(249,250,250,.08) } 8% { background: rgba(255,90,74,.35) } }
+.k.kb .go { background: #F7FF1A; }
+button.k.tapd { transform: scale(.97); transition: transform .12s ease; }
 </style>
 </head>
 <body>
@@ -155,6 +193,9 @@ body.mini .go { height: 28px; font-size: 12px; }
   </button>
 </div>
 <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+<script>/* ?bet=1: the DAZN Bet card joins the activities, second after Who will win? */
+if (/[?&]bet=1/.test(location.search)) { (function () { var r = document.getElementById("rail"), w = r.querySelector(".k.w0"); w.insertAdjacentHTML("afterend", '<button type="button" class="k kb" data-k="bet" style="--bg:radial-gradient(80% 170% at 0% 50%, rgba(247,255,26,.16), rgba(27,35,38,0) 100%), radial-gradient(60% 150% at 100% 50%, rgba(47,212,121,.12), rgba(27,35,38,0) 100%)" aria-label="Open DAZN Bet odds"><span class="t"><h3><i class="ik ikb" aria-hidden="true"><svg class="oi lg " viewBox="-1 -3 26 30" aria-label="DAZN Bet" role="img" style="width:16px;height:16px"><g class="oag u"><path class="oau oat t2" d="M7.3 3.6 12.8 11H1.8z"/><path class="oau oat t1" d="M7.3 3.6 12.8 11H1.8z"/><path class="oau" d="M7.3 3.6 12.8 11H1.8z"/><path class="oas" d="M7.3 -1.6L7.8 -.3L9.1 .2L7.8 .7L7.3 2L6.8 .7L5.5 .2L6.8 -.3Z"/></g><g class="oag d"><path class="oad oat t2" d="M16.7 20.4 11.2 13h11z"/><path class="oad oat t1" d="M16.7 20.4 11.2 13h11z"/><path class="oad" d="M16.7 20.4 11.2 13h11z"/><path class="oas" d="M16.7 22L17.2 23.3L18.5 23.8L17.2 24.3L16.7 25.6L16.2 24.3L14.9 23.8L16.2 23.3Z"/></g></svg></i><span class="ht">Bayern or Dortmund?</span></h3><p><span><b>DAZN Bet</b> · Odds · 18+</span></p></span><span class="slot"><span class="bq"><span><small>1</small><b>1.85</b></span><span><small>X</small><b>3.90</b></span><span><small>2</small><b>3.60</b></span></span></span><span class="go">Bet<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'); document.getElementById("dots").insertAdjacentHTML("beforeend", "<i></i>"); })(); }
+</script>
 <script>
 (function () {
   var rail = document.getElementById("rail"), dots = [].slice.call(document.querySelectorAll("#dots i"));
@@ -163,7 +204,9 @@ body.mini .go { height: 28px; font-size: 12px; }
   rail.addEventListener("scroll", function () { var i = Math.round(rail.scrollLeft / 326); dots.forEach(function (d, k) { d.classList.toggle("on", k === i); }); });
   [].forEach.call(document.querySelectorAll("button.k, button.hit"), function (b) { b.addEventListener("click", function () { up({ eng: "open", k: b.dataset.k }); }); });
   // the Predictions widget talks to its grandparent; relay it one more level up to the match page wrapper
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.pred) up(d); if ("fxMini" in d) { document.body.classList.toggle("mini", !!d.fxMini); if (d.fxMini) rail.scrollLeft = Math.min(rail.scrollLeft, 326 * 3); } });
+  window.addEventListener("message", function (e) { var d = e.data || {};
+    if (d.betGo) { var bk = document.querySelector('button.k[data-k="bet"]'); if (!bk) return; rail.scrollTo({ left: bk.offsetLeft - 16, behavior: "smooth" }); setTimeout(function () { bk.classList.add("tapd"); setTimeout(function () { bk.classList.remove("tapd"); up({ eng: "open", k: "bet" }); }, 180); }, 1100); return; }
+    if (d.pred) up(d); if ("fxMini" in d) { document.body.classList.toggle("mini", !!d.fxMini); if (d.fxMini) rail.scrollLeft = Math.min(rail.scrollLeft, 326 * 3); } });
   // drag with the mouse (and the wheel) to move between the cards; a drag never counts as a tap
   var dragX = null, startL = 0, moved = false, lastX = 0, vx = 0, lastT = 0;
   function snapTo(i) { i = Math.max(0, Math.min(dots.length - 1, i)); rail.scrollTo({ left: i * 326, behavior: "smooth" }); }

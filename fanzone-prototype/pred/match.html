@@ -95,11 +95,65 @@ body.docked .dock { display: block; position: absolute; left: 10px; right: 10px;
 body.docked .dock iframe { display: block; width: 355px; height: 106px; border: 0; background: transparent; }
 body.docked.open .dock { transform: translateY(140%); opacity: 0; }
 @keyframes dockIn { from { transform: translateY(130%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- ?bet=1: the DAZN Bet drawer, opened from the Bet card in the activities row ---------- */
+.bscrim { position: absolute; inset: 0; z-index: 7; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+body.bet .bscrim { opacity: 1; pointer-events: auto; }
+.bdr { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; z-index: 8; box-sizing: border-box; border-radius: 16px 16px 0 0; overflow: hidden; color: #F9FAFA; font-family: "DAZN Oscine", system-ui, sans-serif;
+  background: radial-gradient(90% 60% at 100% 0%, rgba(247,255,26,.12), transparent 60%), #10181C; box-shadow: 0 -1px 0 rgba(249,250,250,.16), 0 -16px 40px rgba(0,0,0,.5);
+  transform: translateY(105%); transition: transform .5s cubic-bezier(.22,1,.36,1); display: flex; flex-direction: column; }
+body.bet .bdr { transform: none; }
+.bdr::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #F7FF1A; }
+.bd-grab { flex: none; width: 36px; height: 4px; margin: 8px auto 0; border-radius: 2px; background: rgba(249,250,250,.3); }
+.bd-hd { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px 12px; }
+.bd-lg { display: block; height: 24px; width: auto; flex: none; }
+.bd-ev { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-left: 12px; border-left: 1px solid rgba(249,250,250,.14); }
+.bd-ev b { font-size: 15px; } .bd-ev small { font-size: 12px; color: #8D9295; margin-top: 2px; }
+.bd-x { all: unset; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.12); display: grid; place-items: center; }
+.bd-tabs { flex: none; display: flex; gap: 8px; padding: 0 16px 12px; overflow: hidden; }
+.bd-tabs span { flex: none; height: 30px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center; font-size: 13px; font-weight: 700; background: rgba(249,250,250,.08); color: #C5C7CA; }
+.bd-tabs span.on { background: #F9FAFA; color: #080E12; }
+.bd-sc { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 16px; scrollbar-width: none; border-top: 1px solid rgba(249,250,250,.08); }
+.bd-h { margin: 14px 0 8px; font-size: 13px; font-weight: 700; color: #C5C7CA; }
+.bd-r3, .bd-r2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bd-r2 { grid-template-columns: 1fr 1fr; }
+.bo { all: unset; box-sizing: border-box; cursor: pointer; height: 48px; border-radius: 8px; background: rgba(249,250,250,.07); box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background .2s, color .2s, transform .12s; }
+.bo span { font-size: 11px; color: #8D9295; } .bo span:empty { display: none; }
+.bo b { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bo:active { transform: scale(.96); }
+.bo.on { background: #F7FF1A; color: #080E12; box-shadow: none; } .bo.on span { color: rgba(8,14,18,.65); }
+.bd-ls { display: flex; flex-direction: column; gap: 6px; }
+.bd-pl { display: flex; align-items: center; justify-content: space-between; height: 44px; padding-left: 12px; border-radius: 8px; background: rgba(249,250,250,.04); font-size: 14px; }
+.bd-pl .bo { width: 72px; height: 44px; }
+.bd-boost { margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; border-radius: 10px; background: linear-gradient(100deg, rgba(247,255,26,.16), rgba(247,255,26,.03)); box-shadow: inset 0 0 0 1px rgba(247,255,26,.35); }
+.bd-boost > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bd-boost b { font-size: 14px; } .bd-boost small { font-size: 12px; color: #8D9295; } .bd-boost s { color: #C5C7CA; }
+.bd-bt { flex: none; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 9px; font-weight: 800; letter-spacing: .08em; color: #080E12; background: #F7FF1A; border-radius: 3px; padding: 4px 2px; }
+.bd-boost .bo { width: 72px; flex: none; }
+.bd-rg { margin-top: 14px; text-align: center; font-size: 11px; color: #6D7377; }
+.bd-slip { flex: none; padding: 12px 16px 30px; background: #1B2326; box-shadow: 0 -1px 0 rgba(249,250,250,.12); margin-bottom: -150px; transition: margin .4s cubic-bezier(.22,1,.36,1); }
+.bdr.has .bd-slip { margin-bottom: 0; }
+.bd-s1 { display: flex; align-items: center; gap: 10px; }
+.bd-s1 .cnt { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #F7FF1A; color: #080E12; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.bd-s1 > div { flex: 1; min-width: 0; display: flex; flex-direction: column; } .bd-s1 small { font-size: 12px; color: #8D9295; }
+.bd-s1 .px { font-size: 17px; }
+.bd-s2 { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.stk { height: 40px; padding: 0 12px; border-radius: 8px; background: rgba(249,250,250,.08); display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8D9295; } .stk b { color: #F9FAFA; font-size: 15px; }
+.ret { flex: 1; font-size: 12px; color: #8D9295; display: flex; flex-direction: column; } .ret b { color: #F9FAFA; font-size: 15px; }
+.pb { all: unset; cursor: pointer; height: 40px; padding: 0 18px; border-radius: 8px; background: #F7FF1A; color: #080E12; font-weight: 800; font-size: 14px; display: flex; align-items: center; }
+.bd-ok { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgba(16,24,28,.96); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.bd-ok i { width: 48px; height: 48px; border-radius: 50%; background: #F7FF1A; display: grid; place-items: center; transform: scale(.4); transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.bd-ok b { font-size: 18px; } .bd-ok small { font-size: 13px; color: #8D9295; }
+.bdr.ok .bd-ok { opacity: 1; pointer-events: auto; } .bdr.ok .bd-ok i { transform: none; }
+.btap { position: absolute; z-index: 30; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.35); pointer-events: none; opacity: 0; }
+.btap.go { animation: btapA .7s ease-out forwards; }
+@keyframes btapA { 0% { opacity: 0; transform: scale(.4) } 25% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.3) } }
 </style>
 </head>
 <body data-fz-root>
 <iframe class="app" title="Fixture page" id="app" src="../FanZone-pred.dc.html?embed=1&amp;fixture=1&amp;slot=Predictions&amp;lite=1"></iframe>
 <script>if (/[?&]eng=1/.test(location.search)) document.getElementById("app").src += "&eng=1";
+if (/[?&]bet=1/.test(location.search)) document.getElementById("app").src += "&bet=1";
 // ?dock=1: the engagements leave the page and sit in a floating glass dock at the bottom (sticky, Apple-style)
 if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked"); var a = document.getElementById("app"); a.src = a.src.replace("slot=Predictions", "slot=none"); }</script>
 <div class="dock" id="dock" aria-label="Activities"><iframe src="engage.html?dock=1" title="Activities" scrolling="no" allowtransparency="true"></iframe></div>
@@ -117,6 +171,8 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
     <button type="button" data-k="game" aria-label="Mini game"><span class="ti"><svg viewBox="0 0 24 24" fill="none"><path d="M4.20511 8.82586L3.04324 14.9708C2.74467 16.5499 4.03019 18 5.72863 18C6.92066 18 7.5748 17.4597 8.28338 16.8744C9.1206 16.1829 10.0338 15.4286 12 15.4286C13.9592 15.4286 14.8611 16.1775 15.6913 16.867C16.3995 17.4551 17.0556 18 18.2714 18C19.9698 18 21.2553 16.5499 20.9568 14.9708L19.7949 8.82586C19.4857 7.19068 17.9799 6 16.2211 6C15.3325 6 14.6947 6.21883 14.0636 6.43535C13.4456 6.64735 12.8342 6.85714 12 6.85714C11.1658 6.85714 10.5544 6.64735 9.93644 6.43535C9.30535 6.21883 8.66753 6 7.77887 6C6.0201 6 4.51429 7.19068 4.20511 8.82586ZM17 11C17.5523 11 18 10.5523 18 10C18 9.44772 17.5523 9 17 9C16.4477 9 16 9.44772 16 10C16 10.5523 16.4477 11 17 11ZM16 12C16 12.5523 15.5523 13 15 13C14.4477 13 14 12.5523 14 12C14 11.4477 14.4477 11 15 11C15.5523 11 16 11.4477 16 12ZM8.46893 9.26725C8.30785 8.83194 7.69215 8.83194 7.53107 9.26725L7.26951 9.97411C7.21887 10.111 7.11097 10.2189 6.97411 10.2695L6.26725 10.5311C5.83194 10.6922 5.83194 11.3078 6.26725 11.4689L6.97411 11.7305C7.11097 11.7811 7.21887 11.889 7.26952 12.0259L7.53107 12.7327C7.69215 13.1681 8.30785 13.1681 8.46893 12.7327L8.73049 12.0259C8.78113 11.889 8.88903 11.7811 9.02589 11.7305L9.73275 11.4689C10.1681 11.3078 10.1681 10.6922 9.73275 10.5311L9.02589 10.2695C8.88903 10.2189 8.78113 10.111 8.73048 9.97411L8.46893 9.26725Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg></span><span class="tn">Mini game</span><span class="tc"></span><i class="tf"></i></button>
   </nav>
 </div>
+<div class="bscrim" id="bscrim"></div>
+<div class="bdr" id="bdr" role="dialog" aria-label="DAZN Bet" data-motion="surface.sheet"><div class="bd-grab"></div><div class="bd-hd"><svg class="bd-lg" viewBox="8 3 29 14" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#bdclip)"><path d="M36.9985 3H22.8438V17H36.9985V3Z" fill="#F7FF1A"/><path d="M14.2928 13.7732H12.694L14.3784 11.4321C14.3995 11.4044 14.4167 11.374 14.4298 11.3418C14.4379 11.3163 14.4418 11.2896 14.4413 11.2629V10.813C14.4413 10.7254 14.4249 10.6697 14.3926 10.6412C14.3602 10.6127 14.2946 10.5973 14.1958 10.5973H11.7641C11.6754 10.5973 11.6196 10.6131 11.5925 10.6451C11.5655 10.6771 11.5527 10.7433 11.5527 10.845V11.1826C11.5527 11.2839 11.566 11.351 11.5925 11.3826C11.6191 11.4141 11.6763 11.4308 11.7641 11.4308H13.2645L11.6054 13.7732C11.5669 13.8172 11.5447 13.8729 11.5425 13.9311V14.3927C11.5425 14.4804 11.5584 14.5361 11.5908 14.5646C11.6231 14.5931 11.6887 14.6084 11.7876 14.6084H14.2942C14.3828 14.6084 14.44 14.5926 14.4657 14.5611C14.4918 14.5286 14.5056 14.4624 14.5056 14.3607V14.0231C14.5056 13.9219 14.4918 13.8552 14.4657 13.8232C14.4395 13.7912 14.3806 13.7732 14.2928 13.7732ZM14.362 6.17546C14.2468 5.92787 14.0572 5.72148 13.819 5.58447C13.5894 5.45675 13.3002 5.39303 12.9516 5.39332H11.7858C11.687 5.39332 11.6214 5.40735 11.5894 5.43717C11.5575 5.46698 11.5411 5.52485 11.5411 5.60902V9.18915C11.5411 9.27683 11.5571 9.33251 11.5894 9.36101C11.6218 9.3895 11.687 9.40485 11.7858 9.40485H13.0938C13.7117 9.40485 14.1344 9.14399 14.362 8.62227C14.414 8.50613 14.4512 8.38404 14.4728 8.25882C14.496 8.10531 14.5065 7.95018 14.5043 7.79498V7.03125C14.5072 6.86191 14.4967 6.6926 14.4728 6.52488C14.453 6.40375 14.4157 6.28607 14.362 6.17546ZM13.5486 7.80243C13.5508 7.93172 13.5404 8.06092 13.5176 8.18824C13.5023 8.27807 13.4674 8.36352 13.4152 8.43857C13.3683 8.50199 13.3026 8.54935 13.2273 8.57405C13.1343 8.60236 13.0373 8.61568 12.94 8.6135H12.4737V6.18116H12.94C13.1563 6.18116 13.3118 6.244 13.4063 6.36968C13.5009 6.49536 13.5483 6.70273 13.5486 6.9918V7.80243ZM18.9824 9.15933L17.7883 5.58447C17.7737 5.52523 17.7419 5.47146 17.697 5.42971C17.6469 5.40161 17.5895 5.38894 17.5321 5.39332H16.8725C16.8138 5.38905 16.7552 5.40266 16.7046 5.43234C16.6597 5.47269 16.6287 5.52587 16.6159 5.58447L15.4103 9.15933C15.3913 9.19358 15.3834 9.23275 15.3877 9.27157C15.3877 9.35925 15.4404 9.40309 15.5468 9.40309H16.0415C16.0785 9.40364 16.1155 9.40174 16.1523 9.3974C16.1774 9.39526 16.2013 9.38545 16.2205 9.36934C16.24 9.35021 16.2551 9.32719 16.2648 9.30182C16.2818 9.26319 16.2966 9.22368 16.3092 9.18345L16.4971 8.5587H17.8552L18.0485 9.17249C18.0596 9.21504 18.0744 9.25655 18.0928 9.29656C18.1053 9.32295 18.1228 9.34675 18.1442 9.36671C18.1632 9.38386 18.187 9.39474 18.2125 9.39783C18.2464 9.40216 18.2807 9.40406 18.3149 9.40353H18.8437C18.9496 9.40353 19.0028 9.35969 19.0028 9.27201C19.0033 9.25428 19.0024 9.23655 19.0001 9.21896C18.9955 9.19875 18.9895 9.17884 18.9824 9.15933ZM16.713 7.83619L17.1682 6.32189L17.6336 7.83619H16.713ZM8 9.1909L8.8178 9.99978L8 10.8091V17H22.1548V10.8091L21.337 9.99978L22.1548 9.1909V3H8V9.1909ZM8.8865 11.23L9.86741 10.2598C9.90195 10.2257 9.92935 10.1852 9.94805 10.1406C9.96674 10.096 9.97637 10.0483 9.97637 10C9.97637 9.95174 9.96674 9.90396 9.94805 9.85939C9.92935 9.81481 9.90195 9.77432 9.86741 9.74024L8.88694 8.77002V3.87727H21.2683V8.7687L20.2865 9.74024C20.2168 9.80914 20.1777 9.90257 20.1777 10C20.1777 10.0974 20.2168 10.1909 20.2865 10.2598L21.2683 11.2309V16.1227H8.88694L8.8865 11.23ZM18.3956 10.5987H18.0144C17.916 10.5987 17.8504 10.6127 17.8184 10.6425C17.7865 10.6723 17.7701 10.728 17.7701 10.8144V12.9363L16.6438 10.8087C16.5995 10.7188 16.5552 10.6614 16.5109 10.6372C16.438 10.6074 16.359 10.5947 16.2804 10.6004H15.9258C15.8274 10.6004 15.7618 10.6144 15.7298 10.6443C15.6979 10.6741 15.6833 10.7254 15.6833 10.813V14.3932C15.6833 14.4809 15.6984 14.5365 15.7276 14.565C15.7569 14.5935 15.8225 14.6089 15.9209 14.6089H16.3078C16.4062 14.6089 16.4718 14.5948 16.5038 14.565C16.5357 14.5352 16.5525 14.48 16.5525 14.3932V12.2646L17.6779 14.3984C17.7223 14.4887 17.7666 14.5457 17.8109 14.5703C17.8552 14.5948 17.931 14.6067 18.041 14.6067H18.3956C18.4944 14.6067 18.5596 14.5926 18.5919 14.5628C18.6243 14.533 18.6402 14.4778 18.6402 14.391V10.813C18.6402 10.7254 18.6238 10.6697 18.5919 10.6412C18.56 10.6127 18.4948 10.5987 18.396 10.5987H18.3956Z" fill="white"/><path d="M28.0991 8.78629C28.0564 8.57489 27.9422 8.38425 27.7753 8.24587C27.542 8.04969 27.2151 7.95161 26.7948 7.95161H25.7268C25.6889 7.95201 25.6519 7.96365 25.6207 7.98505C25.5895 8.00645 25.5655 8.03661 25.5518 8.07165C25.547 8.08266 25.5433 8.09413 25.5409 8.10589L25.3693 8.93537C25.3633 8.96376 25.3637 8.99314 25.3706 9.02135C25.3774 9.04956 25.3906 9.0759 25.409 9.09845C25.4275 9.12099 25.4508 9.13918 25.4772 9.15168C25.5036 9.16418 25.5326 9.17067 25.5619 9.17069H26.1092C26.1543 9.1706 26.1979 9.15525 26.2329 9.12718C26.268 9.09912 26.2922 9.06003 26.3017 9.01641L26.3551 8.75335H26.692C27.0298 8.75335 27.2135 8.88336 27.1987 9.13949C27.1715 9.598 26.5616 9.60233 26.5616 9.60233H25.3803C25.3367 9.60231 25.2944 9.61716 25.2605 9.64439C25.2266 9.67162 25.2033 9.70956 25.1943 9.75185L24.7463 11.8212C24.7404 11.8487 24.7408 11.8771 24.7475 11.9044C24.7541 11.9317 24.7669 11.9572 24.7847 11.979C24.8026 12.0008 24.8251 12.0184 24.8507 12.0304C24.8763 12.0425 24.9043 12.0488 24.9327 12.0487H25.3225H26.331C26.7931 12.0487 27.1151 11.9309 27.3999 11.715C27.9687 11.2838 27.9516 10.6086 27.9223 10.4669C27.8854 10.2722 27.7761 10.0982 27.6161 9.97937C28.1407 9.56073 28.1284 8.92193 28.0991 8.78629ZM27.014 10.7625C26.9834 11.2825 26.3223 11.2479 26.3223 11.2479H25.8165L26.0064 10.3287H26.4378C26.8219 10.3282 27.0311 10.4699 27.014 10.7616V10.7625ZM30.7593 9.598H28.7829C28.7317 9.59835 28.682 9.61602 28.6423 9.64809C28.6025 9.68016 28.5749 9.72471 28.5642 9.77438L28.1297 11.8112C28.1236 11.8396 28.1239 11.869 28.1307 11.8972C28.1375 11.9254 28.1506 11.9518 28.169 11.9743C28.1875 11.9969 28.2107 12.0151 28.2372 12.0276C28.2636 12.0401 28.2925 12.0466 28.3218 12.0466H30.5532C30.5982 12.0466 30.6419 12.0313 30.6769 12.0032C30.7119 11.9751 30.736 11.9359 30.7453 11.8923L30.8293 11.481C30.8353 11.4526 30.8349 11.4232 30.828 11.395C30.8212 11.3668 30.8081 11.3405 30.7896 11.3179C30.7712 11.2954 30.7479 11.2772 30.7214 11.2647C30.695 11.2522 30.6661 11.2457 30.6368 11.2457H29.1964L29.3789 10.3967H30.6748C30.7199 10.3966 30.7635 10.3813 30.7986 10.3532C30.8336 10.3251 30.8578 10.286 30.8673 10.2424L30.9509 9.83115C30.9566 9.80299 30.9559 9.77392 30.9489 9.74605C30.9419 9.71817 30.9288 9.69216 30.9105 9.66988C30.8922 9.64761 30.8691 9.62962 30.843 9.61719C30.8169 9.60476 30.7883 9.59821 30.7593 9.598V9.598ZM34.9027 7.95117H32.1585C32.1134 7.95126 32.0698 7.96661 32.0348 7.99468C31.9997 8.02274 31.9755 8.06183 31.966 8.10545L31.8824 8.51673C31.8763 8.54512 31.8768 8.57449 31.8836 8.60271C31.8905 8.63092 31.9036 8.65726 31.9221 8.67981C31.9405 8.70236 31.9638 8.72054 31.9902 8.73304C32.0167 8.74554 32.0456 8.75203 32.0749 8.75205H34.8191C34.8641 8.75202 34.9078 8.73668 34.9427 8.7086C34.9777 8.68051 35.0018 8.64139 35.0112 8.59777L35.0952 8.18649C35.1012 8.15813 35.1007 8.1288 35.0938 8.10065C35.0869 8.07249 35.0737 8.04621 35.0553 8.02371C35.0369 8.00121 35.0136 7.98307 34.9872 7.9706C34.9608 7.95813 34.9319 7.95164 34.9027 7.95161V7.95117ZM31.3009 7.95117H29.1133C29.0683 7.9512 29.0246 7.96654 28.9897 7.99462C28.9547 8.02271 28.9305 8.06183 28.9212 8.10545L28.7532 8.93537C28.7471 8.96376 28.7476 8.99314 28.7544 9.02135C28.7613 9.04956 28.7744 9.0759 28.7929 9.09845C28.8113 9.12099 28.8346 9.13918 28.861 9.15168C28.8875 9.16418 28.9164 9.17067 28.9457 9.17069H29.4931C29.5381 9.1706 29.5818 9.15525 29.6168 9.12718C29.6518 9.09912 29.6761 9.06003 29.6856 9.01641L29.7394 8.75248H31.2191C31.2641 8.75246 31.3078 8.73712 31.3427 8.70903C31.3777 8.68095 31.4019 8.64182 31.4112 8.5982L31.4952 8.18693C31.5013 8.15839 31.5008 8.12886 31.4939 8.10052C31.4869 8.07218 31.4736 8.04575 31.455 8.02317C31.4363 8.00059 31.4128 7.98244 31.3862 7.97005C31.3595 7.95767 31.3304 7.95136 31.3009 7.95161V7.95117ZM33.5555 9.17156H33.0064C32.9614 9.1715 32.9177 9.18681 32.8827 9.21491C32.8477 9.24301 32.8236 9.28218 32.8143 9.32584L32.2814 11.8134C32.2754 11.8417 32.2758 11.8711 32.2826 11.8992C32.2895 11.9274 32.3026 11.9537 32.321 11.9762C32.3394 11.9987 32.3626 12.0168 32.389 12.0293C32.4154 12.0418 32.4443 12.0483 32.4735 12.0483H33.0213C33.0663 12.0483 33.1099 12.0329 33.1449 12.0049C33.1799 11.9768 33.204 11.9376 33.2134 11.894L33.7476 9.40644C33.7536 9.37814 33.7531 9.34887 33.7462 9.32076C33.7394 9.29266 33.7262 9.26642 33.7079 9.24397C33.6895 9.22151 33.6662 9.2034 33.6399 9.19095C33.6135 9.1785 33.5847 9.17202 33.5555 9.17199V9.17156Z" fill="black"/></g><defs><clipPath id="bdclip"><rect width="29" height="14" fill="white" transform="translate(8 3)"/></clipPath></defs></svg><div class="bd-ev"><b>Bayern v Dortmund</b><small>Sat 18:30 · Bundesliga</small></div><button type="button" class="bd-x" id="bdx" aria-label="Close"><img src="../assets/icons/fz-close.svg" alt="" width="18" height="18"></button></div><div class="bd-tabs"><span class="on">Popular</span><span>Match</span><span>Goals</span><span>Players</span><span>Bet Builder</span></div><div class="bd-sc"><div class="bd-h">Match result</div><div class="bd-r3"><button type="button" class="bo" data-nm="Bayern to win" data-px="1.85"><span>Bayern</span><b>1.85</b></button><button type="button" class="bo" data-nm="Draw" data-px="3.90"><span>Draw</span><b>3.90</b></button><button type="button" class="bo" data-nm="Dortmund to win" data-px="3.60"><span>Dortmund</span><b>3.60</b></button></div><div class="bd-h">Both teams to score</div><div class="bd-r2"><button type="button" class="bo" data-nm="Both teams to score" data-px="1.55"><span>Yes</span><b>1.55</b></button><button type="button" class="bo" data-nm="Not both teams to score" data-px="2.40"><span>No</span><b>2.40</b></button></div><div class="bd-h">Anytime goalscorer</div><div class="bd-ls"><div class="bd-pl"><span>Harry Kane</span><button type="button" class="bo" data-nm="Harry Kane to score" data-px="1.95"><span></span><b>1.95</b></button></div><div class="bd-pl"><span>Jamal Musiala</span><button type="button" class="bo" data-nm="Jamal Musiala to score" data-px="2.90"><span></span><b>2.90</b></button></div><div class="bd-pl"><span>Serhou Guirassy</span><button type="button" class="bo" data-nm="Serhou Guirassy to score" data-px="3.10"><span></span><b>3.10</b></button></div></div><div class="bd-boost"><span class="bd-bt">PRICE BOOST</span><div><b>Kane & Musiala both to score</b><small><s>4.50</s> now</small></div><button type="button" class="bo" data-nm="Kane & Musiala to score" data-px="5.50"><span></span><b>5.50</b></button></div><div class="bd-rg">18+ · Odds are simulated · Play responsibly</div></div><div class="bd-slip" id="bdslip"><div class="bd-s1"><span class="cnt">1</span><div><b id="bdnm">Bayern to win</b><small>Bayern v Dortmund</small></div><b class="px" id="bdpx">1.85</b></div><div class="bd-s2"><span class="stk">€<b>10.00</b></span><span class="ret">Returns <b id="bdret">€18.50</b></span><button type="button" class="pb" id="bdpb">Place bet</button></div></div><div class="bd-ok" id="bdok"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#080E12" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>Bet placed</b><small>Good luck. Track it in DAZN Bet.</small></div></div>
 <script>
 {
   const body = document.body, sheet = document.getElementById("sheet"), head = document.getElementById("head"), brand = document.getElementById("brand");
@@ -156,7 +212,7 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
   window.addEventListener("message", e => {
     const d = e.data || {};
     if (d.pred === "sheet" && typeof d.pick === "number") open(d.pick);
-    if (d.eng === "open" && d.k) open(-1, d.k);
+    if (d.eng === "open" && d.k) { if (d.k === "bet") betOpen(true); else open(-1, d.k); }
     if (d.pred === "flash") { brand.classList.remove("flash"); void brand.offsetWidth; brand.classList.add("flash"); }
   });
   document.getElementById("close").addEventListener("click", close);
@@ -205,6 +261,42 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
   // tap the grab line: toggle between open and pulled up
   head.addEventListener("click", e => { if (body.classList.contains("eng") && e.clientY - head.getBoundingClientRect().top < 16) setTop(top === EXP ? OPEN : EXP, true); });
 }
+</script>
+
+<script>
+/* ?bet=1: the DAZN Bet drawer. A price adds the pick to the slip at the bottom; Place bet confirms. In the deck it plays itself once. */
+(function () {
+  var body = document.body, dr = document.getElementById("bdr"), T = [];
+  function later(f, ms) { T.push(setTimeout(f, ms)); }
+  function tapAt(el) { if (!el) return; var t = document.querySelector(".btap"); if (!t) { t = document.createElement("div"); t.className = "btap"; body.appendChild(t); } var r = el.getBoundingClientRect(); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
+  function pick(b) {
+    [].forEach.call(dr.querySelectorAll(".bo.on"), function (x) { if (x !== b) x.classList.remove("on"); });
+    if (!b || b.classList.contains("on")) { if (b) b.classList.remove("on"); dr.classList.remove("has"); return; }
+    b.classList.add("on"); dr.classList.add("has");
+    var px = parseFloat(b.getAttribute("data-px"));
+    document.getElementById("bdnm").textContent = b.getAttribute("data-nm"); document.getElementById("bdpx").textContent = b.getAttribute("data-px");
+    document.getElementById("bdret").textContent = "€" + (px * 10).toFixed(2);
+  }
+  window.betOpen = function (on) { body.classList.toggle("bet", on); if (!on) { T.forEach(clearTimeout); T = []; later(function () { pick(null); dr.classList.remove("ok"); }, 450); } };
+  dr.addEventListener("click", function (e) {
+    var b = e.target.closest(".bo"); if (b) { T.forEach(clearTimeout); T = []; pick(b); return; }
+    if (e.target.closest("#bdpb")) { dr.classList.add("ok"); later(function () { betOpen(false); }, 1800); return; }
+    if (e.target.closest("#bdx")) betOpen(false);
+  });
+  document.getElementById("bscrim").addEventListener("click", function () { betOpen(false); });
+  if (!/[?&]bet=1/.test(location.search)) return;
+  // demo: the row slides to the Bet card, the fan taps it, then taps Bayern
+  function demo() {
+    T.forEach(clearTimeout); T = []; body.classList.remove("bet"); pick(null); dr.classList.remove("ok");
+    later(function () {
+      try { var app = document.getElementById("app"), f = app.contentDocument.querySelector('iframe[src*="engage.html"]'); f.contentWindow.postMessage({ betGo: 1 }, "*"); } catch (err) {}
+    }, 2600);
+  }
+  var opened = false;
+  new MutationObserver(function () { if (body.classList.contains("bet") && !opened) { opened = true; later(function () { var b = dr.querySelector('.bo[data-px="1.85"]'); tapAt(b); later(function () { pick(b); }, 220); }, 1500); } if (!body.classList.contains("bet")) opened = false; }).observe(body, { attributes: true, attributeFilter: ["class"] });
+  window.addEventListener("load", function () { setTimeout(demo, 400); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "state") demo(); });
+})();
 </script>
 </body>
 </html>

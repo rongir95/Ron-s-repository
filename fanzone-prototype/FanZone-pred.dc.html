@@ -7390,7 +7390,7 @@ class Component extends DCLogic {
       fzPanelCls: (s.screen === "fanzone" && s.fzOver) ? "fz-over-panel" : "",
       fzLoading: !!s.fzLoading && s.screen === "fanzone",
       showFzEntry: s.screen === "fixture" && !!s.fzEntrySeen && !this.P.fixtureSlot,
-      showFxSlot: s.screen === "fixture" && !!this.P.fixtureSlot && this.P.fixtureSlot !== "none", fxWidgetSrc: /[?&]eng=1/.test(location.search) ? "pred/engage.html" : "pred/widget.html", fxWidgetW: /[?&]eng=1/.test(location.search) ? 375 : 343, fxWidgetH: /[?&]eng=1/.test(location.search) ? 102 : 87, fxWidgetML: /[?&]eng=1/.test(location.search) ? -16 : 0, fxSlotName: this.P.fixtureSlot || "",
+      showFxSlot: s.screen === "fixture" && !!this.P.fixtureSlot && this.P.fixtureSlot !== "none", fxWidgetSrc: /[?&]eng=1/.test(location.search) ? "pred/engage.html" + (/[?&]bet=1/.test(location.search) ? "?bet=1" : "") : "pred/widget.html", fxWidgetW: /[?&]eng=1/.test(location.search) ? 375 : 343, fxWidgetH: /[?&]eng=1/.test(location.search) ? 102 : 87, fxWidgetML: /[?&]eng=1/.test(location.search) ? -16 : 0, fxSlotName: this.P.fixtureSlot || "",
       openFanZoneOver: this.openFanZoneOver,
       fzBarX: (s.fzTyping || this.isLight()) ? 0 : (s.fzBar2 ? -259 : 0),
       fzInputW: s.fzTyping ? 247 : (s.fzBar2 ? 280 : (this.isLight() ? 187 : 203)), // 203/187: both quick reactions fit inside 375px with a 12px edge
