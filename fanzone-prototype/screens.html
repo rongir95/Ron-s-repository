@@ -599,14 +599,25 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   live.querySelector(".tile").style.position = "relative";
   live.querySelector(".tile").insertAdjacentHTML("afterbegin", '<span class="lvtag">Live<span><i></i>87\u2019</span></span>');
   var jn = live.querySelector(".strip .join"); if (jn) jn.innerHTML = '<b>Join</b><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#F9FAFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // stack the cards again now the Predict rows are gone
-  var y = parseInt(live.style.top, 10);
-  cards.forEach(function (c) { c.style.top = y + "px"; y += c.offsetHeight + 16; });
+  // the rest as in the Figma: Augsburg v Bayern, then Mainz (under the bottom bar)
+  var last = cards[cards.length - 1], tm = last.querySelectorAll(".team .n");
+  if (tm[1]) tm[1].innerHTML = '<img src="assets/vec/bayern.svg" alt="">Bayern Munich';
+  var mz = last.cloneNode(true), mt = mz.querySelectorAll(".team .n");
+  mt[0].innerHTML = '<img src="pred/img/logo-mainz.png" alt="">1. FSV Mainz 05'; if (mt[1]) mt[1].innerHTML = '<img src="pred/img/logo-bremen.png" alt="">Werder Bremen';
+  var tme = mz.querySelector(".time span, .time b, .time small"); last.parentNode.insertBefore(mz, last.nextSibling); cards.push(mz);
+  // stack the cards with fixed heights (the page can load while hidden, when nothing can be measured): live 136, others 86, 16 apart
+  var y = 315;
+  cards.forEach(function (c, i) { c.style.top = y + "px"; y += (i === 0 ? 137 : 87) + 16; });
   // FanZone, loaded ahead behind the page
   var ov = document.createElement("div"); ov.className = "fzjv"; ov.innerHTML = '<iframe title="FanZone" src="lite-8020.html" tabindex="-1"></iframe>'; el.appendChild(ov);
   var tap = document.createElement("i"); tap.className = "fzjtap"; el.appendChild(tap);
   var T = [];
   function open() { ov.classList.add("on"); try { ov.querySelector("iframe").contentWindow.postMessage({ fz: "shown" }, "*"); } catch (e) {} }
+  // the X in FanZone brings you back to Scores
+  function close() { T.forEach(clearTimeout); T = []; ov.classList.remove("on"); }
+  var ifr = ov.querySelector("iframe");
+  function hookX() { try { var d = ifr.contentDocument, x = d && d.querySelector('img[src*="fz-close"]'); if (!x || x._fzj) return; x._fzj = 1; x.style.cursor = "pointer"; (x.closest("button") || x).addEventListener("click", function (e) { e.stopPropagation(); close(); }); } catch (e) {} }
+  ifr.addEventListener("load", hookX); setTimeout(hookX, 1500);
   function play() {
     T.forEach(clearTimeout); T = []; ov.classList.remove("on");
     T.push(setTimeout(function () { var b = jn || live.querySelector(".strip"); var r = b.getBoundingClientRect(), er = el.getBoundingClientRect(); tap.style.left = (r.left - er.left + r.width / 2) + "px"; tap.style.top = (r.top - er.top + r.height / 2) + "px"; tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go"); }, 2600));
