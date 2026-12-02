@@ -97,6 +97,45 @@ body.compact .cb { transform: none; }
 .cb .row .bk { position: absolute; left: 16px; top: 8px; width: 24px; height: 24px; }
 .cb .row .q { color: #C5C7CA; font-weight: 400; }
 .cb .tabs { margin-top: 4px; }
+
+/* comments and reactions sheets (Figma FanZone 80-20 195:178762) */
+.scrim { position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.sh2 { position: absolute; left: 0; right: 0; top: 52px; bottom: 0; z-index: 11; border-radius: 16px 16px 0 0; background: #0C1114; box-shadow: 0 -1px 0 rgba(249,250,250,.14); transform: translateY(102%); transition: transform .45s cubic-bezier(.32,.72,0,1); display: flex; flex-direction: column; }
+.sh2.rxs { background: #1B2326; }
+body.s-com #scrim, body.s-rx #scrim { opacity: 1; pointer-events: auto; }
+body.s-com #com, body.s-rx #rxs { transform: none; }
+.sh2 .gr { position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(249,250,250,.3); }
+.sh2 .tt { flex: none; height: 60px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; position: relative; }
+.sh2 .x { position: absolute; right: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.16); display: grid; place-items: center; cursor: pointer; }
+.sh2 .x svg { width: 14px; height: 14px; }
+.sh2 .bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.sh2 .bd::-webkit-scrollbar { display: none; }
+.av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 13px; background: #0C1114; box-shadow: inset 0 0 0 1.5px var(--rg, #F5B800); }
+.av img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); display: block; }
+.cm { display: flex; gap: 12px; padding: 16px 16px 4px; }
+.cm .u { font-size: 12px; color: #C5C7CA; } .cm .u b { color: #F9FAFA; font-weight: 700; margin-right: 4px; }
+.cm p { margin: 6px 0 0; font-size: 14px; line-height: 22px; }
+.cm .tr { margin-top: 6px; font-size: 12px; font-weight: 700; color: #C5C7CA; cursor: pointer; }
+.cm .ab { margin-top: 12px; display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; color: #C5C7CA; }
+.cm .ab .lk { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.cm .ab .lk svg { width: 18px; height: 18px; }
+.cm .ab .lk.on svg path { fill: #E5484D; stroke: #E5484D; }
+.cm .ab .vr { width: 1px; height: 18px; background: rgba(249,250,250,.2); }
+.cm .ab .s { display: flex; align-items: center; gap: 6px; color: #F9FAFA; cursor: pointer; }
+.cm .ab .s span { display: flex; } .cm .ab .s img { width: 18px; height: 18px; margin-left: -5px; } .cm .ab .s img:first-child { margin-left: 0; }
+.cm .rp { margin: 10px 0 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #C5C7CA; }
+.cm .rp::before { content: ""; width: 22px; height: 10px; border: 1px solid #6B7175; border-top: 0; border-right: 0; border-radius: 0 0 0 4px; margin-top: -8px; }
+.cm.new { animation: cmIn .5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cmIn { from { opacity: 0; transform: translateY(12px); } }
+.cin { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px 34px; border-top: 1px solid rgba(249,250,250,.1); }
+.cin .av { width: 36px; height: 36px; --rg: #1E50E6; }
+.cin input { flex: 1; height: 44px; border: 0; outline: 0; border-radius: 22px; background: #242D33; color: #F9FAFA; font: inherit; font-size: 14px; padding: 0 14px; }
+.cin input::placeholder { color: #C5C7CA; }
+.rl { display: flex; align-items: center; gap: 16px; padding: 10px 16px; }
+.rl .av { width: 52px; height: 52px; box-shadow: inset 0 0 0 2px var(--rg, #F5B800); font-size: 20px; }
+.rl b { display: block; font-size: 14px; }
+.rl .rr { display: flex; margin-top: 4px; } .rl .rr img { width: 16px; height: 16px; margin-left: -4px; } .rl .rr img:first-child { margin-left: 0; }
+.rx .sum, #rn { cursor: pointer; }
 .home { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 100px; background: #F9FAFA; z-index: 7; }
 </style>
 </head>
@@ -146,6 +185,11 @@ body.compact .cb { transform: none; }
     <div class="nm"><div>Lilard Yammy<small>Center</small></div><div>Marcus Thompson<small>Forward</small></div></div>
   </div>
 </main>
+<div class="scrim" id="scrim" data-close></div>
+<section class="sh2" id="com" aria-label="Comments"><i class="gr"></i><div class="tt">Comments<span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="cbd"></div>
+  <div class="cin"><span class="av"><img src="assets/lscore/av/me.jpg" alt=""></span><input id="cinp" type="text" placeholder="Add a comment" autocomplete="off"></div></section>
+<section class="sh2 rxs" id="rxs" aria-label="Reactions"><i class="gr"></i><div class="tt"><span class="x" data-close role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd" id="rbd"></div></section>
+<div id="avpool" hidden><img data-k="r0" src="assets/lscore/av/r0.jpg" alt=""><img data-k="r1" src="assets/lscore/av/r1.jpg" alt=""><img data-k="r2" src="assets/lscore/av/r2.jpg" alt=""><img data-k="r4" src="assets/lscore/av/r4.jpg" alt=""><img data-k="r5" src="assets/lscore/av/r5.jpg" alt=""><img data-k="r6" src="assets/lscore/av/r6.jpg" alt=""><img data-k="r7" src="assets/lscore/av/r7.jpg" alt=""><img data-k="r8" src="assets/lscore/av/r8.jpg" alt=""><img data-k="r9" src="assets/lscore/av/r9.jpg" alt=""><img data-k="c0" src="assets/lscore/av/c0.jpg" alt=""><img data-k="c3" src="assets/lscore/av/c3.jpg" alt=""></div>
 <div class="home"></div>
 <script>
 (function () {
@@ -177,8 +221,43 @@ body.compact .cb { transform: none; }
       $("wpa").textContent = p + "%"; $("wpb").textContent = (100 - p) + "%"; $("ba").style.flexGrow = p; $("bb").style.flexGrow = 100 - p;
     }
   }, 1000);
-  function show(id) { sc.scrollTo({ top: id === "scrolled" ? 395 : 0, behavior: "smooth" }); }
-  var start = /[?&]v=scrolled/.test(location.search) ? "scrolled" : "top";
+
+  // comments and reactions sheets
+  var RX = { l: "assets/reactions/like.png", h: "assets/reactions/happy.png", a: "assets/reactions/angry.png", c: "assets/reactions/cheer.png", w: "assets/reactions/wow.png" };
+  function rxs(k) { return k.split("").map(function (c) { return '<img src="' + RX[c] + '" alt="">'; }).join(""); }
+  function av(img, letter, rg) { return '<span class="av" style="--rg:' + rg + '">' + (img ? '<img src="' + document.querySelector('#avpool [data-k="' + img + '"]').src + '" alt="">' : letter) + '</span>'; }
+  var C = [["c0", "", "#2E8BFF", "haidua_tieudieu", "2d", "Hoffentlich wird der Schiedsrichter heute Abend nicht die Hauptfigur sein.", 1, "5.6K", 48],
+           ["", "A", "#F5B800", "Adam173", "3d", "Ich bin seit gestern nervös wegen dieses Spiels 😅", 1, "5.6K", 0],
+           ["", "D", "#2E8BFF", "Demian990", "4d", "Hope the referee doesn't become the main character tonight", 1, "5.6K", 48],
+           ["c3", "", "#F5B800", "MisterFotball12", "4d", "Tough loss but I'm honestly proud of the team", 0, "2.1K", 2]];
+  function cmHTML(c, isNew) {
+    return '<div class="cm' + (isNew ? ' new' : '') + '">' + av(c[0], c[1], c[2]) + '<div style="flex:1;min-width:0"><div class="u"><b>' + c[3] + '</b>· ' + c[4] + '</div><p></p>' + (c[6] ? '<div class="tr">See translation</div>' : '') +
+      '<div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span>' + rxs("lha") + '</span>' + c[7] + '</span><span>Reply</span></div>' +
+      (c[8] ? '<div class="rp">View ' + c[8] + ' replies</div>' : '') + '</div></div>';
+  }
+  var cbd = $("cbd");
+  cbd.innerHTML = C.map(function (c) { return cmHTML(c); }).join("");
+  [].forEach.call(cbd.querySelectorAll(".cm p"), function (p, i) { p.textContent = C[i][5]; });
+  cbd.addEventListener("click", function (e) {
+    var lk = e.target.closest(".lk"); if (lk) { lk.classList.toggle("on"); return; }
+    var tr = e.target.closest(".tr"); if (tr) { var p = tr.previousElementSibling; if (!tr.dataset.o) { tr.dataset.o = p.textContent; p.textContent = /Schiedsrichter/.test(p.textContent) ? "Hopefully the referee won't be the main character tonight." : "I've been nervous about this game since yesterday 😅"; tr.textContent = "See original"; } else { p.textContent = tr.dataset.o; delete tr.dataset.o; tr.textContent = "See translation"; } return; }
+    if (e.target.closest(".s")) open("rx");
+  });
+  $("cinp").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" || !this.value.trim()) return;
+    cbd.insertAdjacentHTML("afterbegin", cmHTML(["me", "", "#1E50E6", "You", "now", "", 0, "0", 0], true));
+    cbd.querySelector(".cm p").textContent = this.value.trim(); this.value = ""; cbd.scrollTop = 0;
+    cc += 1; $("cn").textContent = k(cc);
+  });
+  var R = [["r0", "", "#F5B800", "Briano", "l"], ["r1", "", "#8A1C6E", "Bessandro", "lhc"], ["r2", "", "#1EA7E0", "haidua_tieudieu", "lhc"], ["", "B", "#F5B800", "Brianowalla", "la"], ["r4", "", "#2EC27E", "Brianowalla", "lhc"], ["r5", "", "#F59E0B", "Alex283", "lhc"], ["r6", "", "#1EA7E0", "Semanta223", "a"], ["r7", "", "#F5B800", "David273", "la"], ["r8", "", "#F5B800", "Brianowalla", "lhcw"], ["r9", "", "#F5B800", "TheBestGuy", "lhc"], ["r1", "", "#8A1C6E", "Mariana", "hl"], ["r4", "", "#2EC27E", "Leon_09", "c"]];
+  $("rbd").innerHTML = R.map(function (r) { return '<div class="rl">' + av(r[0], r[1], r[2]) + '<div><b>' + r[3] + '</b><span class="rr">' + rxs(r[4]) + '</span></div></div>'; }).join("");
+  function open(w) { b.classList.remove("s-com", "s-rx"); if (w) b.classList.add(w === "com" ? "s-com" : "s-rx"); }
+  document.querySelectorAll("[data-close]").forEach(function (x) { x.addEventListener("click", function () { open(null); }); });
+  $("cn").parentNode.addEventListener("click", function () { open("com"); });
+  document.querySelector(".rx .sum").addEventListener("click", function (e) { e.stopPropagation(); open("rx"); });
+  $("rn").addEventListener("click", function (e) { e.stopPropagation(); open("rx"); });
+  function show(id) { open(id === "comments" ? "com" : id === "reactions" ? "rx" : null); sc.scrollTo({ top: id === "scrolled" ? 395 : 0, behavior: "smooth" }); }
+  var vm = /[?&]v=(\w+)/.exec(location.search), start = vm ? vm[1] : "top"; if (start === "comments") open("com"); if (start === "reactions") open("rx");
   if (start === "scrolled") { sc.scrollTop = 395; b.classList.add("compact"); }
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") show(d.id); });
 })();
