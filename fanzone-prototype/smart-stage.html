@@ -86,6 +86,25 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 #desk .dk iframe { position: absolute; left: 0; top: 0; width: 433px; height: 720px; border: 0; transform: scale(.6928); transform-origin: 0 0; }
 /* HOST tag, one look across the deck (Figma FanZone 80-20 138:102239): 18px pill, yellow at 20% behind yellow 12px bold caps */
 .tag { display: inline-flex !important; align-items: center; height: 18px !important; box-sizing: border-box; padding: 2px 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+
+/* ---- rail mode (in the deck): the five screens at the deck's phone size, in a row that scrolls sideways; the tags match the deck's tags ---- */
+html.rail, html.rail body { width: 100%; height: 100%; }
+html.rail .dir.on { display: flex; align-items: flex-start; gap: 32px; overflow-x: auto; overflow-y: hidden; padding: 0 calc(12px * var(--fs, .6) + 4px) 40px; box-sizing: border-box; scrollbar-width: none; scroll-behavior: smooth; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+html.rail .dir.on::-webkit-scrollbar { display: none; }
+html.rail .dir.on::after { content: ""; flex: none; width: 1px; }
+html.rail .col { flex: none; display: flex; flex-direction: column; align-items: center; gap: 22px; scroll-snap-align: start; scroll-margin-left: calc(12px * var(--fs, .6) + 4px); }
+html.rail .col .cap { position: static; transform: none; }
+html.rail .col .ph, html.rail .col .dk { position: relative; left: auto !important; top: auto !important; }
+html.rail #sync .col .ph { width: calc(375px * var(--fs, .6)); height: calc(812px * var(--fs, .6)); border-radius: calc(46px * var(--fs, .6)); box-shadow: 0 0 0 calc(9px * var(--fs, .6)) #1c1c20, 0 0 0 calc(11px * var(--fs, .6)) #2c2c31; }
+html.rail #sync .col .ph iframe { transform: scale(var(--fs, .6)); }
+html.rail #desk .col .dk { position: relative; --dz: calc(var(--fs, .6) * 812 / 720); width: calc((433px - 80px) * var(--dz)); height: calc(812px * var(--fs, .6)); border-radius: 12px; }
+html.rail #desk .col .dk iframe { left: calc(-80px * var(--dz)); transform: scale(var(--dz)); }
+html.rail #sync .beat { display: none; }
+.rnav { display: none; }
+html.rail .rnav { display: flex; position: fixed; z-index: 5; top: calc(51px + 406px * var(--fs, .6) - 20px); width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,255,255,.92); color: #111; box-shadow: 0 0 0 1px rgba(17,17,17,.08), 0 8px 24px rgba(17,17,17,.22); transition: opacity .25s ease; }
+html.rail .rnav svg { width: 18px; height: 18px; display: block; }
+html.rail .rnav.r { right: 8px; } html.rail .rnav.l { left: 8px; }
+html.rail .rnav[hidden] { display: flex; opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body data-fz-root>
@@ -104,13 +123,13 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
   <div class="ph" style="left:0px;top:46px"><iframe data-src="smart-8020.html?s=poll&bare=1" title="Poll"></iframe></div>
   <div class="ph" style="left:342px;top:46px"><iframe data-src="smart-8020.html?s=pin&bare=1" title="Pinned image"></iframe></div>
   <div class="ph" style="left:684px;top:46px"><iframe data-src="smart-8020.html?s=tv&bare=1" title="Trivia"></iframe></div>
-  <div class="ph" style="left:1026px;top:46px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
-  <div class="ph" style="left:1368px;top:46px"><iframe data-src="smart-8020.html?s=bet&bare=1" title="Live odds"></iframe></div>
+  <div class="ph" style="left:1026px;top:46px"><iframe data-src="smart-8020.html?s=bet&bare=1" title="Live odds"></iframe></div>
+  <div class="ph" style="left:1368px;top:46px"><iframe data-src="smart-8020.html?s=game&bare=1" title="Mini game"></iframe></div>
   <span class="cap" style="left:150px;top:4px">Poll</span>
   <span class="cap" style="left:492px;top:4px">Pinned image</span>
   <span class="cap" style="left:834px;top:4px">Trivia</span>
-  <span class="cap" style="left:1176px;top:4px">Mini game</span>
-  <span class="cap y" style="left:1518px;top:4px">Live odds · DAZN Bet</span>
+  <span class="cap y" style="left:1176px;top:4px">Live odds · DAZN Bet</span>
+  <span class="cap" style="left:1518px;top:4px">Mini game</span>
 </section>
 
 <!-- 3. layers -->
@@ -135,14 +154,63 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
   <div class="dk" style="left:0px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=poll&amp;crop=1" title="Poll"></iframe></div>
   <div class="dk" style="left:345px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=pin&amp;crop=1" title="Pinned image"></iframe></div>
   <div class="dk" style="left:690px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=tv&amp;crop=1" title="Trivia"></iframe></div>
-  <div class="dk" style="left:1035px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
-  <div class="dk" style="left:1380px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=bet&amp;crop=1" title="Live odds"></iframe></div>
+  <div class="dk" style="left:1035px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=bet&amp;crop=1" title="Live odds"></iframe></div>
+  <div class="dk" style="left:1380px;top:110px"><iframe data-src="desktop.html?v=poll80&amp;smart=game&amp;crop=1" title="Mini game"></iframe></div>
   <span class="cap" style="left:150px;top:64px">Poll</span>
   <span class="cap" style="left:495px;top:64px">Pinned image</span>
   <span class="cap" style="left:840px;top:64px">Trivia</span>
-  <span class="cap" style="left:1185px;top:64px">Mini game</span>
-  <span class="cap y" style="left:1530px;top:64px">Live odds · DAZN Bet</span>
+  <span class="cap y" style="left:1185px;top:64px">Live odds · DAZN Bet</span>
+  <span class="cap" style="left:1530px;top:64px">Mini game</span>
 </section>
+<script>
+// rail mode: the deck shows the five screens at its own phone size and lets them scroll sideways
+(function () {
+  if (!/[?&]rail=1/.test(location.search)) return;
+  var H = document.documentElement; H.classList.add("rail");
+  var CH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  ["sync", "desk"].forEach(function (id) {
+    var sec = document.getElementById(id); if (!sec) return;
+    var devs = [].slice.call(sec.querySelectorAll(":scope > .ph, :scope > .dk")), caps = [].slice.call(sec.querySelectorAll(":scope > .cap"));
+    devs.forEach(function (d, i) { var c = document.createElement("div"); c.className = "col"; sec.appendChild(c); if (caps[i]) { caps[i].removeAttribute("style"); c.appendChild(caps[i]); } c.appendChild(d); });
+  });
+  var L = document.createElement("button"), R = document.createElement("button");
+  L.className = "rnav l"; R.className = "rnav r"; L.type = R.type = "button"; L.setAttribute("aria-label", "Previous screens"); R.setAttribute("aria-label", "More screens");
+  L.innerHTML = CH.replace("M9 5l7 7-7 7", "M15 5l-7 7 7 7"); R.innerHTML = CH;
+  document.body.appendChild(L); document.body.appendChild(R);
+  function sec() { return document.querySelector(".dir.on"); }
+  function step(dir) { var s = sec(); if (!s) return; var c = s.querySelector(".col"); s.scrollLeft += dir * ((c ? c.offsetWidth : 300) + 32); }
+  L.onclick = function () { step(-1); }; R.onclick = function () { step(1); };
+  function nav() { var s = sec(); if (!s) return; L.hidden = s.scrollLeft < 4; R.hidden = s.scrollLeft + s.clientWidth >= s.scrollWidth - 4; }
+  document.addEventListener("scroll", nav, true);
+  // a vertical wheel moves the row sideways
+  document.addEventListener("wheel", function (e) { var s = sec(); if (!s || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; s.style.scrollBehavior = "auto"; s.scrollLeft += e.deltaY; s.style.scrollBehavior = ""; e.preventDefault(); }, { passive: false });
+  // drag to scroll
+  var dx = null; document.addEventListener("pointerdown", function (e) { var s = sec(); if (s && e.pointerType === "mouse") dx = { x: e.clientX, l: s.scrollLeft, s: s }; });
+  addEventListener("pointermove", function (e) { if (dx) { dx.s.style.scrollBehavior = "auto"; dx.s.scrollLeft = dx.l - (e.clientX - dx.x); } });
+  addEventListener("pointerup", function () { if (dx) { dx.s.style.scrollBehavior = ""; dx = null; } });
+  // the deck's phone size and its tag look (light or dark), read from the slide around this frame
+  var last = "";
+  function sync() {
+    var fe = null; try { fe = window.frameElement; } catch (e) {}
+    if (fe) {
+      var pg = fe.ownerDocument.getElementById("fpage"), fs = getComputedStyle(pg || fe).getPropertyValue("--fs").trim();   // the slide-wide size, not the bigger one-phone size
+      if (fs && fs !== last) { last = fs; H.style.setProperty("--fs", fs); }
+      try {
+        var pd = fe.ownerDocument, fig = fe.closest(".fp-col") || pd.body;
+        [["", ".cap:not(.y)"], [" hl", ".cap.y"]].forEach(function (k) {
+          var t = pd.createElement("span"); t.className = "fp-chip" + k[0]; t.textContent = "x"; t.style.cssText = "position:absolute;visibility:hidden"; (fig.querySelector("figcaption") || fig).appendChild(t);
+          var c = getComputedStyle(t), css = "font-family:" + c.fontFamily + ";font-size:" + c.fontSize + ";font-weight:" + c.fontWeight + ";line-height:" + c.lineHeight + ";padding:" + c.padding + ";border-radius:" + c.borderRadius + ";border:" + c.borderWidth + " " + c.borderStyle + " " + c.borderColor + ";background:" + c.backgroundColor + ";color:" + c.color + ";box-shadow:" + c.boxShadow + ";letter-spacing:" + c.letterSpacing;
+          t.remove();
+          var st = document.getElementById("capst" + k[0].trim()) || document.head.appendChild(Object.assign(document.createElement("style"), { id: "capst" + k[0].trim() }));
+          var rule = "html.rail " + k[1] + "{" + css + "}"; if (st.textContent !== rule) st.textContent = rule;
+        });
+      } catch (e) {}
+    }
+    nav();
+  }
+  sync(); setInterval(sync, 600); addEventListener("resize", sync);
+})();
+</script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -189,7 +257,7 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
   // 2. sync: the three containers fold and open on the same beat
   function sync() {
     var frs = [].slice.call($("sync").querySelectorAll("iframe"));
-    var SY = ["poll", "pin", "tv", "game", "bet"];
+    var SY = ["poll", "pin", "tv", "bet", "game"];
     frs.forEach(function (f, k) { f.onload = function () { post(f, { fz: "hold", id: SY[k] }); }; post(f, { fz: "hold", id: SY[k] }); });
     function beat() {
             frs.forEach(function (f) { post(f, { fz: "fold" }); });
