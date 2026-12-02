@@ -61,7 +61,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .msg.cr .av { box-shadow: 0 0 0 2px #080E12, 0 0 0 3.5px #FFFA00; cursor: pointer; }
 .msg.cr .nm { color: #FFFA00; cursor: pointer; }
 .vf { width: 16px; height: 16px; display: block; flex: none; }
-.crt { padding: 2px 6px; border-radius: 4px; background: rgba(255,250,0,.16); color: #FFFA00; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 14px; }
+/* tag verify (Figma 195:121661): pill, 20% yellow, label/sm 12px bold uppercase */
+.crt { display: inline-flex; align-items: center; justify-content: center; padding: 2px 6px; border-radius: 999px; background: rgba(255,250,0,.2); color: #FFFA00; font-family: "DAZN Oscine", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .12px; line-height: normal; text-transform: uppercase; white-space: nowrap; }
 .msg.cr.ping .av { animation: ping 1.6s ease-out 2; }
 @keyframes ping { 0% { box-shadow: 0 0 0 2px #080E12, 0 0 0 3.5px #FFFA00, 0 0 0 3.5px rgba(255,250,0,.5); } 100% { box-shadow: 0 0 0 2px #080E12, 0 0 0 3.5px #FFFA00, 0 0 0 14px rgba(255,250,0,0); } }
 /* creator profile sheet (Figma FanZone 80-20 194:164513) */
