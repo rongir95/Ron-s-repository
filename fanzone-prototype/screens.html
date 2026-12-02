@@ -334,6 +334,22 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .gi { background: none !important; padding: 0 !important; }
 .gi svg { display: block; width: var(--gs, 20px); height: var(--gs, 20px); }
 .p8 .hd img.cv { width: 20px; height: 20px; }
+
+/* ?v=fzjoin: Scores (Figma Presentations 19735:159324) — the live match has a FanZone strip; Join opens FanZone */
+.sc.fzj .pred { display: none !important; }
+.sc.fzj .card .tile { border-bottom: 1px solid rgba(249,250,250,.06); }
+.sc.fzj .card:not(.lv) .tile { border-radius: 12px; }
+.sc .lvtag { position: absolute; right: 8px; top: 8px; z-index: 1; display: inline-flex; align-items: center; gap: 4px; height: 16px; padding: 0 6px; border-radius: 3px; background: #D12424; color: #fff; font-size: 10px; font-weight: 700; }
+.sc .lvtag i { width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.sc.fzj .strip .join { width: auto; padding: 0 10px 0 14px; display: flex; align-items: center; gap: 4px; }
+.sc.fzj .strip .join i { display: none; }
+.sc.fzj .strip { cursor: pointer; }
+.fzjv { position: absolute; inset: 0; z-index: 60; transform: translateX(100%); transition: transform .5s cubic-bezier(.32,.72,0,1); background: #080E12; box-shadow: -20px 0 40px rgba(0,0,0,.5); }
+.fzjv.on { transform: none; }
+.fzjv iframe { width: 375px; height: 812px; border: 0; display: block; }
+.fzjtap { position: absolute; z-index: 70; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(249,250,250,.45); pointer-events: none; opacity: 0; }
+.fzjtap.go { animation: fzjT .7s ease-out forwards; }
+@keyframes fzjT { 0% { opacity: 0; transform: scale(.4) } 25% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.3) } }
 </style></head>
 <body>
 <div class="scr" id="browser" data-fz-root="1" hidden>
@@ -419,7 +435,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 <script>
 (function () {
   var v = new URLSearchParams(location.search).get("v") || "browser";
-  var el = document.getElementById(v === "predict" ? "scores" : v) || document.getElementById("browser");
+  var el = document.getElementById(v === "predict" || v === "fzjoin" ? "scores" : v) || document.getElementById("browser");
   el.hidden = false;
   var vid = el.querySelector("video");
   if (vid) { vid.muted = true; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
@@ -561,6 +577,37 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   setTimeout(go, 300); setTimeout(go, 1500);
   window.addEventListener("message", function () { setTimeout(go, 50); });
+})();
+</script>
+
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get("v") !== "fzjoin") return;
+  var el = document.getElementById("scores"); el.hidden = false; el.classList.add("fzj");
+  var v1 = el.querySelector("video"); if (v1) v1.pause();
+  var cards = [].slice.call(el.querySelectorAll(".card")), live = cards[0];
+  live.classList.add("lv");
+  // the live match: Live 87' and Match info (no stream), the FanZone strip with Join
+  var wt = live.querySelector(".wt"); if (wt) wt.innerHTML = "Match info";
+  live.querySelector(".tile").style.position = "relative";
+  live.querySelector(".tile").insertAdjacentHTML("afterbegin", '<span class="lvtag">Live<i></i>87\u2019</span>');
+  var jn = live.querySelector(".strip .join"); if (jn) jn.innerHTML = '<b>Join</b><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 4 4 4-4 4" stroke="#F9FAFA" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // stack the cards again now the Predict rows are gone
+  var y = parseInt(live.style.top, 10);
+  cards.forEach(function (c) { c.style.top = y + "px"; y += c.offsetHeight + 16; });
+  // FanZone, loaded ahead behind the page
+  var ov = document.createElement("div"); ov.className = "fzjv"; ov.innerHTML = '<iframe title="FanZone" src="lite-8020.html" tabindex="-1"></iframe>'; el.appendChild(ov);
+  var tap = document.createElement("i"); tap.className = "fzjtap"; el.appendChild(tap);
+  var T = [];
+  function open() { ov.classList.add("on"); try { ov.querySelector("iframe").contentWindow.postMessage({ fz: "shown" }, "*"); } catch (e) {} }
+  function play() {
+    T.forEach(clearTimeout); T = []; ov.classList.remove("on");
+    T.push(setTimeout(function () { var b = jn || live.querySelector(".strip"); var r = b.getBoundingClientRect(), er = el.getBoundingClientRect(); tap.style.left = (r.left - er.left + r.width / 2) + "px"; tap.style.top = (r.top - er.top + r.height / 2) + "px"; tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go"); }, 2600));
+    T.push(setTimeout(open, 2850));
+  }
+  live.querySelector(".strip").addEventListener("click", function () { T.forEach(clearTimeout); T = []; open(); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
+  play();
 })();
 </script>
 </body></html>
