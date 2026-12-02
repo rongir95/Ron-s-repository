@@ -100,6 +100,9 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .mi.on .tg { background: #34C759; }
 .mi.on .tg::after { transform: translateX(19px); }
 .msg .av { border: 0 !important; padding: 0 !important; }
+/* HOST tag (Figma 214:178395 / 23:66791) */
+.host { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 18px; padding: 0 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font-size: 12px !important; font-weight: 700 !important; line-height: 1 !important; letter-spacing: 0 !important; text-transform: uppercase; }
+.host::before { content: ""; display: block; height: 0; }
 .msg:not(.h) .av img { transform: scale(1.22); }
 .chat.focus .msg:not(.h), .chat.focus .note { display: none; }
 .fbar { position: absolute; left: 50%; top: 10px; z-index: 4; transform: translate(-50%, -6px); display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #FFFA00; color: #0C161C; font-size: 12px; font-weight: 700; opacity: 0; transition: opacity .25s, transform .35s cubic-bezier(.3,1.3,.5,1); pointer-events: none; white-space: nowrap; }
