@@ -259,13 +259,13 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function demo() {
     set("global");
     var lc = items.filter(function (b) { return b.dataset.m === "local"; })[0];
-    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 1400);
-    later(function () { tapAt(lc); later(function () { mode = "local"; paint(); }, 200); }, 3000);
-    later(function () { open(false); }, 3900);
-    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 7000);
-    later(function () { tapAt($("fcs").querySelector(".tg")); later(function () { focus = true; paint(); }, 200); }, 8600);
-    later(function () { open(false); }, 9800);
-    later(demo, 16000);
+    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 4000);
+    later(function () { tapAt(lc); later(function () { mode = "local"; paint(); }, 200); }, 5600);
+    later(function () { open(false); }, 6500);
+    later(function () { tapAt($("pill")); later(function () { open(true); }, 200); }, 9600);
+    later(function () { tapAt($("fcs").querySelector(".tg")); later(function () { focus = true; paint(); }, 200); }, 11200);
+    later(function () { open(false); }, 12400);
+    later(demo, 19000);
   }
   var q = (location.search.match(/[?&]v=(menu|global|local|focus)/) || [])[1];
   seed();
