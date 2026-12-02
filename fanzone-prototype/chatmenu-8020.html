@@ -215,7 +215,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     cL.appendChild(note);
     for (li = 0; li < 9; li++) cL.appendChild(row(L[li][0], "", L[li][1], L[li][2], li + 3));
   }
-  function push(c, r) { r.classList.add("live"); c.appendChild(r); while (c.children.length > 14) c.removeChild(c.children[c.firstElementChild.classList.contains("note") ? 1 : 0]); }
+  function push(c, r) { r.classList.add("live"); c.appendChild(r); while (c.children.length > 40) c.removeChild(c.children[c.firstElementChild.classList.contains("note") ? 1 : 0]); }
   // both rooms keep talking
   setInterval(function () { var g = G[gi % G.length]; push(cG, row(g[0], g[1], g[2], g[3], gi)); gi++; }, 2300);
   setInterval(function () { var l = L[li % L.length]; push(cL, row(l[0], "", l[1], l[2], li + 3)); li++; }, 3100);
@@ -225,7 +225,16 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   function later(f, ms) { T.push(setTimeout(f, ms)); }
   function clear() { T.forEach(clearTimeout); T = []; }
   var items = [].slice.call(document.querySelectorAll(".mi[data-m]"));
+  // Focus: the host's earlier messages, so the focused chat is full
+  var HG = ["Welcome to FanZone! Bayern v Dortmund, Der Klassiker is on.", "Kick-off! Who are you backing tonight? Drop your team below.", "Early pressure from Bayern, Dortmund can't get out.", "Poll is open: who scores first? Vote now.", "Kane with the first shot on target. Kobel holds it.", "Yellow card for Dortmund. That's a tactical foul.", "Musiala is everywhere tonight. Rate his first half!", "Corner for Bayern. Big chance here!"];
+  var HL = ["Willkommen in der FanZone! Der Klassiker läuft.", "Anpfiff! Für wen seid ihr heute? Schreibt euer Team.", "Bayern drückt, Dortmund kommt nicht raus.", "Umfrage ist offen: wer trifft zuerst?", "Erster Schuss aufs Tor von Kane. Kobel hält.", "Gelb für Dortmund. Taktisches Foul.", "Musiala ist überall! Wie findet ihr seine erste Halbzeit?", "Ecke für Bayern. Jetzt muss was gehen!"];
+  function fillHost(c, list) {
+    if (c._filled) return; c._filled = true;
+    var first = c.querySelector(".msg"), k;
+    for (k = 0; k < list.length; k++) c.insertBefore(row("Misaki", "", list[k], 1, k), first);
+  }
   function paint() {
+    if (focus) { fillHost(cG, HG); fillHost(cL, HL); }
     items.forEach(function (b) { var on = b.dataset.m === mode; b.classList.toggle("sel", on); b.setAttribute("aria-checked", on); });
     $("fcs").classList.toggle("on", focus); $("fcs").setAttribute("aria-checked", focus);
     cG.classList.toggle("off", mode !== "global"); cL.classList.toggle("off", mode !== "local");
