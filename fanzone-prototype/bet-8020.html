@@ -424,12 +424,12 @@ body.xp .sbn { transform: none; pointer-events: auto; }
 .sbn-tag.next { color: #080E12; background: #F9FAFA; }
 .sbn-t b { font-size: 15px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.005em; }
 .sbn-t small { font-size: 11px; color: #8D9295; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sbn-px { position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 62px; height: 52px; border: 0; border-radius: 10px; padding: 0; background: linear-gradient(160deg, #FBFF6E 0%, #F7FF1A 45%, #E2EA00 100%); color: #080E12; font: inherit; cursor: pointer; box-shadow: 0 4px 14px rgba(247,255,26,.22), inset 0 -2px 0 rgba(0,0,0,.12); line-height: 1; }
-.sbn-px::after { content: ""; position: absolute; top: -10px; bottom: -10px; width: 18px; left: -30px; background: rgba(255,255,255,.55); transform: skewX(-18deg); filter: blur(2px); animation: sbnShine 3.4s ease-in-out infinite 1.2s; }
+.sbn-px { position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 50px; height: 40px; border: 0; border-radius: 8px; padding: 0; background: #F9FAFA; color: #080E12; font: inherit; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.35); line-height: 1; }
+.sbn-px::after { content: ""; position: absolute; top: -10px; bottom: -10px; width: 18px; left: -30px; background: rgba(247,255,26,.35); transform: skewX(-18deg); filter: blur(2px); animation: sbnShine 3.4s ease-in-out infinite 1.2s; }
 @keyframes sbnShine { 0% { left: -30px } 30%, 100% { left: 90px } }
-.sbn-px s { font-size: 10px; font-weight: 700; opacity: .5; margin-bottom: 2px; }
-.sbn-px b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.sbn-px em { font-style: normal; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .65; margin-top: 3px; }
+.sbn-px s { font-size: 9px; font-weight: 700; opacity: .5; margin-bottom: 1px; }
+.sbn-px b { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.sbn-px em { font-style: normal; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-top: 2px; }
 .sbn-px:active { transform: scale(.95); }
 .sbn-o.on .sbn-px b { animation: sbnFlip .55s cubic-bezier(.2,.8,.2,1) both .15s; }
 @keyframes sbnFlip { from { transform: translateY(70%); opacity: 0 } to { transform: none; opacity: 1 } }
@@ -439,7 +439,7 @@ body.xp .sbn { transform: none; pointer-events: auto; }
 .sbn-d i.done::after { transform: scaleX(1); }
 .sbn-d i.on::after { animation: sbnBar 3.4s linear forwards; }
 @keyframes sbnBar { to { transform: scaleX(1); } }
-.sbn-18 { position: absolute; right: 84px; top: 6px; font-size: 8px; font-weight: 700; color: #6D7377; letter-spacing: .04em; }
+.sbn-18 { position: absolute; right: 72px; top: 6px; font-size: 8px; font-weight: 700; color: #6D7377; letter-spacing: .04em; }
 .sbn-w, .sbn-d, .sbn-18 { transition: opacity .35s ease .45s; } body:not(.xp) .sbn-w, body:not(.xp) .sbn-d, body:not(.xp) .sbn-18 { opacity: 0; transition-delay: 0s; }
 </style>
 </head>
