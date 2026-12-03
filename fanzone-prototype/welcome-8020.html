@@ -232,7 +232,39 @@ body.drawer .wl > * { transition: filter .22s ease; }
 body.drawer.morph .wl > * { filter: opacity(0); }
 body.drawer.morph .wl { transition: top .6s cubic-bezier(.65,0,.25,1), left .6s cubic-bezier(.65,0,.25,1), right .6s cubic-bezier(.65,0,.25,1), bottom .6s cubic-bezier(.65,0,.25,1), border-radius .6s ease, background-color .6s ease, box-shadow .6s ease, opacity .25s ease .55s;
   left: 8px; right: 8px; top: 341px; bottom: var(--mb, 205px); border-radius: 8px; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); opacity: 0; }
-body.drawer.morph .scrim { opacity: 0; }
+body.drawer.in.morph .scrim { opacity: 0; }
+
+/* ---- redesign: DAZN Trim headlines, bigger match-bar icons, clean card swaps, a smoother morph ---- */
+@font-face { font-family: "DAZN Trim"; src: url("uploads/DAZNTrimCondensedDisplay-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+.hero { height: 132px; }
+.hero .cr { top: 16px; width: 64px; height: 64px; }
+.hero .cr.h { left: 22px; } .hero .cr.a { right: 22px; }
+.hero .vs { top: 24px; font: 700 40px/1 "DAZN Trim", "DAZN Oscine", sans-serif; font-style: normal; letter-spacing: .01em; }
+.hero .wt { bottom: 10px; }
+.hero .wt small { font-size: 12px; font-weight: 700; letter-spacing: .16em; }
+.hero .wt b { margin-top: 3px; font: 700 26px/1 "DAZN Trim", "DAZN Oscine", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.st > span { height: 30px; font-size: 13px; }
+/* the match bar: 40px tiles with 24px icons, kept inside the screen at both ends */
+.tl { height: 92px; margin: 14px 36px 0; }
+.tl .ln { top: 40px; height: 4px; }
+.tl .mk { top: 22px; width: 40px; height: 40px; margin-left: -20px; border-radius: 12px; }
+.tl .mk svg { width: 24px !important; height: 24px !important; }
+.tl .mk.on { transform: scale(1.12); }
+.tl .mk em { top: 46px; font-size: 13px; font-weight: 700; color: #8D9295; }
+.tl .mk.past em { color: #C5C7CA; }
+.tl .mk.on em { color: #F9FAFA; }
+.tl .ball { top: 32px; }
+/* the moment card: one at a time (the old one leaves before the new one lands) */
+.card { top: calc(50% - 60px); height: 116px; transition: opacity .3s ease, transform .55s cubic-bezier(.22,1,.36,1); }
+.card.out { transition: opacity .2s ease, transform .3s ease; }
+.card .k { font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.card h3 { margin-top: 5px; font: 700 24px/1 "DAZN Trim", "DAZN Oscine", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.card p { margin-top: 5px; font-size: 13px; line-height: 17px; color: #B4B9BC; }
+.card .pz { font-size: 12px; }
+/* the morph: the drawer's content fades first, the drawer shrinks onto the run-of-show component (already in place underneath), then lifts away */
+body.drawer .wl > * { transition: filter .16s ease, transform .5s cubic-bezier(.65,0,.25,1); transform-origin: 50% 0; }
+body.drawer.morph .wl > * { transform: scale(.92); }
+body.drawer.morph .wl { transition: top .55s cubic-bezier(.65,0,.25,1), left .55s cubic-bezier(.65,0,.25,1), right .55s cubic-bezier(.65,0,.25,1), bottom .55s cubic-bezier(.65,0,.25,1), border-radius .55s ease, background-color .55s ease, box-shadow .55s ease, opacity .34s ease .2s; }
 </style>
 </head>
 <body data-fz-root>
@@ -297,7 +329,7 @@ body.drawer.morph .scrim { opacity: 0; }
     later(function () { ball.classList.remove("mv"); ball.style.opacity = 0; }, 980);
     mks.forEach(function (k, j) { k.classList.toggle("on", j === i); k.classList.toggle("past", j < i); });
     cards.forEach(function (c, j) { if (c.classList.contains("on") && j !== i) { c.classList.remove("on"); c.classList.add("out"); setTimeout(function () { c.classList.remove("out"); }, 700); } });
-    later(function () { cards[i].classList.add("on"); }, 170);
+    later(function () { cards[i].classList.add("on"); }, 300);
   }
   function confetti() {
     var r = $("go").getBoundingClientRect(), C = ["#FFFA00", "#DC052D", "#FDE100", "#F9FAFA", "#72EE9B"];
@@ -308,9 +340,9 @@ body.drawer.morph .scrim { opacity: 0; }
     if (DRAWER) {   // the drawer shrinks into the smart component; the component is there as it lands
       T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
       var h = { a: 320, e: 266 }[RV] || 266; document.body.style.setProperty("--mb", (812 - 341 - h) + "px");
-      try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 520 }, "*"); } catch (e) {}
+      try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 1, quiet: 1 }, "*"); } catch (e) {}
       document.body.classList.add("morph");
-      later(function () { document.body.classList.add("noanim", "entered"); document.body.classList.remove("morph", "in"); }, 900);
+      later(function () { document.body.classList.add("noanim", "entered"); document.body.classList.remove("morph", "in"); }, 1000);
       return;
     }
     T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];

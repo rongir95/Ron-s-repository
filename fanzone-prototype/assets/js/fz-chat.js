@@ -44,8 +44,26 @@
     var last = tick();
     (function loop() {
       var now = Date.now(), next = (Math.floor(now / STEP) + 1) * STEP;
-      setTimeout(function () { var t = tick(); while (last < t) { last++; try { cb(at(last)); } catch (e) {} } loop(); }, next - now + 20);
+      setTimeout(function () { var t = tick(); while (last < t) { last++; if (held()) continue; try { cb(at(last)); } catch (e) {} } loop(); }, next - now + 20);
     })();
   }
-  window.FZCHAT = { POOL: POOL, STEP: STEP, HOST: HOST, tick: tick, at: at, recent: recent, onTick: onTick };
+  // scroll the chat yourself: scrolled up, it holds still and no new messages come in; back at the bottom they flow again.
+  // FZCHAT.scroll(el) makes a bottom-anchored chat scrollable; FZCHAT.hold(fn) adds another "scrolled up?" check (a page that scrolls its own way).
+  var SC = [], HOLDS = [], css = false;
+  function held() { for (var i = 0; i < SC.length; i++) if (SC[i]._up && SC[i].isConnected) return true; for (var j = 0; j < HOLDS.length; j++) try { if (HOLDS[j]()) return true; } catch (e) {} return false; }
+  function stick(c) { if (!c._up) { c.scrollTop = c.scrollHeight; c._last = c.scrollTop; } }
+  function scroll(c) {
+    if (!c || c._fzs) return c; c._fzs = true; c._last = 0;
+    if (!css) { css = true; var st = document.createElement("style"); st.textContent = ".fzs { overflow: hidden; overflow-y: auto !important; scrollbar-width: none; overscroll-behavior: contain; justify-content: flex-start !important; } .fzs::-webkit-scrollbar { display: none; } .fzs > :first-child { margin-top: auto; }"; document.head.appendChild(st); }
+    c.classList.add("fzs");
+    // only your own scroll up holds it (ours only ever moves down)
+    c.addEventListener("scroll", function () { var gap = c.scrollHeight - c.scrollTop - c.clientHeight; if (c.scrollTop < c._last - 2 && gap > 12) c._up = true; else if (gap <= 12) c._up = false; c._last = c.scrollTop; }, { passive: true });
+    SC.push(c); if (SC.length === 1) (function pin() { SC.forEach(stick); requestAnimationFrame(pin); })();
+    return c;
+  }
+  function hold(fn) { HOLDS.push(fn); }
+  // pages whose chat is #chat.chat get it without asking
+  function auto() { var c = document.getElementById("chat"); if (c && c.classList.contains("chat")) scroll(c); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", auto); else setTimeout(auto, 0);
+  window.FZCHAT = { POOL: POOL, STEP: STEP, HOST: HOST, tick: tick, at: at, recent: recent, onTick: onTick, scroll: scroll, hold: hold, held: held };
 })();

@@ -35,7 +35,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 
 /* chat: two rooms; the switch cross-fades them */
 .rooms { flex: 1; min-height: 0; position: relative; }
-.chat { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 36px); mask-image: linear-gradient(transparent 0, #000 36px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
+.chat { position: absolute; inset: 0; overflow: hidden; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: flex-start; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 36px); mask-image: linear-gradient(transparent 0, #000 36px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); }
 .chat > * { flex-shrink: 0; }
 .chat.off { opacity: 0; transform: translateY(12px); pointer-events: none; }
 .msg { display: flex; gap: 12px; align-items: flex-start; }
@@ -80,6 +80,8 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .bar { padding-left: 12px !important; padding-right: 12px !important; }
 /* HOST tag, one look across the deck (Figma 214:178395) */
 .host { display: inline-flex !important; align-items: center; justify-content: center; height: 18px !important; box-sizing: border-box; padding: 0 6px !important; border-radius: 999px !important; background: rgba(255,250,0,.2) !important; color: #FFFA00 !important; font: 700 12px/1 'DAZN Oscine', sans-serif !important; font-style: normal !important; letter-spacing: 0 !important; text-transform: uppercase; vertical-align: middle; }
+.chat::-webkit-scrollbar { display: none; }
+.chat > :first-child { margin-top: auto; }
 </style>
 </head>
 <body>
@@ -177,12 +179,16 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   var cG = $("cG"), cL = $("cL"), gi = 0, li = 0;
   function seed() {
     cG.innerHTML = ""; cL.innerHTML = "";
-    for (gi = 0; gi < 7; gi++) cG.appendChild(row(G[gi][0], G[gi][1], G[gi][2], G[gi][3], gi));
+    for (gi = 0; gi < 12; gi++) cG.appendChild(row(G[gi][0], G[gi][1], G[gi][2], G[gi][3], gi));
     var note = document.createElement("div"); note.className = "note"; note.innerHTML = flag("de") + "Only fans watching in Germany";
     cL.appendChild(note);
-    for (li = 0; li < 5; li++) cL.appendChild(row(L[li][0], "", L[li][1], L[li][2], li + 3));
+    for (li = 0; li < 9; li++) cL.appendChild(row(L[li][0], "", L[li][1], L[li][2], li + 3));
   }
-  function push(c, r) { r.classList.add("live"); c.appendChild(r); while (c.children.length > 14) c.removeChild(c.children[c.firstElementChild.classList.contains("note") ? 1 : 0]); }
+  // scroll the chat yourself: scrolled up it holds still and no new messages come in; back at the bottom they flow again
+  function stick(c) { if (!c._up) { c.scrollTop = c.scrollHeight; c._last = c.scrollTop; } }
+  [cG, cL].forEach(function (c) { c._last = 0; c.addEventListener("scroll", function () { var gap = c.scrollHeight - c.scrollTop - c.clientHeight; if (c.scrollTop < c._last - 2 && gap > 12) c._up = true; else if (gap <= 12) c._up = false; c._last = c.scrollTop; }, { passive: true }); });
+  (function pin() { stick(cG); stick(cL); requestAnimationFrame(pin); })();
+  function push(c, r) { if (c._up) return; r.classList.add("live"); c.appendChild(r); while (c.children.length > 40) c.removeChild(c.children[c.firstElementChild.classList.contains("note") ? 1 : 0]); }
   // both rooms keep talking
   setInterval(function () { var g = G[gi % G.length]; push(cG, row(g[0], g[1], g[2], g[3], gi)); gi++; }, 2300);
   setInterval(function () { var l = L[li % L.length]; push(cL, row(l[0], "", l[1], l[2], li + 3)); li++; }, 3100);
@@ -200,6 +206,7 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
     btns.forEach(function (b) { var on = b.dataset.m === m; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     thumb();
     cG.classList.toggle("off", m !== "global"); cL.classList.toggle("off", m !== "local");
+    cG._up = cL._up = false;   // a new room starts at its latest message
     $("cnt").innerHTML = m === "global" ? "<b>27.5K</b> worldwide" : "<b>3.1K</b> in Germany";
     $("ph").firstChild.textContent = m === "global" ? "Message" : "Message Germany";
   }

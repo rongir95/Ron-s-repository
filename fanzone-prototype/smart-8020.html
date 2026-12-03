@@ -582,7 +582,7 @@ body.nodots .dots { visibility: hidden; }
     else if (d.fz === "open") fold(false);
     else if (d.fz === "glow") sc.classList.toggle("swap", !!d.on);
     else if (d.fz === "late") { T.forEach(clearTimeout); T = []; clearTimeout(arriveT); document.body.classList.add("late"); }
-    else if (d.fz === "arrive") { clearTimeout(arriveT); arriveT = setTimeout(function () { document.body.classList.remove("late"); cur = -1; start(q || "auto"); sc.classList.remove("arrive"); void sc.offsetWidth; sc.classList.add("arrive"); }, d.delay || 0); }
+    else if (d.fz === "arrive") { clearTimeout(arriveT); arriveT = setTimeout(function () { document.body.classList.remove("late"); cur = -1; start(q || "auto"); sc.classList.remove("arrive"); if (!d.quiet) { void sc.offsetWidth; sc.classList.add("arrive"); } }, d.delay || 0); }
     else if (d.fz === "shown") { var id = auto ? "auto" : KINDS[cur].id; cur = -1; start(id); }
   });
   var q = (location.search.match(/[?&]s=(\w+)/) || [])[1], arriveT = 0;

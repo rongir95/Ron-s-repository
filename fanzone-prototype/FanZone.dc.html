@@ -1693,7 +1693,7 @@
                   </div>
                   <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:{{ op.colGap }};">
                     <!-- Status bubble (Figma 12279:22950 / status SVG 13493:17732): 36px, 170-204px wide, single line, fades to the right; thought-cloud tail on the left, small dot at the bottom -->
-                    <div class="fz-r-bubble" style="position:relative;align-self:flex-start;min-width:170px;max-width:204px;box-sizing:border-box;height:36px;padding:0 12px;display:flex;align-items:center;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:linear-gradient(270deg,rgba(249,250,250,.6) 1.8%,#F9FAFA 50.9%,#F9FAFA 100%);filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));">
+                    <div class="fz-r-bubble" style="position:relative;align-self:flex-start;min-width:170px;max-width:204px;box-sizing:border-box;height:36px;padding:0 12px;display:flex;align-items:center;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:#F9FAFA;filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));">
                       <img src="assets/icons/bubble-tail-left.svg" alt="" width="28" height="24" style="position:absolute;left:-17px;top:8px;display:block;">
                       <span style="position:relative;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DAZN Oscine',sans-serif;font-weight:400;font-size:12px;line-height:1.52;color:#080E12;">{{ op.status }}</span>
                     </div>
@@ -2204,7 +2204,7 @@
                   </div>
                   <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:{{ op.colGap }};">
                     <!-- Status bubble (Figma 12279:22950 / status SVG 13493:17732): 36px, 170-204px wide, single line, fades to the right; thought-cloud tail on the left, small dot at the bottom -->
-                    <div class="fz-r-bubble" style="position:relative;align-self:flex-start;min-width:170px;max-width:204px;box-sizing:border-box;height:36px;padding:0 12px;display:flex;align-items:center;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:linear-gradient(270deg,rgba(249,250,250,.6) 1.8%,#F9FAFA 50.9%,#F9FAFA 100%);filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));">
+                    <div class="fz-r-bubble" style="position:relative;align-self:flex-start;min-width:170px;max-width:204px;box-sizing:border-box;height:36px;padding:0 12px;display:flex;align-items:center;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:#F9FAFA;filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));">
                       <img src="assets/icons/bubble-tail-left.svg" alt="" width="28" height="24" style="position:absolute;left:-17px;top:8px;display:block;">
                       <span style="position:relative;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'DAZN Oscine',sans-serif;font-weight:400;font-size:12px;line-height:1.52;color:#080E12;">{{ op.status }}</span>
                     </div>
@@ -2698,7 +2698,7 @@
             <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;">
               <sc-if value="{{ showStatus }}" hint-placeholder-val="{{ true }}">
                 <!-- Status bubble (Figma 524:99537) -->
-                <div class="fz-r-bubble" onClick="{{ editStatus }}" style="position:relative;align-self:flex-start;max-width:235px;min-width:0;margin-left:4px;box-sizing:border-box;height:38px;padding:12px;display:flex;align-items:center;gap:8px;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:linear-gradient(270deg,rgba(249,250,250,.6) 1.8%,#F9FAFA 50.9%,#F9FAFA 100%);filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));cursor:pointer;">
+                <div class="fz-r-bubble" onClick="{{ editStatus }}" style="position:relative;align-self:flex-start;max-width:235px;min-width:0;margin-left:4px;box-sizing:border-box;height:38px;padding:12px;display:flex;align-items:center;gap:8px;border-radius:18px;border:1px solid rgba(249,250,250,.2);background:#F9FAFA;filter:drop-shadow(0 4px 2px rgba(0,0,0,.12)) drop-shadow(0 14px 7px rgba(0,0,0,.16));cursor:pointer;">
                   <img src="assets/icons/bubble-tail-left.svg" alt="" width="28" height="24" style="position:absolute;left:-17px;top:calc(50% + 3px);transform:translateY(-50%) scaleY(-1);display:block;">
                   <span style="position:relative;display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;font-size:12px;letter-spacing:.12px;line-height:normal;{{ statusStyle }}">{{ statusText }}</span>
                   <sc-if value="{{ showPencil }}" hint-placeholder-val="{{ true }}">
@@ -4531,9 +4531,9 @@ function otherProfileView(i, opts) {
     newborn: !!p.newborn, hasActivity: true, // new born user still shows interests + Recommended for both (Figma 10688:66006)
     hasFav: !p.newborn, noFav: !!p.newborn,
     avatarBg: p.newborn ? "rgba(8,14,18,.64)" : "#3D4549",
-    wash: (p.creator || p.newborn) ? "linear-gradient(180deg,rgba(241,163,34,.6) 0%,rgba(112,46,127,.3) 40%,rgba(112,46,127,0) 70.15%)"
+    wash: (p.creator || p.newborn) ? "linear-gradient(180deg,rgba(241,163,34,.6) 0px,rgba(241,163,34,.26) 110px,rgba(241,163,34,0) 225px)"
       : "linear-gradient(180deg,rgba(" + (p.grad || (t ? t.grad : "255,255,255")) + ",.6) 0px,rgba(" + (p.grad || (t ? t.grad : "255,255,255")) + ",0) 225px)",
-    headWash: (p.creator || p.newborn) ? "linear-gradient(180deg,rgba(241,163,34,.6) 0px,rgba(186,113,74,.47) 60px)"
+    headWash: (p.creator || p.newborn) ? "linear-gradient(180deg,rgba(241,163,34,.6) 0px,rgba(241,163,34,.42) 60px)"
       : "linear-gradient(180deg,rgba(" + (p.grad || (t ? t.grad : "255,255,255")) + ",.6) 0px,rgba(" + (p.grad || (t ? t.grad : "255,255,255")) + ",.44) 60px)",
     interestsTitle: "Interests you share with " + p.name, watchedTitle: p.name + "’s most watched",
     avatar: p.avatar || "", avatarCrop: avCrop(p.avatar), avatarDisplay: p.avatar ? "" : "display:none;", ring: p.ring || (t ? t.card : "#3D4549"), glow: p.glow || p.grad || (t ? t.grad : "61,69,73"),
@@ -8144,7 +8144,7 @@ class Component extends DCLogic {
     var root = btn.closest(".fz-follow-ui"), n = root && root.querySelector(".fz-fby");
     if (n) { n.textContent = fmt(on ? FBY + 1 : FBY); n.classList.remove("tick"); void n.offsetWidth; if (on) n.classList.add("tick"); }
   }
-  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".fz-follow-btn"); if (!b) return; e.stopPropagation(); set(b, !b.classList.contains("on")); }, true);
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".fz-follow-btn"); if (!b) return; e.stopPropagation(); var on = !b.classList.contains("on"); set(b, on); if (on) { try { parent.postMessage({ fz: "followed" }, "*"); } catch (x) {} if (/[?&#]fnotif=1/.test(location.href)) setTimeout(fzReplyNotif, 2600); } }, true);
   window.fzFollowDemo = function () {
     var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (!b) return false;
     set(b, false);
@@ -8166,7 +8166,7 @@ class Component extends DCLogic {
     requestAnimationFrame(function () { requestAnimationFrame(function () { n.style.transform = "none"; }); });
   }
   var played = false;
-  function play() { var n = 0; (function tryIt() { if (n++ > 30) return; var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (b) setTimeout(window.fzFollowDemo, 1300); else setTimeout(tryIt, 400); })(); }
+  function play() { var n = 0; (function tryIt() { if (n++ > 30) return; var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (b) set(b, false); else setTimeout(tryIt, 400); })(); }   // no auto tap: you press Follow yourself
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync" && !played) { played = true; play(); } });
   if (window.parent === window) play();
 })();

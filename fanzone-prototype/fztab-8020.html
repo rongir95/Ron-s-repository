@@ -122,6 +122,11 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     if (stuck()) scr.scrollTop = stickAt();
   }
   function stuck() { return scr.scrollTop >= stickAt() - 1; }
+  // scrolled up in the chat: it holds still and no new messages come in; back at the bottom they flow again
+  var up = false, lastTop = 0;
+  scr.addEventListener("scroll", function () { var gap = scr.scrollHeight - scr.scrollTop - scr.clientHeight; if (scr.scrollTop < lastTop - 2 && gap > 12) up = true; else if (gap <= 12) up = false; lastTop = scr.scrollTop; }, { passive: true });
+  if (window.FZCHAT) FZCHAT.hold(function () { return up; });
+  (function pin() { if (!up && stuck() && scr.scrollHeight - scr.scrollTop - scr.clientHeight < 120) scr.scrollTop = scr.scrollHeight; requestAnimationFrame(pin); })();   // stays at the latest message while new ones grow in
   scr.addEventListener("scroll", function () { tabs.classList.toggle("stuck", scr.scrollTop >= stickAt() - 1); });
   function stickAt() { return document.querySelector(".acts").offsetTop + document.querySelector(".acts").offsetHeight + 12; }
   [].forEach.call(tabs.querySelectorAll("span[data-p]"), function (s) { s.addEventListener("click", function (e) { if (e.isTrusted) T.forEach(clearTimeout); pick(s.dataset.p); }); });
