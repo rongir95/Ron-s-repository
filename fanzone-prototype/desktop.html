@@ -459,6 +459,11 @@ body.trv .qbar { display: none; }
 .rf8.on .pl::after { animation: rf8S .9s ease 1s; }
 .rf8.on .pl[data-t="fio"]::after { animation-delay: 1.12s; }
 @keyframes rf8S { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
+/* smart component on desktop: you tap the team, the answer, the poll option yourself */
+.p8d .sm-pills span, .p8d .sm-ta span, .p8d .op { cursor: pointer; }
+.p8d .sm-pills.chosenB .fcb { flex-grow: 0; opacity: 0; margin-left: -8px; }
+.p8d .sm-ta.done span.no { background: rgba(229,72,77,.18); box-shadow: inset 0 0 0 1.5px #E5484D; }
+.p8d .sm-pills span:hover, .p8d .sm-ta:not(.done) span:hover { filter: brightness(1.12); }
 </style>
 </head>
 <body>
@@ -800,11 +805,18 @@ body.trv .qbar { display: none; }
     }
     if (SMART) {
       // driven by the deck stage: fold / open on the same beat as the other screens
-      var tvRun = function () { var t = $("smTa"); if (t) { t.classList.remove("done"); var db = card.querySelector(".sm-dots i.on b"); if (db) { db.style.animation = "none"; void db.offsetWidth; db.style.animation = ""; } setTimeout(function () { t.classList.add("done"); }, 2400); } };
-      var teamPick = function () { var p = $("smP"); if (p) { p.classList.remove("chosen"); $("smS").textContent = "Your ring and reactions take your team\u2019s colours."; setTimeout(function () { p.classList.add("chosen"); $("smS").textContent = "You\u2019re with Bayern today. Mia san mia!"; }, 2200); } };
-      var pollRun = function () { if (SMART !== "poll") return; card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; }); setTimeout(function () { vote(0); }, 1800); };
+      var tvRun = function () { var t = $("smTa"); if (t) { t.classList.remove("done"); var db = card.querySelector(".sm-dots i.on b"); if (db) { db.style.animation = "none"; void db.offsetWidth; db.style.animation = ""; } [].forEach.call(t.children, function (x) { x.classList.remove("no"); }); } };   // no auto answer: you pick one
+      var teamPick = function () { var p = $("smP"); if (p) { p.classList.remove("chosen", "chosenB"); $("smS").textContent = "Your ring and reactions take your team\u2019s colours."; } };   // no auto pick: you choose
+      var pollRun = function () { if (SMART !== "poll") return; card.classList.remove("done"); ops.forEach(function (o) { o.classList.remove("mine"); o.querySelector(".pc").textContent = ""; o.querySelector(".fl").style.width = "0"; }); };   // no auto vote: you vote
       if (SMART === "poll") { left = 181; ptick(); ptm = setInterval(ptick, 1000); pollRun(); }
       teamPick(); tvRun();
+      // your own taps: a team, a trivia answer (the poll options already vote on click)
+      card.addEventListener("click", function (e) {
+        var pl = e.target.closest("#smP > span"), p = $("smP");
+        if (pl && p && !p.classList.contains("chosen") && !p.classList.contains("chosenB")) { var b = pl.classList.contains("bvb"); p.classList.add(b ? "chosenB" : "chosen"); $("smS").textContent = b ? "You\u2019re with Dortmund today. Echte Liebe!" : "You\u2019re with Bayern today. Mia san mia!"; return; }
+        var a = e.target.closest("#smTa > span"), t = $("smTa");
+        if (a && t && !t.classList.contains("done")) { if (!a.hasAttribute("data-ok")) a.classList.add("no"); t.classList.add("done"); }
+      });
       window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "fold") fold(true); if (d.fz === "open") { fold(false); pollRun(); teamPick(); tvRun(); } });
       if (SMART === "tv") window.addEventListener("message", function (e) { if (e.data && e.data.fz === "shown") { fold(false); tvRun(); } });   // replay when you come back to the slide
       return;
