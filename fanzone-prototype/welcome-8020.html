@@ -297,7 +297,7 @@ body.rosv .rtip { display: flex; }
   }
   var CHAT = /[?&]v=chat/.test(location.search);
   var fzOk = false;
-  if (CHAT) $("fz").src = "smart-8020.html?s=ros&late=1";
+  if (CHAT) $("fz").src = "smart-8020.html?s=ros&late=1" + ((location.search.match(/[?&]rv=\w/) || [""])[0].replace("?", "&"));
   $("fz").addEventListener("load", function () { fzOk = true; if (CHAT) start(); });
   if (CHAT) document.body.classList.add("rosv");
   function rtap(el) { var t = document.querySelector(".rtap"); if (!t) { t = document.createElement("i"); t.className = "rtap"; document.body.appendChild(t); } var r = el.getBoundingClientRect(); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
