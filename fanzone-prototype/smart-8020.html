@@ -551,6 +551,35 @@ body.late .prh, body.late .prd { display: none; }
 .prh .ch.done { opacity: .45; }
 .prh .ch.sel .rt { box-shadow: 0 0 0 3px #0C161C, 0 0 0 4px rgba(249,250,250,.5) !important; }
 .prh .pd { background: none; color: #5E6468; }
+
+/* ?rv=e: the match line scrolls through the whole programme; the chosen moment's details sit under it */
+.rosE2 .eh { height: 22px; }
+.rosE2 .ept { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8D9295; }
+.rosE2 .etr { overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); }
+.rosE2 .etr::-webkit-scrollbar { display: none; }
+.rosE2 .etl { margin: 14px 22px 0; flex: none; }
+.rosE2 .etl .ball { transition: left .7s cubic-bezier(.65,0,.25,1); }
+.rosE2 .etl .ln i { transition: none; }
+.rosE2 .etl .mk.past:not(.on) { background: #3D4549; } .rosE2 .etl .mk.past:not(.on) .ri { color: #CED0D2; }
+.rosE2 .etl .mk.lvk:not(.on) { background: #F9FAFA; } .rosE2 .etl .mk.lvk:not(.on) .ri { color: #0C161C; }
+.rosE2 .etl .mk.lvk em { color: #F9FAFA; }
+.rosE2 .edt { margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(249,250,250,.05); min-height: 64px; box-sizing: border-box; animation: edtIn .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes edtIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.rosE2 .edt small { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #8D9295; }
+.rosE2 .edt b { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 18px; color: #F9FAFA; }
+.rosE2 .edt p { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #A9AEB1; }
+.rosE2 .edt .rp { margin-top: 6px; }
+
+/* ?rv=h inside the smart component */
+.prhIn { background: none; box-shadow: none; padding: 6px 0 4px; margin: 0 -12px; animation: none; }
+.prhIn .rl { padding: 0 12px; -webkit-mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
+.prdIn { background: none; margin: 0 -16px; }
+.prdIn .pc { margin: 0 16px; padding: 0 12px; border-radius: 12px; background: rgba(249,250,250,.05); }
+.prdIn.on .pc { padding: 10px 12px; margin-top: 4px; margin-bottom: 2px; }
+.prdIn .x { right: 4px; top: 6px; }
+
+/* activation icons a touch bigger in every Match Programme option */
+.ros .ri, .prg .ri, .prh .ri, .prd .ri, .rosE .etl .mk .ri { width: 18px !important; height: 18px !important; }
 </style>
 </head>
 <body>
@@ -660,7 +689,7 @@ body.late .prh, body.late .prd { display: none; }
   //   ?rv=s: all of it inside the smart component, scroll through it, filter by type, it opens on what's live now
   //   ?rv=h: a horizontal programme rail across the top of FanZone; tap a moment for its card
   var PRV = (location.search.match(/[?&]rv=(\w)/) || [])[1];
-  if (PRV === "s" || PRV === "h" || PRV === "c") (function () {
+  if (PRV === "s" || PRV === "h" || PRV === "c" || PRV === "e") (function () {
     var NOW = 34;
     var WI = {
       pred: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.04636 20.4808C9.86248 21.2984 14.1374 21.2984 17.9536 20.4808C18.7769 20.3044 18.9928 19.2446 18.3192 18.7394L16 17L12 17.75L7.99995 17L5.68073 18.7394C5.0071 19.2446 5.22301 20.3044 6.04636 20.4808Z\"/><path d=\"M12.7801 5.05094C11.5371 4.88794 10.2742 5.11839 9.16892 5.70993C8.06359 6.30147 7.17132 7.22437 6.61741 8.34903C6.06351 9.47369 5.8758 10.7436 6.08065 11.9804C6.2855 13.2172 6.87261 14.3588 7.75954 15.2448C8.64646 16.1308 9.78864 16.7168 11.0257 16.9204C12.2627 17.124 13.5324 16.9349 14.6565 16.3799C15.7806 15.8248 16.7026 14.9316 17.293 13.8257C17.8834 12.7197 18.1125 11.4567 17.9483 10.2138C17.8759 9.66628 18.2611 9.16376 18.8086 9.0914C19.3561 9.01903 19.8587 9.40422 19.931 9.95174C20.1501 11.6089 19.8445 13.293 19.0573 14.7676C18.2701 16.2421 17.0408 17.4331 15.542 18.1732C14.0432 18.9133 12.3502 19.1653 10.7009 18.8938C9.05152 18.6224 7.52862 17.8411 6.34605 16.6598C5.16348 15.4784 4.38066 13.9563 4.10753 12.3072C3.8344 10.6581 4.08468 8.96491 4.82322 7.46537C5.56176 5.96583 6.75145 4.73529 8.22522 3.94657C9.69899 3.15785 11.3828 2.85058 13.0402 3.06792C13.5878 3.13972 13.9735 3.64185 13.9017 4.18945C13.8298 4.73704 13.3277 5.12275 12.7801 5.05094Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/><path d=\"M12.2483 6.80201L14.928 7.33168C15.302 7.40563 15.5944 7.69796 15.6683 8.07199L16.198 10.7517C16.2634 11.0828 16.7366 11.0828 16.802 10.7517L17.3317 8.07199C17.4056 7.69796 17.698 7.40563 18.072 7.33168L20.7517 6.80201C21.0828 6.73657 21.0828 6.26343 20.7517 6.19799L18.072 5.66832C17.698 5.59437 17.4056 5.30204 17.3317 4.92802L16.802 2.24828C16.7366 1.91724 16.2634 1.91724 16.198 2.24828L15.6683 4.92802C15.5944 5.30204 15.302 5.59437 14.928 5.66832L12.2483 6.19799C11.9172 6.26343 11.9172 6.73657 12.2483 6.80201Z\"/><path d=\"M12.8151 9.67246L11.6767 9.91495C11.2724 10.0007 10.9567 10.3168 10.8699 10.7221L10.6269 11.8602C10.5875 12.0466 10.3217 12.0466 10.2823 11.8602L10.0393 10.7221C9.95336 10.3176 9.63675 10.0007 9.23244 9.91495L8.09404 9.67246C7.90811 9.63306 7.90811 9.36693 8.09404 9.32754L9.23244 9.08505C9.63675 8.99926 9.95249 8.68323 10.0393 8.2779L10.2823 7.13985C10.3217 6.95338 10.5875 6.95338 10.6269 7.13985L10.8699 8.2779C10.9558 8.68235 11.2724 8.99926 11.6767 9.08505L12.8151 9.32754C13.0011 9.36693 13.0011 9.63306 12.8151 9.67246Z\"/></svg>",
@@ -740,7 +769,25 @@ body.late .prh, body.late .prd { display: none; }
     var LOGO = '<svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="12" r="2.2" fill="#F9FAFA"/><circle cx="13" cy="12" r="2.2" fill="#FFFA00"/><circle cx="19" cy="12" r="1.6" fill="#F9FAFA" opacity=".5"/></svg>';
     var ros = KINDS.filter(function (x) { return x.id === "ros"; })[0];
     window.PRG_PV = '<span class="prpv"><b>' + L.length + '</b> moments<i></i><span class="lvd"></span>' + NOW + '’</span>';
-    if (PRV === "s") {
+    if (PRV === "e") {
+      // ?rv=e: the match line holds the whole night; scroll it, tap a moment, its details sit underneath
+      var BALL = (ROSV.match(/<span class="ball"[\s\S]*?<\/span>/) || [""])[0].replace(/style="[^"]*"/, 'id="eball"');
+      var GAP = 52, LV = 0; L.forEach(function (x) { if (x.s === "live") LV = x.i; });
+      var e = '<div class="ros rosE rosE2 prg"><div class="eh"><span class="ept" id="ept">' + ph(L[LV].m) + '</span><span class="sp"></span><span class="pr"><img src="pred/img/w-gift.png" alt="">€1,000 tonight</span></div><div class="etr" id="etr"><div class="etl" style="width:' + ((L.length - 1) * GAP) + 'px"><div class="ln"><i style="width:' + (LV * GAP) + 'px"></i></div>' + BALL;
+      L.forEach(function (x) { e += '<span class="mk ' + (x.s === "done" ? "past" : x.s === "live" ? "past lvk" : "") + '" data-k="' + x.i + '" style="left:' + (x.i * GAP) + 'px">' + ri(x.t) + '<em>' + at(x.m) + '</em></span>'; });
+      e += '</div></div><div class="edt" id="edt"></div></div>';
+      ros.bd = e;
+      window.PRG_E = function (i, sm) {
+        var x = L[i], etr = $("etr"), b = $("eball");
+        [].forEach.call(etr.querySelectorAll(".mk"), function (m) { m.classList.toggle("on", +m.dataset.k === i); });
+        b.classList.add("mv"); b.style.left = (i * GAP) + "px"; setTimeout(function () { b.classList.remove("mv"); }, 700);
+        var st = x.s === "live" ? '<span class="lvd"></span>Live now' : x.s === "done" ? "Done" : x.s === "next" ? "Next up" : "Later tonight";
+        var d = $("edt"); d.innerHTML = '<small>' + T1[x.t] + ' · ' + at(x.m) + ' · ' + st + '</small><b>' + x.h + '</b><p>' + (x.p || "") + '</p>' + (x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '');
+        d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
+        $("ept").textContent = ph(x.m);
+        var target = i * GAP + 22 - etr.clientWidth / 2 + 15; etr.scrollTo({ left: Math.max(0, target), behavior: sm ? "smooth" : "auto" });
+      };
+    } else if (PRV === "s") {
       var cnt = {}; L.forEach(function (x) { cnt[x.t] = (cnt[x.t] || 0) + 1; });
       var h = '<div class="prg prgS"><div class="pf" id="pf"><button type="button" class="on" data-f="">All <b>' + L.length + '</b></button>' +
         Object.keys(TN).filter(function (k) { return cnt[k]; }).map(function (k) { return '<button type="button" data-f="' + k + '">' + TN[k] + ' <b>' + cnt[k] + '</b></button>'; }).join("") + '</div><div class="pl" id="pl">';
@@ -763,18 +810,18 @@ body.late .prh, body.late .prd { display: none; }
       c += '</div></div>';
       ros.bd = c;
     } else {
-      ros.bd = "";
-      document.body.classList.add("prgh");
-      var r = '<div class="prh" id="prh" data-motion="live.programme"><div class="ht">' + LOGO + '<b>Match Programme</b><span class="sp"></span><span class="lvm">' + NOW + '’</span></div><div class="rl" id="rl">';
+      // ?rv=h now lives inside the smart component: the rail, and the tapped moment's card under it
+      var r = '<div class="prh prhIn" id="prh" data-motion="live.programme"><div class="rl" id="rl">';
       var lp = "";
       L.forEach(function (x) {
         var p = ph(x.m); if (p !== lp) { lp = p; r += '<span class="pd">' + p + '</span>'; }
         r += '<button type="button" class="ch ' + x.s + '" data-i="' + x.i + '"><span class="c1"><span class="rt">' + ri(x.t) + '</span><em>' + at(x.m) + '</em>' + (x.s === "live" ? '<span class="lvd"></span>' : '') + '</span><b>' + x.h + '</b></button>';
       });
-      r += '</div></div><div class="prd" id="prd"></div>';
-      document.querySelector(".panel .head").insertAdjacentHTML("afterend", r);
+      r += '</div></div><div class="prd prdIn" id="prd"></div>';
+      ros.bd = r;
+      window.PRG_H = function () {
       var rl = $("rl"), prd = $("prd"), openI = -1;
-      function centre() { var c = rl.querySelector(".ch.live"); if (c && rl.offsetWidth) rl.scrollLeft = c.offsetLeft - 16; }
+      function centre() { var c = rl.querySelector(".ch.live"); if (c && rl.offsetWidth) rl.scrollLeft += c.getBoundingClientRect().left - rl.getBoundingClientRect().left - 12; }
       new MutationObserver(function () { if (!document.body.classList.contains("late")) setTimeout(centre, 30); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
       setTimeout(centre, 60);
       function card(i) {
@@ -792,9 +839,21 @@ body.late .prh, body.late .prd { display: none; }
       (function () { var dn = null; rl.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") dn = { x: e.clientX, l: rl.scrollLeft, m: false }; rl._drag = false; });
         document.addEventListener("pointermove", function (e) { if (!dn) return; if (Math.abs(e.clientX - dn.x) > 4) dn.m = true; rl.scrollLeft = dn.l - (e.clientX - dn.x); });
         document.addEventListener("pointerup", function () { if (dn) { rl._drag = dn.m; setTimeout(function () { rl._drag = false; }, 0); dn = null; } }); })();
+      };
     }
     // the list inside the component (?rv=s): opens on what's live, filter by type, Back to live, remind me
     window.PRG_INIT = function () {
+      if (window.PRG_H && $("rl")) { PRG_H(); return; }
+      var etr = $("etr");
+      if (etr) {
+        var LVI = +(etr.querySelector(".mk.lvk") || { dataset: { k: 0 } }).dataset.k;
+        setTimeout(function () { PRG_E(LVI, false); }, 30);
+        etr.addEventListener("click", function (ev) { var m = ev.target.closest(".mk"); if (!m || etr._drag) return; PRG_E(+m.dataset.k, true); });
+        (function () { var dn = null; etr.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "mouse") dn = { x: ev.clientX, l: etr.scrollLeft, m: false }; etr._drag = false; });
+          document.addEventListener("pointermove", function (ev) { if (!dn) return; if (Math.abs(ev.clientX - dn.x) > 4) dn.m = true; etr.scrollLeft = dn.l - (ev.clientX - dn.x); });
+          document.addEventListener("pointerup", function () { if (dn) { etr._drag = dn.m; setTimeout(function () { etr._drag = false; }, 0); dn = null; } }); })();
+        return;
+      }
       var czr = $("czr");
       if (czr) {
         var nowB = $("cznow");
@@ -866,7 +925,7 @@ body.late .prh, body.late .prd { display: none; }
   // E: tap a moment on the match line: the ball runs there and its card slides in
   var ROSX = [0.0, 0.11, 0.28, 0.5, 0.67, 1.0];
   document.addEventListener("click", function (e) {
-    var mk = e.target.closest && e.target.closest(".rosE .mk"); if (!mk) return;
+    var mk = e.target.closest && e.target.closest(".rosE .mk"); if (!mk || mk.closest(".rosE2")) return;
     var i = +mk.dataset.e, box = mk.closest(".rosE"), ball = box.querySelector(".ball"), x = ROSX[i] * 100;
     ball.classList.add("mv"); ball.style.left = x + "%"; box.querySelector(".ln i").style.width = x + "%"; setTimeout(function () { ball.classList.remove("mv"); }, 980);
     [].forEach.call(box.querySelectorAll(".mk"), function (m, j) { m.classList.toggle("on", j === i); m.classList.toggle("past", j < i); });
