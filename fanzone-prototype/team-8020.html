@@ -358,13 +358,7 @@ body.pk.sgon .sg { transition: max-height .45s cubic-bezier(.2,.8,.2,1), opacity
     [].forEach.call(document.querySelectorAll(".pl"), function (x) { x.classList.remove("on", "burst"); });
     document.body.classList.remove("ask", "done", "sgon", "fav", "t-bayern", "t-bvb");
     later(function () { document.body.classList.add("ask"); }, 900);
-    // the demo taps for you if you don't
-    later(function () {
-      var pl = document.querySelector('.pl[data-t="bayern"]'), r = pl.getBoundingClientRect(), h = document.createElement("i");
-      h.className = "tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px";
-      document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000);
-      later(function () { choose(pl); }, 380);
-    }, 3600);
+    // no auto tap: you pick the team yourself
   }
   window.addEventListener("message", function (e) {
     var d = e.data || {};
