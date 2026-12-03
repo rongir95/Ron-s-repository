@@ -383,8 +383,8 @@
 
     <!-- ===================== FOLLOWING ACTION MENU (Figma 724:116656 Mobile-list) — opens from any "Following" button ===================== -->
     <sc-if value="{{ fmShow }}" hint-placeholder-val="{{ false }}">
-      <div onClick="{{ closeFollowMenu }}" style="position:absolute;inset:0;z-index:59;background:transparent;"></div>
-      <div style="position:absolute;z-index:60;width:185px;box-sizing:border-box;padding:8px 0;display:flex;flex-direction:column;gap:8px;border-radius:16px;background:#1B2326;border:1px solid rgba(249,250,250,.1);box-shadow:0 0 24px rgba(8,14,18,.4);font-family:'DAZN Oscine',sans-serif;transform-origin:{{ fmOrigin }};animation:fzPop .18s cubic-bezier(.2,0,0,1) both;{{ fmPos }}">
+      <div data-opfzx onClick="{{ closeFollowMenu }}" style="position:absolute;inset:0;z-index:59;background:transparent;"></div>
+      <div data-opfzx style="position:absolute;z-index:60;width:185px;box-sizing:border-box;padding:8px 0;display:flex;flex-direction:column;gap:8px;border-radius:16px;background:#1B2326;border:1px solid rgba(249,250,250,.1);box-shadow:0 0 24px rgba(8,14,18,.4);font-family:'DAZN Oscine',sans-serif;transform-origin:{{ fmOrigin }};animation:fzPop .18s cubic-bezier(.2,0,0,1) both;{{ fmPos }}">
         <button onClick="{{ fmAlerts }}" style="min-height:40px;box-sizing:border-box;padding:8px 24px;border:0;background:transparent;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block;flex-shrink:0;"><path d="M12 3.5c-3.04 0-5.5 2.46-5.5 5.5v3.6c0 .5-.2.98-.55 1.33L4.7 15.2c-.63.63-.18 1.7.71 1.7h13.18c.89 0 1.34-1.07.71-1.7l-1.25-1.27a1.88 1.88 0 0 1-.55-1.33V9c0-3.04-2.46-5.5-5.5-5.5Z" stroke="#F9FAFA" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 19.2a2.5 2.5 0 0 0 4.4 0" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg><span style="flex:1;font-weight:700;font-size:16px;line-height:normal;color:#F9FAFA;">Manage alerts</span></button>
         <button onClick="{{ fmUnfollow }}" style="min-height:40px;box-sizing:border-box;padding:8px 24px;border:0;background:transparent;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:block;flex-shrink:0;"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" stroke="#FD948E" stroke-width="1.8" stroke-linecap="round"/></svg><span style="flex:1;font-weight:700;font-size:16px;line-height:normal;color:#FD948E;">Unfollow</span></button>
       </div>
@@ -393,10 +393,10 @@
     <!-- ===================== MANAGE ALERTS (Figma 981:174357): opens when you tap "Following" on My Card; Save keeps following, Unfollow removes ===================== -->
     <sc-if value="{{ alShow }}" hint-placeholder-val="{{ false }}">
       <sc-if value="{{ alOverlay }}" hint-placeholder-val="{{ true }}">
-        <div onClick="{{ alBack }}" style="position:absolute;inset:0;z-index:55;background:rgba(8,14,18,.4);{{ alScrimAnim }}"></div>
+        <div data-opfzx onClick="{{ alBack }}" style="position:absolute;inset:0;z-index:55;background:rgba(8,14,18,.4);{{ alScrimAnim }}"></div>
       </sc-if>
       <!-- From My Card it opens as its own sheet; from the Following drawer it takes the drawer's exact place (same drawer, pushed in from the right) -->
-      <div role="dialog" aria-label="Manage alerts" style="position:absolute;left:0;right:0;bottom:0;{{ alSheetPos }}border-radius:24px 24px 0 0;overflow:hidden;background:#0C161C;box-shadow:0 -1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;font-family:'DAZN Oscine',sans-serif;{{ alAnim }}">
+      <div data-opfzx role="dialog" aria-label="Manage alerts" style="position:absolute;left:0;right:0;bottom:0;{{ alSheetPos }}border-radius:24px 24px 0 0;overflow:hidden;background:#0C161C;box-shadow:0 -1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;font-family:'DAZN Oscine',sans-serif;{{ alAnim }}">
         <!-- Top - Sheet: grabber, back (left), title -->
         <div style="position:relative;height:60px;flex-shrink:0;">
           <div style="position:absolute;top:5px;left:50%;transform:translateX(-50%);width:36px;height:5px;border-radius:100px;background:rgba(255,255,255,.2);"></div>
@@ -2141,7 +2141,7 @@
 
     <!-- ===================== OTHER FAN'S CARD from FanZone chat / leaderboard: the same card as comment authors (shares its state and logic) ===================== -->
     <sc-if value="{{ opFzOn }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;inset:0;z-index:9;overflow:hidden;">
+      <div data-opfz style="position:absolute;inset:0;z-index:9;overflow:hidden;">
         <div onClick="{{ backToComments }}" style="position:absolute;inset:0;z-index:4;background:rgba(8,14,18,.6);{{ opFzScrimAnim }}"></div>
         <!-- Other's Profile drawer (Figma 518:125280 / Profile card 518:125304): replaces the Comments drawer; back returns to it -->
         <sc-if value="{{ showOtherProfile }}" hint-placeholder-val="{{ false }}">
@@ -4037,7 +4037,7 @@
 
     <!-- ===== TOAST ===== -->
     <sc-if value="{{ crToastOpen }}" hint-placeholder-val="{{ false }}">
-      <div style="{{ crToastStyle }}">
+      <div data-opfzx style="{{ crToastStyle }}">
         <span style="{{ crToastTextStyle }}">{{ crToastText }}</span>
         <sc-if value="{{ crToastHasRetry }}" hint-placeholder-val="{{ false }}">
           <div onClick="{{ crOnRetry }}" style="flex-shrink:0;color:#5b9bff;font-size:13.5px;font-weight:700;cursor:pointer;">Retry</div>
@@ -4771,6 +4771,7 @@ class Component extends DCLogic {
         if (d.fz === "sync") this._pinSynced = true;
         if (this._pinSynced && !(this._pinAt && Date.now() - this._pinAt < 1500)) { this._pinAt = Date.now(); this.pinBeat(); }
       }
+      if (d && d.fz === "fancard" && d.name) { this.openFanCard(String(d.name).slice(0, 40), String(d.avatar || "").slice(0, 120)); return; }
       if (d && d.fz === "quiz") { if (d.on) this.startQuiz(); else this.closeQuiz(); return; }
       if (!d || d.fz !== "poll") return;
       if (d.on) { this._pollKind = (d.kind === "current" || d.kind === "v3") ? d.kind : "v2"; if (this.state.pinExpanded) this.setState({ pinExpanded: false }); this.pollStart(); } else this.pollEnd();
@@ -8169,6 +8170,17 @@ class Component extends DCLogic {
   function play() { var n = 0; (function tryIt() { if (n++ > 30) return; var b = [].filter.call(document.querySelectorAll(".fz-follow-btn"), function (x) { var r = x.getBoundingClientRect(); if (!r.width || r.top < 0 || r.bottom > innerHeight) return false; var h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && x.contains(h); })[0]; if (b) set(b, false); else setTimeout(tryIt, 400); })(); }   // no auto tap: you press Follow yourself
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "sync" && !played) { played = true; play(); } });
   if (window.parent === window) play();
+})();
+</script>
+<script data-fzsheet>
+/* ?sheet=1 (e.g. Scores avatars): the page is see-through and shows only the other fan's profile drawer; {fz:"cardClosed"} goes to the host when it closes */
+(function () {
+  if (!/[?&]sheet=1/.test(location.search)) return;
+  var st = document.createElement("style");
+  st.textContent = "html:root,html:root.fz-embed,html:root body,html:root.fz-embed body,html:root.fz-embed .fz-stage,html:root .fz-stage,html:root .fz-phone{background:transparent!important}body *{visibility:hidden!important}[data-opfz],[data-opfz] *,[data-opfzx],[data-opfzx] *{visibility:visible!important}";
+  document.head.appendChild(st);
+  var was = false;
+  setInterval(function () { var on = !!document.querySelector("[data-opfz]"); if (was && !on) parent.postMessage({ fz: "cardClosed" }, "*"); was = on; }, 150);
 })();
 </script>
 </body>
