@@ -6,7 +6,7 @@
 <title>Welcome to FanZone · Match Programme</title>
 <!-- New: right before FanZone opens, a Welcome screen walks you through tonight's run of show.
      Hero: the two crests clash in, fans inside count up, tonight's prizes. Then a match bar 0'..90' with a glowing ball that
-     travels from moment to moment (Predictions, Poll, Mini game, Trivia, Fan Battle, Leaderboard) while a card below shows each
+     travels from moment to moment (Poll, Poll, Mini game, Trivia, Quiz, Leaderboard) while a card below shows each
      one with its own visual. The host waves you in. A white Enter FanZone button fills with a 10s countdown; tap it or let it run out
      and the screen lifts away into FanZone (smart-8020.html underneath). The deck replays it on {fz:"shown"}. -->
 <style>
@@ -304,7 +304,7 @@ body.drawer.morph .wl { transition: top .55s cubic-bezier(.65,0,.25,1), left .55
   var GIFT = '<img src="pred/img/w-gift.png" alt="">';
   // tonight's run of show: where on the match bar (0..1), label, kicker, title, line, visual, prize, card wash
   var M = [
-    { x: 0, at: "KO", ic: "pred", k: "Before kick-off", h: "Who will win?", p: "Call the result, win prizes", pz: "€1,000 prize pot", bg: "radial-gradient(90% 140% at 0% 50%, rgba(220,5,45,.28), transparent 70%)",
+    { x: 0, at: "KO", ic: "poll", k: "Kick-off poll", h: "Who will win tonight?", p: "Vote before the whistle", bg: "radial-gradient(90% 140% at 0% 50%, rgba(220,5,45,.28), transparent 70%)",
       vz: '<span class="flip"><img src="pred/img/card-bayern.jpg" alt=""><img src="pred/img/card-draw.jpg" alt=""><img src="pred/img/card-dortmund.jpg" alt=""></span>' },
     { x: .11, at: "10'", ic: "poll", k: "Live poll · 10'", h: "Most clinical finisher?", p: "Vote with the host", bg: "radial-gradient(90% 140% at 0% 50%, rgba(247,255,26,.16), transparent 70%)",
       vz: '<span class="faces"><span><img src="assets/poll80/kane.png" alt=""></span><span><img src="assets/poll80/martinez.png" alt=""></span><span><img src="assets/poll80/mbappe.png" alt=""></span><span><img src="assets/poll80/haaland.png" alt=""></span></span>' },
@@ -312,8 +312,8 @@ body.drawer.morph .wl { transition: top .55s cubic-bezier(.65,0,.25,1), left .55
       vz: '<span class="fan"><img src="assets/minigames/card-messi.png" alt=""><img src="assets/minigames/card-ronaldo.png" alt=""><img src="assets/minigames/card-mbappe.png" alt=""></span>' },
     { x: .5, at: "HT", ic: "trivia", k: "Half-time", h: "DAZN Trivia", p: "15 questions, speed bonus", pz: "+ points", bg: "radial-gradient(90% 140% at 0% 50%, rgba(124,92,255,.28), transparent 70%)",
       vz: '<span class="tq"><img src="trivia/img/q1.jpg" alt=""></span>' },
-    { x: .67, at: "60'", ic: "battle", k: "Fan Battle · 60'", h: "Bayern fans v Dortmund fans", p: "Send gifts, push your side", bg: "linear-gradient(90deg, rgba(220,5,45,.22), rgba(253,225,0,.14))",
-      vz: '<span class="bt"><span class="cs"><img src="assets/vec/bayern.svg" alt=""><b>VS</b><img src="assets/poll/logo-bvb.png" alt=""></span><span class="br"><i></i></span></span>' },
+    { x: .67, at: "60'", ic: "trivia", k: "Live quiz · 60'", h: "Name the keeper", p: "30 seconds, quickest wins", pz: "+10 pts", bg: "radial-gradient(90% 140% at 0% 50%, rgba(124,92,255,.22), transparent 70%)",
+      vz: '<span class="tq"><img src="trivia/img/q1.jpg" alt=""></span>' },
     { x: 1, at: "FT", ic: "lb", k: "Full time", h: "Leaderboard", p: "Top fans take the prizes", pz: "Prizes", bg: "radial-gradient(90% 140% at 0% 50%, rgba(255,200,40,.22), transparent 70%)",
       vz: '<span class="md"><img src="assets/lbpred/m2.svg" alt=""><img src="assets/lbpred/m1.svg" alt=""><img src="assets/lbpred/m3.svg" alt=""></span>' }
   ];
