@@ -203,6 +203,38 @@ body.ad .adr { transform: none; }
 .ac .t.bt .tk { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px 0 6px; border-radius: 999px; background: rgba(8,14,18,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: inset 0 0 0 1px rgba(249,250,250,.18), 0 2px 8px rgba(0,0,0,.4); }
 .ac .t.bt .tk b { margin: 0; font-size: 12px; font-weight: 700; color: #F9FAFA; line-height: 1; font-variant-numeric: tabular-nums; }
 .ac .t.bt .tk .oi { width: 11px; height: 11px; }
+/* the shared pick opens in a DAZN Bet drawer (not FanZone): the pick, the other outcomes, a stake and Add to betslip */
+body.ad.bt #adr, body.ad:not(.bt) #bdr { transform: translateY(105%); }
+#bdr { padding: 0 16px 34px; background: #12191C; }
+#bdr .gr { position: absolute; left: 50%; top: 6px; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: rgba(249,250,250,.3); }
+#bdr .tt { height: 60px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; position: relative; }
+#bdr .tt small { font-size: 12px; font-weight: 400; color: #8D9295; margin-left: 2px; }
+#bdr .x { position: absolute; right: 0; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: rgba(249,250,250,.16); display: grid; place-items: center; cursor: pointer; }
+#bdr .x svg { width: 14px; height: 14px; }
+#bdr .mt { display: flex; align-items: center; justify-content: space-between; padding: 14px; border-radius: 12px; background: #1B2326; }
+#bdr .mt .tm { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 96px; font-size: 13px; font-weight: 700; }
+#bdr .mt .tm img { width: 36px; height: 36px; object-fit: contain; display: block; }
+#bdr .mt .md { text-align: center; font-size: 12px; color: #8D9295; line-height: 17px; }
+#bdr .mt .md b { display: block; font-size: 15px; color: #F9FAFA; }
+#bdr .lb { margin: 16px 0 8px; font-size: 12px; font-weight: 700; color: #8D9295; letter-spacing: .04em; text-transform: uppercase; }
+#bdr .oc { display: flex; gap: 8px; }
+#bdr .oc button { all: unset; box-sizing: border-box; flex: 1; height: 54px; border-radius: 10px; background: #1B2326; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-size: 12px; color: #C5C7CA; transition: background-color .2s ease, box-shadow .2s ease; }
+#bdr .oc button b { font-size: 15px; color: #F9FAFA; font-variant-numeric: tabular-nums; }
+#bdr .oc button.on { background: rgba(255,250,0,.1); box-shadow: inset 0 0 0 1.5px #FFFA00; }
+#bdr .oc button.on b { color: #FFFA00; }
+#bdr .by { margin-top: 8px; display: flex; align-items: center; gap: 6px; font-size: 12px; color: #8D9295; }
+#bdr .by img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
+#bdr .sk { display: flex; gap: 8px; }
+#bdr .sk button { all: unset; flex: 1; height: 40px; border-radius: 999px; background: #1B2326; display: grid; place-items: center; font-size: 14px; font-weight: 700; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+#bdr .sk button.on { background: #F9FAFA; color: #0C161C; }
+#bdr .rt { margin: 16px 0 12px; display: flex; justify-content: space-between; font-size: 14px; color: #C5C7CA; }
+#bdr .rt b { font-size: 17px; color: #F9FAFA; font-variant-numeric: tabular-nums; }
+#bdr .go { all: unset; box-sizing: border-box; width: 100%; height: 48px; border-radius: 999px; background: #FFFA00; color: #0C161C; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+#bdr .go:active { transform: scale(.98); }
+#bdr .go.done { background: #1E8A4C; color: #F9FAFA; }
+#bdr .go svg { width: 16px; height: 16px; display: none; }
+#bdr .go.done svg { display: block; }
+#bdr .rg { margin-top: 10px; text-align: center; font-size: 11px; color: #6B7175; }
 </style>
 </head>
 <body>
@@ -248,6 +280,16 @@ body.ad .adr { transform: none; }
 </section>
 <div class="adscrim" id="adscrim"></div>
 <div class="nav" id="nav" aria-hidden="true"><iframe id="navf" title="Activity" tabindex="-1"></iframe><span class="bk" id="navb" role="button" aria-label="Back"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></span></div>
+<section class="adr" id="bdr" aria-label="DAZN Bet" data-motion="surface.sheet"><i class="gr"></i><div class="tt"><svg class="oi lg " viewBox="-1 -3 26 30" aria-label="DAZN Bet" role="img" style="width:18px;height:18px"><g class="oag u"><path class="oau oat t2" d="M7.3 3.6 12.8 11H1.8z"/><path class="oau oat t1" d="M7.3 3.6 12.8 11H1.8z"/><path class="oau" d="M7.3 3.6 12.8 11H1.8z"/><path class="oas" d="M7.3 -1.6L7.8 -.3L9.1 .2L7.8 .7L7.3 2L6.8 .7L5.5 .2L6.8 -.3Z"/></g><g class="oag d"><path class="oad oat t2" d="M16.7 20.4 11.2 13h11z"/><path class="oad oat t1" d="M16.7 20.4 11.2 13h11z"/><path class="oad" d="M16.7 20.4 11.2 13h11z"/><path class="oas" d="M16.7 22L17.2 23.3L18.5 23.8L17.2 24.3L16.7 25.6L16.2 24.3L14.9 23.8L16.2 23.3Z"/></g></svg>DAZN Bet<small>Bessandro’s pick</small><span class="x" id="bdx" role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+<div class="mt"><div class="tm"><img src="assets/poll/logo-fcb.png" alt="">Bayern</div><div class="md"><b>Sat 18:30</b>Bundesliga</div><div class="tm"><img src="assets/poll/logo-bvb.png" alt="">Dortmund</div></div>
+<div class="lb">Match result</div>
+<div class="oc" id="bdo"><button type="button" class="on" data-o="1.45" data-n="Bayern">Bayern<b>1.45</b></button><button type="button" data-o="4.60" data-n="Draw">Draw<b>4.60</b></button><button type="button" data-o="6.00" data-n="Dortmund">Dortmund<b>6.00</b></button></div>
+<div class="by"><img src="assets/avatars/avatar3.png" alt="">Bessandro picked Bayern to win · 5h</div>
+<div class="lb">Stake</div>
+<div class="sk" id="bds"><button type="button" data-s="5">€5</button><button type="button" class="on" data-s="10">€10</button><button type="button" data-s="20">€20</button><button type="button" data-s="50">€50</button></div>
+<div class="rt">Potential return<b id="bdr$">€14.50</b></div>
+<button type="button" class="go" id="bdg"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="#F9FAFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Add to betslip</span></button>
+<div class="rg">18+ · Play responsibly</div></section>
 <section class="adr" id="adr" aria-label="Comments" data-motion="surface.sheet"><i class="gr"></i><div class="tt">Comments<span class="x" id="adx" role="button" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></span></div><div class="bd"><div class="cm hl"><span class="av"><img src="assets/activity/bessandro.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Bessandro</b>· 1h</div><p>Hope the referee doesn't become the main character tonight</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>24</span><span>Reply</span></div><div class="rp">View 3 replies</div></div></div><div class="cm"><span class="av"><img src="assets/activity/pablito.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Pablito</b>· 52m</div><p>Already two yellows in 10 minutes 😅</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>318</span><span>Reply</span></div></div></div><div class="cm"><span class="av"><img src="assets/avatars/avatar3.png" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Marta</b>· 40m</div><p>He's having a great game honestly</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>1.1K</span><span>Reply</span></div><div class="rp">View 6 replies</div></div></div><div class="cm"><span class="av"><img src="assets/lscore/av/r1.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>LenaFCB</b>· 35m</div><p>Getafe pressing high from the first whistle, love it</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>204</span><span>Reply</span></div></div></div><div class="cm"><span class="av"><img src="uploads/19.png" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Adam173</b>· 28m</div><p>Ich bin seit gestern nervös wegen dieses Spiels 😅</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>5.6K</span><span>Reply</span></div><div class="rp">View 48 replies</div></div></div><div class="cm"><span class="av"><img src="assets/lscore/av/r4.jpg" alt=""></span><div style="flex:1;min-width:0"><div class="u"><b>Kofi_10</b>· 20m</div><p>That free kick was so close!</p><div class="ab"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#C5C7CA" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>Like</span><span class="vr"></span><span class="s"><span class="rxs"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/happy.png" alt=""><img src="assets/reactions/angry.png" alt=""></span>96</span><span>Reply</span></div><div class="rp">View 2 replies</div></div></div></div><div class="cin"><span class="av me"><img src="assets/mycard/avatar-charlie.png" alt=""></span><input type="text" placeholder="Add a comment" autocomplete="off"></div></section>
 <div class="home"></div>
 <script>
@@ -262,14 +304,19 @@ body.ad .adr { transform: none; }
     // no demo: the viewer scrolls and taps the activity themselves
   }
   document.querySelector(".mwl").addEventListener("click", function (e) { var b = e.target.closest(".mwb"); if (!b) return; b.classList.toggle("on"); b.textContent = b.classList.contains("on") ? "Following" : "Follow"; });
-  // each row goes where it belongs: 1 the comments on that match (drawer), 2 the pick in DAZN Bet, 3 the clip you reacted to, 4 the article and its comments
-  var GO = [null, "bet-8020.html?v=mybet", "article-rx.html?v=moment", "article-rx.html?v=article&sheet=comments"];
+  // each row goes where it belongs: 1 the comments on that match (drawer), 2 the pick in a DAZN Bet drawer, 3 the fixture page with its Reactions, 4 the article and its comments
+  var GO = [null, "bet", "lite-scores-8020.html?v=reactions", "article-rx.html?v=article&sheet=comments"];   // the pick opens a DAZN Bet drawer here; the clip you reacted to opens its fixture page with Reactions
   var nav = document.getElementById("nav"), navf = document.getElementById("navf");
   function go(src) { navf.src = src; nav.classList.add("on"); nav.setAttribute("aria-hidden", "false"); }
   function back() { nav.classList.remove("on"); nav.setAttribute("aria-hidden", "true"); setTimeout(function () { if (!nav.classList.contains("on")) navf.removeAttribute("src"); }, 420); }
   document.getElementById("navb").addEventListener("click", back);
   acts.addEventListener("click", function (e) { var a = e.target.closest(".ac"); if (!a) return; T.forEach(clearTimeout); T = [];
-    var i = [].indexOf.call(acts.querySelectorAll(".ac"), a); if (GO[i]) go(GO[i]); else ad(true); });
+    var i = [].indexOf.call(acts.querySelectorAll(".ac"), a); document.body.classList.toggle("bt", GO[i] === "bet"); if (GO[i] === "bet") ad(true); else if (GO[i]) go(GO[i]); else ad(true); });
+  // the DAZN Bet drawer: pick an outcome and a stake, the return follows; Add to betslip confirms
+  function bdCalc() { var o = +document.querySelector("#bdo .on").dataset.o, k = +document.querySelector("#bds .on").dataset.s; document.getElementById("bdr$").textContent = "€" + (o * k).toFixed(2); var g = document.getElementById("bdg"); g.classList.remove("done"); g.lastChild.textContent = "Add to betslip"; }
+  ["bdo", "bds"].forEach(function (id) { document.getElementById(id).addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; this.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === t); }); bdCalc(); }); });
+  document.getElementById("bdg").addEventListener("click", function () { this.classList.add("done"); this.lastChild.textContent = "Added to betslip"; });
+  document.getElementById("bdx").addEventListener("click", function () { ad(false); });
   document.getElementById("adscrim").addEventListener("click", function () { ad(false); });
   document.getElementById("adx").addEventListener("click", function () { ad(false); });
   document.getElementById("adr").addEventListener("click", function (e) { var lk = e.target.closest(".lk"); if (lk) lk.classList.toggle("on"); });

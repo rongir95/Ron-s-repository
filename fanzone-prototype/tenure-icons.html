@@ -35,6 +35,11 @@ html, body { margin: 0; width: 1680px; height: 720px; background: transparent; c
 .lb { display: inline-flex; align-items: center; gap: 2px; height: 20px; padding: 2px 6px 2px 4px; border-radius: 999px; background: rgba(249,250,250,.08); font-size: 12px; line-height: 16px; white-space: nowrap; }
 .lb svg { width: 16px; height: 16px; flex: none; display: block; }
 .lb.c { font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #FFFA00; gap: 3px; }
+/* three sets of five: switch at the top left */
+.pg { align-self: end; display: flex; gap: 6px; }
+.pg button { all: unset; cursor: pointer; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #8D9295; background: rgba(249,250,250,.06); transition: background-color .15s ease, color .15s ease; }
+.pg button:hover { color: #F9FAFA; }
+.pg button.on { background: #FFFA00; color: #0C161C; }
 /* hover an option: its row lights up */
 .board.hov .cell, .board.hov .op { opacity: .38; }
 .board.hov .on { opacity: 1; }
@@ -52,6 +57,12 @@ html, body { margin: 0; width: 1680px; height: 720px; background: transparent; c
     <path id="ros" d="M8 .9l1.6 1.3 2-.4.8 1.9 1.9.8-.4 2L15.1 8l-1.3 1.6.4 2-1.9.8-.8 1.9-2-.4L8 15.1l-1.6-1.3-2 .4-.8-1.9-1.9-.8.4-2L.9 8l1.3-1.6-.4-2 1.9-.8.8-1.9 2 .4z"/>
     <path id="shd" d="M8 1.3l5.4 2v4.3c0 3.3-2.3 5.9-5.4 7.1-3.1-1.2-5.4-3.8-5.4-7.1V3.3z"/>
     <path id="st8" d="M8 .8l1.9 2.6 3.2-.5-.5 3.2L15.2 8l-2.6 1.9.5 3.2-3.2-.5L8 15.2l-1.9-2.6-3.2.5.5-3.2L.8 8l2.6-1.9-.5-3.2 3.2.5z"/>
+    <path id="flm" d="M8 1.2c.4 2.3 2.2 3.4 3.3 5.2.9 1.4 1.1 2.8.7 4.2-.6 2.2-2.4 3.8-4 3.8s-3.6-1.4-4.1-3.6c-.4-1.6.2-3.2 1.2-4.2.1 1 .6 1.8 1.4 2.2-.4-2.6.4-5.6 1.5-7.6z"/>
+    <path id="hgl" d="M3.6 1.8h8.8M3.6 14.2h8.8M4.7 1.8v1.6c0 1.9 1.4 3.2 3.3 4.6-1.9 1.4-3.3 2.7-3.3 4.6v1.6M11.3 1.8v1.6c0 1.9-1.4 3.2-3.3 4.6 1.9 1.4 3.3 2.7 3.3 4.6v1.6"/>
+    <path id="tkt" d="M1.4 4h13.2v2.6a1.4 1.4 0 0 0 0 2.8V12H1.4V9.4a1.4 1.4 0 0 0 0-2.8z"/>
+    <path id="pnt" d="M8 5.5l2.3 1.7-.9 2.7H6.6l-.9-2.7z"/>
+    <path id="hrt" d="M8 14.2S1.4 10.3 1.4 5.6A3.4 3.4 0 0 1 8 4.1a3.4 3.4 0 0 1 6.6 1.5c0 4.7-6.6 8.6-6.6 8.6z"/>
+    <path id="blt" d="M9.4 1L3 9.2h4.3L6.4 15l6.6-8.4H8.6z"/>
   </defs>
 </svg>
 <script>
@@ -79,24 +90,66 @@ html, body { margin: 0; width: 1680px; height: 720px; background: transparent; c
     { n: "Star seal", d: "One seal for all three: outline, solid, then with a check.",
       nw: svg('<use href="#st8" fill="none" stroke="' + G + '" stroke-width="1.4" stroke-linejoin="round"/>'),
       sn: svg('<use href="#st8" fill="' + Y + '"/><circle cx="8" cy="8" r="2.2" fill="#0C161C"/>'),
-      cr: svg('<use href="#st8" fill="' + Y + '"/><use href="#chk"/>') }
+      cr: svg('<use href="#st8" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Flame", d: "A streak flame: an outline when new, burning yellow after years. Creator: rosette with a star.",
+      nw: svg('<use href="#flm" fill="none" stroke="' + G + '" stroke-width="1.3" stroke-linejoin="round"/>'),
+      sn: svg('<use href="#flm" fill="' + Y + '"/><path d="M8 9.3c.9 1 1.5 1.8 1.4 2.9-.1.9-.7 1.5-1.4 1.5s-1.3-.6-1.4-1.5c-.1-1.1.5-1.9 1.4-2.9z" fill="#0C161C"/>'),
+      cr: svg('<use href="#ros" fill="' + Y + '"/><path d="M8 4.6l1 2.1 2.3.3-1.7 1.6.4 2.3L8 9.8l-2 1.1.4-2.3L4.7 7l2.3-.3z" fill="#0C161C"/>') },
+    { n: "Hourglass", d: "Time on DAZN: sand still on top when new, run through and yellow after years. Creator: check with a halo.",
+      nw: svg('<use href="#hgl" fill="none" stroke="' + G + '" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5.9 4.3h4.2c-.3.9-1 1.5-2.1 2-1.1-.5-1.8-1.1-2.1-2z" fill="' + G + '"/>'),
+      sn: svg('<use href="#hgl" fill="none" stroke="' + Y + '" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><path d="M5.6 12.1h4.8c0-1.2-1-2-2.4-2.7-1.4.7-2.4 1.5-2.4 2.7z" fill="' + Y + '"/>'),
+      cr: svg('<circle cx="8" cy="8" r="7.2" fill="none" stroke="' + Y + '" stroke-opacity=".55" stroke-width="1"/><circle cx="8" cy="8" r="5.6" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Season pass", d: "A season ticket: an outline pass when new, a gold pass with a star after years. Creator: shield check.",
+      nw: svg('<use href="#tkt" fill="none" stroke="' + G + '" stroke-width="1.3" stroke-linejoin="round"/>'),
+      sn: svg('<use href="#tkt" fill="' + Y + '"/><path d="M8 5.6l.75 1.55 1.7.22-1.25 1.17.32 1.68L8 9.4l-1.52.82.32-1.68-1.25-1.17 1.7-.22z" fill="#0C161C"/>'),
+      cr: svg('<use href="#shd" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Football", d: "The ball: an outline when new, a yellow ball after years. Creator: hexagon check, like a panel of the ball.",
+      nw: svg('<circle cx="8" cy="8" r="6.2" fill="none" stroke="' + G + '" stroke-width="1.3"/><use href="#pnt" fill="' + G + '"/>'),
+      sn: svg('<circle cx="8" cy="8" r="6.8" fill="' + Y + '"/><use href="#pnt" fill="#0C161C"/><path d="M8 5.5V2.2M10.3 7.2l3-1M9.4 9.9l1.9 2.6M6.6 9.9l-1.9 2.6M5.7 7.2l-3-1" stroke="#0C161C" stroke-width="1"/>'),
+      cr: svg('<path d="M8 .9l6.1 3.5v7.2L8 15.1l-6.1-3.5V4.4z" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Year chip", d: "Says it plainly: NEW in grey, the year in yellow. Creator: the same chip with a check.",
+      nw: svg('<rect x="1" y="3.6" width="14" height="8.8" rx="2.4" fill="none" stroke="' + G + '" stroke-width="1.1"/><text x="8" y="9.85" text-anchor="middle" font-size="5.4" font-weight="700" font-family="DAZN Oscine, sans-serif" fill="' + G + '">NEW</text>'),
+      sn: svg('<rect x=".6" y="3.2" width="14.8" height="9.6" rx="2.6" fill="' + Y + '"/><text x="8" y="10.3" text-anchor="middle" font-size="7" font-weight="700" font-family="DAZN Oscine, sans-serif" fill="#0C161C">&#8217;20</text>'),
+      cr: svg('<rect x=".6" y="3.2" width="14.8" height="9.6" rx="2.6" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Medal", d: "A medal on a ribbon: an outline when new, gold after years. Creator: an award ribbon with a check.",
+      nw: svg('<path d="M5.3 1.5h2l1.2 3.2M10.7 1.5h-2" fill="none" stroke="' + G + '" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="10" r="4.4" fill="none" stroke="' + G + '" stroke-width="1.3"/>'),
+      sn: svg('<path d="M4.8 1h2.8L8.9 4.6 7 5.6zM11.2 1H8.4l1.3 3.6L9 5.6z" fill="' + Y + '" fill-opacity=".7"/><circle cx="8" cy="10" r="4.9" fill="' + Y + '"/><path d="M8 7.7l.7 1.45 1.6.2-1.17 1.1.3 1.58L8 11.25l-1.43.78.3-1.58-1.17-1.1 1.6-.2z" fill="#0C161C"/>'),
+      cr: svg('<path d="M4.6 9.5L3 15l2.4-.9L6.7 16 8 11.5M11.4 9.5L13 15l-2.4-.9L9.3 16 8 11.5" fill="' + Y + '" fill-opacity=".7"/><circle cx="8" cy="6.6" r="5.6" fill="' + Y + '"/><path d="M5.3 6.8l1.8 1.8 3.7-3.8" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>') },
+    { n: "Heart", d: "A fan's heart: an outline when new, full yellow after years. Creator: a speech bubble with a check.",
+      nw: svg('<use href="#hrt" fill="none" stroke="' + G + '" stroke-width="1.3" stroke-linejoin="round"/>'),
+      sn: svg('<use href="#hrt" fill="' + Y + '"/>'),
+      cr: svg('<path d="M2.5 1.6h11a1.6 1.6 0 0 1 1.6 1.6v7.2a1.6 1.6 0 0 1-1.6 1.6H9.2L6 14.6V12H2.5A1.6 1.6 0 0 1 .9 10.4V3.2a1.6 1.6 0 0 1 1.6-1.6z" fill="' + Y + '"/><path d="M5.2 6.7l1.9 1.9 3.8-3.9" fill="none" stroke="#0C161C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>') },
+    { n: "Bolt", d: "Energy: an outline bolt when new, a charged yellow bolt after years. Creator: a play badge with a check.",
+      nw: svg('<use href="#blt" fill="none" stroke="' + G + '" stroke-width="1.2" stroke-linejoin="round"/>'),
+      sn: svg('<use href="#blt" fill="' + Y + '"/>'),
+      cr: svg('<rect x=".8" y="2.6" width="14.4" height="10.8" rx="3.2" fill="' + Y + '"/><path d="M6.6 5.4v5.2L11 8z" fill="#0C161C"/><circle cx="13.6" cy="3" r="2.6" fill="#0C161C"/><circle cx="13.6" cy="3" r="2" fill="' + Y + '"/><path d="M12.7 3l.65.65 1.2-1.25" fill="none" stroke="#0C161C" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>') },
+    { n: "Calendar", d: "Member since, literally: a blank date when new, the year in yellow after years. Creator: a circle check.",
+      nw: svg('<rect x="1.8" y="2.8" width="12.4" height="11.4" rx="2.4" fill="none" stroke="' + G + '" stroke-width="1.2"/><path d="M1.8 6.2h12.4M5.2 1.4v2.6M10.8 1.4v2.6" stroke="' + G + '" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="10.2" r="1.3" fill="' + G + '"/>'),
+      sn: svg('<rect x="1.4" y="2.6" width="13.2" height="12" rx="2.6" fill="' + Y + '"/><path d="M5.2 1.2v2.8M10.8 1.2v2.8" stroke="' + Y + '" stroke-width="1.4" stroke-linecap="round"/><rect x="1.4" y="5.6" width="13.2" height=".9" fill="#0C161C" fill-opacity=".35"/><text x="8" y="13" text-anchor="middle" font-size="6" font-weight="700" font-family="DAZN Oscine, sans-serif" fill="#0C161C">20</text>'),
+      cr: svg('<circle cx="8" cy="8" r="7" fill="' + Y + '"/><use href="#chk"/>') },
+    { n: "Minimal dot", d: "The quietest: a grey ring when new, a yellow dot with a halo after years. Creator: just a bold check.",
+      nw: svg('<circle cx="8" cy="8" r="3.6" fill="none" stroke="' + G + '" stroke-width="1.6"/>'),
+      sn: svg('<circle cx="8" cy="8" r="6" fill="' + Y + '" fill-opacity=".22"/><circle cx="8" cy="8" r="3.6" fill="' + Y + '"/>'),
+      cr: svg('<path d="M2.8 8.4l3.4 3.4 7-7.4" fill="none" stroke="' + Y + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>') }
   ];
-  var b = document.getElementById("b"), h = '<div></div>' +
+  var b = document.getElementById("b"), page = 0, L = "ABCDEFGHIJKLMNO";
+  function render() { var h = '<div class="pg">' + [0, 1, 2].map(function (k) { return '<button type="button" data-p="' + k + '"' + (k === page ? ' class="on"' : '') + '>' + L[k * 5] + '–' + L[k * 5 + 4] + '</button>'; }).join("") + '</div>' +
     '<div class="hd"><b>New to DAZN</b> · first months</div><div class="hd"><b>On DAZN since 2020</b> · long-time fan</div><div class="hd"><b>Creator</b> · verified</div>';
-  OPTS.forEach(function (o, i) {
-    var r = ' data-r="' + i + '"';
-    h += '<div class="op"' + r + '><div class="n"><i>' + "ABCDE"[i] + '</i>' + o.n + '</div><div class="d">' + o.d + '</div><div class="big">' + o.nw + o.sn + o.cr + '</div></div>' +
+  OPTS.slice(page * 5, page * 5 + 5).forEach(function (o, j) {
+    var i = page * 5 + j, r = ' data-r="' + i + '"';
+    h += '<div class="op"' + r + '><div class="n"><i>' + L[i] + '</i>' + o.n + '</div><div class="d">' + o.d + '</div><div class="big">' + o.nw + o.sn + o.cr + '</div></div>' +
       '<div class="cell new"' + r + '><div class="av">B</div><div class="who"><div class="nm">Bessandro</div><span class="lb">' + o.nw + 'New to DAZN</span></div></div>' +
       '<div class="cell since"' + r + '><div class="av"><img src="assets/avatars/avatar3.png" alt=""></div><div class="who"><div class="nm">Bessandro</div><span class="lb">' + o.sn + 'On DAZN since 2020</span></div></div>' +
       '<div class="cell cr"' + r + '><div class="av"><img src="assets/influencer/futcrunch.jpg" alt=""></div><div class="who"><div class="nm">Futcrunch</div><span class="lb c">' + o.cr + 'CREATOR</span></div></div>';
   });
-  b.innerHTML = h;
+  b.innerHTML = h; }
+  render();
   // hover (or tap) an option to see its row on its own
   function mark(r) { b.classList.toggle("hov", r != null); b.querySelectorAll("[data-r]").forEach(function (e) { e.classList.toggle("on", e.dataset.r === r); }); }
   var pinned = null;
   b.addEventListener("mouseover", function (e) { var t = e.target.closest("[data-r]"); if (pinned == null) mark(t ? t.dataset.r : null); });
   b.addEventListener("mouseleave", function () { if (pinned == null) mark(null); });
-  b.addEventListener("click", function (e) { var t = e.target.closest(".op"); if (!t) return; pinned = pinned === t.dataset.r ? null : t.dataset.r; mark(pinned); });
+  b.addEventListener("click", function (e) { var q = e.target.closest("[data-p]"); if (q) { page = +q.dataset.p; pinned = null; render(); return; } var t = e.target.closest(".op"); if (!t) return; pinned = pinned === t.dataset.r ? null : t.dataset.r; mark(pinned); });
 })();
 </script>
 </body>
