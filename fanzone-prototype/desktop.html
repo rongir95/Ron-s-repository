@@ -730,8 +730,10 @@ body.trv .qbar { display: none; }
       card.classList.remove("shut"); setTimeout(fitChat, 0);
       $("p8n").textContent = "5.7K"; left = 181; ptick(); ptm = setInterval(ptick, 1000);
       card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
-      PT.push(setTimeout(function () { vote(0); }, 4500));   // the demo votes for Kane if you don't
-      PT.push(setTimeout(pstart, 12000));
+      if (/[?&]smart=/.test(location.search)) {   // the smart stage plays itself; the Poll · Desktop slide waits for your tap
+        PT.push(setTimeout(function () { vote(0); }, 4500));   // the demo votes for Kane if you don't
+        PT.push(setTimeout(pstart, 12000));
+      }
     }
     var SMART = new URLSearchParams(location.search).get("smart");
     var CH = '<img class="cv" src="assets/poll80/chev.svg" alt="">';

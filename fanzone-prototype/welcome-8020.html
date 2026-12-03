@@ -197,6 +197,7 @@ html, body { overflow: hidden; }
 .rosb svg { width: 20px; height: 20px; display: block; }
 .rosb i { position: absolute; right: 1px; top: 1px; width: 7px; height: 7px; border-radius: 50%; background: #FFFA00; box-shadow: 0 0 0 2px #1B2326; }
 body.rosv .rosb, body.entered .rosb { display: flex; }
+body.rosin .rosb, body.rosin .rtip { display: none !important; }
 body.rosv .ft { display: none; }
 body.rosv #wlx { cursor: pointer; }
 body.rosv.noanim .wl { transition: none; }
@@ -295,6 +296,9 @@ body.rosv .rtip { display: flex; }
     try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 3500 }, "*"); } catch (e) {}
   }
   var CHAT = /[?&]v=chat/.test(location.search);
+  var fzOk = false;
+  if (CHAT) $("fz").src = "smart-8020.html?s=ros&late=1";
+  $("fz").addEventListener("load", function () { fzOk = true; if (CHAT) start(); });
   if (CHAT) document.body.classList.add("rosv");
   function rtap(el) { var t = document.querySelector(".rtap"); if (!t) { t = document.createElement("i"); t.className = "rtap"; document.body.appendChild(t); } var r = el.getBoundingClientRect(); t.style.left = (r.left + r.width / 2) + "px"; t.style.top = (r.top + r.height / 2) + "px"; t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
   // open the run of show over the chat: the ball tours tonight's moments, no countdown
@@ -323,11 +327,9 @@ body.rosv .rtip { display: flex; }
     if (CHAT) {
       // the chat first; a tap on the header button opens the run of show
       try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
-      document.body.classList.add("noanim", "entered"); document.body.classList.remove("in");
-      // the new button is introduced with a tooltip, then the fan taps it
-      tip(false);
-      later(function () { tip(true); }, 1200);
-      later(function () { rtap($("rosb")); later(function () { tip(false); openRos(); }, 250); }, 4600);
+      document.body.classList.add("noanim", "entered", "rosin"); document.body.classList.remove("in");
+      // no tooltip, no header button: the fan is in FanZone and tonight's run of show arrives in the activation container
+      if (fzOk) try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); $("fz").contentWindow.postMessage({ fz: "arrive", delay: 900 }, "*"); } catch (e) {}
       return;
     }
     document.body.classList.remove("entered", "in"); void document.body.offsetWidth;
