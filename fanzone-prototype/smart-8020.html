@@ -617,6 +617,16 @@ body.late .prh, body.late .prd { display: none; }
 @keyframes mniIn { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 <style data-noring>/* no frames around avatars anywhere (Ron) */ .msg .av { border: 0 !important; padding: 0 !important; }</style>
+<style data-boot>html.fzboot body { visibility: hidden; } html.fzboot { background: #080E12; }</style>
+<script data-boot>
+/* Match Programme slide (?s=ros): no first paint of the page's starting HTML; it shows once the scripts have built the screen */
+(function () {
+  if (!/[?&]s=ros\b/.test(location.search)) return;
+  var h = document.documentElement; h.classList.add("fzboot");
+  function go() { setTimeout(function () { h.classList.remove("fzboot"); }, 60); }
+  addEventListener("load", go); setTimeout(function () { h.classList.remove("fzboot"); }, 1500);
+})();
+</script>
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
