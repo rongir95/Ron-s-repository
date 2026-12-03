@@ -464,6 +464,36 @@ body.late .prh, body.late .prd { display: none; }
 .prd .go.live { background: #FFFA00; } .prd .go.set { background: rgba(249,250,250,.12); color: #F9FAFA; }
 .prd .x { all: unset; position: absolute; right: -4px; top: 0; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 .prd .x svg { width: 14px; height: 14px; }
+
+/* no moment card under the match line (Ron): the line itself is the programme */
+.rosE .emo { display: none !important; }
+/* Match Programme as a timeline in every option */
+/* ?rv=s: one vertical line through the icons, as in option 1 */
+.prgS .pr { position: relative; background: none !important; box-shadow: none !important; }
+.prgS .pr::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 1px; background: rgba(249,250,250,.14); }
+.prgS .pq + .pr::before { top: 50%; }
+.prgS .pr:has(+ .pq)::before, .prgS .pr:last-of-type::before { bottom: 50%; }
+.prgS .rt { position: relative; z-index: 1; background: #1E272B !important; box-shadow: inset 0 0 0 1px rgba(249,250,250,.14); opacity: 1 !important; }
+.prgS .pr.done .rx b, .prgS .pr.done .rx small, .prgS .pr.done .ri { opacity: .45; }
+.prgS .pr.live .rt { background: #F9FAFA !important; box-shadow: 0 0 0 4px rgba(249,250,250,.12); }
+.prgS .pr.live .rx b { font-size: 14px; }
+.prgS .pr.live { background: rgba(249,250,250,.06) !important; border-radius: 12px; }
+/* ?rv=h: the rail is a horizontal timeline; icons sit on one line, minute and title under them */
+.prh .rl { gap: 0; }
+.prh .ch { width: 112px; background: none !important; box-shadow: none !important; padding: 0 8px 4px; gap: 6px; position: relative; border-radius: 0; }
+.prh .ch::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 2px; background: rgba(249,250,250,.14); }
+.prh .ch.done::before { background: #F9FAFA; opacity: .5; }
+.prh .ch.live::before { background: linear-gradient(90deg, rgba(249,250,250,.5) 50%, rgba(249,250,250,.14) 50%); }
+.prh .ch .c1 { position: relative; z-index: 1; }
+.prh .ch .rt { background: #1E272B; box-shadow: 0 0 0 3px #0C161C, inset 0 0 0 1px rgba(249,250,250,.18); }
+.prh .ch.done .rt { background: #3D4549; }
+.prh .ch.live .rt { background: #F9FAFA !important; box-shadow: 0 0 0 3px #0C161C, 0 0 14px rgba(249,250,250,.45); } .prh .ch.live .ri { color: #0C161C !important; }
+.prh .ch em { flex: none; }
+.prh .ch .c1 { gap: 6px; } .prh .ch .c1 .ck { display: none; }
+.prh .ch.live em, .prh .ch.live b { color: #F9FAFA !important; }
+.prh .ch.done { opacity: .6; }
+.prh .ch.sel .rt { box-shadow: 0 0 0 3px #0C161C, 0 0 0 5px #FFFA00; }
+.prh .pd { writing-mode: horizontal-tb; transform: none; border: 0; align-self: flex-start; margin-top: 7px; padding: 0 8px; height: 16px; line-height: 16px; border-radius: 9999px; background: #1B2326; color: #8D9295; position: relative; z-index: 1; }
 </style>
 </head>
 <body>
