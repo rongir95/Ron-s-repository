@@ -628,4 +628,28 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   play();
 })();
 </script>
+<script>
+/* ?v=fzjoin: the Odds switch (as in the Bet Integration deck, Stats & Scores). On: 1 X 2 prices under each match and no FanZone strip. Off: the FanZone strip is back. */
+(function () {
+  if (new URLSearchParams(location.search).get("v") !== "fzjoin") return;
+  var el = document.getElementById("scores"), sw = el.querySelector(".hd .odds"); if (!sw) return;
+  var st = document.createElement("style");
+  st.textContent = ".sc .hd .odds{cursor:pointer;-webkit-tap-highlight-color:transparent}.sc .tgl{transition:background .25s}.sc .tgl i{transition:transform .25s cubic-bezier(.3,1.3,.5,1)}.sc.oon .tgl{background:#34C759}.sc.oon .tgl i{transform:translateX(20px)}"
+    + ".sc .card{transition:top .3s cubic-bezier(.3,1,.5,1)}.sc .oddr{display:none;gap:8px;padding:2px 8px 12px;background:#1B2326;border-radius:0 0 12px 12px}"
+    + ".sc.oon .oddr{display:flex}.sc.oon .card .strip{display:none}.sc.oon .card .tile{border-radius:12px 12px 0 0 !important;border-bottom:0 !important}"
+    + ".sc .oddr span{flex:1;height:40px;border-radius:6px;background:rgba(249,250,250,.07);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:12px;color:#A0A4A8;position:relative;overflow:hidden}"
+    + ".sc .oddr span b{font-size:14px;font-weight:700;color:#F9FAFA}.sc .oddr span::after{content:'';position:absolute;left:10px;bottom:6px;width:22px;height:2px;border-radius:1px;background:rgba(249,250,250,.35)}";
+  document.head.appendChild(st);
+  var P = [["1.08", "9.50", "34.00"], ["2.60", "3.40", "2.70"], ["7.50", "5.20", "1.36"], ["2.10", "3.50", "3.30"]];
+  var cards = [].slice.call(el.querySelectorAll(".card"));
+  cards.forEach(function (c, i) { var p = P[i] || P[1], r = document.createElement("div"); r.className = "oddr";
+    r.innerHTML = "<span>1<b>" + p[0] + "</b></span><span>X<b>" + p[1] + "</b></span><span>2<b>" + p[2] + "</b></span>"; c.appendChild(r); });
+  var tops = cards.map(function (c) { return c.style.top; });
+  function stack() {
+    if (!el.classList.contains("oon")) { cards.forEach(function (c, i) { c.style.top = tops[i]; }); return; }
+    var y = parseFloat(tops[0]); cards.forEach(function (c) { c.style.top = y + "px"; y += c.offsetHeight + 16; });
+  }
+  sw.addEventListener("click", function (e) { e.stopPropagation(); el.classList.toggle("oon"); stack(); });
+})();
+</script>
 </body></html>
