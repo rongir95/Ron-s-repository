@@ -125,10 +125,10 @@ body.opened .appv iframe { transform: none; }
   var FOL = /[?&]v=follow/.test(location.search), appf = document.getElementById("appf"), appv = document.getElementById("appv");
   // the app behind the notification: FanZone open on the chat (loaded ahead so it is ready on tap)
   var appk = document.getElementById("appk");
-  // ?v=late: the same notification tapped two hours later, after full time: FanZone has closed, so it opens the fixture page
+  // ?v=late: the same notification tapped two hours later, after full time: FanZone has closed, so it opens the non-live fixture page with its engagements
   var LATE = /[?&]v=late/.test(location.search);
   if (LATE) { document.querySelector(".clock").textContent = "22:31"; document.querySelector(".ntf .hd small").textContent = "2h ago"; }
-  if (!FOL) { appf.src = LATE ? "fzbutton-8020.html?v=ended" : "smart-8020.html?s=poll&late=1"; if (!LATE) appk.src = "skeleton.html?v=new"; }
+  if (!FOL) { appf.src = LATE ? "pred/match.html?eng=1" : "smart-8020.html?s=poll&late=1"; if (!LATE) appk.src = "skeleton.html?v=new"; }
   function openApp() {
     var r = n.getBoundingClientRect();
     appv.style.setProperty("--t", r.top + "px"); appv.style.setProperty("--l", r.left + "px"); appv.style.setProperty("--r", (innerWidth - r.right) + "px"); appv.style.setProperty("--b", (innerHeight - r.bottom) + "px");
