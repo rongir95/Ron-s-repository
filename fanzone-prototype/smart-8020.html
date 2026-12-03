@@ -145,6 +145,11 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .tva span { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px; border-radius: 10px; background: #1B2326; font-size: 14px; transition: background-color .3s ease, box-shadow .3s ease; }
 .tva span img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; display: block; }
 .tva span.ok { background: rgba(114,238,155,.18); box-shadow: inset 0 0 0 1.5px #72EE9B; }
+.tva span.no { background: rgba(255,90,74,.18); box-shadow: inset 0 0 0 1.5px #FF5A4A; }
+.tva span, #ops .op, .tp8 span { cursor: pointer; }
+.tp8.chosenB .fcb { flex-grow: 0; opacity: 0; margin-right: -8px; }
+.tp8.chosenB .bvb { flex-grow: 1; }
+.tp8.chosenB + .tsub { color: #F9FAFA; }
 /* the type dots under the card: which activation the container holds */
 .dots { flex: none; display: flex; justify-content: center; gap: 6px; padding: 8px 0 2px; }
 .dots i { height: 6px; width: 6px; border-radius: 3px; background: rgba(249,250,250,.25); transition: width .35s ease, background-color .35s ease; }
@@ -507,9 +512,7 @@ body.nodots .dots { visibility: hidden; }
     if (K.th) $("th").src = K.th; else $("th").removeAttribute("src");
     $("th").style.display = K.th ? "" : "none";
     [].forEach.call($("dots").children, function (d, i) { d.classList.toggle("on", i === k); });
-    if (K.id === "tv") later(function () { var o = document.querySelector(".tva span[data-k=\"1\"]"); if (o) o.classList.add("ok"); }, 2600);
-    if (K.id === "team") later(function () { var t = $("tp8"); if (t) { t.classList.add("chosen"); $("tsub").textContent = "You\u2019re with Bayern today. Mia san mia!"; } }, 2200);
-    if (K.id === "poll") later(function () { var o = $("ops"); if (!o) return; o.classList.add("done"); mstate(); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); }, 1500);
+    // no auto answers: the viewer taps the poll, the team and the trivia answer
   }
   // fold, take the next activation, open again; the frame lights up to say: same container
   function swapTo(k, first) {
@@ -553,6 +556,18 @@ body.nodots .dots { visibility: hidden; }
   (function () { var dn = null; document.addEventListener("pointerdown", function (e) { var c = e.target.closest && e.target.closest(".rosC .cr"); if (c && e.pointerType === "mouse") dn = { c: c, x: e.clientX, l: c.scrollLeft }; });
     document.addEventListener("pointermove", function (e) { if (dn) { dn.c.style.scrollSnapType = "none"; dn.c.scrollLeft = dn.l - (e.clientX - dn.x); } });
     document.addEventListener("pointerup", function () { if (dn) { dn.c.style.scrollSnapType = ""; dn = null; } }); })();
+  // the viewer answers: a tap votes in the poll, picks a team, answers the trivia (and holds the container open)
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("#ops .op, #tp8 span, .tva span"); if (!el || !sc.contains(el)) return;
+    auto = false; T.forEach(clearTimeout); T = [];
+    if (el.classList.contains("op")) { var o = $("ops"); if (o.classList.contains("done")) return;
+      [].forEach.call(o.querySelectorAll(".op"), function (x) { x.classList.toggle("mine", x === el); });
+      o.classList.add("done"); mstate(); [].forEach.call(o.querySelectorAll(".fl"), function (f) { f.style.width = f.dataset.w + "%"; }); return; }
+    if (el.parentNode.id === "tp8") { var tp = $("tp8"); if (tp.classList.contains("chosen") || tp.classList.contains("chosenB")) return; var b = el.classList.contains("bvb");
+      tp.classList.add(b ? "chosenB" : "chosen"); $("tsub").textContent = b ? "You\u2019re with Dortmund today. Echte Liebe!" : "You\u2019re with Bayern today. Mia san mia!"; return; }
+    var a = el.parentNode; if (a.classList.contains("ans")) return; a.classList.add("ans");
+    el.classList.add(el.dataset.k === "1" ? "ok" : "no"); if (el.dataset.k !== "1") a.querySelector('[data-k="1"]').classList.add("ok");
+  });
   $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });
   function start(id) {
     var k = KINDS.map(function (x) { return x.id; }).indexOf(id);
