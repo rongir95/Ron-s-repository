@@ -144,6 +144,18 @@ body.open .bub { opacity: 1; transform: none; }
 .panel .head { margin-top: 0 !important; }
 .crt .ci { width: 15px; height: 15px; display: block; flex: none; }
 </style>
+<style data-noring>/* no frames around avatars anywhere (Ron) */ .pav img { border: 0 !important; }</style>
+<style data-favfix>
+/* Favorite as on the FanZone fan card: crest in a club-colour circle, the crown above it (Ron) */
+.fav .cr { width: 32px !important; height: 32px !important; border-radius: 50%; background: #A71554; flex: none; }
+.fav .cr img { position: absolute; left: 4px; top: 4px; width: 24px !important; height: 24px !important; object-fit: contain; }
+.fav .cr svg { display: none !important; }
+.fav .cr::before { content: ""; position: absolute; left: 8px; top: -14px; width: 16px; height: 16px; background: url(assets/img/crown-new.png) center/contain no-repeat; }
+.fav > span:last-child { display: flex; flex-direction: column; gap: 6px; }
+.fav small { font-size: 12px !important; letter-spacing: .12px; line-height: 1 !important; color: #B3B9BB !important; }
+.fav b { font-size: 16px !important; line-height: 1 !important; }
+.pav { padding: 0 !important; background: none !important; }
+</style>
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
@@ -223,6 +235,42 @@ body.open .bub { opacity: 1; transform: none; }
   function show(id) { reset(); if (id === "profile") open(true); else { void cr.offsetWidth; T.push(setTimeout(function () { cr.classList.add("ping"); }, 900)); } }
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") { start = d.id; show(d.id); } else if (d.fz === "shown" || d.fz === "sync") show(start); });
   if (start === "profile") { b.style.setProperty("--x", 0); var s = document.getElementById("sheet"); s.style.transition = "none"; open(true); requestAnimationFrame(function () { s.style.transition = ""; }); }
+})();
+</script>
+<script data-fzx>/* every X works: if a close button has no behaviour of its own, its drawer slides away and a pill brings it back */
+(function () {
+  if (window.__fzX) return; window.__fzX = 1;
+  function find(t) {
+    if (!t || !t.closest) return null;
+    var a = t.closest("[aria-label]"); if (a && /^(close|dismiss)/i.test(a.getAttribute("aria-label"))) return a;
+    var i = t.closest('img[src*="close"]'); if (i) return i.closest("button") || i;
+    var x = t.closest("button,span,i,div"); if (x && x.children.length === 0 && /^[×✕✖]$/.test((x.textContent || "").trim())) return x;
+    return null;
+  }
+  function there(x, r) { if (!x.isConnected) return false; var q = x.getBoundingClientRect(); if (q.width < 4 || Math.abs(q.left - r.left) > 2 || Math.abs(q.top - r.top) > 2) return false;
+    var cs = getComputedStyle(x); if (cs.visibility === "hidden" || +cs.opacity === 0) return false; var h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!h && (h === x || x.contains(h) || h.contains(x)); }
+  function sheetOf(x) {
+    var pref = x.closest("[data-fz-root],.panel,.sheet,[role=dialog],.drawer,.bdr");
+    if (pref && pref !== document.body) return pref;
+    var best = null; for (var e = x.parentElement; e && e !== document.body; e = e.parentElement) { var cs = getComputedStyle(e); if ((cs.position === "absolute" || cs.position === "fixed") && e.getBoundingClientRect().height >= innerHeight * .3) best = e; } if (best) return best;
+    for (e = x; e.parentElement && e.parentElement !== document.body; e = e.parentElement) {} return e === x ? null : e;
+  }
+  var st = document.createElement("style");
+  st.textContent = ".fzx-off{transform:translateY(105%)!important;opacity:0!important;pointer-events:none!important;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .35s!important}"
+    + ".fzx-on{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s!important}"
+    + ".fzx-pill{position:fixed;left:50%;bottom:40px;z-index:2147483000;transform:translateX(-50%);height:40px;padding:0 18px;border-radius:999px;border:0;background:#1B2326;color:#F9FAFA;box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(249,250,250,.16);font:700 14px/40px 'DAZN Oscine',system-ui,sans-serif;cursor:pointer;animation:fzxIn .35s cubic-bezier(.3,1.4,.5,1) both}"
+    + "@keyframes fzxIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}";
+  (document.head || document.documentElement).appendChild(st);
+  function close(x) {
+    var s = sheetOf(x); if (!s || s.classList.contains("fzx-off")) return;
+    s.classList.remove("fzx-on"); s.classList.add("fzx-off");
+    var fz = !!s.querySelector('img[src*="fz-logotype"],img[src*="fanzone"]') || /fan ?zone/i.test((x.getAttribute("aria-label") || "") + " " + (s.getAttribute("aria-label") || ""));
+    var p = document.createElement("button"); p.type = "button"; p.className = "fzx-pill"; p.textContent = fz ? "Open FanZone" : "Open again";
+    p.addEventListener("click", function () { s.classList.add("fzx-on"); s.classList.remove("fzx-off"); p.remove(); setTimeout(function () { s.classList.remove("fzx-on"); }, 500); });
+    document.body.appendChild(p);
+  }
+  document.addEventListener("click", function (e) { var x = find(e.target); if (!x) return; var r = x.getBoundingClientRect();
+    setTimeout(function () { if (there(x, r)) close(x); }, 350); }, true);
 })();
 </script>
 </body>

@@ -91,5 +91,41 @@ body.big .x { border-radius: 50%; background: rgba(8,14,18,.4); }
     if (e.data.tr === "result" || e.data.tr === "question" || e.data.tr === "fx" || e.data.tr === "layout" || e.data.tr === "lang") document.getElementById("game").contentWindow.postMessage(e.data, "*");
   });
 </script>
+<script data-fzx>/* every X works: if a close button has no behaviour of its own, its drawer slides away and a pill brings it back */
+(function () {
+  if (window.__fzX) return; window.__fzX = 1;
+  function find(t) {
+    if (!t || !t.closest) return null;
+    var a = t.closest("[aria-label]"); if (a && /^(close|dismiss)/i.test(a.getAttribute("aria-label"))) return a;
+    var i = t.closest('img[src*="close"]'); if (i) return i.closest("button") || i;
+    var x = t.closest("button,span,i,div"); if (x && x.children.length === 0 && /^[×✕✖]$/.test((x.textContent || "").trim())) return x;
+    return null;
+  }
+  function there(x, r) { if (!x.isConnected) return false; var q = x.getBoundingClientRect(); if (q.width < 4 || Math.abs(q.left - r.left) > 2 || Math.abs(q.top - r.top) > 2) return false;
+    var cs = getComputedStyle(x); if (cs.visibility === "hidden" || +cs.opacity === 0) return false; var h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!h && (h === x || x.contains(h) || h.contains(x)); }
+  function sheetOf(x) {
+    var pref = x.closest("[data-fz-root],.panel,.sheet,[role=dialog],.drawer,.bdr");
+    if (pref && pref !== document.body) return pref;
+    var best = null; for (var e = x.parentElement; e && e !== document.body; e = e.parentElement) { var cs = getComputedStyle(e); if ((cs.position === "absolute" || cs.position === "fixed") && e.getBoundingClientRect().height >= innerHeight * .3) best = e; } if (best) return best;
+    for (e = x; e.parentElement && e.parentElement !== document.body; e = e.parentElement) {} return e === x ? null : e;
+  }
+  var st = document.createElement("style");
+  st.textContent = ".fzx-off{transform:translateY(105%)!important;opacity:0!important;pointer-events:none!important;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .35s!important}"
+    + ".fzx-on{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s!important}"
+    + ".fzx-pill{position:fixed;left:50%;bottom:40px;z-index:2147483000;transform:translateX(-50%);height:40px;padding:0 18px;border-radius:999px;border:0;background:#1B2326;color:#F9FAFA;box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(249,250,250,.16);font:700 14px/40px 'DAZN Oscine',system-ui,sans-serif;cursor:pointer;animation:fzxIn .35s cubic-bezier(.3,1.4,.5,1) both}"
+    + "@keyframes fzxIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}";
+  (document.head || document.documentElement).appendChild(st);
+  function close(x) {
+    var s = sheetOf(x); if (!s || s.classList.contains("fzx-off")) return;
+    s.classList.remove("fzx-on"); s.classList.add("fzx-off");
+    var fz = !!s.querySelector('img[src*="fz-logotype"],img[src*="fanzone"]') || /fan ?zone/i.test((x.getAttribute("aria-label") || "") + " " + (s.getAttribute("aria-label") || ""));
+    var p = document.createElement("button"); p.type = "button"; p.className = "fzx-pill"; p.textContent = fz ? "Open FanZone" : "Open again";
+    p.addEventListener("click", function () { s.classList.add("fzx-on"); s.classList.remove("fzx-off"); p.remove(); setTimeout(function () { s.classList.remove("fzx-on"); }, 500); });
+    document.body.appendChild(p);
+  }
+  document.addEventListener("click", function (e) { var x = find(e.target); if (!x) return; var r = x.getBoundingClientRect();
+    setTimeout(function () { if (there(x, r)) close(x); }, 350); }, true);
+})();
+</script>
 </body>
 </html>

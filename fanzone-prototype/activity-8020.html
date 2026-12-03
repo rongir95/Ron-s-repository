@@ -70,7 +70,8 @@ body.open .bub { opacity: 1; transform: none; }
 .sheet .scr { background: linear-gradient(180deg, #6E0A3F 0, #3A0A28 150px, #0C1114 250px) no-repeat; background-attachment: local; padding-bottom: 140px; }
 .ib { background: rgba(12,17,20,.45); }
 .scrim { opacity: 1; }
-.since { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; background: rgba(249,250,250,.12); font-size: 12px; line-height: 18px; color: #F9FAFA; }
+.since { display: inline-flex; align-items: center; justify-content: center; gap: 2px; min-height: 20px; box-sizing: border-box; padding: 2px 6px 2px 4px; border-radius: 9999px; background: rgba(249,250,250,.08); font-family: "DAZN Oscine", sans-serif; font-weight: 400; font-size: 12px; line-height: normal; letter-spacing: .12px; color: #F9FAFA; white-space: nowrap; }
+.since svg { width: 16px; height: 16px; }
 .who p { margin-top: 8px; }
 .chip .ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; }
 .acts { padding: 0 16px; }
@@ -236,10 +237,43 @@ body.ad.bt #adr, body.ad:not(.bt) #bdr { transform: translateY(105%); }
 #bdr .go.done svg { display: block; }
 #bdr .rg { margin-top: 10px; text-align: center; font-size: 11px; color: #6B7175; }
 </style>
+<style data-noring>/* no frames around avatars anywhere (Ron) */ .pav img { border: 0 !important; }</style>
+<style data-favfix>
+/* Favorite as on the FanZone fan card: crest in a club-colour circle, the crown above it (Ron) */
+.fav .cr { width: 32px !important; height: 32px !important; border-radius: 50%; background: #A71554; flex: none; }
+.fav .cr img { position: absolute; left: 4px; top: 4px; width: 24px !important; height: 24px !important; object-fit: contain; }
+.fav .cr svg { display: none !important; }
+.fav .cr::before { content: ""; position: absolute; left: 8px; top: -14px; width: 16px; height: 16px; background: url(assets/img/crown-new.png) center/contain no-repeat; }
+.fav > span:last-child { display: flex; flex-direction: column; gap: 6px; }
+.fav small { font-size: 12px !important; letter-spacing: .12px; line-height: 1 !important; color: #B3B9BB !important; }
+.fav b { font-size: 16px !important; line-height: 1 !important; }
+.pav { padding: 0 !important; background: none !important; }
+
+/* section breaks: one even rhythm (Ron: too much space between sections) */
+.sec { margin-top: 24px !important; }
+.feed { margin-top: 12px !important; }
+.feed .sec { margin-top: 8px !important; }
+.mw { margin-top: 0 !important; }
+.mw .sec { margin-top: 10px !important; }
+</style>
+<style data-half>
+/* the profile drawer sits on a real screen (the match page with FanZone) and opens at half height; drag it up for the whole profile (Ron) */
+.bgf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; display: block; z-index: 0; background: #0C1114; }
+.bg { display: none !important; }
+.sheet { top: var(--st, 52%) !important; transition: top .38s cubic-bezier(.2,.85,.25,1); touch-action: none; }
+body.dragging .sheet { transition: none; }
+.sheet, .sheet * { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+body.full .sheet { --st: 72px; }
+.scrim { opacity: .35 !important; transition: opacity .3s ease; }
+body.full .scrim { opacity: 1 !important; }
+body:not(.full) .sheet .scr { overflow-y: hidden; }
+.sheet .grab { z-index: 3; }
+</style>
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
 <div class="bg"></div>
+<iframe class="bgf" src="fztab-8020.html" title="Match page with FanZone" tabindex="-1" aria-hidden="true"></iframe>
 <div class="scrim"></div>
 <section class="sheet" aria-label="Bessandro profile">
   <i class="grab"></i>
@@ -322,6 +356,73 @@ body.ad.bt #adr, body.ad:not(.bt) #bdr { transform: translateY(105%); }
   document.getElementById("adr").addEventListener("click", function (e) { var lk = e.target.closest(".lk"); if (lk) lk.classList.toggle("on"); });
   window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown" || d.fz === "sync") play(); });
   if (window.parent === window) play();
+})();
+</script>
+<script data-fzx>/* every X works: if a close button has no behaviour of its own, its drawer slides away and a pill brings it back */
+(function () {
+  if (window.__fzX) return; window.__fzX = 1;
+  function find(t) {
+    if (!t || !t.closest) return null;
+    var a = t.closest("[aria-label]"); if (a && /^(close|dismiss)/i.test(a.getAttribute("aria-label"))) return a;
+    var i = t.closest('img[src*="close"]'); if (i) return i.closest("button") || i;
+    var x = t.closest("button,span,i,div"); if (x && x.children.length === 0 && /^[×✕✖]$/.test((x.textContent || "").trim())) return x;
+    return null;
+  }
+  function there(x, r) { if (!x.isConnected) return false; var q = x.getBoundingClientRect(); if (q.width < 4 || Math.abs(q.left - r.left) > 2 || Math.abs(q.top - r.top) > 2) return false;
+    var cs = getComputedStyle(x); if (cs.visibility === "hidden" || +cs.opacity === 0) return false; var h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return !!h && (h === x || x.contains(h) || h.contains(x)); }
+  function sheetOf(x) {
+    var pref = x.closest("[data-fz-root],.panel,.sheet,[role=dialog],.drawer,.bdr");
+    if (pref && pref !== document.body) return pref;
+    var best = null; for (var e = x.parentElement; e && e !== document.body; e = e.parentElement) { var cs = getComputedStyle(e); if ((cs.position === "absolute" || cs.position === "fixed") && e.getBoundingClientRect().height >= innerHeight * .3) best = e; } if (best) return best;
+    for (e = x; e.parentElement && e.parentElement !== document.body; e = e.parentElement) {} return e === x ? null : e;
+  }
+  var st = document.createElement("style");
+  st.textContent = ".fzx-off{transform:translateY(105%)!important;opacity:0!important;pointer-events:none!important;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .35s!important}"
+    + ".fzx-on{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s!important}"
+    + ".fzx-pill{position:fixed;left:50%;bottom:40px;z-index:2147483000;transform:translateX(-50%);height:40px;padding:0 18px;border-radius:999px;border:0;background:#1B2326;color:#F9FAFA;box-shadow:0 8px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(249,250,250,.16);font:700 14px/40px 'DAZN Oscine',system-ui,sans-serif;cursor:pointer;animation:fzxIn .35s cubic-bezier(.3,1.4,.5,1) both}"
+    + "@keyframes fzxIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}";
+  (document.head || document.documentElement).appendChild(st);
+  function close(x) {
+    var s = sheetOf(x); if (!s || s.classList.contains("fzx-off")) return;
+    s.classList.remove("fzx-on"); s.classList.add("fzx-off");
+    var fz = !!s.querySelector('img[src*="fz-logotype"],img[src*="fanzone"]') || /fan ?zone/i.test((x.getAttribute("aria-label") || "") + " " + (s.getAttribute("aria-label") || ""));
+    var p = document.createElement("button"); p.type = "button"; p.className = "fzx-pill"; p.textContent = fz ? "Open FanZone" : "Open again";
+    p.addEventListener("click", function () { s.classList.add("fzx-on"); s.classList.remove("fzx-off"); p.remove(); setTimeout(function () { s.classList.remove("fzx-on"); }, 500); });
+    document.body.appendChild(p);
+  }
+  document.addEventListener("click", function (e) { var x = find(e.target); if (!x) return; var r = x.getBoundingClientRect();
+    setTimeout(function () { if (there(x, r)) close(x); }, 350); }, true);
+})();
+</script>
+<script data-half>
+/* half sheet: drag up (or scroll) for the full profile, drag down to go back to half, further down to close */
+(function () {
+  var sh = document.querySelector(".sheet"), scr = document.getElementById("scr"), b = document.body;
+  var H = function () { return b.clientHeight || 812; }, FULL = 72, HALF = function () { return Math.round(H() * .52); };
+  var y0 = null, base = 0, moved = false, cur = 0, pid = null;
+  function set(full) { b.classList.toggle("full", full); sh.style.removeProperty("--st"); if (!full) scr.scrollTop = 0; }
+  sh.addEventListener("pointerdown", function (e) {
+    if (e.target.closest(".ib, button, a, .mwb, input")) return;
+    var full = b.classList.contains("full"), top = sh.getBoundingClientRect().top;
+    if (full && scr.scrollTop > 0 && e.clientY - top > 56) return;   // full and scrolled: the list scrolls
+    y0 = e.clientY; base = full ? FULL : HALF(); moved = false; pid = e.pointerId;
+  });
+  addEventListener("pointermove", function (e) {
+    if (y0 === null || e.pointerId !== pid) return; var dy = e.clientY - y0;
+    if (!moved && Math.abs(dy) < 6) return;
+    if (!moved) { moved = true; b.classList.add("dragging"); try { sh.setPointerCapture(pid); } catch (x) {} }
+    cur = Math.max(FULL, base + dy); sh.style.setProperty("--st", cur + "px");
+  });
+  function end() {
+    if (y0 === null) return; var was = b.classList.contains("full"); y0 = null; b.classList.remove("dragging");
+    if (!moved) return; var d = cur - base;
+    if (was) set(d < 90); else if (d < -40) set(true); else if (d > 140) { sh.style.removeProperty("--st"); var x = document.querySelector(".sheet .ib.r"); if (x) x.click(); } else set(false);
+    var k = function (ev) { ev.stopPropagation(); ev.preventDefault(); }; sh.addEventListener("click", k, true);
+    setTimeout(function () { sh.removeEventListener("click", k, true); }, 60);
+  }
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  sh.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  sh.addEventListener("wheel", function (e) { if (!b.classList.contains("full") && e.deltaY > 0) { e.preventDefault(); set(true); } else if (b.classList.contains("full") && scr.scrollTop <= 0 && e.deltaY < -20) set(false); }, { passive: false });
 })();
 </script>
 </body>
