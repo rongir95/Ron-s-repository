@@ -130,7 +130,7 @@ body { width: 375px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sa
     L.forEach(function (x, i) {
       var s = i < LIVE ? "done" : i === LIVE ? "live" : i === LIVE + 1 ? "next" : "later", p = ph(x.m);
       if (p !== last) { if (open) h += '</div>'; h += '<div class="ph">' + p + '</div><div class="grp">'; open = true; last = p; }
-      var right = s === "live" ? '<span class="tg lvt"><span class="lvd"></span>Live</span>' : s === "next" ? '<span class="tg">Next</span>' : x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : s === "later" ? '<button type="button" class="bl" aria-label="Remind me">' + BELL + '</button>' : '';
+      var right = s === "live" ? '<span class="tg lvt"><span class="lvd"></span>Live</span>' : s === "next" ? '<span class="tg">Next</span>' : x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '';
       if ((s === "live" || s === "next") && x.z) right = '<span class="rp">' + GIFT + x.z + '</span>' + right;
       h += '<div class="rr ' + s + '"' + (s === "live" ? ' id="lv"' : '') + '><span class="rt">' + ri(x.t) + '</span><span class="rx"><b>' + x.h + '</b><small><em>' + at(x.m) + '</em>' + x.p + '</small></span>' + right + '</div>';
     });
