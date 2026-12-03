@@ -670,8 +670,8 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .sc.fzj .card.lv .strip .fxs { position: absolute; top: 0; bottom: 0; left: 0; width: 70px; z-index: 0; pointer-events: none; background: linear-gradient(100deg, rgba(249,250,250,0) 0%, rgba(249,250,250,.13) 50%, rgba(249,250,250,0) 100%); transform: translateX(-90px) skewX(-18deg); animation: fxSweep 4.8s cubic-bezier(.45,0,.25,1) 1s infinite; }
 @keyframes fxSweep { 0% { transform: translateX(-90px) skewX(-18deg); } 32%, 100% { transform: translateX(360px) skewX(-18deg); } }
 .sc.fzj .card.lv .strip .join { overflow: visible; }
-.sc.fzj .card.lv .strip .join::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(255,250,0,.45); animation: fxRing 4.8s ease-out 1.9s infinite; pointer-events: none; }
-@keyframes fxRing { 0% { box-shadow: 0 0 0 0 rgba(255,250,0,.45); } 22%, 100% { box-shadow: 0 0 0 7px rgba(255,250,0,0); } }
+.sc.fzj .card.lv .strip .join::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(255,250,0,.2); animation: fxRing 4.8s ease-out 1.9s infinite; pointer-events: none; }
+@keyframes fxRing { 0% { box-shadow: 0 0 0 0 rgba(255,250,0,.2); } 18%, 100% { box-shadow: 0 0 0 4px rgba(255,250,0,0); } }
 .sc.fzj .card.lv .strip .join svg { animation: fxNudge 4.8s ease-in-out 1.6s infinite; }
 @keyframes fxNudge { 0%, 24%, 100% { transform: none; } 6%, 16% { transform: translateX(3px); } 11% { transform: translateX(0); } }
 .sc.fzj .card.lv .strip .fans img { cursor: pointer; }
@@ -686,7 +686,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   var sc = document.getElementById("scores"), strip = sc && sc.querySelector(".card.lv .strip");
   if (!strip) return;
   // sharp (2x+) avatars; the 24px originals looked soft
-  var POOL = [["Mariana", "assets/others/av-mariana.png"], ["TommoW", "assets/avatars/avatar3.png"], ["MisterFotball12", "assets/others/av-mister.png"], ["Ayaka", "assets/avatars/avatar5.png"], ["Futcrunch", "assets/others/av-futcrunch.png"], ["Kaito", "assets/avatars/avatar4.png"], ["Riku", "assets/avatars/avatar7.png"]];
+  var POOL = [["Mariana", "assets/others/av-mariana.png"], ["TommoW", "uploads/18.png"], ["MisterFotball12", "assets/others/av-mister.png"], ["Ayaka", "uploads/12.png"], ["Futcrunch", "assets/others/av-futcrunch.png"], ["Kaito", "uploads/14.png"], ["Riku", "uploads/8.png"]];
   POOL.forEach(function (u) { var i = new Image(); i.src = u[1]; });
   var fans = strip.querySelector(".fans"), k = 3;
   function face(u) { var im = document.createElement("img"); im.alt = u[0]; im.src = u[1]; im.setAttribute("data-fan", u[0]); return im; }
