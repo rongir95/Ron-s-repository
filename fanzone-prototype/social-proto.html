@@ -97,3 +97,28 @@ Error generating stack: `+a.message+`
   var n=0;function bell(){return [].filter.call(document.querySelectorAll('[aria-label="Notifications"]'),function(e){var r=e.getBoundingClientRect();return r.width>0&&r.top>=0&&r.top<innerHeight/3;})[0];}
   function go(){var b=bell();if(!b){if(++n<60){setTimeout(go,50);return;}}else b.click();setTimeout(function(){document.documentElement.classList.remove("fzN");},350);}
   if(document.readyState==="loading")addEventListener("DOMContentLoaded",go);else go();})();</script>
+<script>(function(){var m=/[?&]bet=([ab])/.exec(location.search);if(!m||!/[?&]demo=notif/.test(location.search))return;var V=m[1];
+  /* Notification center, betting states (from the Bet Integration deck): A = bet update + offer typed in the feed, B = a Bets tab with preferences */
+  var A=window.__assets||{},TK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0C161C" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1.5a2.5 2.5 0 0 0 0 5V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5.5a2.5 2.5 0 0 0 0-5Z" transform="translate(0 0)"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>';
+  function row(base,o){var r=base.cloneNode(true);r.removeAttribute("data-fz-bet");var dot=r.querySelector("span");dot.style.transform="scale("+(o.unread?1:0)+")";
+    var cta=r.querySelector(".pk-cta");if(cta)cta.remove();
+    var av=r.querySelector("img").parentNode;av.innerHTML='<img src="'+o.crest+'" alt="" style="width:30px;height:30px;">';av.style.display="flex";av.style.alignItems="center";av.style.justifyContent="center";
+    var bd=r.querySelectorAll("img")[1].parentNode;bd.innerHTML=TK;
+    r.querySelector("span[style*='text-wrap']").textContent=o.t;
+    var meta=r.querySelector("span[style*='text-wrap']").nextElementSibling,sep=meta.children[1].cloneNode(true);meta.innerHTML="";
+    o.meta.forEach(function(x,i){if(i)meta.appendChild(sep.cloneNode(true));var s=document.createElement("span");s.textContent=x;if(!i){s.style.fontWeight="700";s.style.color="#C5C7CA";}meta.appendChild(s);});
+    r.setAttribute("data-fz-bet","1");return r;}
+  function go(){var rows=document.querySelectorAll(".pk-notif");if(rows.length<4||!document.querySelector('[role="tablist"]')||document.querySelector("[data-fz-bet]"))return;
+    var base=rows[0],today=base.parentNode;
+    var bet=row(base,{t:"Update on your bet: Bayern v Dortmund",meta:["Bet update","now"],crest:A["assets/profile/logo-bayern.svg"]||"assets/profile/logo-bayern.svg",unread:1});
+    var off=row(base,{t:"Klassiker pre-match prices are in. Tap to see the markets.",meta:["Offer","Odds","1h"],crest:A["assets/profile/logo-bundesliga-round.svg"]||"assets/profile/logo-bundesliga-round.svg"});
+    if(V==="a"){today.insertBefore(bet,base);today.insertBefore(off,base.nextSibling);return;}
+    var tl=document.querySelector('[role="tablist"]'),tabs=tl.querySelectorAll('[role="tab"]'),nt=tabs[1].cloneNode(true);nt.childNodes[0].textContent="Bets";
+    [].forEach.call(tabs,function(t){t.setAttribute("aria-selected","false");t.style.color="var(--text-secondary)";t.lastChild.style.transform="scaleX(0)";});
+    nt.setAttribute("aria-selected","true");nt.style.color="var(--text-primary)";nt.lastChild.style.transform="scaleX(1)";tl.appendChild(nt);tl.style.padding="4px 16px 0";
+    var list=today.parentNode,g=today.cloneNode(false);g.setAttribute("data-fz-bet","1");var h=today.firstElementChild.cloneNode(true);h.textContent="Bets";g.appendChild(h);g.appendChild(bet);g.appendChild(off);
+    [].forEach.call(list.children,function(c){c.style.display="none";});list.insertBefore(g,list.firstChild);
+    var p=document.createElement("div");p.style.cssText="margin:16px var(--gutter,16px);padding:14px 16px;border-radius:12px;background:var(--bg-elevated,#1B2326);font-size:var(--fs-label,12px);line-height:1.6;color:var(--text-secondary,#A0A4A8)";
+    p.innerHTML='<b style="display:block;font-size:var(--fs-body,14px);color:var(--text-primary,#F9FAFA);margin-bottom:4px">Preferences</b>Bet updates · On<br>Betting offers · On (marketing consent)';list.insertBefore(p,g.nextSibling);}
+  /* the app can re-render the list while it settles: keep it applied for the first seconds */
+  var t0=Date.now(),iv=setInterval(function(){go();if(Date.now()-t0>8000)clearInterval(iv);},80);})();</script>
