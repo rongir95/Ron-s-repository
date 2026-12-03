@@ -1151,7 +1151,7 @@ body { font-family: var(--font); }
   (function () { var ch = false; ["Standalone reactions", "Social on moments", "Social on news"].forEach(function (n) { Object.keys(NAMES).forEach(function (k) { if (NAMES[k] === n && k !== "moments" && k !== "news") { delete NAMES[k]; ch = true; } }); }); if (ch) try { localStorage.setItem("fz-names", JSON.stringify(NAMES)); } catch (err) {} })();
   FEATURES.forEach(function (f) { if (NAMES[f.id]) f.name = NAMES[f.id]; });
   // ---- hidden slides (kept, listed in their own group, out of the slide order) ----
-  var DEFAULT_HIDDEN = ["predscores", "liveupdates", "otherevent", "engagefull", "region", "focus", "onboarding", "bug-stream", "bug-giphy", "bug-landing", "drawers", "report", "export", "lquiz", "battle", "eb", "sending", "browser", "stats", "achievements", "alerts"];
+  var DEFAULT_HIDDEN = ["predscores", "liveupdates", "otherevent", "engagefull", "region", "focus", "onboarding", "bug-stream", "bug-giphy", "bug-landing", "drawers", "report", "export", "lquiz", "battle", "eb", "sending", "browser", "stats", "achievements", "alerts", "follow"];
   var HIDDEN_SL = {}; try { HIDDEN_SL = JSON.parse(localStorage.getItem("fz-hidden-slides") || "{}") || {}; } catch (err) {}
   function isHid(id) { return HIDDEN_SL[id] != null ? !!HIDDEN_SL[id] : DEFAULT_HIDDEN.indexOf(id) >= 0; }
   var HIDDEN_FEATS = [];
