@@ -152,7 +152,7 @@ body.bet .bdr { transform: none; }
 </head>
 <body data-fz-root>
 <iframe class="app" title="Fixture page" id="app" src="../FanZone-pred.dc.html?embed=1&amp;fixture=1&amp;slot=Predictions&amp;lite=1"></iframe>
-<script>if (/[?&]eng=1/.test(location.search)) document.getElementById("app").src += "&eng=1";
+<script>if (/[?&]eng=1/.test(location.search)) document.getElementById("app").src += "&eng=1" + (/[?&]ended=1/.test(location.search) ? "&ended=1" : "");
 if (/[?&]bet=1/.test(location.search)) document.getElementById("app").src += "&bet=1";
 // ?dock=1: the engagements leave the page and sit in a floating glass dock at the bottom (sticky, Apple-style)
 if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked"); var a = document.getElementById("app"); a.src = a.src.replace("slot=Predictions", "slot=none"); }</script>

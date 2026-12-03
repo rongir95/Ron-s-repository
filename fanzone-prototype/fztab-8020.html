@@ -82,6 +82,9 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .bar .in { height: 57px !important; box-sizing: border-box; border-radius: 24px !important; padding: 16px 12px !important; gap: 8px; line-height: 1.55; }
 .bar .in img { width: 24px !important; height: 24px !important; flex: none; }
 .bar .rx { width: 34px !important; height: 34px !important; margin: 0 2px; }
+/* message input as on every other FanZone screen: a solid bar (the chat never shows through it), the two quick reactions from the reactions bar */
+.bar { background: #0C161C !important; box-shadow: 0 -12px 12px -2px #0C161C; }
+#fz { padding-bottom: 112px !important; }
 </style></head>
 <body>
 <img class="status" src="assets/icons/status-941.svg" alt="">
@@ -103,7 +106,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     <div class="tl"><div class="cr"><i style="background:#1D9053"><img src="assets/scores/hamburg.png" alt=""></i><i style="background:#1A171B"><img src="assets/scores/hoffenheim.png" alt=""></i><em>14 SEP</em></div></div>
   </div></div></div>
 </div>
-<div class="bar" id="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="2" y="2" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span><div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="rx" src="assets/reactions/cheer.png" alt=""><img class="rx" src="assets/teamrx/bay-flag.png" alt=""></div>
+<div class="bar" id="bar"><span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="2" y="2" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span><div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div><img class="rx" src="assets/reactions-bar/r1.png" alt=""><img class="rx" src="assets/reactions-bar/r2.png" alt=""></div>
 <div class="home-ind"></div>
 <script src="assets/js/fz-chat.js"></script>
 <script>
@@ -145,9 +148,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   function tapAt(el) { var r = el.getBoundingClientRect(), h = document.createElement("i"); h.className = "tap"; h.style.left = (r.left + r.width / 2) + "px"; h.style.top = (r.top + r.height / 2) + "px"; document.body.appendChild(h); void h.offsetWidth; h.classList.add("go"); setTimeout(function () { h.remove(); }, 1000); }
   function play() {
     T.forEach(clearTimeout); T = []; pick("fz"); scr.scrollTop = 0; ink();
-    later(function () { glide(stickAt(), 1100); }, 1600);
-    later(function () { var r = tabs.querySelector('[data-p="rel"]'); tapAt(r); later(function () { pick("rel"); }, 300); }, 8000);
-    later(function () { var f = tabs.querySelector('[data-p="fz"]'); tapAt(f); later(function () { pick("fz"); scr.scrollTop = scr.scrollHeight; }, 300); }, 10500);
+    // no auto demo: the viewer scrolls and taps the tabs
   }
   window.addEventListener("message", function (e) { if (e.data && (e.data.fz === "shown" || e.data.fz === "sync")) play(); });
   window.addEventListener("load", ink);
