@@ -555,20 +555,21 @@ body.late .prh, body.late .prd { display: none; }
 /* ?rv=e: the match line scrolls through the whole programme; the chosen moment's details sit under it */
 .rosE2 .eh { height: 22px; }
 .rosE2 .ept { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8D9295; }
-.rosE2 .etr { overflow-x: auto; scrollbar-width: none; margin: 0 -11px; padding: 0 11px; cursor: grab; background: linear-gradient(rgba(249,250,250,.12), rgba(249,250,250,.12)) 0 44px / 100% 4px no-repeat; }
+.rosE2 .etr { overflow-x: auto; scrollbar-width: none; margin: 0 -11px; padding: 0 11px; cursor: grab; background: linear-gradient(rgba(249,250,250,.12), rgba(249,250,250,.12)) 0 28px / 100% 4px no-repeat; }
 .rosE2 .etr::-webkit-scrollbar { display: none; }
-.rosE2 .etl { margin: 14px 22px 0; flex: none; }
+.rosE2 .etl { margin: 6px 22px 0 !important; height: 66px !important; flex: none; }
 .rosE2 .etl .ball { transition: left .7s cubic-bezier(.65,0,.25,1); }
 .rosE2 .etl .ln i { transition: none; }
 .rosE2 .etl .mk.past:not(.on) { background: #3D4549; } .rosE2 .etl .mk.past:not(.on) .ri { color: #CED0D2; }
 .rosE2 .etl .mk.lvk:not(.on) { background: #F9FAFA; } .rosE2 .etl .mk.lvk:not(.on) .ri { color: #0C161C; }
 .rosE2 .etl .mk.lvk em { color: #F9FAFA; }
-.rosE2 .edt { margin-top: 6px; padding: 10px 12px; border-radius: 12px; background: rgba(249,250,250,.05); min-height: 64px; box-sizing: border-box; animation: edtIn .35s cubic-bezier(.2,.8,.2,1) both; }
+.rosE2 .edt { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(249,250,250,.05); min-height: 64px; box-sizing: border-box; animation: edtIn .35s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes edtIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .rosE2 .edt small { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #8D9295; }
 .rosE2 .edt b { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 18px; color: #F9FAFA; }
 .rosE2 .edt p { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #A9AEB1; }
-.rosE2 .edt { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 8px 12px; }
+.rosE2 .edt { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 12px 14px; }
+.rosE2 .edt .et { gap: 4px !important; }
 .rosE2 .edt .et { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .rosE2 .edt b { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rosE2 .edt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
