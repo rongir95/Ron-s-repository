@@ -260,7 +260,7 @@ body.ad.bt #adr, body.ad:not(.bt) #bdr { transform: translateY(105%); }
 /* the profile drawer sits on a real screen (the match page with FanZone) and opens at half height; drag it up for the whole profile (Ron) */
 .bgf { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; display: block; z-index: 0; background: #0C1114; }
 .bg { display: none !important; }
-.sheet { top: var(--st, 52%) !important; transition: top .38s cubic-bezier(.2,.85,.25,1); touch-action: none; }
+.sheet { top: var(--st, 282px) !important; transition: top .38s cubic-bezier(.2,.85,.25,1); touch-action: none; }
 body.dragging .sheet { transition: none; }
 .sheet, .sheet * { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 body.full .sheet { --st: 72px; }
@@ -398,7 +398,7 @@ body:not(.full) .sheet .scr { overflow-y: hidden; }
 /* half sheet: drag up (or scroll) for the full profile, drag down to go back to half, further down to close */
 (function () {
   var sh = document.querySelector(".sheet"), scr = document.getElementById("scr"), b = document.body;
-  var H = function () { return b.clientHeight || 812; }, FULL = 72, HALF = function () { return Math.round(H() * .52); };
+  var H = function () { return b.clientHeight || 812; }, FULL = 72, HALF = function () { return 282; }   /* 8px under the stream, where FanZone opens */;
   var y0 = null, base = 0, moved = false, cur = 0, pid = null;
   function set(full) { b.classList.toggle("full", full); sh.style.removeProperty("--st"); if (!full) scr.scrollTop = 0; }
   sh.addEventListener("pointerdown", function (e) {
