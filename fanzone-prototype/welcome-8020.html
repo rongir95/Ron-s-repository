@@ -413,7 +413,8 @@ body.drawer.morph .wl { transition: top .55s cubic-bezier(.65,0,.25,1), left .55
   // the gradient on the button is the clock: when it reaches the end, go in (timers in a deck frame can lag; the animation end cannot)
   document.querySelector(".go .bar").addEventListener("animationend", function () { if (document.body.classList.contains("in")) enter(); });
   mks.forEach(function (k, i) { k.style.cursor = "pointer"; k.addEventListener("click", function () { step(i); }); });
-  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start(); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start();
+    if (d.fz === "prg") try { $("fz").contentWindow.postMessage(d, "*"); } catch (err) {} });   // the deck's Previous / Next activation, passed on to FanZone
   start();
 })();
 </script>

@@ -919,18 +919,24 @@ body.late .prh, body.late .prd { display: none; }
     };
     // every 12s the programme moves on to the next activation; it runs off the wall clock, so every phone in the deck changes together
     var STEP = 12000, RUN = 8, LV0 = LIVE;
-    function stepNow() { return LV0 + Math.floor(Date.now() / STEP) % RUN; }
+    var OFF = 0;   // the deck's Previous / Next buttons shift every phone by the same step
+    function stepNow() { return Math.max(0, Math.min(L.length - 1, LV0 + Math.floor(Date.now() / STEP) % RUN + OFF)); }
     function setLive(n) { LIVE = n; NOW = Math.min(90, Math.max(L[n].m, 0) + 1); L.forEach(function (x, i) { x.s = i < LIVE ? "done" : i === LIVE ? "live" : i === LIVE + 1 ? "next" : "later"; }); }
     setLive(stepNow()); build();
-    setInterval(function () { var n = stepNow(); if (n === LIVE) return; setLive(n); build();
-      var bd = $("bd"); if (bd && bd.querySelector(".rosE2, .prgS, .prgC, #prh")) { bd.innerHTML = ros.bd; $("pv").innerHTML = PRG_PV; PRG_INIT(); } }, 500);
+    function tick() { var n = stepNow(); if (n === LIVE) return; setLive(n); build();
+      var bd = $("bd"); if (bd && bd.querySelector(".rosE2, .prgS, .prgC, #prh")) { bd.innerHTML = ros.bd; $("pv").innerHTML = PRG_PV; PRG_INIT(); } }
+    setInterval(tick, 500);
+    window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "prg") { OFF += d.d; tick(); } });
   })();
   if (!PRV || PRV === "a") (function () {
     // ?rv=a: the list moves on to the next activation every 12s, on the same clock as the other options
-    function stepA() { return 1 + Math.floor(Date.now() / 12000) % 4; }
+    var OFFA = 0;
+    function stepA() { return Math.max(0, Math.min(5, 1 + Math.floor(Date.now() / 12000) % 4 + OFFA)); }
     var lastA = -1;
-    setInterval(function () { var n = stepA(), rr = document.querySelectorAll(".rosA .rr"); if (!rr.length || (n === lastA && rr[n].classList.contains("on"))) return; lastA = n;
-      [].forEach.call(rr, function (r, j) { r.classList.toggle("done", j < n); r.classList.toggle("on", j === n); }); }, 500);
+    window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "prg") { OFFA += d.d; tickA(); } });
+    setInterval(tickA, 500);
+    function tickA() { var n = stepA(), rr = document.querySelectorAll(".rosA .rr"); if (!rr.length || (n === lastA && rr[n].classList.contains("on"))) return; lastA = n;
+      [].forEach.call(rr, function (r, j) { r.classList.toggle("done", j < n); r.classList.toggle("on", j === n); }); }
   })();
   function two(n) { return (n < 10 ? "0" : "") + n; }
   setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);

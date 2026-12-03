@@ -362,6 +362,12 @@
   .fp-set.one { --fs: var(--fs1); }
   /* the states panel hangs off the slide's left edge, in line with the title */
   /* a two-state toggle under a phone (instead of the States menu) */
+  .fp-set.has-prg { position: relative; }
+  .fp-prg { position: absolute; left: 50%; bottom: -52px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 2px rgba(17,17,17,.08), 0 0 0 1px rgba(17,17,17,.07); }
+  .fp-prg span { font-size: 12px; font-weight: 600; color: #777; padding: 0 6px; }
+  .fp-prg button { display: inline-flex; align-items: center; gap: 4px; border: 0; background: #111; color: #fff; font: inherit; font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 999px; cursor: pointer; transition: transform .15s ease, background-color .15s ease; }
+  .fp-prg button:hover { background: #333; } .fp-prg button:active { transform: scale(.96); }
+  .fp-prg svg { width: 14px; height: 14px; }
   .fp-tog { margin: 10px auto 0; width: max-content; display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(17,17,17,.07); box-shadow: inset 0 0 0 1px rgba(17,17,17,.05); }
   .fp-tog button { border: 0; background: none; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1; color: #555; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
   .fp-tog button[aria-pressed="true"] { background: #fff; color: #111; box-shadow: 0 1px 2px rgba(17,17,17,.12), 0 0 0 1px rgba(17,17,17,.06); }
@@ -1036,7 +1042,7 @@ body { font-family: var(--font); }
     PAGES.region = { phones: [{ src: "region-8020.html", label: "New", hl: true, states: [{ id: "global", label: "Global", sub: "Fans from everywhere", icon: "globe", color: "#2E8BFF" }, { id: "local", label: "Local", sub: "Only fans in your region", icon: "radio", color: "#DD0000" }] }], note: "<b>New:</b> one switch under the FanZone header. <b>Global:</b> the chat of every fan watching the match, each message with a small flag of where it comes from. <b>Local:</b> only fans watching in your region (here Germany): local language, local host, and the count and the message field say who you are talking to." };
     PAGES.predscores = { phones: [{ src: "screens.html?v=predict", label: "Scores", plain: true }], note: "<b>New:</b> predictions on Scores. Tap Predict under a match: the drawer opens, pick an answer and it shows your prediction." };
     PAGES.otherevent = { phones: [{ q: "moment=liveupdate&lu=other&team=bayern" }], note: "<b>New:</b> a key moment from another match that matters to this one. Here Leverkusen concede late, so the title race opens up for Bayern and Dortmund. It takes over the chat for a few seconds, then drops into the chat as a card." };
-    PAGES.welcome = { phones: [{ src: "welcome-8020.html?v=chat&rv=a", label: "1 · List" }, { src: "welcome-8020.html?v=chat&rv=s", label: "2 · The whole programme in the component" }, { src: "welcome-8020.html?v=chat&rv=c", label: "3 · Carousel, 2–3 in focus" }, { src: "welcome-8020.html?v=chat&rv=e", label: "4 · Match line" }, { src: "welcome-8020.html?v=chat&rv=h", label: "5 · Programme rail in the component" }], note: "<b>New: Match Programme.</b> Every moment of the night (84 here, 35 of them polls) in one place: on the Welcome screen, in the smart component with a scroll and type filters, or as a rail inside the component." };
+    PAGES.welcome = { prgCtl: true, phones: [{ src: "welcome-8020.html?v=chat&rv=a", label: "1 · List" }, { src: "welcome-8020.html?v=chat&rv=s", label: "2 · The whole programme in the component" }, { src: "welcome-8020.html?v=chat&rv=c", label: "3 · Carousel, 2–3 in focus" }, { src: "welcome-8020.html?v=chat&rv=e", label: "4 · Match line" }, { src: "welcome-8020.html?v=chat&rv=h", label: "5 · Programme rail in the component" }], note: "<b>New: Match Programme.</b> Every moment of the night (84 here, 35 of them polls) in one place: on the Welcome screen, in the smart component with a scroll and type filters, or as a rail inside the component." };
     PAGES.chatmodes = { phones: [
       { src: "chatmenu-8020.html", label: "New · One menu", hl: true, states: [{ id: "intro", label: "Intro", sub: "The pill opens with an invite", icon: "help", color: "#E8C800" }, { id: "global", label: "Global", sub: "Fans from everywhere", icon: "globe", color: "#2E8BFF" }, { id: "local", label: "Local", sub: "Only fans in Germany", icon: "radio", color: "#DD0000" }, { id: "focus", label: "Focus", sub: "Host messages only", icon: "star", color: "#E8C800" }] }
     ] };
@@ -1582,6 +1588,7 @@ body { font-family: var(--font); }
     if (!el) {
       el = document.createElement("div"); el.className = "fp-set" + (f.cover ? " cv-set" : "") + (PAGES[f.id] && PAGES[f.id].grouped ? " grouped" : "") + (orientOf(f) === "land" || (PAGES[f.id] && PAGES[f.id].desk) ? " land" : "") + (orientOf(f) !== "land" && !f.section && (f.screens === 1 || (PAGES[f.id] && PAGES[f.id].phones && PAGES[f.id].phones.length === 1)) ? " one" : ""); el.setAttribute("data-id", keyOf(f.id)); el.hidden = true;
       el.innerHTML = setHTML(f);
+      if (PAGES[f.id] && PAGES[f.id].prgCtl) { el.classList.add("has-prg"); el.insertAdjacentHTML("beforeend", '<div class="fp-prg" role="group" aria-label="Activation"><button type="button" data-d="-1" aria-label="Previous activation"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</button><span>Activation</span><button type="button" data-d="1" aria-label="Next activation">Next<svg viewBox="0 0 16 16" fill="none"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'); }
       el.querySelectorAll(".fp-states").forEach(function (s) { el.classList.add("has-states"); if (s.classList.contains("mid") && s.parentNode) s.parentNode.classList.add("mgap"); el.appendChild(s); });
       placeStates(el);
       row.appendChild(el);
@@ -1642,6 +1649,12 @@ body { font-family: var(--font); }
       if (Date.now() - t0 < 900 && !el.hidden) requestAnimationFrame(tick);
     })();
   }
+  // Previous / Next activation: every phone on the slide moves together
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".fp-prg button"); if (!b) return;
+    var set = b.closest(".fp-set"); if (!set) return;
+    set.querySelectorAll("iframe").forEach(function (fr) { try { fr.contentWindow.postMessage({ fz: "prg", d: +b.getAttribute("data-d") }, "*"); } catch (err) {} });
+  });
   // state switch under a phone: tell the phone which state to show
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".fp-states button, .fp-tog button"); if (!b) return;
