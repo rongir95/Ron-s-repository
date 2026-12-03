@@ -494,6 +494,39 @@ body.late .prh, body.late .prd { display: none; }
 .prh .ch.done { opacity: .6; }
 .prh .ch.sel .rt { box-shadow: 0 0 0 3px #0C161C, 0 0 0 5px #FFFA00; }
 .prh .pd { writing-mode: horizontal-tb; transform: none; border: 0; align-self: flex-start; margin-top: 7px; padding: 0 8px; height: 16px; line-height: 16px; border-radius: 9999px; background: #1B2326; color: #8D9295; position: relative; z-index: 1; }
+
+/* ?rv=c: Match Programme as a carousel on one timeline; two or three moments in focus, swipe either way, Now returns to the live one */
+.prgC { margin-top: 10px; }
+.prgC .czt { display: flex; align-items: center; gap: 8px; height: 28px; margin-bottom: 8px; }
+.prgC .czp { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8D9295; }
+.prgC .czn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #F9FAFA; font-variant-numeric: tabular-nums; }
+.prgC .sp { flex: 1; }
+.prgC .now { all: unset; height: 28px; padding: 0 10px 0 8px; border-radius: 9999px; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; cursor: pointer; background: rgba(249,250,250,.08); color: #6D7377; pointer-events: none; transition: background .2s ease, color .2s ease; }
+.prgC .now svg { width: 14px; height: 14px; }
+.prgC .now.on { background: #F9FAFA; color: #0C161C; pointer-events: auto; }
+.prgC .czr { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; margin: 0 -12px; padding: 0 12px 2px; scroll-padding: 0 12px; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 28px), transparent); }
+.prgC .czr.drg { scroll-snap-type: none; cursor: grabbing; }
+.prgC .czr::-webkit-scrollbar { display: none; }
+.prgC .cz { position: relative; flex: none; width: 132px; scroll-snap-align: start; padding: 0 10px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.prgC .cz::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: rgba(249,250,250,.14); }
+.prgC .cz.done::before { background: rgba(249,250,250,.45); }
+.prgC .cz.live::before { background: linear-gradient(90deg, rgba(249,250,250,.45) 28px, rgba(249,250,250,.14) 28px); }
+.prgC .c1 { position: relative; display: flex; align-items: center; gap: 6px; height: 28px; }
+.prgC .rt { box-shadow: 0 0 0 3px #0C161C, inset 0 0 0 1px rgba(249,250,250,.16); background: #1E272B; }
+.prgC .c1 em { font-style: normal; font-size: 12px; font-weight: 700; color: #8D9295; padding: 0 4px; background: #0C161C; font-variant-numeric: tabular-nums; }
+.prgC .c1 .ck { width: 14px; height: 14px; color: #8D9295; background: #0C161C; }
+.prgC .tg { height: 18px; padding: 0 6px; border-radius: 9999px; font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; display: inline-flex; align-items: center; }
+.prgC .tg.lv { background: #E5484D; color: #F9FAFA; } .prgC .tg.nx { background: #0C161C; box-shadow: inset 0 0 0 1px #F9FAFA; color: #F9FAFA; }
+.prgC .cz b { font-size: 14px; font-weight: 700; line-height: 18px; color: #F9FAFA; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px; }
+.prgC .cz small { font-size: 12px; line-height: 15px; color: #8D9295; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 30px; }
+.prgC .c3 { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 28px; }
+.prgC .ca { all: unset; flex: none; height: 26px; padding: 0 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+.prgC .ca.jn { background: #FFFA00; color: #0C161C; } .prgC .ca.jn.set { background: #F9FAFA; }
+.prgC .ca.rs { background: rgba(249,250,250,.08); color: #CED0D2; }
+.prgC .ca.bl { width: 26px; padding: 0; justify-content: center; color: #8D9295; background: rgba(249,250,250,.06); } .prgC .ca.bl svg { width: 14px; height: 14px; } .prgC .ca.bl.set { background: #F9FAFA; color: #0C161C; }
+.prgC .cz.done .rt, .prgC .cz.done b, .prgC .cz.done small, .prgC .cz.done .rp { opacity: .5; }
+.prgC .cz.live .rt { background: #F9FAFA; box-shadow: 0 0 0 3px #0C161C, 0 0 14px rgba(249,250,250,.45); } .prgC .cz.live .ri { color: #0C161C; }
+.prgC .cz.live em { color: #F9FAFA; }
 </style>
 </head>
 <body>
@@ -603,7 +636,7 @@ body.late .prh, body.late .prd { display: none; }
   //   ?rv=s: all of it inside the smart component, scroll through it, filter by type, it opens on what's live now
   //   ?rv=h: a horizontal programme rail across the top of FanZone; tap a moment for its card
   var PRV = (location.search.match(/[?&]rv=(\w)/) || [])[1];
-  if (PRV === "s" || PRV === "h") (function () {
+  if (PRV === "s" || PRV === "h" || PRV === "c") (function () {
     var NOW = 34;
     var WI = {
       pred: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6.04636 20.4808C9.86248 21.2984 14.1374 21.2984 17.9536 20.4808C18.7769 20.3044 18.9928 19.2446 18.3192 18.7394L16 17L12 17.75L7.99995 17L5.68073 18.7394C5.0071 19.2446 5.22301 20.3044 6.04636 20.4808Z\"/><path d=\"M12.7801 5.05094C11.5371 4.88794 10.2742 5.11839 9.16892 5.70993C8.06359 6.30147 7.17132 7.22437 6.61741 8.34903C6.06351 9.47369 5.8758 10.7436 6.08065 11.9804C6.2855 13.2172 6.87261 14.3588 7.75954 15.2448C8.64646 16.1308 9.78864 16.7168 11.0257 16.9204C12.2627 17.124 13.5324 16.9349 14.6565 16.3799C15.7806 15.8248 16.7026 14.9316 17.293 13.8257C17.8834 12.7197 18.1125 11.4567 17.9483 10.2138C17.8759 9.66628 18.2611 9.16376 18.8086 9.0914C19.3561 9.01903 19.8587 9.40422 19.931 9.95174C20.1501 11.6089 19.8445 13.293 19.0573 14.7676C18.2701 16.2421 17.0408 17.4331 15.542 18.1732C14.0432 18.9133 12.3502 19.1653 10.7009 18.8938C9.05152 18.6224 7.52862 17.8411 6.34605 16.6598C5.16348 15.4784 4.38066 13.9563 4.10753 12.3072C3.8344 10.6581 4.08468 8.96491 4.82322 7.46537C5.56176 5.96583 6.75145 4.73529 8.22522 3.94657C9.69899 3.15785 11.3828 2.85058 13.0402 3.06792C13.5878 3.13972 13.9735 3.64185 13.9017 4.18945C13.8298 4.73704 13.3277 5.12275 12.7801 5.05094Z\" fill-rule=\"evenodd\" clip-rule=\"evenodd\"/><path d=\"M12.2483 6.80201L14.928 7.33168C15.302 7.40563 15.5944 7.69796 15.6683 8.07199L16.198 10.7517C16.2634 11.0828 16.7366 11.0828 16.802 10.7517L17.3317 8.07199C17.4056 7.69796 17.698 7.40563 18.072 7.33168L20.7517 6.80201C21.0828 6.73657 21.0828 6.26343 20.7517 6.19799L18.072 5.66832C17.698 5.59437 17.4056 5.30204 17.3317 4.92802L16.802 2.24828C16.7366 1.91724 16.2634 1.91724 16.198 2.24828L15.6683 4.92802C15.5944 5.30204 15.302 5.59437 14.928 5.66832L12.2483 6.19799C11.9172 6.26343 11.9172 6.73657 12.2483 6.80201Z\"/><path d=\"M12.8151 9.67246L11.6767 9.91495C11.2724 10.0007 10.9567 10.3168 10.8699 10.7221L10.6269 11.8602C10.5875 12.0466 10.3217 12.0466 10.2823 11.8602L10.0393 10.7221C9.95336 10.3176 9.63675 10.0007 9.23244 9.91495L8.09404 9.67246C7.90811 9.63306 7.90811 9.36693 8.09404 9.32754L9.23244 9.08505C9.63675 8.99926 9.95249 8.68323 10.0393 8.2779L10.2823 7.13985C10.3217 6.95338 10.5875 6.95338 10.6269 7.13985L10.8699 8.2779C10.9558 8.68235 11.2724 8.99926 11.6767 9.08505L12.8151 9.32754C13.0011 9.36693 13.0011 9.63306 12.8151 9.67246Z\"/></svg>",
@@ -695,6 +728,16 @@ body.late .prh, body.late .prd { display: none; }
       });
       h += '</div><button type="button" class="now" id="pnow"><span class="lvd"></span>Back to live</button></div>';
       ros.bd = h;
+    } else if (PRV === "c") {
+      // ?rv=c: a horizontal carousel of the moments; two or three in focus, it opens on what's live, swipe for before and after, Now brings you back
+      var c = '<div class="prg prgC"><div class="czt"><span class="czp" id="czp">1st half</span><span class="czn"><span class="lvd"></span>' + NOW + '\u2019</span><span class="sp"></span><button type="button" class="now" id="cznow"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.4-3.4M3 2.6v2.6h2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Now</button></div><div class="czr" id="czr">';
+      L.forEach(function (x) {
+        var tag = x.s === "live" ? '<span class="tg lv">Live</span>' : x.s === "next" ? '<span class="tg nx">Next</span>' : x.s === "done" ? CHK : '';
+        var act = x.s === "live" ? '<button type="button" class="ca jn">Join</button>' : x.s === "done" ? '<button type="button" class="ca rs">Results</button>' : '<button type="button" class="ca bl" aria-label="Remind me">' + BELL + '</button>';
+        c += '<div class="cz ' + x.s + '" data-p="' + ph(x.m) + '"><div class="c1"><span class="rt">' + ri(x.t) + '</span><em>' + at(x.m) + '</em>' + tag + '</div><b>' + x.h + '</b><small>' + (x.p || T1[x.t]) + '</small><div class="c3">' + (x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '<span></span>') + act + '</div></div>';
+      });
+      c += '</div></div>';
+      ros.bd = c;
     } else {
       ros.bd = "";
       document.body.classList.add("prgh");
@@ -728,6 +771,22 @@ body.late .prh, body.late .prd { display: none; }
     }
     // the list inside the component (?rv=s): opens on what's live, filter by type, Back to live, remind me
     window.PRG_INIT = function () {
+      var czr = $("czr");
+      if (czr) {
+        var nowB = $("cznow");
+        function live() { return czr.querySelector(".cz.live"); }
+        function toNow(sm) { var l = live(), prev = l && l.previousElementSibling; var t = (prev || l); if (t) czr.scrollTo({ left: t.offsetLeft - 12, behavior: sm ? "smooth" : "auto" }); }
+        function upd() { var l = live(); if (l) { var x = l.offsetLeft - czr.scrollLeft; nowB.classList.toggle("on", x < -40 || x > czr.clientWidth - 60); }
+          var first = [].filter.call(czr.children, function (k) { return k.offsetLeft + k.offsetWidth / 2 >= czr.scrollLeft; })[0]; if (first) $("czp").textContent = first.dataset.p; }
+        setTimeout(function () { toNow(false); upd(); }, 30);
+        czr.addEventListener("scroll", upd, { passive: true });
+        nowB.addEventListener("click", function () { toNow(true); });
+        czr.addEventListener("click", function (e) { var b = e.target.closest(".bl"); if (b) b.classList.toggle("set"); var j = e.target.closest(".jn"); if (j) { j.textContent = "Joined"; j.classList.add("set"); } });
+        (function () { var dn = null; czr.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") { dn = { x: e.clientX, l: czr.scrollLeft }; czr.classList.add("drg"); } });
+          document.addEventListener("pointermove", function (e) { if (dn) czr.scrollLeft = dn.l - (e.clientX - dn.x); });
+          document.addEventListener("pointerup", function () { if (dn) { dn = null; czr.classList.remove("drg"); } }); })();
+        return;
+      }
       var pl = $("pl"); if (!pl) return;
       function toLive(sm) { var lv = pl.querySelector(".pr.live:not(.hid)") || pl.querySelector(".pr.next:not(.hid), .pr.later:not(.hid)"); if (lv) pl.scrollTo({ top: lv.offsetTop - 80, behavior: sm ? "smooth" : "auto" }); }
       setTimeout(function () { toLive(false); }, 30);
