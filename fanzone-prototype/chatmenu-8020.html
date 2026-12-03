@@ -147,6 +147,15 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
 .pill { transition: background .2s, height .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; }
 .head .r { transition: opacity .3s ease; }
 .head.xp .r { opacity: 0; }
+
+/* the pill, aligned: every icon sits in the same 22px box, one 4px gap between them, the chevron included */
+.pill { gap: 4px !important; padding: 0 8px 0 7px !important; }
+.pill .pxm { margin-left: -4px; }
+.pill .pfi { width: 0; height: 22px; margin-left: -4px !important; }
+.pill.fx .pfi { width: 22px !important; margin-left: 0 !important; }
+.pill .pfi svg { width: 19px !important; height: 19px !important; margin: 0 auto; transform: translateX(-1.5px); }
+.pill.fx .chev { margin-left: -2px; }
+.pill .chev { margin-left: 0; }
 </style>
 </head>
 <body>
@@ -354,12 +363,12 @@ body { width: 375px; height: 812px; position: relative; overflow: hidden; font-f
   }
   var q = (location.search.match(/[?&]v=(intro|menu|global|local|focus)/) || [])[1];
   seed();
-  requestAnimationFrame(function () { if (q) set(q); else demo(); });
+  requestAnimationFrame(function () { set(q || "intro"); });   // no demo: the pill opens with its invite, then you drive it
   window.addEventListener("message", function (e) {
     var d = e.data || {};
     if (d.fz === "state" && /^(intro|menu|global|local|focus)$/.test(d.id)) set(d.id);
     if (d.fz === "state" && d.id === "demo") { clear(); demo(); }
-    if (d.fz === "shown" && !q) { clear(); demo(); }
+    if (d.fz === "shown" && !q) set("intro");
   });
 })();
 </script>
