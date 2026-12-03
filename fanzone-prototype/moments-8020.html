@@ -140,6 +140,18 @@ body.fp-open .fp-sheet { transform: none; } body.fp-open .fp-scrim { opacity: 1;
 .fp-chip { flex: none; height: 36px; padding: 0 14px 0 6px; border-radius: 18px; background: rgba(249,250,250,.1); display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .fp-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: contain; display: block; }
 .cm .av, .cm .u b, .rl { cursor: pointer; }
+
+/* reactions, Instagram style: closed it is one heart; tap it, the reactions open up the pill; pick one, they close and it takes the heart's place */
+.pill { transition: top .38s cubic-bezier(.2,.8,.2,1), height .38s cubic-bezier(.2,.8,.2,1); }
+body:not(.rxo) .pill { top: 514px; height: 46px; }
+.rx { transition: opacity .25s ease, transform .38s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--k, 0) * 30ms); }
+body:not(.rxo) .rx { opacity: 0; pointer-events: none; transform: translateY(var(--dy, 0px)) scale(.4); transition-delay: 0s; }
+.rxslot { position: absolute; left: 312px; top: 537px; width: 46px; height: 46px; margin-top: -23px; display: grid; place-items: center; cursor: pointer; z-index: 2; transition: opacity .2s ease; }
+.rxslot img { width: 34px; height: 34px; display: block; }
+.rxslot svg { width: 28px; height: 28px; display: block; }
+.rxslot.pop img { animation: slotPop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes slotPop { 0% { transform: scale(.3); } 60% { transform: scale(1.25); } 100% { transform: none; } }
+body.rxo .rxslot { opacity: 0; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -215,11 +227,19 @@ body.fp-open .fp-sheet { transform: none; } body.fp-open .fp-scrim { opacity: 1;
   var b = document.body, T = [];
   RX.forEach(function (r) {
     var d = document.createElement("div"); d.className = "rx" + (r[0] === "cheer" ? " big" : ""); d.style.top = r[1] + "px"; d.innerHTML = '<img src="assets/reactions/' + r[0] + '.png" alt="">'; d.title = r[0]; d.setAttribute("role", "button"); d.setAttribute("aria-label", r[0]);
+    d.style.setProperty("--dy", (537 - r[1]) + "px"); d.style.setProperty("--k", String(5 - RX.indexOf(r)));
     d.addEventListener("click", function () { react(r, d); });
     b.appendChild(d); r.el = d;
   });
-  function react(r, d) {
+  // the slot where the heart sits while the reactions are closed; it shows your reaction once you pick one
+  var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.3C1.4 7.4 3.4 4 6.9 4c2.1 0 3.5 1.1 5.1 3 1.6-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.7C19.5 15.4 12 20 12 20z"/></svg>';
+  var slot = document.createElement("div"); slot.className = "rxslot"; slot.setAttribute("role", "button"); slot.setAttribute("aria-label", "React"); slot.innerHTML = HEART; b.appendChild(slot);
+  slot.addEventListener("click", function () { b.classList.add("rxo"); });
+  function resetRx() { b.classList.remove("rxo"); slot.innerHTML = HEART; }
+  function react(r, d) {   // pick a reaction: the reactions close and it takes the heart's place
     d.classList.remove("hit"); void d.offsetWidth; d.classList.add("hit");
+    setTimeout(function () { b.classList.remove("rxo"); d.classList.remove("hit"); slot.innerHTML = '<img src="assets/reactions/' + r[0] + '.png" alt="' + r[0] + '">'; slot.classList.remove("pop"); void slot.offsetWidth; slot.classList.add("pop"); }, 180);
+    return;
     for (var i = 0; i < 4; i++) (function (k) {
       setTimeout(function () {
         var f = document.createElement("img"); f.className = "fly"; f.src = "assets/reactions/" + r[0] + ".png"; f.alt = "";
@@ -233,8 +253,7 @@ body.fp-open .fp-sheet { transform: none; } body.fp-open .fp-scrim { opacity: 1;
   function play() { try { var v = document.getElementById("vid"); v.currentTime = 0; v.play().catch(function () {}); } catch (e) {}
     T.forEach(clearTimeout); T = [];
     var p = document.getElementById("prog"); p.classList.remove("run"); void p.offsetWidth; p.classList.add("run");
-    T.push(setTimeout(function () { tapAt(335, 492); react(RX[4], RX[4].el); }, 1500));
-    T.push(setTimeout(function () { tapAt(335, 537); react(RX[5], RX[5].el); }, 3600));
+    resetRx();   // no demo taps: you open the reactions and pick one yourself
   }
   var vm = /[?&]v=(\w+)/.exec(location.search), start = vm ? vm[1] : "moment";
   if (start === "comments") open("com"); else if (start === "reactions") open("rx");
