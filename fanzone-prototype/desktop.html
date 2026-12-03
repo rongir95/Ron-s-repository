@@ -688,7 +688,7 @@ body.trv .qbar { display: none; }
     function choose(pl) {
       if (done) return; done = true; var fio = pl.getAttribute("data-t") === "fio";
       pl.classList.add("on"); ps.classList.add("chosen");
-      later(function () { pl.classList.add("burst"); window.fzConfetti(pl, pl.getAttribute("data-t")); }, 380);
+      later(function () { pl.classList.add("burst"); window.fzConfetti(pl, { udi: "bayern", fio: "bvb" }[pl.getAttribute("data-t")] || pl.getAttribute("data-t")); }, 380);   // the pills read Bayern / Dortmund: the same colours as on mobile
       later(function () { ps.classList.add("fade"); }, 1900);
       if (DS === "sug" && !fio) {
         later(function () { rf.classList.add("sgon"); }, 1900);
