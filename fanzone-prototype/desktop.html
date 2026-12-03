@@ -444,6 +444,21 @@ body.trv .qbar { display: none; }
 .p8d .sm-bo3 .ob { position: relative; height: 36px; border-radius: 8px; background: rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 12px; color: #8D9295; }
 .p8d .sm-bo3 .ob b { font-size: 14px; color: #F9FAFA; }
 .p8d .sm-bo3 .ob i { position: absolute; left: 10px; bottom: 6px; width: calc(var(--w) * .45); height: 2px; border-radius: 1px; background: var(--c); }
+/* team80: the card makes an entrance: it springs up, the question drops in, the two sides slide in from either edge, crests pop, a light sweeps across */
+.rf8.on { animation: rf8In .62s cubic-bezier(.22,1.25,.36,1) backwards; }
+@keyframes rf8In { from { opacity: 0; transform: translateY(34px) scale(.94); } }
+.rf8.on .t { animation: rf8T .45s ease .18s backwards; }
+@keyframes rf8T { from { opacity: 0; transform: translateY(-6px); } }
+.rf8.on .pl[data-t="udi"] { animation: rf8L .62s cubic-bezier(.3,1.35,.5,1) .28s backwards; }
+.rf8.on .pl[data-t="fio"] { animation: rf8R .62s cubic-bezier(.3,1.35,.5,1) .36s backwards; }
+@keyframes rf8L { from { opacity: 0; transform: translateX(-40px) scale(.9); } }
+@keyframes rf8R { from { opacity: 0; transform: translateX(40px) scale(.9); } }
+.rf8.on .pl .cr img { animation: rf8C .5s cubic-bezier(.3,1.8,.5,1) .7s backwards; }
+@keyframes rf8C { from { transform: scale(.3) rotate(-25deg); } 60% { transform: scale(1.25); } }
+.rf8 .pl::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-18deg); pointer-events: none; opacity: 0; }
+.rf8.on .pl::after { animation: rf8S .9s ease 1s; }
+.rf8.on .pl[data-t="fio"]::after { animation-delay: 1.12s; }
+@keyframes rf8S { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -691,7 +706,7 @@ body.trv .qbar { display: none; }
       // fav: FanZone already knows your team, so there is no card: the toast and your team's reactions
       if (DS === "fav") { if (q0) q0.src = "assets/teamrx/bay-flag.png"; later(function () { teamToast(false, "Tap to react with your team's emojis"); }, 900); return; }
       later(function () { rf.classList.add("on"); }, 900);
-      later(function () { var pl = ps.querySelector('[data-t="udi"]'), r = pl.getBoundingClientRect(), sr = document.querySelector(".side").getBoundingClientRect(), h = document.createElement("i"); h.className = "tap8"; h.style.left = (r.left - sr.left + r.width / 2) + "px"; h.style.top = (r.top - sr.top + r.height / 2) + "px"; document.querySelector(".side").appendChild(h); setTimeout(function () { h.remove(); }, 1000); later(function () { choose(pl); }, 380); }, 3600);
+      // no auto tap: you pick a side yourself
     }
     window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "shown") start(); if (d.fz === "state" && /^(fav|none|sug)$/.test(d.id)) { DS = d.id; start(); } });
     start();

@@ -178,10 +178,11 @@ body.opened .appv iframe { transform: none; }
   document.querySelector(".ntf .th").src = src;
   var f = document.getElementById("fpv"); f.innerHTML = '<img alt=""><div><b>' + NM + '</b><small>' + (CR ? "Creator · Followed by 48,217 fans" : "Followed by 128 fans · Borussia Dortmund") + '</small></div>'; f.querySelector("img").src = src;
   var a = document.querySelectorAll(".ntf .act span"); a[0].firstChild.textContent = "Follow back"; a[1].textContent = "View profile";
-  var n = document.getElementById("ntf"), n0 = n.cloneNode(true); n0.id = "ntf0";
+  // Mariana (the creator): only her reply; for a fan, "followed you back" comes first
+  if (!CR) { var n = document.getElementById("ntf"), n0 = n.cloneNode(true); n0.id = "ntf0";
   n0.querySelector(".hd b").textContent = NM + " followed you back";
-  n0.querySelector(".tx p").textContent = CR ? "You follow each other now \u00b7 Creator" : "You follow each other now \u00b7 Borussia Dortmund fan";
-  n.parentNode.insertBefore(n0, n);
+  n0.querySelector(".tx p").textContent = "You follow each other now \u00b7 Borussia Dortmund fan";
+  n.parentNode.insertBefore(n0, n); }
 })();
 </script>
 </body>

@@ -218,12 +218,28 @@ body.rosv .rtip { display: flex; }
 .rtip .x { all: unset; width: 24px; height: 24px; border-radius: 9999px; background: rgba(8,14,18,.06); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
 .rosb.pulse::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; box-shadow: 0 0 0 2px #FFFA00; animation: rosP 1.4s ease-out infinite; pointer-events: none; }
 @keyframes rosP { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.4); } }
+
+/* ?v=drawer: you are in FanZone first; the run of show rises over the chat as a drawer, and when the button's time runs out
+   (or you tap it) the drawer shrinks into the run-of-show smart component in the activation container */
+.scrim { position: absolute; inset: 0; z-index: 1; background: rgba(4,8,10,.6); opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+body.drawer.in:not(.entered) .scrim { opacity: 1; }
+body.drawer .wl { top: 318px; border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(249,250,250,.14); }
+body.drawer .wl .hd { height: 22px; margin: 0; background: transparent; box-shadow: none; justify-content: center; padding: 0; }
+body.drawer .wl .hd > * { display: none; }
+body.drawer .wl .hd::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: rgba(249,250,250,.3); }
+body.drawer .rosb, body.drawer .rtip { display: none !important; }
+body.drawer .wl > * { transition: filter .22s ease; }
+body.drawer.morph .wl > * { filter: opacity(0); }
+body.drawer.morph .wl { transition: top .6s cubic-bezier(.65,0,.25,1), left .6s cubic-bezier(.65,0,.25,1), right .6s cubic-bezier(.65,0,.25,1), bottom .6s cubic-bezier(.65,0,.25,1), border-radius .6s ease, background-color .6s ease, box-shadow .6s ease, opacity .25s ease .55s;
+  left: 8px; right: 8px; top: 341px; bottom: var(--mb, 205px); border-radius: 8px; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.12); opacity: 0; }
+body.drawer.morph .scrim { opacity: 0; }
 </style>
 </head>
 <body data-fz-root>
 <iframe class="fz" id="fz" title="FanZone" src="smart-8020.html?s=poll&late=1" tabindex="-1"></iframe>
 <button type="button" class="rosb" id="rosb" aria-label="Tonight's run of show"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="5.5" cy="12" r="2.4" fill="#F9FAFA"/><circle cx="12" cy="12" r="2.4" fill="#F9FAFA"/><circle cx="18.5" cy="12" r="2.4" fill="#0C161C" stroke="#F9FAFA" stroke-width="1.6"/><path d="M12 5.2v2.3M12 16.5v2.3" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg><i></i></button>
 <div class="rtip" id="rtip" role="status" aria-label="New: tonight's run of show"><div class="in2"><div class="r1"><span class="new">New</span><span class="t">Tonight's run of show</span></div><span class="d">Every poll, game and prize of the match, in one place. Tap to see what's next.</span></div><button type="button" class="x" id="rtipX" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.3 3.8 12.2 2.7 8 6.9 3.8 2.7 2.7 3.8 6.9 8l-4.2 4.2 1.1 1.1L8 9.1l4.2 4.2 1.1-1.1L9.1 8z" fill="#080E12"/></svg></button></div>
+<div class="scrim"></div>
 <section class="wl" id="wl" aria-label="Welcome to FanZone">
   <div class="hd"><img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24"><span class="sp"></span><img id="wlx" src="assets/icons/fz-close.svg" alt="Close" width="20" height="20"></div>
   <div class="hero">
@@ -288,14 +304,23 @@ body.rosv .rtip { display: flex; }
     for (var k = 0; k < 26; k++) { var c = document.createElement("i"); c.className = "cf"; c.style.left = (r.left + r.width / 2) + "px"; c.style.top = (r.top + 10) + "px"; c.style.background = C[k % C.length]; c.style.setProperty("--dx", (Math.random() * 300 - 150) + "px"); c.style.setProperty("--dy", (-120 - Math.random() * 260) + "px"); c.style.setProperty("--r", (Math.random() * 720 - 360) + "deg"); document.body.appendChild(c); setTimeout(function (c) { c.remove(); }.bind(null, c), 1200); }
   }
   function enter() {
-    if (document.body.classList.contains("entered")) return;
+    if (document.body.classList.contains("entered") || document.body.classList.contains("morph")) return;
+    if (DRAWER) {   // the drawer shrinks into the smart component; the component is there as it lands
+      T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
+      var h = { a: 320, e: 266 }[RV] || 266; document.body.style.setProperty("--mb", (812 - 341 - h) + "px");
+      try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 520 }, "*"); } catch (e) {}
+      document.body.classList.add("morph");
+      later(function () { document.body.classList.add("noanim", "entered"); document.body.classList.remove("morph", "in"); }, 900);
+      return;
+    }
     T.forEach(clearTimeout); T = []; IV.forEach(clearInterval); IV = [];
     confetti();
     setTimeout(function () { document.body.classList.add("entered"); }, 180);
     // FanZone opens on the chat; the poll arrives a few seconds later
     try { $("fz").contentWindow.postMessage({ fz: "arrive", delay: 3500 }, "*"); } catch (e) {}
   }
-  var CHAT = /[?&]v=chat/.test(location.search);
+  var CHAT = /[?&]v=chat/.test(location.search), DRAWER = /[?&]v=drawer/.test(location.search), RV = (location.search.match(/[?&]rv=(\w)/) || [0, "e"])[1];
+  if (DRAWER) { document.body.classList.add("drawer"); $("fz").src = "smart-8020.html?s=ros&late=1&rv=" + RV; }
   var fzOk = false;
   if (CHAT) $("fz").src = "smart-8020.html?s=ros&late=1" + ((location.search.match(/[?&]rv=\w/) || [""])[0].replace("?", "&"));
   $("fz").addEventListener("load", function () { fzOk = true; if (CHAT) start(); });
@@ -332,8 +357,16 @@ body.rosv .rtip { display: flex; }
       if (fzOk) try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); $("fz").contentWindow.postMessage({ fz: "arrive", delay: 900 }, "*"); } catch (e) {}
       return;
     }
-    document.body.classList.remove("entered", "in"); void document.body.offsetWidth;
+    document.body.classList.remove("entered", "in", "morph"); void document.body.offsetWidth;
     try { $("fz").contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
+    if (DRAWER) {   // FanZone (the chat) first, then the drawer comes up
+      document.body.classList.add("noanim", "entered"); void document.body.offsetWidth; document.body.classList.remove("noanim");
+      later(function () { document.body.classList.remove("entered"); go(); }, 1200);
+      return;
+    }
+    go();
+  }
+  function go() {
     cards.forEach(function (c) { c.classList.remove("on", "out"); }); mks.forEach(function (k) { k.classList.remove("on", "past"); });
     $("ball").style.opacity = 0; $("ball").style.left = "0%"; $("lnf").style.width = "0";
     document.body.style.setProperty("--dur", SEC + "s"); $("sec").textContent = SEC;
