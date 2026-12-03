@@ -125,13 +125,17 @@ body.opened .appv iframe { transform: none; }
   var FOL = /[?&]v=follow/.test(location.search), appf = document.getElementById("appf"), appv = document.getElementById("appv");
   // the app behind the notification: FanZone open on the chat (loaded ahead so it is ready on tap)
   var appk = document.getElementById("appk");
-  if (!FOL) { appf.src = "smart-8020.html?s=poll&late=1"; appk.src = "skeleton.html?v=new"; }
+  // ?v=late: the same notification tapped two hours later, after full time: FanZone has closed, so it opens the fixture page
+  var LATE = /[?&]v=late/.test(location.search);
+  if (LATE) { document.querySelector(".clock").textContent = "22:31"; document.querySelector(".ntf .hd small").textContent = "2h ago"; }
+  if (!FOL) { appf.src = LATE ? "fzbutton-8020.html?v=ended" : "smart-8020.html?s=poll&late=1"; if (!LATE) appk.src = "skeleton.html?v=new"; }
   function openApp() {
     var r = n.getBoundingClientRect();
     appv.style.setProperty("--t", r.top + "px"); appv.style.setProperty("--l", r.left + "px"); appv.style.setProperty("--r", (innerWidth - r.right) + "px"); appv.style.setProperty("--b", (innerHeight - r.bottom) + "px");
-    appk.classList.remove("done");
+    appk.classList.toggle("done", LATE);
     void appv.offsetWidth; document.body.classList.add("opened");
     // FanZone loads: the skeleton first, then the chat
+    if (LATE) return;
     later(function () { appk.classList.add("done"); }, 2600);
     try { appf.contentWindow.postMessage({ fz: "late" }, "*"); } catch (e) {}
   }
@@ -140,8 +144,7 @@ body.opened .appv iframe { transform: none; }
     if (!FOL) {
       // the notification arrives; a tap opens DAZN straight into the FanZone chat
       later(function () { n.classList.add("in"); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} }, 900);
-      later(function () { var r = n.getBoundingClientRect(); tap.style.left = (r.left + r.width / 2) + "px"; tap.style.top = (r.top + r.height / 2) + "px"; tap.classList.remove("hold", "go"); void tap.offsetWidth; tap.classList.add("go"); n.classList.add("press"); }, 3400);
-      later(function () { n.classList.remove("press"); openApp(); }, 3650);
+      // no auto tap: the viewer taps the notification
       return;
     }
     // follow: first "followed you back", then the reply lands on top and pushes it down (an iOS stack)
