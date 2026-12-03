@@ -90,6 +90,21 @@ body.pk.done .bar::before { opacity: 0; transform: translateY(20px); }
 .pl .st[hidden] { display: none; }
 body.pk .compose, body.pk .rf { position: relative; z-index: 1; }
 .pl .sp { width: 4px; height: 4px; margin: -2px; }
+/* the entrance, as on desktop: the sheet springs up, the question drops in, the two sides slide in from either edge, crests pop, a light sweeps across */
+body.pk.ask .bar::before { animation: rfIn .62s cubic-bezier(.22,1.25,.36,1) backwards; transform-origin: 50% 100%; }
+@keyframes rfIn { from { opacity: 0; transform: translateY(40px) scaleX(.94); } }
+body.pk.ask .rf .rt { animation: rfT .45s ease .18s backwards; }
+@keyframes rfT { from { opacity: 0; transform: translateY(-6px); } }
+body.pk.ask .pills:not(.chosen) .pl[data-t="bayern"] { animation: rfL .62s cubic-bezier(.3,1.35,.5,1) .28s backwards; }
+body.pk.ask .pills:not(.chosen) .pl[data-t="bvb"] { animation: rfR .62s cubic-bezier(.3,1.35,.5,1) .36s backwards; }
+@keyframes rfL { from { opacity: 0; transform: translateX(-40px) scale(.9); } }
+@keyframes rfR { from { opacity: 0; transform: translateX(40px) scale(.9); } }
+body.pk.ask .pills:not(.chosen) .pl .cr img { animation: rfC .5s cubic-bezier(.3,1.8,.5,1) .7s backwards; }
+@keyframes rfC { from { transform: scale(.3) rotate(-25deg); } 60% { transform: scale(1.25); } }
+.rf .pl::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.38), transparent); transform: skewX(-18deg); pointer-events: none; opacity: 0; }
+body.pk.ask .pills:not(.chosen) .pl::after { animation: rfS .9s ease 1s; }
+body.pk.ask .pills:not(.chosen) .pl[data-t="bvb"]::after { animation-delay: 1.12s; }
+@keyframes rfS { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }
 /* the tap hint for the demo */
 .tap { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(249,250,250,.35); box-shadow: 0 0 0 2px rgba(249,250,250,.6); pointer-events: none; z-index: 5; opacity: 0; }
 .tap.go { animation: tap .9s ease forwards; }

@@ -248,6 +248,7 @@ html.pnl .side { left: 4px !important; top: 0 !important; transform: scale(1.165
 html.crp, html.crp body { width: calc(var(--cw, 640) * 1px) !important; height: 720px !important; overflow: hidden !important; }
 html.crp body { position: relative; }
 html.crp body > * { translate: calc((var(--cw, 640) - 1565) * 1px) -50px; }
+html.crp body > .fzcf { translate: none; }   /* confetti is placed from on-screen positions, so it must not take the crop shift */
 html.crp body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: calc((var(--cw, 640) - 328) * 1px); z-index: 50; pointer-events: none; background: linear-gradient(90deg, rgba(8,14,18,.7) 0%, rgba(8,14,18,.45) 60%, rgba(8,14,18,.2) 100%); }
 /* bottom bar per Figma Fixture Screen 2.0 (Chat Input Field): #0C161C, 8px padding, 12px gap, field + one 36px reaction */
 .qbar { left: 0 !important; right: 0 !important; bottom: 0 !important; height: 72px !important; box-sizing: border-box; padding: 8px; gap: 12px; background: #0C161C; border-radius: 0 0 12px 12px; display: flex; align-items: center; }
@@ -870,7 +871,7 @@ window.fzConfetti = function (el, team) {
   if (!el) return;
   var r = el.getBoundingClientRect(), host = document.body;
   for (var i = 0; i < 30; i++) {
-    var p = document.createElement("i"), w = 4 + Math.random() * 3, h = w * (1.3 + Math.random() * .8);
+    var p = document.createElement("i"); p.className = "fzcf"; var w = 4 + Math.random() * 3, h = w * (1.3 + Math.random() * .8);
     var x0 = r.left + r.width * (.3 + Math.random() * .4), y0 = r.top + r.height * .4;
     p.style.cssText = "position:fixed;left:" + x0 + "px;top:" + y0 + "px;width:" + w + "px;height:" + h + "px;margin:" + (-h / 2) + "px 0 0 " + (-w / 2) + "px;background:" + C[i % C.length] + ";border-radius:1.5px;pointer-events:none;z-index:9999;will-change:transform,opacity;box-shadow:0 0 0 .5px rgba(0,0,0,.18)";
     host.appendChild(p);
