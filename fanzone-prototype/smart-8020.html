@@ -555,7 +555,7 @@ body.late .prh, body.late .prd { display: none; }
 /* ?rv=e: the match line scrolls through the whole programme; the chosen moment's details sit under it */
 .rosE2 .eh { height: 22px; }
 .rosE2 .ept { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #8D9295; }
-.rosE2 .etr { overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px; cursor: grab; -webkit-mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); mask: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 28px), transparent); }
+.rosE2 .etr { overflow-x: auto; scrollbar-width: none; margin: 0 -11px; padding: 0 11px; cursor: grab; background: linear-gradient(rgba(249,250,250,.12), rgba(249,250,250,.12)) 0 44px / 100% 4px no-repeat; }
 .rosE2 .etr::-webkit-scrollbar { display: none; }
 .rosE2 .etl { margin: 14px 22px 0; flex: none; }
 .rosE2 .etl .ball { transition: left .7s cubic-bezier(.65,0,.25,1); }
@@ -568,7 +568,11 @@ body.late .prh, body.late .prd { display: none; }
 .rosE2 .edt small { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #8D9295; }
 .rosE2 .edt b { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; line-height: 18px; color: #F9FAFA; }
 .rosE2 .edt p { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: #A9AEB1; }
-.rosE2 .edt .rp { margin-top: 6px; }
+.rosE2 .edt { display: flex; align-items: center; gap: 10px; min-height: 0; padding: 8px 12px; }
+.rosE2 .edt .et { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.rosE2 .edt b { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rosE2 .edt small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.rosE2 .edt small .lvd { margin-right: 4px; vertical-align: 1px; }
 
 /* ?rv=h inside the smart component */
 .prhIn { background: none; box-shadow: none; padding: 6px 0 4px; margin: 0 -12px; animation: none; }
@@ -580,6 +584,20 @@ body.late .prh, body.late .prd { display: none; }
 
 /* activation icons a touch bigger in every Match Programme option */
 .ros .ri, .prg .ri, .prh .ri, .prd .ri, .rosE .etl .mk .ri { width: 18px !important; height: 18px !important; }
+
+/* Back to live: shows once you have scrolled away from what is live now (match line and rail; the list and carousel have theirs) */
+.bnow { all: unset; flex: none; height: 24px; padding: 0 10px; border-radius: 9999px; background: #F9FAFA; color: #0C161C; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; opacity: 0; pointer-events: none; transform: scale(.92); transition: opacity .2s ease, transform .2s ease; }
+.bnow.on { opacity: 1; pointer-events: auto; transform: none; }
+.rosE2 .bnow { margin-right: 6px; }
+.prhIn { position: relative; }
+.prhIn .hnow { position: absolute; right: 8px; top: 8px; z-index: 3; box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+
+/* bigger activation icons in the carousel (rv=c) and the rail (rv=h) */
+.prgC .rt, .prh .ch .rt { width: 34px; height: 34px; }
+.prgC .ri, .prh .ch .ri { width: 21px !important; height: 21px !important; }
+.prgC .c1, .prh .ch .c1 { height: 34px; }
+.prgC .cz::before { top: 16px; }
+.prh .ch::before { top: 17px; }
 </style>
 </head>
 <body>
@@ -768,12 +786,13 @@ body.late .prh, body.late .prd { display: none; }
     var BELL = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2a4 4 0 0 0-4 4v2.6L2.8 11h10.4L12 8.8V6.2a4 4 0 0 0-4-4zM6.5 12.6a1.6 1.6 0 0 0 3 0" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>';
     var LOGO = '<svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="12" r="2.2" fill="#F9FAFA"/><circle cx="13" cy="12" r="2.2" fill="#FFFA00"/><circle cx="19" cy="12" r="1.6" fill="#F9FAFA" opacity=".5"/></svg>';
     var ros = KINDS.filter(function (x) { return x.id === "ros"; })[0];
+    function build() {
     window.PRG_PV = '<span class="prpv"><b>' + L.length + '</b> moments<i></i><span class="lvd"></span>' + NOW + '’</span>';
     if (PRV === "e") {
       // ?rv=e: the match line holds the whole night; scroll it, tap a moment, its details sit underneath
       var BALL = (ROSV.match(/<span class="ball"[\s\S]*?<\/span>/) || [""])[0].replace(/style="[^"]*"/, 'id="eball"');
       var GAP = 52, LV = 0; L.forEach(function (x) { if (x.s === "live") LV = x.i; });
-      var e = '<div class="ros rosE rosE2 prg"><div class="eh"><span class="ept" id="ept">' + ph(L[LV].m) + '</span><span class="sp"></span><span class="pr"><img src="pred/img/w-gift.png" alt="">€1,000 tonight</span></div><div class="etr" id="etr"><div class="etl" style="width:' + ((L.length - 1) * GAP) + 'px"><div class="ln"><i style="width:' + (LV * GAP) + 'px"></i></div>' + BALL;
+      var e = '<div class="ros rosE rosE2 prg"><div class="eh"><span class="ept" id="ept">' + ph(L[LV].m) + '</span><span class="sp"></span><button type="button" class="bnow" id="enow"><span class="lvd"></span>Back to live</button><span class="pr"><img src="pred/img/w-gift.png" alt="">€1,000 tonight</span></div><div class="etr" id="etr"><div class="etl" style="width:' + ((L.length - 1) * GAP) + 'px"><div class="ln"><i style="width:' + (LV * GAP) + 'px"></i></div>' + BALL;
       L.forEach(function (x) { e += '<span class="mk ' + (x.s === "done" ? "past" : x.s === "live" ? "past lvk" : "") + '" data-k="' + x.i + '" style="left:' + (x.i * GAP) + 'px">' + ri(x.t) + '<em>' + at(x.m) + '</em></span>'; });
       e += '</div></div><div class="edt" id="edt"></div></div>';
       ros.bd = e;
@@ -782,7 +801,7 @@ body.late .prh, body.late .prd { display: none; }
         [].forEach.call(etr.querySelectorAll(".mk"), function (m) { m.classList.toggle("on", +m.dataset.k === i); });
         b.classList.add("mv"); b.style.left = (i * GAP) + "px"; setTimeout(function () { b.classList.remove("mv"); }, 700);
         var st = x.s === "live" ? '<span class="lvd"></span>Live now' : x.s === "done" ? "Done" : x.s === "next" ? "Next up" : "Later tonight";
-        var d = $("edt"); d.innerHTML = '<small>' + T1[x.t] + ' · ' + at(x.m) + ' · ' + st + '</small><b>' + x.h + '</b><p>' + (x.p || "") + '</p>' + (x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '');
+        var d = $("edt"); d.innerHTML = '<span class="et"><b>' + x.h + '</b><small>' + at(x.m) + ' · ' + st + ' · ' + (x.p || T1[x.t]) + '</small></span>' + (x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '');
         d.style.animation = "none"; void d.offsetWidth; d.style.animation = "";
         $("ept").textContent = ph(x.m);
         var target = i * GAP + 22 - etr.clientWidth / 2 + 15; etr.scrollTo({ left: Math.max(0, target), behavior: sm ? "smooth" : "auto" });
@@ -811,7 +830,7 @@ body.late .prh, body.late .prd { display: none; }
       ros.bd = c;
     } else {
       // ?rv=h now lives inside the smart component: the rail, and the tapped moment's card under it
-      var r = '<div class="prh prhIn" id="prh" data-motion="live.programme"><div class="rl" id="rl">';
+      var r = '<div class="prh prhIn" id="prh" data-motion="live.programme"><button type="button" class="bnow hnow" id="hnow"><span class="lvd"></span>Back to live</button><div class="rl" id="rl">';
       var lp = "";
       L.forEach(function (x) {
         var p = ph(x.m); if (p !== lp) { lp = p; r += '<span class="pd">' + p + '</span>'; }
@@ -824,6 +843,10 @@ body.late .prh, body.late .prd { display: none; }
       function centre() { var c = rl.querySelector(".ch.live"); if (c && rl.offsetWidth) rl.scrollLeft += c.getBoundingClientRect().left - rl.getBoundingClientRect().left - 12; }
       new MutationObserver(function () { if (!document.body.classList.contains("late")) setTimeout(centre, 30); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
       setTimeout(centre, 60);
+      var hn = $("hnow");
+      function hupd() { var c = rl.querySelector(".ch.live"); if (!c) return; var a = c.getBoundingClientRect(), b = rl.getBoundingClientRect(); hn.classList.toggle("on", a.right < b.left + 20 || a.left > b.right - 20); }
+      rl.addEventListener("scroll", hupd, { passive: true });
+      hn.addEventListener("click", function () { var c = rl.querySelector(".ch.live"); if (c) rl.scrollTo({ left: rl.scrollLeft + c.getBoundingClientRect().left - rl.getBoundingClientRect().left - 12, behavior: "smooth" }); });
       function card(i) {
         var x = L[i], b = x.s === "live" ? "Join now" : x.s === "done" ? "See results" : "Remind me";
         prd.innerHTML = '<div class="pc"><span class="rt">' + ri(x.t) + '</span><div class="tx"><small>' + at(x.m) + ' · ' + T1[x.t] + (x.s === "live" ? ' · <span class="lvd"></span>Live now' : x.s === "next" ? ' · Next up' : x.s === "done" ? ' · Done' : '') + '</small><b>' + x.h + '</b><p>' + x.p + '</p><div class="row">' + (x.s === "live" ? '' : '<button type="button" class="go ' + x.s + '">' + b + '</button>') + (x.z ? '<span class="rp">' + GIFT + x.z + '</span>' : '') + '</div></div><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" fill="none"><path d="M3 3l8 8M11 3l-8 8" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>';
@@ -841,6 +864,7 @@ body.late .prh, body.late .prd { display: none; }
         document.addEventListener("pointerup", function () { if (dn) { rl._drag = dn.m; setTimeout(function () { rl._drag = false; }, 0); dn = null; } }); })();
       };
     }
+    }
     // the list inside the component (?rv=s): opens on what's live, filter by type, Back to live, remind me
     window.PRG_INIT = function () {
       if (window.PRG_H && $("rl")) { PRG_H(); return; }
@@ -848,7 +872,11 @@ body.late .prh, body.late .prd { display: none; }
       if (etr) {
         var LVI = +(etr.querySelector(".mk.lvk") || { dataset: { k: 0 } }).dataset.k;
         setTimeout(function () { PRG_E(LVI, false); }, 30);
-        etr.addEventListener("click", function (ev) { var m = ev.target.closest(".mk"); if (!m || etr._drag) return; PRG_E(+m.dataset.k, true); });
+        var en = $("enow"), sel = LVI;
+        function eupd() { var lv = etr.querySelector(".mk.lvk"); if (!lv) return; var a = lv.getBoundingClientRect(), b = etr.getBoundingClientRect(); en.classList.toggle("on", sel !== LVI || a.right < b.left + 10 || a.left > b.right - 10); }
+        etr.addEventListener("scroll", eupd, { passive: true });
+        etr.addEventListener("click", function (ev) { var m = ev.target.closest(".mk"); if (!m || etr._drag) return; sel = +m.dataset.k; PRG_E(sel, true); eupd(); });
+        en.addEventListener("click", function () { sel = LVI; PRG_E(LVI, true); setTimeout(eupd, 500); });
         (function () { var dn = null; etr.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "mouse") dn = { x: ev.clientX, l: etr.scrollLeft, m: false }; etr._drag = false; });
           document.addEventListener("pointermove", function (ev) { if (!dn) return; if (Math.abs(ev.clientX - dn.x) > 4) dn.m = true; etr.scrollLeft = dn.l - (ev.clientX - dn.x); });
           document.addEventListener("pointerup", function () { if (dn) { etr._drag = dn.m; setTimeout(function () { etr._drag = false; }, 0); dn = null; } }); })();
@@ -885,6 +913,20 @@ body.late .prh, body.late .prd { display: none; }
       (function () { var dn = null, pf = $("pf"); pf.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse") dn = { x: e.clientX, l: pf.scrollLeft }; });
         document.addEventListener("pointermove", function (e) { if (dn) pf.scrollLeft = dn.l - (e.clientX - dn.x); }); document.addEventListener("pointerup", function () { dn = null; }); })();
     };
+    // every 12s the programme moves on to the next activation; it runs off the wall clock, so every phone in the deck changes together
+    var STEP = 12000, RUN = 8, LV0 = LIVE;
+    function stepNow() { return LV0 + Math.floor(Date.now() / STEP) % RUN; }
+    function setLive(n) { LIVE = n; NOW = Math.min(90, Math.max(L[n].m, 0) + 1); L.forEach(function (x, i) { x.s = i < LIVE ? "done" : i === LIVE ? "live" : i === LIVE + 1 ? "next" : "later"; }); }
+    setLive(stepNow()); build();
+    setInterval(function () { var n = stepNow(); if (n === LIVE) return; setLive(n); build();
+      var bd = $("bd"); if (bd && bd.querySelector(".rosE2, .prgS, .prgC, #prh")) { bd.innerHTML = ros.bd; $("pv").innerHTML = PRG_PV; PRG_INIT(); } }, 500);
+  })();
+  if (!PRV || PRV === "a") (function () {
+    // ?rv=a: the list moves on to the next activation every 12s, on the same clock as the other options
+    function stepA() { return 1 + Math.floor(Date.now() / 12000) % 4; }
+    var lastA = -1;
+    setInterval(function () { var n = stepA(), rr = document.querySelectorAll(".rosA .rr"); if (!rr.length || (n === lastA && rr[n].classList.contains("on"))) return; lastA = n;
+      [].forEach.call(rr, function (r, j) { r.classList.toggle("done", j < n); r.classList.toggle("on", j === n); }); }, 500);
   })();
   function two(n) { return (n < 10 ? "0" : "") + n; }
   setInterval(function () { var g = document.getElementById("mgS"); if (g) { var v = +g.textContent; g.textContent = (v > 0 ? (v < 11 ? "0" : "") + (v - 1) : "59"); } }, 1000);

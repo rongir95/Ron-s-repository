@@ -43,10 +43,13 @@ body { width: 375px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sa
 .tg.lvt .lvd { background: #F9FAFA; animation: none; }
 .bl { all: unset; flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #8D9295; cursor: pointer; }
 .bl svg { width: 16px; height: 16px; } .bl.set { color: #0C161C; background: #F9FAFA; }
+/* Back to live, once you scroll away from it */
+.bnow { all: unset; position: fixed; left: 50%; bottom: 20px; z-index: 5; height: 32px; padding: 0 14px; border-radius: 9999px; background: #F9FAFA; color: #0C161C; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity .2s ease, transform .2s ease; }
+.bnow.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
-<div class="sc" id="sc"></div>
+<div class="sc" id="sc"></div><button type="button" class="bnow" id="bnow"><span class="lvd"></span>Back to live</button>
 <script>
 (function () {
   var NOW = 34;
@@ -138,7 +141,9 @@ body { width: 375px; overflow: hidden; font-family: "DAZN Oscine", system-ui, sa
     var sc = document.getElementById("sc"); sc.innerHTML = h;
     function toLive() { var lv = document.getElementById("lv"); if (lv) sc.scrollTop += lv.getBoundingClientRect().top - sc.getBoundingClientRect().top - 120; }
     toLive(); window.addEventListener("load", toLive); window.addEventListener("resize", toLive);
-    sc.addEventListener("click", function (e) { var b = e.target.closest(".bl"); if (b) b.classList.toggle("set"); });
+    var bn = document.getElementById("bnow");
+    sc.addEventListener("scroll", function () { var lv = document.getElementById("lv"); if (!lv) return; var a = lv.getBoundingClientRect(), b = sc.getBoundingClientRect(); bn.classList.toggle("on", a.bottom < b.top + 10 || a.top > b.bottom - 10); }, { passive: true });
+    bn.addEventListener("click", function () { var lv = document.getElementById("lv"); if (lv) sc.scrollTo({ top: sc.scrollTop + lv.getBoundingClientRect().top - sc.getBoundingClientRect().top - 120, behavior: "smooth" }); });
 })();
 </script>
 </body>
