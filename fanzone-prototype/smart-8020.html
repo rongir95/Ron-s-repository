@@ -918,7 +918,7 @@ body.late .prh, body.late .prd { display: none; }
         document.addEventListener("pointermove", function (e) { if (dn) pf.scrollLeft = dn.l - (e.clientX - dn.x); }); document.addEventListener("pointerup", function () { dn = null; }); })();
     };
     // every 12s the programme moves on to the next activation; it runs off the wall clock, so every phone in the deck changes together
-    var STEP = 12000, RUN = 8, LV0 = LIVE;
+    var STEP = 12000, LV0 = LIVE, RUN = L.length - LV0;   // runs through the rest of the night, then starts again
     var OFF = 0;   // the deck's Previous / Next buttons shift every phone by the same step
     function stepNow() { return Math.max(0, Math.min(L.length - 1, LV0 + Math.floor(Date.now() / STEP) % RUN + OFF)); }
     function setLive(n) { LIVE = n; NOW = Math.min(90, Math.max(L[n].m, 0) + 1); L.forEach(function (x, i) { x.s = i < LIVE ? "done" : i === LIVE ? "live" : i === LIVE + 1 ? "next" : "later"; }); }
