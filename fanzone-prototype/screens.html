@@ -597,7 +597,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   // the live match: Live 87' and Match info (no stream), the FanZone strip with Join
   var wt = live.querySelector(".wt"); if (wt) wt.innerHTML = "Match info";
   live.querySelector(".tile").style.position = "relative";
-  live.querySelector(".tile").insertAdjacentHTML("afterbegin", '<span class="lvtag">Live<span><i></i>87\u2019</span></span>');
+  // (no red Live label on the tile)
   var jn = live.querySelector(".strip .join"); if (jn) jn.innerHTML = '<b>Join</b><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" stroke="#F9FAFA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // the rest as in the Figma: Augsburg v Bayern, then Mainz (under the bottom bar)
   var last = cards[cards.length - 1], tm = last.querySelectorAll(".team .n");
