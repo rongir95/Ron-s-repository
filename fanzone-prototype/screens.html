@@ -336,7 +336,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 /* goal: the Stats and scores goal icon instead of the GOAL tag */
 .gi { background: none !important; padding: 0 !important; }
 .gi svg { display: block; width: var(--gs, 20px); height: var(--gs, 20px); }
-.p8 .hd img.cv { width: 20px; height: 20px; }
+.p8 .hd img.cv { width: 26px; height: 26px; }
 
 /* ?v=fzjoin: Scores (Figma Presentations 19735:159324) — the live match has a FanZone strip; Join opens FanZone */
 .sc.fzj .pred { display: none !important; }
@@ -422,7 +422,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
     <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">2.1K</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
     <button type="button" class="fmini" id="fMini" aria-label="Open the poll: Who is the most clinical finisher?"><div class="hd"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll<em class="tmx">· <span id="fTm">15m 00s</span></em><span class="lbl">Open</span></div><div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div></div><div class="row"><div class="opts"><img class="vf" src="assets/poll80/fans.png" alt=""><span class="cnt"><b id="fCnt">5.7K</b> fans voted</span></div><div class="mine"><i id="fFill"></i><img id="fAv" src="assets/poll80/kane.png" alt=""><span><small>Your pick</small><span id="fNm">Harry Kane</span></span><b id="fPc">36%</b></div><span class="go" id="fGo">Vote<svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></button>
     <section class="p8" id="p8Card" aria-label="Poll">
-      <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="r"><span class="tm" id="p8Tm">15m 00s</span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
+      <button type="button" class="hd" id="p8Hd" aria-label="Collapse poll"><span class="t"><svg class="pib" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2"/><rect x="4" y="16" width="22" height="8" rx="2"/><rect x="4" y="27" width="10" height="8" rx="2"/></svg>Poll is open</span><span class="r"><span class="tm" id="p8Tm">15m 00s</span><img class="cv" src="data:image/svg+xml,%3Csvg%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%2213%22%20fill%3D%22%23353D41%22%2F%3E%3Cpath%20transform%3D%22translate%281%201%29%22%20d%3D%22M7.505%2014.676C7.266%2014.437%207.236%2014.068%207.415%2013.796L7.505%2013.686L11.505%209.686C11.778%209.412%2012.222%209.412%2012.495%209.686L16.495%2013.686C16.769%2013.959%2016.769%2014.403%2016.495%2014.676C16.222%2014.949%2015.778%2014.949%2015.505%2014.676L12%2011.171L8.495%2014.676L8.385%2014.766C8.113%2014.945%207.744%2014.915%207.505%2014.676Z%22%20fill%3D%22%23F9FAFA%22%2F%3E%3C%2Fsvg%3E" alt=""></span></button>
       <div class="bd"><div class="ans">
         <div class="q"><div><small>Bundesliga</small><b>Who is the most clinical finisher?</b></div><span class="lbl" id="p8Lbl">Open</span></div>
         <button type="button" class="op" data-k="0"><span class="fl"></span><img class="av" src="assets/poll80/kane.png" alt=""><span class="nm">Harry Kane</span><img class="me" src="assets/poll80/me.png" alt="Your vote"><span class="pc8"></span></button>
@@ -657,17 +657,17 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .sc.fzj .card.lv .strip { transition: transform .18s ease; -webkit-tap-highlight-color: transparent; }
 .sc.fzj .card.lv .strip:active { transform: scale(.98); }
 .sc.fzj .card.lv .strip::before { animation: fxGlow 3.2s ease-in-out infinite; }
-.sc.fzj .card.lv .strip::after { animation: fxGlow 3.2s ease-in-out -1.6s infinite; }
-@keyframes fxGlow { 0%, 100% { opacity: .4; } 50% { opacity: .85; } }
+.sc.fzj .card.lv .strip::after { opacity: .4; }
+@keyframes fxGlow { 0%, 100% { opacity: .4; } 50% { opacity: .55; } }
 .sc.fzj .card.lv .strip .fans { position: relative; width: 56px; height: 24px; flex: none; }
-.sc.fzj .card.lv .strip .fans img { position: absolute; top: 0; margin: 0; width: 24px; height: 24px; box-shadow: 0 0 0 1.5px #1F272A; transition: left .6s cubic-bezier(.22,1,.36,1), opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.sc.fzj .card.lv .strip .fans img { position: absolute; top: 0; margin: 0; width: 24px; height: 24px; transition: left .6s cubic-bezier(.22,1,.36,1), opacity .45s ease, transform .6s cubic-bezier(.22,1,.36,1); }
 .sc.fzj .card.lv .strip .fans img.in { animation: fxIn .6s cubic-bezier(.3,1.6,.5,1) both; }
 .sc.fzj .card.lv .strip .fans img.out { opacity: 0; transform: scale(.5); }
 @keyframes fxIn { from { transform: scale(0); } to { transform: none; } }
 .sc.fzj .card.lv .strip p .fxn { position: relative; display: inline-block; overflow: hidden; vertical-align: top; height: 21px; font-variant-numeric: tabular-nums; color: #F9FAFA; font-weight: 700; }
 .sc.fzj .card.lv .strip p .fxn span { display: block; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
 .sc.fzj .card.lv .strip p .fxn span + span { position: absolute; left: 0; top: 0; }
-.sc.fzj .card.lv .strip .fxs { position: absolute; top: 0; bottom: 0; left: 0; width: 70px; z-index: 0; pointer-events: none; background: linear-gradient(100deg, rgba(249,250,250,0) 0%, rgba(249,250,250,.13) 50%, rgba(249,250,250,0) 100%); transform: translateX(-90px) skewX(-18deg); animation: fxSweep 4.8s cubic-bezier(.45,0,.25,1) 1s infinite; }
+.sc.fzj .card.lv .strip .fxs { position: absolute; top: 0; bottom: 0; left: 0; width: 70px; z-index: 0; pointer-events: none; background: linear-gradient(100deg, rgba(249,250,250,0) 0%, rgba(249,250,250,.07) 50%, rgba(249,250,250,0) 100%); transform: translateX(-90px) skewX(-18deg); animation: fxSweep 4.8s cubic-bezier(.45,0,.25,1) 1s infinite; }
 @keyframes fxSweep { 0% { transform: translateX(-90px) skewX(-18deg); } 32%, 100% { transform: translateX(360px) skewX(-18deg); } }
 .sc.fzj .card.lv .strip .join { overflow: visible; }
 .sc.fzj .card.lv .strip .join::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(255,250,0,.2); animation: fxRing 4.8s ease-out 1.9s infinite; pointer-events: none; }

@@ -28,7 +28,7 @@ html, body { margin: 0; width: 1680px; height: 720px; overflow: hidden; backgrou
 .mini .h { display: flex; align-items: center; gap: 6px; height: 20px; font-size: 12px; font-weight: 700; }
 .mini .h svg, .mini .h img { width: 20px; height: 20px; display: block; flex: none; }
 .mini .h img { border-radius: 50%; }
-.mini .h .cv { margin-left: auto; width: 18px; height: 18px; }
+.mini .h .cv { margin-left: auto; width: 26px; height: 26px; }
 .mini .h .who { color: #F7FF1A; }
 .mini .h .tag { padding: 1px 5px; border-radius: 999px; background: #6D7377; font-size: 10px; font-weight: 800; }
 .mini .q { margin: 8px 0 6px; font-size: 13px; font-weight: 700; }
@@ -217,7 +217,7 @@ html.rail .rnav[hidden] { display: flex; opacity: 0; pointer-events: none; }
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var CHEV = '<svg class="cv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#F9FAFA" stroke-width="1.5"/><path d="M8 13.5l4-4 4 4" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHEV = '<svg class="cv" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#353D41"/><path transform="translate(1 1)" d="M7.505 14.676C7.266 14.437 7.236 14.068 7.415 13.796L7.505 13.686L11.505 9.686C11.778 9.412 12.222 9.412 12.495 9.686L16.495 13.686C16.769 13.959 16.769 14.403 16.495 14.676C16.222 14.949 15.778 14.949 15.505 14.676L12 11.171L8.495 14.676L8.385 14.766C8.113 14.945 7.744 14.915 7.505 14.676Z" fill="#F9FAFA"/></svg>';
   var BARS = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="5" width="30" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="16" width="22" height="8" rx="2" fill="#F9FAFA"/><rect x="4" y="27" width="10" height="8" rx="2" fill="#F9FAFA"/></svg>';
   var QIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#FFFA00"/><path d="M9.2 9.3a2.9 2.9 0 1 1 4.1 2.6c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="#0C161C" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#0C161C"/></svg>';
   var HD = {
