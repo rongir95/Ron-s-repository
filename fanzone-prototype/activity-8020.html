@@ -271,7 +271,7 @@ body:not(.full) .sheet .scr { overflow-y: hidden; }
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
 <div class="bg"></div>
-<iframe class="bgf" src="fztab-8020.html" title="Match page with FanZone" tabindex="-1" aria-hidden="true"></iframe>
+<iframe class="bgf" src="smart-8020.html?s=poll" title="FanZone" tabindex="-1" aria-hidden="true"></iframe>
 <div class="scrim"></div>
 <section class="sheet" aria-label="Bessandro profile">
   <i class="grab"></i>
@@ -393,7 +393,7 @@ body:not(.full) .sheet .scr { overflow-y: hidden; }
 })();
 </script>
 <script data-half>
-/* half sheet: drag up (or scroll) for the full profile, drag down to go back to half, further down to close */
+/* half sheet: drag up for the full profile (the wheel just scrolls), drag down to go back to half, further down to close */
 (function () {
   var sh = document.querySelector(".sheet"), scr = document.getElementById("scr"), b = document.body;
   var H = function () { return b.clientHeight || 812; }, FULL = 72, HALF = function () { return 282; }   /* 8px under the stream, where FanZone opens */;
@@ -420,7 +420,7 @@ body:not(.full) .sheet .scr { overflow-y: hidden; }
   }
   addEventListener("pointerup", end); addEventListener("pointercancel", end);
   sh.addEventListener("dragstart", function (e) { e.preventDefault(); });
-  sh.addEventListener("wheel", function (e) { if (!b.classList.contains("full") && e.deltaY > 0) { e.preventDefault(); set(true); } else if (b.classList.contains("full") && scr.scrollTop <= 0 && e.deltaY < -20) set(false); }, { passive: false });
+  // the mouse wheel only scrolls the profile, at whatever height the sheet is; only a drag changes the height
 })();
 </script>
 </body>

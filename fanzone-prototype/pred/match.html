@@ -300,5 +300,6 @@ if (/[?&]dock=1/.test(location.search)) { document.body.classList.add("docked");
 })();
 </script>
 <script>/* scroll guard: a drawer inside can scroll this page; keep it at the top so the hidden DAZN Bet sheet never peeks in */ document.addEventListener("scroll", function (e) { var t = e.target === document ? document.scrollingElement : e.target; if (t === document.body || t === document.documentElement) { t.scrollTop = 0; t.scrollLeft = 0; } }, true);</script>
+<script src="../assets/js/fz-card.js"></script>
 </body>
 </html>
