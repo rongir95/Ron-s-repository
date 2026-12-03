@@ -608,7 +608,7 @@ body.late .prh, body.late .prd { display: none; }
 .sc .mnb svg { width: 20px; height: 20px; display: block; }
 .sc:has(.ros, .prg) .mnb { display: flex; }
 .sc.mini { display: none !important; }
-.mni { all: unset; display: none; position: relative; flex: none; align-self: flex-start; margin: 11px 8px 0; width: 44px; height: 44px; border-radius: 50%; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.14), 0 6px 16px rgba(0,0,0,.35); align-items: center; justify-content: center; cursor: pointer; animation: mniIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+.mni { all: unset; display: none; position: absolute; z-index: 3; top: 68px; right: 12px; width: 44px; height: 44px; border-radius: 50%; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.14), 0 6px 16px rgba(0,0,0,.35); align-items: center; justify-content: center; cursor: pointer; animation: mniIn .35s cubic-bezier(.3,1.5,.5,1) both; }
 .mni svg { width: 26px; height: 26px; display: block; }
 .mni .lvd { position: absolute; top: 6px; right: 6px; box-shadow: 0 0 0 2px #0C161C; }
 .sc.mini + .mni { display: flex; }
@@ -629,7 +629,7 @@ body.late .prh, body.late .prd { display: none; }
   <section class="sc" id="sc" aria-live="polite">
     <button type="button" class="hd" id="hd" aria-expanded="true"><span class="hl" id="hl"></span><span class="pv" id="pv"></span><img class="th" id="th" alt=""><span class="hr"><span class="tm" id="tm"></span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
     <div class="bdw"><div class="bd"><div class="in" id="bd"></div></div></div>
-    <button type="button" class="mnb" id="mnb" aria-label="Minimise Match Programme"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9.2" stroke="#F9FAFA" stroke-width="1.3"/><path d="M6.5 10h7" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="mnb" id="mnb" aria-label="Minimise Match Programme"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><g stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 1.8v6"/><path d="M6.8 4.8 10 8l3.2-3.2"/><path d="M10 18.2v-6"/><path d="M6.8 15.2 10 12l3.2 3.2"/><path d="M3.5 10h13" opacity=".55"/></g></svg></button>
   </section>
   <button type="button" class="mni" id="mni" aria-label="Open Match Programme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="12" r="2.2" fill="#F9FAFA"/><circle cx="13" cy="12" r="2.2" fill="#FFFA00"/><circle cx="19" cy="12" r="1.6" fill="#F9FAFA" opacity=".5"/></svg><span class="lvd"></span></button>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
