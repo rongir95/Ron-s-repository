@@ -358,8 +358,8 @@
   .fp-gi + .fp-gi { margin-left: calc(-96px * var(--fs, .6)); }
   .fp-gi:hover { z-index: 20 !important; transform: translateY(-6px); }
   .fp-set.grouped { --fp-gap: 32px; }
-  /* two screens side by side: a bit more air between them (Ron) */
-  .fp-set:not(.land):has(.fp-col + .fp-col):not(:has(.fp-col + .fp-col + .fp-col)) { gap: 64px; }   /* one gap between screens on every slide */
+  /* two or three screens side by side: the same air between them (Ron) */
+  .fp-set:not(.land):has(.fp-col + .fp-col) { gap: 64px; }   /* one gap between screens on every slide */
   .fp-gl { font-size: 11px; font-weight: 700; letter-spacing: .02em; color: #6b7175; white-space: nowrap; }
   .fp-set.one { --fs: var(--fs1); }
   /* the states panel hangs off the slide's left edge, in line with the title */
