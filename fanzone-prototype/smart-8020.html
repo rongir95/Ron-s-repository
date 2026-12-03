@@ -602,6 +602,17 @@ body.late .prh, body.late .prd { display: none; }
 
 /* rv=s: filter chips sit closer to the title */
 .prgS { margin-top: -2px; }
+
+/* minimise (every Match Programme option): only the programme icon stays */
+.sc .mnb { all: unset; display: none; position: absolute; top: 12px; right: 40px; width: 24px; height: 24px; align-items: center; justify-content: center; cursor: pointer; z-index: 2; }
+.sc .mnb svg { width: 20px; height: 20px; display: block; }
+.sc:has(.ros, .prg) .mnb { display: flex; }
+.sc.mini { display: none !important; }
+.mni { all: unset; display: none; position: relative; flex: none; align-self: flex-start; margin: 11px 8px 0; width: 44px; height: 44px; border-radius: 50%; background: #0C161C; box-shadow: inset 0 0 0 1px rgba(249,250,250,.14), 0 6px 16px rgba(0,0,0,.35); align-items: center; justify-content: center; cursor: pointer; animation: mniIn .35s cubic-bezier(.3,1.5,.5,1) both; }
+.mni svg { width: 26px; height: 26px; display: block; }
+.mni .lvd { position: absolute; top: 6px; right: 6px; box-shadow: 0 0 0 2px #0C161C; }
+.sc.mini + .mni { display: flex; }
+@keyframes mniIn { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
 </head>
 <body>
@@ -618,7 +629,9 @@ body.late .prh, body.late .prd { display: none; }
   <section class="sc" id="sc" aria-live="polite">
     <button type="button" class="hd" id="hd" aria-expanded="true"><span class="hl" id="hl"></span><span class="pv" id="pv"></span><img class="th" id="th" alt=""><span class="hr"><span class="tm" id="tm"></span><img class="cv" src="assets/poll80/chev.svg" alt=""></span></button>
     <div class="bdw"><div class="bd"><div class="in" id="bd"></div></div></div>
+    <button type="button" class="mnb" id="mnb" aria-label="Minimise Match Programme"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9.2" stroke="#F9FAFA" stroke-width="1.3"/><path d="M6.5 10h7" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </section>
+  <button type="button" class="mni" id="mni" aria-label="Open Match Programme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="12" r="2.2" fill="#F9FAFA"/><circle cx="13" cy="12" r="2.2" fill="#FFFA00"/><circle cx="19" cy="12" r="1.6" fill="#F9FAFA" opacity=".5"/></svg><span class="lvd"></span></button>
   <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="chat" id="chat">
     <div class="msg" style="--ring:#7CC4FF"><span class="av"><img src="uploads/12.png" alt=""></span><div><div class="nm">Leon_09</div><div class="tx">Here we go, Klassiker time!</div></div></div>
@@ -1012,6 +1025,9 @@ body.late .prh, body.late .prd { display: none; }
     var a = el.parentNode; if (a.classList.contains("ans")) return; a.classList.add("ans");
     el.classList.add(el.dataset.k === "1" ? "ok" : "no"); if (el.dataset.k !== "1") a.querySelector('[data-k="1"]').classList.add("ok");
   });
+  // minimise: the Match Programme folds down to just its icon; tap the icon to bring it back
+  $("mnb").addEventListener("click", function () { sc.classList.add("mini"); });
+  $("mni").addEventListener("click", function () { sc.classList.remove("mini"); });
   $("hd").addEventListener("click", function () { auto = false; T.forEach(clearTimeout); T = []; fold(!sc.classList.contains("shut")); });
   function start(id) {
     var k = KINDS.map(function (x) { return x.id; }).indexOf(id);
