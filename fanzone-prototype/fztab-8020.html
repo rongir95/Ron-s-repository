@@ -23,6 +23,25 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 .meta h1 { margin: 0; font-size: 20px; line-height: 1.32; font-weight: 700; }
 .meta p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #B3B9BB; }
 .acts { display: flex; gap: 8px; padding: 6px 0 6px 16px; overflow: hidden; }
+/* action bar per Figma FanZone 80-20 1:38577: reaction button (heart | 3 reactions + count), comments, share; no bell */
+.acts { position: relative; overflow: visible; }
+.rx { all: unset; box-sizing: border-box; height: 32px; border-radius: 9999px; background: #242D33; display: inline-flex; align-items: center; font-weight: 700; font-size: 12px; letter-spacing: .12px; flex: none; cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.rx .me { width: 48px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.rx .me img { width: 24px; height: 24px; display: block; }
+.rx.on .me img { animation: rxPop .45s cubic-bezier(.3,1.7,.5,1); }
+.rx .sep { width: 1px; height: 20px; background: rgba(249,250,250,.16); }
+.rx .sum { display: flex; padding-left: 12px; }
+.rx .sum img { width: 24px; height: 24px; display: block; margin-left: -8px; }
+.rx .sum img:first-child { margin-left: 0; }
+.rx .n { margin: 0 12px 0 4px; }
+.acts .cm { width: 80px; box-sizing: border-box; }
+.acts .sh { width: 85px; box-sizing: border-box; }
+@keyframes rxPop { 0% { transform: scale(.6); } 60% { transform: scale(1.2); } 100% { transform: none; } }
+.pick { position: absolute; left: 16px; bottom: 44px; z-index: 6; height: 52px; padding: 0 6px; border-radius: 9999px; background: #242D33; box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(249,250,250,.2); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); display: flex; align-items: center; gap: 2px; transform: translateY(8px) scale(.9); transform-origin: 30px 100%; opacity: 0; pointer-events: none; transition: transform .25s cubic-bezier(.3,1.4,.5,1), opacity .2s; }
+.pick.on { transform: none; opacity: 1; pointer-events: auto; }
+.pick button { all: unset; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s ease; }
+.pick button img { width: 38px; height: 38px; display: block; }
+.pick button:hover { transform: translateY(-5px) scale(1.2); }
 .acts img { width: 24px; height: 24px; display: block; }
 .tabs { display: flex; margin-top: 12px; padding-left: 16px; border-bottom: 1px solid #3D4549; white-space: nowrap; }
 .tabs span { height: 40px; padding: 0 16px; display: flex; align-items: center; font-weight: 700; font-size: 14px; color: #B3B9BB; }
@@ -91,7 +110,7 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
 <div class="scr" id="scr" data-fz-root>
   <div class="comp"><div class="l"><span><img src="assets/vec/tiles/fixture-crest-bundesliga.svg" alt=""></span>Bundesliga</div><span class="pill">Following</span></div>
   <div class="meta"><h1>Bayern Munich vs. Borussia Dortmund</h1><p>Bundesliga 26/27</p></div>
-  <div class="acts"><span class="pill"><img src="assets/icons/like-outline.svg" alt="">365</span><span class="pill"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill"><img src="assets/icons/share.svg" alt="">Share</span><span class="pill" style="width:48px;justify-content:center;padding:0"><img src="assets/icons/reminder.svg" alt=""></span></div>
+  <div class="acts"><div class="pick" id="pick" role="menu" aria-label="Reactions"><button type="button" data-r="like" aria-label="Like"><img src="assets/reactions/like.png" alt=""></button><button type="button" data-r="happy" aria-label="Happy"><img src="assets/reactions/happy.png" alt=""></button><button type="button" data-r="cheer" aria-label="Cheer"><img src="assets/reactions/cheer.png" alt=""></button><button type="button" data-r="wow" aria-label="Wow"><img src="assets/reactions/wow.png" alt=""></button><button type="button" data-r="angry" aria-label="Angry"><img src="assets/reactions/angry.png" alt=""></button><button type="button" data-r="sad" aria-label="Sad"><img src="assets/reactions/sad.png" alt=""></button></div><button type="button" class="pill rx" id="rx" aria-label="React (press and hold for more reactions)"><span class="me" id="me"><img src="assets/icons/like-outline.svg" alt=""></span><span class="sep"></span><span class="sum"><img src="assets/reactions/like.png" alt=""><img src="assets/reactions/cheer.png" alt=""><img src="assets/reactions/angry.png" alt=""></span><span class="n" id="rn">2.1K</span></button><span class="pill cm"><img src="assets/icons/comment.svg" alt="">3.4K</span><span class="pill sh"><img src="assets/icons/share.svg" alt="">Share</span></div>
   <div class="tabs" id="tabs"><span class="on" data-p="fz">FanZone</span><span data-p="rel">Related</span><span>Stats</span><span>Lineups</span><span>Live updates</span><i class="ink" id="ink"></i></div>
   <div class="pane on" id="fz">
     <div class="msg" style="--ring:#C04BD9"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Hikari</div><div class="tx">The defense is doing well too. They're not giving the opponent any chances.</div></div></div>
@@ -157,6 +176,20 @@ html, body { margin: 0; width: 375px; height: 812px; overflow: hidden; backgroun
   window.addEventListener("message", function (e) { if (e.data && (e.data.fz === "shown" || e.data.fz === "sync")) play(); });
   window.addEventListener("load", ink);
   play();
+})();
+</script>
+<script>
+/* reaction button: tap = heart on/off, press and hold = the reactions picker */
+(function () {
+  var rx = document.getElementById("rx"), me = document.querySelector("#me img"), pk = document.getElementById("pick"), rn = document.getElementById("rn");
+  var H = "assets/icons/like-outline.svg", base = 2100, mine = null, t = null, held = false;
+  function set(r) { mine = r; me.src = r ? "assets/reactions/" + r + ".png" : H; rn.textContent = ((base + (r ? 1 : 0)) / 1000).toFixed(1) + "K"; rx.classList.remove("on"); void rx.offsetWidth; if (r) rx.classList.add("on"); }
+  rx.addEventListener("pointerdown", function () { held = false; t = setTimeout(function () { held = true; pk.classList.add("on"); }, 450); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { rx.addEventListener(e, function () { clearTimeout(t); }); });
+  rx.addEventListener("click", function (e) { if (held) { held = false; return; } if (pk.classList.contains("on")) { pk.classList.remove("on"); return; } set(mine ? null : "like"); });
+  rx.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  [].forEach.call(pk.querySelectorAll("button"), function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); set(b.dataset.r); pk.classList.remove("on"); }); });
+  document.addEventListener("pointerdown", function (e) { if (pk.classList.contains("on") && !pk.contains(e.target) && !rx.contains(e.target)) pk.classList.remove("on"); });
 })();
 </script>
 </body></html>
