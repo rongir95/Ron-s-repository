@@ -166,6 +166,36 @@ body.rxo #likeN { opacity: 0; }
 .rxslot { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
 </style>
 <style data-noring>/* no frames around avatars anywhere (Ron) */ .cin .av { box-shadow: none !important; }</style>
+<style data-appcm>/* comments: the app's Comments & Replies (FanZone.dc) — sheet, ring avatars, heart | reactions | Reply, composer */
+#com.sh2 { top: 282px; border-radius: 24px 24px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+#com .gr { top: 5px; height: 5px; border-radius: 100px; background: rgba(255,255,255,.2); }
+#com { background: #0C161C; }
+#com .tt { height: 64px; font-size: 18px; line-height: 1.38; }
+#com .x { background: rgba(255,255,255,.2); }
+#com .cm { gap: 11px; padding: 14px 16px 6px; }
+#com .cm.hl { background: none; padding-bottom: 6px; }
+#com .cm > .av { width: 38px; height: 38px; box-sizing: border-box; border: 2px solid transparent; padding: 2px; background: linear-gradient(#0C161C, #0C161C) padding-box, var(--rg, #DC052D) border-box !important; color: #F9FAFA !important; overflow: visible; }
+#com .cm > .av img { border-radius: 50%; transform: none !important; }
+#com .cm .u { font-size: 12px; color: #798084; font-weight: 500; }
+#com .cm .u b { color: #B3B9BB; font-size: 13px; font-weight: 700; margin-right: 4px; }
+#com .cm p { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: #F9FAFA; }
+#com .cm .tr { margin-top: 6px; color: #cfd2d4; font-size: 13px; }
+#com .cm .ab { margin-top: 9px; gap: 14px; font-size: 13px; font-weight: 700; color: #cfd2d4; }
+#com .cm .ab .lk { font-size: 0; gap: 0; }
+#com .cm .ab .lk svg { width: 20px; height: 20px; stroke: #B3B9BB; stroke-width: 1.5; }
+#com .cm .ab .vr { height: 16px; background: rgba(255,255,255,.14); }
+#com .cm .ab .s { color: #cfd2d4; gap: 8px; }
+#com .cm .ab .s img, #com .cm .rxs img { width: 19px; height: 19px; margin-left: -4px; }
+#com .cm .ab .s img:first-child, #com .cm .rxs img:first-child { margin-left: 0; }
+#com .cm .rp { margin: 12px 0 6px; gap: 8px; font-size: 13px; font-weight: 400; color: #cfd2d4; }
+#com .cm .rp::before { width: 13px; height: 8px; border-style: solid; border-color: #798084; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 4px; margin-top: -6px; }
+#com .cin { border-top: 1px solid rgba(36,45,51,.6); }
+#com .cin > .av, #com .cin > .me { width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; padding: 2px; background: linear-gradient(#0C161C, #0C161C) padding-box, #DC052D border-box !important; box-shadow: none !important; overflow: hidden; display: grid; place-items: center; }
+#com .cin > .av img { border-radius: 50%; transform: none !important; }
+#com .cin > .me svg { width: 36px; height: 36px; margin: -2px; }
+#com .cin input { border-radius: 16px; background: rgba(249,250,250,.12); }
+#com .cin input::placeholder { color: #798084; }
+</style>
 </head>
 <body>
 <video class="bg" id="vid" src="assets/moment/goal-moment.mp4" muted loop playsinline autoplay preload="auto" data-fz-root></video>

@@ -269,19 +269,17 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .p2-all .gp { margin: 12px 0 0; font-size: 12px; line-height: 15px; letter-spacing: .12px; color: #858B93; text-transform: uppercase; font-weight: 700; }
 </style>
 <style data-adrw>
-/* Latest activity: every row opens a drawer with that item, over the profile (Ron) */
+/* Latest activity: every row opens its own page with a back button (Ron) */
 .p2-ar { cursor: pointer; border-radius: 8px; transition: background .15s ease; }
 .p2-ar:active { background: rgba(249,250,250,.05); }
-.ad-dim { position: absolute; inset: 0; z-index: 7; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-#sheet.ad .ad-dim { opacity: 1; pointer-events: auto; }
-.ad-sh { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: calc(100% - 24px); display: flex; flex-direction: column; background: #1B2326; border-radius: 16px 16px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14), 0 -12px 32px rgba(0,0,0,.4); transform: translateY(105%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+.ad-dim { display: none; }
+.ad-sh { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; background: #0C161C; border-radius: 16px 16px 0 0; transform: translateX(100%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
 #sheet.ad .ad-sh { transform: none; }
-.ad-sh .gb { flex: none; height: 16px; position: relative; }
-.ad-sh .gb::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
-.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 56px; }
-.ad-hd b { font-size: 16px; line-height: 21px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ad-x { all: unset; position: absolute; right: 16px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; cursor: pointer; }
-.ad-x svg { width: 14px; height: 14px; display: block; }
+.ad-sh .gb { display: none; }
+.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 64px; padding: 0 60px; }
+.ad-hd b { font-size: 18px; line-height: 25px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-x { all: unset; position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; cursor: pointer; }
+.ad-x svg { width: 20px; height: 20px; display: block; }
 .ad-bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 40px; }
 .ad-bd::-webkit-scrollbar { display: none; }
 .ad-sub { margin: 0 0 12px; font-size: 12px; line-height: 15px; color: #A4A9AD; text-align: center; }
@@ -299,6 +297,69 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .ad-btn.on { background: transparent; color: #F9FAFA; box-shadow: inset 0 0 0 1.5px rgba(249,250,250,.4); }
 .ad-btn svg { width: 18px; height: 18px; display: block; }
 .ad-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: #A4A9AD; }
+/* comments: the app's Comments & Replies (FanZone.dc) */
+.ad-sh.cmv .ad-bd { padding: 0 0 84px; }
+.ad-ctx { margin: 0 16px 4px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(249,250,250,.06); font-size: 12px; line-height: 16px; color: #B3B9BB; }
+.ad-ctx b { color: #F9FAFA; font-weight: 700; }
+.cmt { padding: 14px 16px 6px; }
+.cmt > .r, .rpl { display: flex; gap: 11px; }
+.cav { width: 38px; height: 38px; flex-shrink: 0; box-sizing: border-box; border: 2px solid transparent; border-radius: 50%; background: linear-gradient(#0C161C, #0C161C) padding-box, var(--ring, #DC052D) border-box; display: flex; align-items: center; justify-content: center; }
+.cav img { width: 30px; height: 30px; display: block; object-fit: cover; border-radius: 50%; }
+.cb { flex: 1; min-width: 0; }
+.cn { display: flex; align-items: center; gap: 7px; }
+.cn b { color: #B3B9BB; font-size: 13px; font-weight: 700; }
+.cn small { color: #798084; font-size: 12px; font-weight: 500; }
+.ct { margin-top: 3px; font-size: 14px; color: #F9FAFA; line-height: 1.4; }
+.ca { display: flex; align-items: center; gap: 14px; margin-top: 9px; }
+.ca .hrt { cursor: pointer; display: flex; align-items: center; width: 20px; height: 20px; }
+.ca .hrt svg { width: 20px; height: 20px; display: block; }
+.ca .hrt i { display: none; width: 20px; height: 20px; background: url(assets/reactions/like.png) center/contain no-repeat; }
+.ca .hrt.on svg { display: none; }
+.ca .hrt.on i { display: block; }
+.ca .dv { width: 1px; height: 16px; background: rgba(255,255,255,.14); }
+.ca .rxs { display: flex; align-items: center; }
+.ca .rxs > span { display: flex; align-items: center; }
+.ca .rxs > span i { width: 19px; height: 19px; background-size: contain; background-repeat: no-repeat; background-position: center; margin-right: -4px; flex-shrink: 0; }
+.ca .rxs b { color: #cfd2d4; font-size: 13px; font-weight: 700; margin-left: 8px; }
+.ca .rb { all: unset; cursor: pointer; color: #cfd2d4; font-size: 13px; font-weight: 700; }
+.vr { all: unset; display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer; color: #cfd2d4; font-size: 13px; }
+.vr svg { display: block; }
+.rps { padding-left: 49px; margin-top: 6px; display: none; }
+.cmt.ex .rps { display: block; }
+.rpl { gap: 10px; padding: 8px 0; }
+.rpl .cav { width: 32px; height: 32px; }
+.rpl .cav img { width: 24px; height: 24px; }
+.rpl .cn b { font-size: 12.5px; }
+.rpl .cn small { font-size: 11.5px; }
+.rpl .ct { margin-top: 2px; }
+.rpl .ca { gap: 13px; margin-top: 7px; }
+.rpl .ca .hrt, .rpl .ca .hrt svg, .rpl .ca .hrt i { width: 17px; height: 17px; }
+.rpl .ca .dv { height: 14px; }
+.rpl .ca .rxs b { font-size: 12px; }
+.rpl .ca .rb { font-size: 12.5px; }
+.cmt.fc > .r .cn b, .rpl.fc .cn b { color: #F9FAFA; }
+.ad-cmp { position: absolute; left: 0; right: 0; bottom: 0; height: 68px; box-sizing: border-box; padding: 12px 16px; display: none; align-items: center; gap: 12px; background: #0C161C; border-top: 1px solid rgba(36,45,51,.6); }
+.ad-sh.cmv .ad-cmp { display: flex; }
+.ad-cmp .av { flex-shrink: 0; width: 40px; height: 40px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; padding: 2px; background: linear-gradient(#0C161C, #0C161C) padding-box, #DC052D border-box; }
+.ad-cmp .av img { width: 32px; height: 32px; border-radius: 50%; display: block; object-fit: cover; }
+.ad-cmp .in { flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 16px; background: rgba(249,250,250,.12); display: flex; align-items: center; color: #798084; font-size: 14px; }
+/* poll: the deck's standalone poll card (standalone-poll.html), closed with results */
+.ap { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.ap .q { display: flex; align-items: center; gap: 8px; }
+.ap .q div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ap .q small { font-size: 12px; letter-spacing: .12px; line-height: 1.25; color: #8D9295; }
+.ap .q b { font-size: 16px; line-height: 1.3; color: #F9FAFA; }
+.ap .lbl { flex: none; min-height: 20px; padding: 4px 6px; border-radius: 8px; background: rgba(249,250,250,.2); color: #F9FAFA; font-weight: 700; font-size: 12px; line-height: 1; text-transform: uppercase; display: flex; align-items: center; }
+.ap .ans { display: flex; flex-direction: column; gap: 12px; }
+.ap .op { position: relative; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px; border-radius: 12px; background: rgba(249,250,250,.12); overflow: hidden; color: #F9FAFA; }
+.ap .op .fl { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(249,250,250,.08); transition: width .8s cubic-bezier(.22,1,.36,1); }
+.ap .op .av { position: relative; width: 36px; height: 36px; border-radius: 50%; object-fit: contain; display: block; flex: none; }
+.ap .op .av.e { background: rgba(249,250,250,.08); }
+.ap .op .nm { position: relative; flex: 1; min-width: 0; font-size: 16px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap .op .vme { position: relative; width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1.5px #E99C15; }
+.ap .op .pc { position: relative; min-width: 32px; font-weight: 700; font-size: 16px; line-height: 1; text-align: right; flex: none; }
+.ap .ft { border-top: 1px solid rgba(249,250,250,.1); padding-top: 8px; height: 32px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.5; color: #C5C7CA; }
+.ap .ft img { width: 32px; height: 16px; display: block; }
 /* comment threads */
 .ad-c { display: flex; gap: 10px; padding: 10px 0; }
 .ad-c > img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; display: block; }
@@ -474,7 +535,7 @@ Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class
 <div class="p2-ar"><span class="ev tl" style="background:#F1A322"><img src="assets/influencer/futcrunch.jpg" alt=""></span><div class="tx"><div class="hd"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 5.3 5.2l5.5 5.5z"/><path d="M9.5 2.5c-.4 1.3.1 2.3 1.2 2.6M13.5 6.5c-1.3-.4-2.3.1-2.6 1.2M12 2.2v.6M13.8 4h.6"/></svg><span>DAZN anniversary</span><i></i><span>1y</span></div><p>1 year on DAZN 🎉</p><div class="ft"><span>Profile</span><i></i><span class="vw">View</span></div></div></div>
   </div></div>
 <div class="ad-dim" id="adDim"></div>
-<div class="ad-sh" id="adSh" role="dialog" aria-label="Activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div class="ad-bd" id="adB"></div></div>
+<div class="ad-sh" id="adSh" role="dialog" aria-label="Activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button></div><div class="ad-bd" id="adB"></div><div class="ad-cmp"><span class="av"><img src="assets/mycard/avatar-charlie.png" alt=""></span><span class="in">Add a comment</span></div></div>
 </section>
 <div class="home" style="z-index:7"></div>
 <script>
@@ -547,17 +608,20 @@ Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class
   function c(img, name, txt, t, likes, cls, tag) {
     return '<div class="ad-c ' + (cls || "") + '"><img src="' + img + '" alt=""><div class="b"><div class="n"><span>' + name + '</span>' + (tag ? '<span class="ad-tag">CREATOR</span>' : "") + '<small>' + t + '</small></div><p>' + txt + '</p><div class="a"><button type="button" class="lk" data-n="' + likes + '">' + HEART + '<span>' + likes + '</span></button><span>Reply</span></div></div></div>';
   }
+  var HRT = '<span class="hrt"><svg viewBox="0 0 18 18" fill="none" stroke="#B3B9BB" stroke-width="1.5" stroke-linecap="round"><path d="M11.749 3.75C12.6197 3.75013 13.432 4.08653 14.0469 4.7002C14.6618 5.31413 15 6.12677 15 6.99902C14.9999 7.87107 14.6617 8.68297 14.0469 9.29688H14.0459L9.13965 14.1943C9.1045 14.2294 9.06004 14.25 9 14.25C8.95263 14.25 8.89872 14.231 8.84961 14.1846L3.9541 9.29688H3.95312C3.33832 8.68297 3.00008 7.87107 3 6.99902L3.00391 6.83594C3.04336 6.02574 3.37661 5.27577 3.95312 4.7002C4.52967 4.12479 5.27982 3.79312 6.08887 3.75391L6.25098 3.75C7.09184 3.75 7.87757 4.06448 8.48438 4.63867L9 5.12598L9.51562 4.63867C10.0467 4.13615 10.7144 3.83258 11.4365 3.76465L11.749 3.75Z"/></svg><i></i></span>';
+  var VR = '<svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M2 0v6a4 4 0 0 0 4 4h9" stroke="#798084" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function rx(ic, n) { return '<span class="dv"></span><span class="rxs"><span>' + ic.map(function (x) { return '<i style="background-image:url(assets/reactions/' + x + '.png)"></i>'; }).join("") + '</span><b data-n="' + n + '">' + n.toLocaleString("en-US") + '</b></span>'; }
+  function row(cls, av, ring, n, t, txt, ic, cnt) { return '<div class="' + cls + '"><span class="cav" style="--ring:' + ring + '"><img src="' + av + '" alt=""></span><div class="cb"><div class="cn"><b>' + n + '</b><small>· ' + t + '</small></div><div class="ct">' + txt + '</div><div class="ca">' + HRT + rx(ic, cnt) + '<span class="dv"></span><button type="button" class="rb">Reply</button></div></div></div>'; }
+  function thread(top, reps, open) { return '<div class="cmt' + (open ? " ex" : "") + (top.fc ? " fc" : "") + '"><div class="r">' + row("x", top[0], top[1], top[2], top[3], top[4], top[5], top[6]).replace(/^<div class="x">|<\/div>$/g, "") + '</div>' + (reps.length ? '<button type="button" class="vr">' + VR + '<span data-l="View ' + reps.length + (reps.length > 1 ? " replies" : " reply") + '">' + (open ? "Hide replies" : "View " + reps.length + (reps.length > 1 ? " replies" : " reply")) + '</span></button><div class="rps">' + reps.map(function (r) { return row("rpl" + (r[7] ? " fc" : ""), r[0], r[1], r[2], r[3], r[4], r[5], r[6]); }).join("") + '</div>' : "") + '</div>'; }
+  function ctx(a, b) { return '<div class="ad-ctx"><b>' + a + '</b><span>· ' + b + '</span></div>'; }
   function media(img, lb, live) { return '<div class="ad-media"><img src="' + img + '" alt="">' + (lb ? '<span class="lb' + (live ? " live" : "") + '">' + lb + '</span>' : "") + PLAY + '</div>'; }
   function btn(label, icon, on, onLabel) { return '<button type="button" class="ad-btn' + (on ? " on" : "") + '"' + (onLabel ? ' data-tg="' + onLabel + '|' + label + '"' : "") + '>' + (icon || "") + '<span>' + label + '</span></button>'; }
   function nextUp(img, t, m) { return '<div class="ad-nx"><img src="' + img + '" alt=""><div><b>' + t + '</b><small>' + m + '</small></div></div>'; }
   var D = {
-    "Commented": ["Comments", function () { return '<p class="ad-sub">Getafe vs. Celta Vigo · LaLiga</p>' + c(ME, "Futcrunch", "Hope the referee doesn’t become the main character tonight", "1h", 1240, "fc", 1) + c("uploads/11.png", "Hikari", "Same. Last time it was 3 reds 😅", "58m", 86, "rp") + c("uploads/13.png", "Chihiro", "VAR is going to be busy", "52m", 41, "rp") + c("uploads/18.png", "Yu", "Getafe always make it spicy", "45m", 12); }],
+    "Commented": ["Comments", function () { var t = [ME, "#E99C15", "Futcrunch", "1h", "Hope the referee doesn’t become the main character tonight", ["like", "happy"], 1240]; t.fc = 1; return ctx("Getafe vs. Celta Vigo", "LaLiga") + thread(t, [["uploads/11.png", "#DC052D", "Hikari", "58m", "Same. Last time it was 3 reds 😅", ["happy"], 86], ["uploads/13.png", "#0020DB", "Chihiro", "52m", "VAR is going to be busy", ["like"], 41]], 1) + thread(["uploads/18.png", "#FFD200", "Yu", "45m", "Getafe always make it spicy", ["like", "cheer"], 12], []) + thread(["uploads/12.png", "#DC052D", "Jonas", "40m", "Celta to nick it 1-0 late on", ["like"], 7], []); }],
     "Reacted": ["Highlights", function () { return media("assets/img/activity-taylor.png", "Highlights") + '<p class="ad-t">Taylor vs. Pili: Full Event Highlights</p><p class="ad-m">Matchroom Boxing · 2d</p><div class="ad-row"><span class="p2-ar" style="display:contents"><span class="rx"><img src="assets/reactions/like.png" alt="" style="width:24px;height:24px"><img src="assets/reactions/happy.png" alt="" style="width:24px;height:24px;margin-left:-8px"></span></span><span>Futcrunch and 3.1K fans reacted</span></div>' + btn("Watch highlights"); }],
-    "Voted on a poll": ["Poll", function () { return '<p class="ad-sub">Barcelona vs. Real Madrid · Poll closed</p><p class="ad-q">Who wins El Clásico?</p>' +
-      '<div class="ad-o v"><span class="f" style="width:58%"></span><img src="assets/img/logo-barcelona.png" alt=""><span>Barcelona</span><img class="fc" src="' + ME + '" alt=""><b>58%</b></div>' +
-      '<div class="ad-o"><span class="f" style="width:31%"></span><img src="assets/img/logo-realmadrid.png" alt=""><span>Real Madrid</span><b>31%</b></div>' +
-      '<div class="ad-o"><span class="f" style="width:11%"></span><span style="padding-left:38px">Draw</span><b>11%</b></div><p class="ad-m" style="margin-top:12px;text-align:center">12.4K votes · Futcrunch voted Barcelona</p>'; }],
-    "Replied": ["Replies", function () { return '<p class="ad-sub">Chelsea vs. Arsenal · Premier League</p>' + c("uploads/19.png", "Marco", "Their keeper just saved the game 🙌", "3d", 310) + c(ME, "Futcrunch", "That save in the 89th minute was unreal 🧤", "3d", 892, "fc rp", 1) + c("uploads/14.png", "Lena", "Best save of the season so far", "3d", 54, "rp"); }],
+    "Voted on a poll": ["Poll", function () { function op(img, nm, pc, me) { return '<div class="op' + (me ? " mine" : "") + '"><span class="fl" style="width:' + pc + '%"></span>' + (img ? '<img class="av" src="' + img + '" alt="">' : '<span class="av e"></span>') + '<span class="nm">' + nm + '</span>' + (me ? '<img class="vme" src="' + ME + '" alt="Futcrunch’s vote">' : "") + '<span class="pc">' + pc + '%</span></div>'; } return '<div class="ap"><div class="q"><div><small>LaLiga · Barcelona vs. Real Madrid</small><b>Who wins El Clásico?</b></div><span class="lbl">Closed</span></div><div class="ans">' + op("assets/img/logo-barcelona.png", "Barcelona", 58, 1) + op("assets/img/logo-realmadrid.png", "Real Madrid", 31) + op("", "Draw", 11) + '</div><div class="ft"><img src="assets/poll80/fans.png" alt=""><span>12.4K fans voted · Futcrunch voted Barcelona</span></div></div>'; }],
+    "Replied": ["Comments", function () { return ctx("Chelsea vs. Arsenal", "Premier League") + thread(["uploads/19.png", "#DC052D", "Marco", "3d", "Their keeper just saved the game 🙌", ["like", "wow"], 310], [[ME, "#E99C15", "Futcrunch", "3d", "That save in the 89th minute was unreal 🧤", ["like", "happy"], 892, 1], ["uploads/14.png", "#0020DB", "Lena", "3d", "Best save of the season so far", ["like"], 54]], 1) + thread(["uploads/11.png", "#FFD200", "Hikari", "3d", "Arsenal deserved at least a point", ["angry", "like"], 128], []); }],
     "Made a prediction": ["Prediction", function () { return '<p class="ad-sub">Chelsea vs. Arsenal · Premier League</p><div class="ad-sc"><img src="assets/influencer/fz-fav.png" alt=""><div><small>Futcrunch predicted</small><b>2 - 1</b></div><img src="assets/icons/arsenal.svg" alt=""></div><div class="ad-sc"><img src="assets/influencer/fz-fav.png" alt=""><div><small>Final score</small><b>2 - 1</b></div><img src="assets/icons/arsenal.svg" alt=""></div><div class="ad-ok">Exact score! +50 points</div>'; }],
     "Took part in a quiz": ["Quiz", function () { var a = [1,1,1,0,1,1,1,0,1,1].map(function (x, i) { return '<span' + (x ? "" : ' class="x"') + '>' + (i + 1) + '</span>'; }).join(""); return '<p class="ad-sub">Half-time quiz · LaLiga</p><div class="ad-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(249,250,250,.1)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F7FF1A" stroke-width="10" stroke-linecap="round" stroke-dasharray="261.4 326.7"/></svg><b>8/10</b></div><p class="ad-t" style="text-align:center">Top 12% of fans</p><div class="ad-ans">' + a + '</div>'; }],
     "Reached the leaderboard": ["Leaderboard", function () { var r = [["1", "uploads/12.png", "Bessandro", "2,480"], ["2", "uploads/13.png", "Chihiro", "2,310"], ["3", ME, "Futcrunch", "2,295", 1], ["4", "uploads/11.png", "Hikari", "2,140"], ["5", "uploads/18.png", "Yu", "1,990"]]; return '<p class="ad-sub">Getafe vs. Celta Vigo · FanZone</p>' + r.map(function (x) { return '<div class="ad-lb' + (x[4] ? " fc" : "") + '"><i>' + x[0] + '</i><img src="' + x[1] + '" alt=""><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join(""); }],
@@ -576,11 +640,15 @@ Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class
     "DAZN anniversary": ["Anniversary", function () { var conf = ""; var col = ["#FFF", "#F7FF1A", "#FF5A5F", "#7CF0B8", "#9FD3FF"]; for (var i = 0; i < 18; i++) conf += '<i style="left:' + ((i * 37) % 100) + '%;top:' + ((i * 53) % 90) + '%;background:' + col[i % 5] + ';transform:rotate(' + (i * 47) + 'deg)"></i>'; return '<div class="ad-an">' + conf + '<img src="' + ME + '" alt=""><b>1 year on DAZN 🎉</b><small>Futcrunch joined in December 2025</small></div>'; }]
   };
   function key(row) { var v = (row.querySelector(".hd > span:not(.rx)") || {}).textContent || ""; return v === "Followed" ? (row.querySelector("p") || {}).textContent : v; }
-  function open(k) { var d = D[k]; if (!d) return; title.textContent = d[0]; body.innerHTML = d[1](); body.scrollTop = 0; sh.classList.add("ad"); }
+  function open(k) { var d = D[k]; if (!d) return; title.textContent = d[0]; body.innerHTML = d[1](); body.scrollTop = 0; document.getElementById("adSh").classList.toggle("cmv", d[0] === "Comments"); sh.classList.add("ad"); }
   function close() { sh.classList.remove("ad"); }
   sh.addEventListener("click", function (e) {
     var row = e.target.closest && e.target.closest(".p2-ar");
     if (row && !row.closest("#adSh")) { e.stopPropagation(); open(key(row)); return; }
+    var h = e.target.closest && e.target.closest("#adSh .hrt");
+    if (h) { var o = !h.classList.contains("on"); h.classList.toggle("on", o); var nb = h.parentNode.querySelector(".rxs b"); if (nb) nb.textContent = (+nb.getAttribute("data-n") + (o ? 1 : 0)).toLocaleString("en-US"); return; }
+    var vr = e.target.closest && e.target.closest("#adSh .vr");
+    if (vr) { var cm = vr.closest(".cmt"), ex = cm.classList.toggle("ex"), sp = vr.querySelector("span"); sp.textContent = ex ? "Hide replies" : sp.getAttribute("data-l"); return; }
     var lk = e.target.closest && e.target.closest("#adSh .lk");
     if (lk) { var on = !lk.classList.contains("on"); lk.classList.toggle("on", on); lk.querySelector("span").textContent = (+lk.getAttribute("data-n") + (on ? 1 : 0)).toLocaleString("en-US"); return; }
     var tg = e.target.closest && e.target.closest("#adSh .ad-btn[data-tg]");

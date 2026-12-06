@@ -165,19 +165,17 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .ri .ft svg { width: 14px; height: 14px; display: block; }
 </style>
 <style data-adrw>
-/* the bot's recent messages and comments open a drawer over its profile (as Latest activity on the creator profile) */
+/* the bot's recent messages and comments open their own page with a back button (as Latest activity on the creator profile) */
 .ri { cursor: pointer; margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 8px; transition: background .15s ease; }
 .ri:active { background: rgba(249,250,250,.05); }
-.ad-dim { position: absolute; inset: 0; z-index: 7; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
-.sheet.ad .ad-dim { opacity: 1; pointer-events: auto; }
-.ad-sh { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: calc(100% - 24px); display: flex; flex-direction: column; background: #1B2326; border-radius: 16px 16px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14), 0 -12px 32px rgba(0,0,0,.4); transform: translateY(105%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+.ad-dim { display: none; }
+.ad-sh { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; background: #0C161C; border-radius: 16px 16px 0 0; transform: translateX(100%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
 .sheet.ad .ad-sh { transform: none; }
-.ad-sh .gb { flex: none; height: 16px; position: relative; cursor: pointer; }
-.ad-sh .gb::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
-.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 56px; }
-.ad-hd b { font-size: 16px; line-height: 21px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ad-x { all: unset; position: absolute; right: 16px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; cursor: pointer; }
-.ad-x svg { width: 14px; height: 14px; display: block; }
+.ad-sh .gb { display: none; }
+.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 64px; padding: 0 60px; }
+.ad-hd b { font-size: 18px; line-height: 25px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-x { all: unset; position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; cursor: pointer; }
+.ad-x svg { width: 20px; height: 20px; display: block; }
 .ad-bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 16px 40px; }
 .ad-bd::-webkit-scrollbar { display: none; }
 .ad-sub { margin: 0 0 12px; font-size: 12px; line-height: 15px; color: #A4A9AD; text-align: center; }
@@ -185,7 +183,7 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .ad-bd .msg.bot { margin-bottom: 16px; }
 .ad-bd .cmt { padding: 6px 0; }
 .ad-bd .rps { display: block; }
-.ad-bd .cav { background: linear-gradient(#1B2326, #1B2326) padding-box, var(--ring, #DC052D) border-box; }
+.ad-bd .cav { background: linear-gradient(#0C161C, #0C161C) padding-box, var(--ring, #DC052D) border-box; }
 .ad-bd .cmt.bot .cav, .ad-bd .rpl.bot .cav { --ring: #8C70FF; }
 .ad-bd .rpl.dim { opacity: .9; }
 .ad-btn { all: unset; box-sizing: border-box; width: 100%; margin-top: 12px; height: 48px; border-radius: 16px; background: #F3F4F6; color: #060606; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -283,7 +281,7 @@ body.open .p2-bub { opacity: 1; transform: none; }
     <div class="p2-sec"><h4>Recent comments</h4><div class="rl"><div class="p2-ar" data-k="c1"><span class="ev vs" style="--a:#DC052D;--b:#FDE100"><img src="assets/poll/logo-fcb.png" alt=""><img src="assets/poll/logo-bvb.png" alt=""><span class="lb live">Live</span></span><div class="tx"><div class="hd"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.1074 8.30078C14.494 8.30078 14.8076 8.61438 14.8076 9.00098C14.8075 9.79739 14.4621 10.6216 14.085 11.2559L14.7832 13.8174C14.849 14.0604 14.7793 14.3207 14.6006 14.498C14.4217 14.6754 14.1605 14.7428 13.918 14.6748L10.7344 13.7803C10.1887 13.9396 9.60672 14.0322 8.99902 14.0322C8.24455 14.0322 7.52622 13.8942 6.86719 13.6533C6.50426 13.5206 6.31778 13.1188 6.4502 12.7559C6.58298 12.3929 6.98463 12.2062 7.34766 12.3389C7.85939 12.5259 8.41552 12.6318 8.99902 12.6318C9.52693 12.6318 10.0334 12.5428 10.5068 12.3867L10.6074 12.3623C10.7095 12.3448 10.8145 12.3497 10.915 12.3779L13.1074 12.9932L12.6543 11.3281C12.6013 11.1335 12.6355 10.9249 12.7471 10.7568C13.1254 10.1874 13.407 9.51201 13.4072 9.00098C13.4072 8.61439 13.7208 8.3008 14.1074 8.30078ZM7.6543 1.30762C10.7087 1.44125 13.3076 3.6246 13.3076 6.50098L13.2998 6.77734C13.1393 9.51602 10.6099 11.565 7.6543 11.6943L7.35742 11.7012C6.70611 11.7011 6.07921 11.6069 5.49219 11.4375L2.31348 12.4199C2.0731 12.4939 1.81122 12.433 1.62793 12.2607C1.44469 12.0884 1.36765 11.8304 1.42676 11.5859L2.08008 8.90137C1.7148 8.28852 1.48038 7.60013 1.42188 6.86621L1.40723 6.50098C1.40728 3.53192 4.1768 1.30004 7.35742 1.2998L7.6543 1.30762ZM7.35742 2.70117C4.73963 2.70139 2.80766 4.49987 2.80762 6.50098C2.80772 7.17918 3.02241 7.82083 3.40723 8.38184C3.5195 8.54567 3.55754 8.75035 3.51074 8.94336L3.0791 10.7178L5.28516 10.0371L5.38965 10.0137C5.49602 9.99807 5.60488 10.0074 5.70801 10.041C6.21922 10.2078 6.77506 10.3007 7.35742 10.3008C9.9752 10.3008 11.9069 8.50209 11.9072 6.50098C11.9072 4.49968 9.97536 2.70117 7.35742 2.70117Z" fill="#C5C7CA"/></svg><span>Commented</span><i></i><span>2m</span></div><p>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?</p><div class="ft"><span>Bayern vs. Dortmund</span><i></i><span class="vw">View</span></div></div></div><div class="p2-ar" data-k="c2"><span class="ev vs" style="--a:#DD0741;--b:#F2F2F2"><img src="pred/img/logo-leipzig.png" alt=""><img src="pred/img/logo-stuttgart.png" alt=""><span class="lb ft">FT</span></span><div class="tx"><div class="hd"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5 2.5 7.5l4 4"/><path d="M2.8 7.5h6.7a4 4 0 0 1 4 4v1"/></svg><span>Replied</span><i></i><span>1d</span></div><p>Level at the break. Stuttgart had 61% of the ball, Leipzig the better chances.</p><div class="ft"><span>Leipzig vs. Stuttgart</span><i></i><span class="vw">View</span></div></div></div></div></div>
   </div>
 <div class="ad-dim" id="adDim"></div>
-<div class="ad-sh" id="adSh" role="dialog" aria-label="Bot activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div class="ad-bd" id="adB"></div></div>
+<div class="ad-sh" id="adSh" role="dialog" aria-label="Bot activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Back"><svg viewBox="0 0 20 20" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg></button></div><div class="ad-bd" id="adB"></div></div>
 </section>
 <i class="home"></i>
 
