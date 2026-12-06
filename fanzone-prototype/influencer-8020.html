@@ -268,6 +268,110 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .p2-all .ls::-webkit-scrollbar { display: none; }
 .p2-all .gp { margin: 12px 0 0; font-size: 12px; line-height: 15px; letter-spacing: .12px; color: #858B93; text-transform: uppercase; font-weight: 700; }
 </style>
+<style data-adrw>
+/* Latest activity: every row opens a drawer with that item, over the profile (Ron) */
+.p2-ar { cursor: pointer; border-radius: 8px; transition: background .15s ease; }
+.p2-ar:active { background: rgba(249,250,250,.05); }
+.ad-dim { position: absolute; inset: 0; z-index: 7; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+#sheet.ad .ad-dim { opacity: 1; pointer-events: auto; }
+.ad-sh { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: calc(100% - 24px); display: flex; flex-direction: column; background: #1B2326; border-radius: 16px 16px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14), 0 -12px 32px rgba(0,0,0,.4); transform: translateY(105%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+#sheet.ad .ad-sh { transform: none; }
+.ad-sh .gb { flex: none; height: 16px; position: relative; }
+.ad-sh .gb::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
+.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 56px; }
+.ad-hd b { font-size: 16px; line-height: 21px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-x { all: unset; position: absolute; right: 16px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; cursor: pointer; }
+.ad-x svg { width: 14px; height: 14px; display: block; }
+.ad-bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 40px; }
+.ad-bd::-webkit-scrollbar { display: none; }
+.ad-sub { margin: 0 0 12px; font-size: 12px; line-height: 15px; color: #A4A9AD; text-align: center; }
+.ad-media { position: relative; height: 180px; border-radius: 8px; overflow: hidden; background: #0C161C; }
+.ad-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ad-media .pl { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(8,14,18,.6); display: grid; place-items: center; }
+.ad-media .pl svg { width: 20px; height: 20px; display: block; }
+.ad-media .lb { position: absolute; left: 8px; top: 8px; height: 20px; padding: 0 6px; border-radius: 2px; background: #FFFA00; color: #080E12; font-size: 12px; font-weight: 700; line-height: 20px; text-transform: uppercase; }
+.ad-media .lb.live { background: #D12424; color: #F9FAFA; }
+.ad-t { margin: 12px 0 2px; font-size: 18px; line-height: 23px; font-weight: 700; color: #F9FAFA; }
+.ad-m { margin: 0; font-size: 12px; line-height: 16px; color: #A4A9AD; }
+.ad-p { margin: 10px 0 0; font-size: 14px; line-height: 21px; color: #C5C7CA; }
+.ad-btn { all: unset; box-sizing: border-box; width: 100%; margin-top: 16px; height: 48px; border-radius: 16px; background: #F3F4F6; color: #060606; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform .15s ease, background .2s ease, color .2s ease; }
+.ad-btn:active { transform: scale(.98); }
+.ad-btn.on { background: transparent; color: #F9FAFA; box-shadow: inset 0 0 0 1.5px rgba(249,250,250,.4); }
+.ad-btn svg { width: 18px; height: 18px; display: block; }
+.ad-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: #A4A9AD; }
+/* comment threads */
+.ad-c { display: flex; gap: 10px; padding: 10px 0; }
+.ad-c > img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; display: block; }
+.ad-c .b { flex: 1; min-width: 0; }
+.ad-c .n { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 700; color: #F9FAFA; }
+.ad-c .n small { font-weight: 400; color: #8D9295; font-size: 12px; }
+.ad-c p { margin: 3px 0 0; font-size: 14px; line-height: 20px; color: #E1E3E4; }
+.ad-c .a { margin-top: 6px; display: flex; gap: 18px; font-size: 12px; font-weight: 700; color: #A4A9AD; }
+.ad-c .a button { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.ad-c .a svg { width: 16px; height: 16px; display: block; }
+.ad-c .a .on { color: #FF3B5C; }
+.ad-c .a .on svg path { fill: #FF3B5C; stroke: #FF3B5C; }
+.ad-c.fc { margin: 0 -8px; padding: 10px 8px; border-radius: 10px; background: rgba(247,255,26,.06); box-shadow: inset 0 0 0 1px rgba(247,255,26,.18); }
+.ad-c.fc .n > span { color: #F7FF1A; }
+.ad-c.rp { margin-left: 42px; }
+.ad-c.rp > img { width: 24px; height: 24px; }
+.ad-tag { display: inline-flex; align-items: center; height: 16px; padding: 0 5px; border-radius: 9999px; background: rgba(249,250,250,.12); color: #F7FF1A; font-size: 10px; font-weight: 700; letter-spacing: .1px; }
+/* poll, battle, prediction, quiz, leaderboard */
+.ad-q { margin: 0 0 12px; font-size: 16px; line-height: 21px; font-weight: 700; color: #F9FAFA; }
+.ad-o { position: relative; height: 48px; margin-top: 8px; border-radius: 12px; overflow: hidden; background: rgba(249,250,250,.06); display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; color: #F9FAFA; }
+.ad-o .f { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(249,250,250,.1); border-radius: 12px; }
+.ad-o.v .f { background: rgba(247,255,26,.22); }
+.ad-o > img { position: relative; width: 28px; height: 28px; object-fit: contain; display: block; }
+.ad-o > span { position: relative; flex: 1; }
+.ad-o > b { position: relative; font-size: 14px; }
+.ad-o .fc { position: relative; width: 20px; height: 20px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #F7FF1A; }
+.ad-bt { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 10px; }
+.ad-bt div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #F9FAFA; }
+.ad-bt img { width: 56px; height: 56px; object-fit: contain; display: block; }
+.ad-bt i { font-style: normal; font-size: 13px; color: #A4A9AD; }
+.ad-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+.ad-bar span { display: block; }
+.ad-pc { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; font-weight: 700; }
+.ad-sc { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 16px 12px; border-radius: 12px; background: rgba(249,250,250,.05); margin-top: 8px; }
+.ad-sc img { width: 40px; height: 40px; object-fit: contain; display: block; }
+.ad-sc b { font-size: 28px; line-height: 32px; color: #F9FAFA; letter-spacing: 1px; }
+.ad-sc small { display: block; text-align: center; font-size: 11px; color: #A4A9AD; margin-bottom: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.ad-ok { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,200,120,.12); color: #7CF0B8; font-size: 14px; font-weight: 700; text-align: center; }
+.ad-ring { width: 120px; height: 120px; margin: 8px auto 0; position: relative; }
+.ad-ring svg { width: 120px; height: 120px; display: block; transform: rotate(-90deg); }
+.ad-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; color: #F9FAFA; }
+.ad-ans { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.ad-ans span { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #080E12; background: #39D98A; }
+.ad-ans span.x { background: #FF5A5F; color: #F9FAFA; }
+.ad-lb { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 10px; border-radius: 10px; font-size: 14px; color: #F9FAFA; }
+.ad-lb > i { width: 20px; font-style: normal; font-weight: 700; color: #A4A9AD; text-align: center; }
+.ad-lb > img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: block; }
+.ad-lb > span { flex: 1; }
+.ad-lb > b { font-size: 14px; }
+.ad-lb.fc { background: rgba(247,255,26,.08); box-shadow: inset 0 0 0 1px rgba(247,255,26,.25); }
+.ad-lb.fc > span { color: #F7FF1A; font-weight: 700; }
+/* follow cards, profile previews */
+.ad-ent { display: flex; flex-direction: column; align-items: center; padding: 8px 0 4px; }
+.ad-ent .lg { width: 88px; height: 88px; border-radius: 20px; display: grid; place-items: center; overflow: hidden; }
+.ad-ent .lg img { width: 60px; height: 60px; object-fit: contain; display: block; }
+.ad-ent .lg.full img { width: 100%; height: 100%; object-fit: cover; }
+.ad-ent h3 { margin: 12px 0 2px; font-size: 20px; line-height: 26px; color: #F9FAFA; }
+.ad-ent small { font-size: 12px; color: #A4A9AD; }
+.ad-nx { margin-top: 16px; display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 8px; background: rgba(249,250,250,.04); box-shadow: inset 0 0 0 1px rgba(249,250,250,.1); }
+.ad-nx img { width: 96px; height: 54px; border-radius: 4px; object-fit: cover; display: block; flex: none; }
+.ad-nx b { display: block; font-size: 13px; line-height: 17px; color: #F9FAFA; }
+.ad-nx small { font-size: 12px; color: #A4A9AD; }
+.ad-big { width: 200px; height: 200px; margin: 8px auto 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 4px #0020DB, 0 16px 40px rgba(0,32,219,.45); }
+.ad-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ad-nk { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px 0 4px; font-size: 18px; font-weight: 700; }
+.ad-nk s { color: #858B93; font-weight: 400; }
+.ad-nk svg { width: 20px; height: 20px; display: block; }
+.ad-an { position: relative; margin-top: 4px; padding: 24px 16px 20px; border-radius: 16px; text-align: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 0, #F7C04A 0, #B86A10 55%, #3A2208 100%); }
+.ad-an img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; box-shadow: 0 0 0 4px rgba(255,255,255,.85); }
+.ad-an b { display: block; margin-top: 12px; font-size: 26px; line-height: 30px; color: #FFF; }
+.ad-an small { display: block; margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.85); }
+.ad-an i { position: absolute; width: 6px; height: 10px; border-radius: 1px; opacity: .9; }
+</style>
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
@@ -369,6 +473,8 @@ Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class
 <div class="p2-ar"><span class="ev tl" style="background:#0C2A6B"><img src="assets/influencer/futcrunch.jpg" alt=""></span><div class="tx"><div class="hd"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 2.6l2.8 2.8-7.8 7.8H2.8v-2.8z"/><path d="M9.2 4l2.8 2.8"/></svg><span>Changed nickname</span><i></i><span>2mo</span></div><p>Now known as Futcrunch</p><div class="ft"><span>Profile</span><i></i><span class="vw">View</span></div></div></div>
 <div class="p2-ar"><span class="ev tl" style="background:#F1A322"><img src="assets/influencer/futcrunch.jpg" alt=""></span><div class="tx"><div class="hd"><svg class="ic" viewBox="0 0 16 16" fill="none" stroke="#C5C7CA" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 5.3 5.2l5.5 5.5z"/><path d="M9.5 2.5c-.4 1.3.1 2.3 1.2 2.6M13.5 6.5c-1.3-.4-2.3.1-2.6 1.2M12 2.2v.6M13.8 4h.6"/></svg><span>DAZN anniversary</span><i></i><span>1y</span></div><p>1 year on DAZN 🎉</p><div class="ft"><span>Profile</span><i></i><span class="vw">View</span></div></div></div>
   </div></div>
+<div class="ad-dim" id="adDim"></div>
+<div class="ad-sh" id="adSh" role="dialog" aria-label="Activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div class="ad-bd" id="adB"></div></div>
 </section>
 <div class="home" style="z-index:7"></div>
 <script>
@@ -428,5 +534,64 @@ Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class
 </script>
 <script>(function(){var b=document.getElementById("bio");document.getElementById("bioMore").addEventListener("click",function(e){e.stopPropagation();b.classList.add("open");});document.getElementById("bioLess").addEventListener("click",function(e){e.stopPropagation();b.classList.remove("open");});})();</script>
 <script>(function(){var sh=document.getElementById("sheet");document.getElementById("actAll").addEventListener("click",function(e){e.stopPropagation();sh.querySelector("#actPage .ls").scrollTop=0;sh.classList.add("all");});document.getElementById("actBack").addEventListener("click",function(e){e.stopPropagation();sh.classList.remove("all");});var r=window.__fbReset;window.__fbReset=function(){if(r)r();sh.classList.remove("all");};document.getElementById("close").addEventListener("click",function(){setTimeout(function(){sh.classList.remove("all");},450);});})();</script>
+<script data-adrw>
+/* Latest activity rows: tap opens a drawer with that item (Ron). Content is fixed prototype data. */
+(function () {
+  var sh = document.getElementById("sheet"), body = document.getElementById("adB"), title = document.getElementById("adT");
+  var ME = "assets/influencer/futcrunch.jpg";
+  var HEART = '<svg viewBox="0 0 16 16"><path d="M8 13.6S2 10.2 2 6.1A3.1 3.1 0 0 1 8 4.9a3.1 3.1 0 0 1 6 1.2c0 4.1-6 7.5-6 7.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var PLAY = '<span class="pl"><svg viewBox="0 0 20 20"><path d="M6 3.5v13l11-6.5z" fill="#F9FAFA"/></svg></span>';
+  var BELL = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5V8a4.5 4.5 0 0 1 9 0v4.5l1.2 1.5H3.3z" stroke-linejoin="round"/><path d="M7.4 15.6a1.8 1.8 0 0 0 3.2 0" stroke-linecap="round"/></svg>';
+  var CHECK = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l3.2 3.2L14 5.8"/></svg>';
+  var SHARE = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.5 6 9 2.5 12.5 6M3.5 10v4.5h11V10"/></svg>';
+  function c(img, name, txt, t, likes, cls, tag) {
+    return '<div class="ad-c ' + (cls || "") + '"><img src="' + img + '" alt=""><div class="b"><div class="n"><span>' + name + '</span>' + (tag ? '<span class="ad-tag">CREATOR</span>' : "") + '<small>' + t + '</small></div><p>' + txt + '</p><div class="a"><button type="button" class="lk" data-n="' + likes + '">' + HEART + '<span>' + likes + '</span></button><span>Reply</span></div></div></div>';
+  }
+  function media(img, lb, live) { return '<div class="ad-media"><img src="' + img + '" alt="">' + (lb ? '<span class="lb' + (live ? " live" : "") + '">' + lb + '</span>' : "") + PLAY + '</div>'; }
+  function btn(label, icon, on, onLabel) { return '<button type="button" class="ad-btn' + (on ? " on" : "") + '"' + (onLabel ? ' data-tg="' + onLabel + '|' + label + '"' : "") + '>' + (icon || "") + '<span>' + label + '</span></button>'; }
+  function nextUp(img, t, m) { return '<div class="ad-nx"><img src="' + img + '" alt=""><div><b>' + t + '</b><small>' + m + '</small></div></div>'; }
+  var D = {
+    "Commented": ["Comments", function () { return '<p class="ad-sub">Getafe vs. Celta Vigo · LaLiga</p>' + c(ME, "Futcrunch", "Hope the referee doesn’t become the main character tonight", "1h", 1240, "fc", 1) + c("uploads/11.png", "Hikari", "Same. Last time it was 3 reds 😅", "58m", 86, "rp") + c("uploads/13.png", "Chihiro", "VAR is going to be busy", "52m", 41, "rp") + c("uploads/18.png", "Yu", "Getafe always make it spicy", "45m", 12); }],
+    "Reacted": ["Highlights", function () { return media("assets/img/activity-taylor.png", "Highlights") + '<p class="ad-t">Taylor vs. Pili: Full Event Highlights</p><p class="ad-m">Matchroom Boxing · 2d</p><div class="ad-row"><span class="p2-ar" style="display:contents"><span class="rx"><img src="assets/reactions/like.png" alt="" style="width:24px;height:24px"><img src="assets/reactions/happy.png" alt="" style="width:24px;height:24px;margin-left:-8px"></span></span><span>Futcrunch and 3.1K fans reacted</span></div>' + btn("Watch highlights"); }],
+    "Voted on a poll": ["Poll", function () { return '<p class="ad-sub">Barcelona vs. Real Madrid · Poll closed</p><p class="ad-q">Who wins El Clásico?</p>' +
+      '<div class="ad-o v"><span class="f" style="width:58%"></span><img src="assets/img/logo-barcelona.png" alt=""><span>Barcelona</span><img class="fc" src="' + ME + '" alt=""><b>58%</b></div>' +
+      '<div class="ad-o"><span class="f" style="width:31%"></span><img src="assets/img/logo-realmadrid.png" alt=""><span>Real Madrid</span><b>31%</b></div>' +
+      '<div class="ad-o"><span class="f" style="width:11%"></span><span style="padding-left:38px">Draw</span><b>11%</b></div><p class="ad-m" style="margin-top:12px;text-align:center">12.4K votes · Futcrunch voted Barcelona</p>'; }],
+    "Replied": ["Replies", function () { return '<p class="ad-sub">Chelsea vs. Arsenal · Premier League</p>' + c("uploads/19.png", "Marco", "Their keeper just saved the game 🙌", "3d", 310) + c(ME, "Futcrunch", "That save in the 89th minute was unreal 🧤", "3d", 892, "fc rp", 1) + c("uploads/14.png", "Lena", "Best save of the season so far", "3d", 54, "rp"); }],
+    "Made a prediction": ["Prediction", function () { return '<p class="ad-sub">Chelsea vs. Arsenal · Premier League</p><div class="ad-sc"><img src="assets/influencer/fz-fav.png" alt=""><div><small>Futcrunch predicted</small><b>2 - 1</b></div><img src="assets/icons/arsenal.svg" alt=""></div><div class="ad-sc"><img src="assets/influencer/fz-fav.png" alt=""><div><small>Final score</small><b>2 - 1</b></div><img src="assets/icons/arsenal.svg" alt=""></div><div class="ad-ok">Exact score! +50 points</div>'; }],
+    "Took part in a quiz": ["Quiz", function () { var a = [1,1,1,0,1,1,1,0,1,1].map(function (x, i) { return '<span' + (x ? "" : ' class="x"') + '>' + (i + 1) + '</span>'; }).join(""); return '<p class="ad-sub">Half-time quiz · LaLiga</p><div class="ad-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(249,250,250,.1)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F7FF1A" stroke-width="10" stroke-linecap="round" stroke-dasharray="261.4 326.7"/></svg><b>8/10</b></div><p class="ad-t" style="text-align:center">Top 12% of fans</p><div class="ad-ans">' + a + '</div>'; }],
+    "Reached the leaderboard": ["Leaderboard", function () { var r = [["1", "uploads/12.png", "Bessandro", "2,480"], ["2", "uploads/13.png", "Chihiro", "2,310"], ["3", ME, "Futcrunch", "2,295", 1], ["4", "uploads/11.png", "Hikari", "2,140"], ["5", "uploads/18.png", "Yu", "1,990"]]; return '<p class="ad-sub">Getafe vs. Celta Vigo · FanZone</p>' + r.map(function (x) { return '<div class="ad-lb' + (x[4] ? " fc" : "") + '"><i>' + x[0] + '</i><img src="' + x[1] + '" alt=""><span>' + x[2] + '</span><b>' + x[3] + '</b></div>'; }).join(""); }],
+    "Chose a team": ["Fan battle", function () { return '<p class="ad-sub">Chelsea vs. Arsenal · Premier League</p><div class="ad-bt"><div><img src="assets/influencer/fz-fav.png" alt="">Chelsea<i>Futcrunch’s team</i></div><div><img src="assets/icons/arsenal.svg" alt="">Arsenal<i>&nbsp;</i></div></div><div class="ad-bar"><span style="width:64%;background:#0020DB"></span><span style="flex:1;background:#DB0007"></span></div><div class="ad-pc"><span>64%</span><span>36%</span></div><p class="ad-m" style="margin-top:12px;text-align:center">8.2K fans chose a team</p>'; }],
+    "Watched live": ["Inter vs. Milan", function () { return media("assets/home/tile1.jpg", "FT") + '<p class="ad-t">Inter 2 - 1 Milan</p><p class="ad-m">Serie A · Watched live by Futcrunch · 1w</p>' + btn("Watch replay"); }],
+    "Watched a replay": ["Full replay", function () { return media("assets/home/tile3.jpg", "Replay") + '<p class="ad-t">Fiorentina vs. Juventus</p><p class="ad-m">Serie A · Full match · 1h 54m</p>' + btn("Watch replay"); }],
+    "Watched highlights": ["Highlights", function () { return media("assets/influencer/fz-rec2.jpg", "Highlights") + '<p class="ad-t">Seibu Lions vs. Nippon Ham</p><p class="ad-m">NPB 2026 · 6 min</p>' + btn("Watch highlights"); }],
+    "Set a reminder": ["Reminder", function () { return media("assets/influencer/fz-rec1.jpg", "Today 22:00") + '<p class="ad-t">Levante - Sevilla</p><p class="ad-m">La Liga 26/27 · Futcrunch set a reminder</p>' + btn("Remind me", BELL, false, "Reminder set"); }],
+    "Shared a fixture": ["Shared fixture", function () { return media("assets/home/tile5.jpg", "Sat 21:00") + '<p class="ad-t">Barcelona vs. Real Madrid</p><p class="ad-m">LaLiga · Shared by Futcrunch to FanZone</p>' + btn("Share", SHARE); }],
+    "Read an article": ["DAZN News", function () { return '<div class="ad-media"><img src="assets/fixture/hl3.jpg" alt=""></div><p class="ad-t">Five things we learned from El Clásico</p><p class="ad-m">DAZN News · 4 min read</p><p class="ad-p">A tactical masterclass, a breakout night for the academy and a goalkeeper in the form of his life. Here is what stood out from Saturday’s Clásico…</p>' + btn("Read article"); }],
+    "Premier League": ["Premier League", function () { return '<div class="ad-ent"><span class="lg" style="background:#37003C"><img src="assets/influencer/fz-w6.png" alt=""></span><h3>Premier League</h3><small>Competition · 2.1M followers</small></div>' + nextUp("assets/fixture/hl1.jpg", "Chelsea vs. Arsenal", "Next up · Sat 17:30") + btn("Follow", "", false, "Following"); }],
+    "Boxing": ["Boxing", function () { return '<div class="ad-ent"><span class="lg full" style="background:#242D33"><img src="assets/home/tile0.jpg" alt=""></span><h3>Boxing</h3><small>Sport · 860K followers</small></div>' + nextUp("assets/img/activity-taylor.png", "Taylor vs. Pili", "Next up · Sat 22:00") + btn("Follow", "", false, "Following"); }],
+    "Changed favorite team": ["Favorite team", function () { return '<div class="ad-ent"><span class="lg" style="background:#0020DB"><img src="assets/influencer/fz-fav.png" alt=""></span><h3>Chelsea</h3><small>Futcrunch’s favorite · since 1mo</small></div>' + nextUp("assets/fixture/hl1.jpg", "Chelsea vs. Arsenal", "Next up · Sat 17:30") + btn("Follow", "", false, "Following"); }],
+    "Updated avatar": ["New profile picture", function () { return '<div class="ad-big"><img src="' + ME + '" alt=""></div><p class="ad-m" style="margin-top:16px;text-align:center">Futcrunch updated their avatar · 1mo</p>'; }],
+    "Changed nickname": ["New nickname", function () { return '<div class="ad-big" style="width:120px;height:120px"><img src="' + ME + '" alt=""></div><div class="ad-nk"><s>Santi_10</s><svg viewBox="0 0 20 20" fill="none" stroke="#A4A9AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"/></svg><span>Futcrunch</span></div><p class="ad-m" style="text-align:center">Changed 2mo ago</p>'; }],
+    "DAZN anniversary": ["Anniversary", function () { var conf = ""; var col = ["#FFF", "#F7FF1A", "#FF5A5F", "#7CF0B8", "#9FD3FF"]; for (var i = 0; i < 18; i++) conf += '<i style="left:' + ((i * 37) % 100) + '%;top:' + ((i * 53) % 90) + '%;background:' + col[i % 5] + ';transform:rotate(' + (i * 47) + 'deg)"></i>'; return '<div class="ad-an">' + conf + '<img src="' + ME + '" alt=""><b>1 year on DAZN 🎉</b><small>Futcrunch joined in December 2025</small></div>'; }]
+  };
+  function key(row) { var v = (row.querySelector(".hd > span:not(.rx)") || {}).textContent || ""; return v === "Followed" ? (row.querySelector("p") || {}).textContent : v; }
+  function open(k) { var d = D[k]; if (!d) return; title.textContent = d[0]; body.innerHTML = d[1](); body.scrollTop = 0; sh.classList.add("ad"); }
+  function close() { sh.classList.remove("ad"); }
+  sh.addEventListener("click", function (e) {
+    var row = e.target.closest && e.target.closest(".p2-ar");
+    if (row && !row.closest("#adSh")) { e.stopPropagation(); open(key(row)); return; }
+    var lk = e.target.closest && e.target.closest("#adSh .lk");
+    if (lk) { var on = !lk.classList.contains("on"); lk.classList.toggle("on", on); lk.querySelector("span").textContent = (+lk.getAttribute("data-n") + (on ? 1 : 0)).toLocaleString("en-US"); return; }
+    var tg = e.target.closest && e.target.closest("#adSh .ad-btn[data-tg]");
+    if (tg) { var l = tg.getAttribute("data-tg").split("|"), n = !tg.classList.contains("on"); tg.classList.toggle("on", n); tg.querySelector("span").textContent = n ? l[0] : l[1]; var ic = tg.querySelector("svg"); if (ic && l[0] === "Reminder set") ic.outerHTML = n ? CHECK : BELL; }
+  }, true);
+  document.getElementById("adX").addEventListener("click", function (e) { e.stopPropagation(); close(); });
+  document.getElementById("adDim").addEventListener("click", function (e) { e.stopPropagation(); close(); });
+  document.getElementById("adGb").addEventListener("click", function (e) { e.stopPropagation(); close(); });
+  var r = window.__fbReset; window.__fbReset = function () { if (r) r(); close(); };
+  document.getElementById("close").addEventListener("click", function () { setTimeout(close, 450); });
+})();
+</script>
 </body>
 </html>
