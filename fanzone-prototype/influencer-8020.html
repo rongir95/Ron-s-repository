@@ -164,6 +164,75 @@ body.open .bub { opacity: 1; transform: none; }
 .fav small { font-size: 12px !important; letter-spacing: .12px; line-height: 1 !important; color: #B3B9BB !important; }
 .fav b { font-size: 16px !important; line-height: 1 !important; }
 </style>
+
+<style data-p2>
+/* Creator profile per Figma FanZone 80-20 300:167414 (Ron): Chelsea blue, About me, interests, recommended, most watched list */
+#sheet { background: linear-gradient(180deg, rgba(0,32,219,.6) 0, rgba(0,32,219,0) 224px), #0C161C; box-shadow: 0 -1px 0 rgba(249,250,250,.12); }
+#sheet .grab { top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
+#sheet .ib { background: rgba(255,255,255,.2); }
+#sheet .scr { padding: 60px 0 40px; }
+.p2-me { position: relative; display: flex; padding: 4px 16px 0; height: 100px; box-sizing: border-box; }
+.p2-av { position: relative; width: 96px; height: 96px; flex: none; }
+.p2-av::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: linear-gradient(180deg, rgba(0,32,219,0) 0, rgba(0,32,219,.7) 15%, #0020DB 100%); opacity: .7; filter: blur(40px); }
+.p2-av i { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 4px #0020DB; }
+.p2-av img { position: absolute; left: 8px; top: 8px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; display: block; background: #2EA8E0; }
+.p2-nm { position: relative; padding-top: 1px; display: flex; flex-direction: column; gap: 4px; }
+.p2-bub { position: relative; align-self: flex-start; height: 36px; box-sizing: border-box; padding: 12px; border-radius: 18px; background: linear-gradient(90deg, rgba(249,250,250,.6) 0, #F9FAFA 50%); box-shadow: inset 0 0 0 1px rgba(249,250,250,.2), 0 4px 14px rgba(0,0,0,.16), 0 1px 4px rgba(0,0,0,.12); color: #080E12; font-size: 12px; line-height: 12px; letter-spacing: .12px; white-space: nowrap; opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 0 100%; transition: opacity .3s ease .25s, transform .4s cubic-bezier(.3,1.4,.5,1) .25s; }
+body.open .p2-bub { opacity: 1; transform: none; }
+.p2-bub .tl { position: absolute; left: -16px; top: 9px; width: 28px; height: 24px; display: block; z-index: -1; }
+.p2-who { padding-left: 12px; display: flex; flex-direction: column; gap: 8px; }
+.p2-who h3 { margin: 0; padding-left: 4px; font-size: 20px; line-height: 26px; font-weight: 700; color: #F9FAFA; }
+.p2-lab { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; height: 20px; box-sizing: border-box; padding: 2px 6px 2px 4px; border-radius: 9999px; background: rgba(249,250,250,.12); color: #F7FF1A; font-size: 12px; font-weight: 700; letter-spacing: .12px; text-transform: uppercase; }
+.p2-lab .ci { width: 16px; height: 16px; display: block; }
+.p2-tf { display: flex; align-items: center; gap: 16px; padding: 12px 16px 12px 20px; margin-top: 16px; height: 56px; box-sizing: border-box; }
+.p2-fav { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.p2-fav .cr { position: relative; width: 32px; height: 32px; flex: none; }
+.p2-fav .cr img { width: 32px; height: 32px; display: block; }
+.p2-fav .cw { position: absolute; left: 8px; top: -14px; width: 16px; height: 16px; }
+.p2-fav .t { display: flex; flex-direction: column; gap: 6px; }
+.p2-fav small { font-size: 12px; line-height: 9px; letter-spacing: .12px; color: #C5C7CA; }
+.p2-fav b { font-size: 16px; line-height: 11px; font-weight: 700; color: #F9FAFA; }
+.p2-fl { display: flex; align-items: center; gap: 8px; }
+.p2-fs { display: flex; }
+.p2-fs > * { width: 32px; height: 32px; border-radius: 50%; margin-left: -12px; display: block; flex: none; -webkit-mask: radial-gradient(circle at -4px 16px, transparent 17px, #000 17.5px); mask: radial-gradient(circle at -4px 16px, transparent 17px, #000 17.5px); }
+.p2-fs > *:first-child { margin-left: 0; -webkit-mask: none; mask: none; }
+.p2-fs > span { -webkit-mask: none; mask: none; background: rgba(249,250,250,.12); display: grid; place-items: center; font-size: 12px; font-weight: 700; letter-spacing: .12px; color: #F9FAFA; }
+.p2-fl > b { font-size: 16px; font-weight: 700; color: #F9FAFA; }
+#sheet .bio { margin-top: 0; }
+#sheet .bio .ls { all: unset; display: none; margin-top: 8px; font-size: 12px; line-height: 15px; font-weight: 700; letter-spacing: .12px; color: #F9FAFA; cursor: pointer; }
+#sheet .bio .full { display: none; }
+#sheet .bio.open .short { display: none; }
+#sheet .bio.open .full { display: inline; }
+#sheet .bio.open .ls { display: inline-block; }
+.p2-sec { padding: 16px; }
+.p2-sec h4 { margin: 0 0 12px; font-size: 16px; line-height: 21px; font-weight: 400; color: #F8F8F8; }
+.p2-sec.rc h4, .p2-sec.wt h4 { margin-bottom: 8px; }
+.p2-chips { display: flex; gap: 8px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.p2-chip { flex: none; height: 32px; padding-right: 12px; border-radius: 9999px; background: rgba(249,250,250,.08); display: flex; align-items: center; gap: 2px; font-size: 14px; line-height: 21px; color: #F9FAFA; }
+.p2-chip > img, .p2-chip > svg { width: 24px; height: 24px; margin: 4px; display: block; border-radius: 50%; }
+.p2-rail { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.p2-card { flex: none; width: 312px; height: 91px; padding: 8px; box-sizing: border-box; border-radius: 8px; background: rgba(249,250,250,.04); box-shadow: inset 0 0 0 1px rgba(249,250,250,.1); display: flex; gap: 12px; }
+.p2-card > img { width: 132px; height: 75px; border-radius: 4px; object-fit: cover; display: block; flex: none; }
+.p2-card .d { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.p2-card .st { height: 24px; display: flex; align-items: center; justify-content: space-between; }
+.p2-card .lb { height: 20px; box-sizing: border-box; padding: 4px 6px; border-radius: 2px; background: #FFFA00; color: #080E12; font-size: 12px; line-height: 12px; font-weight: 700; text-transform: uppercase; }
+.p2-card .lb.live { background: #D12424; color: #F9FAFA; }
+.p2-card .ic { width: 24px; height: 24px; border-radius: 50%; background: rgba(249,250,250,.12); display: grid; place-items: center; }
+.p2-card .ic svg { width: 16px; height: 16px; display: block; }
+.p2-card b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 12px; line-height: 15px; letter-spacing: .12px; font-weight: 700; color: #F9FAFA; }
+.p2-card .one b { margin-top: 8px; }
+.p2-card small { display: block; margin-top: 2px; font-size: 12px; line-height: 15px; letter-spacing: .12px; color: #C5C7CA; }
+.p2-wl { display: flex; flex-direction: column; gap: 4px; }
+.p2-wi { height: 56px; padding: 8px 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; }
+.p2-wi .lg { width: 40px; height: 40px; border-radius: 8px; overflow: hidden; flex: none; }
+.p2-wi .lg img { width: 40px; height: 40px; display: block; }
+.p2-wi .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.p2-wi .tx b { font-size: 16px; line-height: 21px; font-weight: 400; color: #F8F8F8; }
+.p2-wi .tx small { font-size: 12px; line-height: 18px; color: #858B93; }
+.p2-fb { all: unset; box-sizing: border-box; height: 32px; padding: 0 12px; border-radius: 9999px; background: #F9FAFA; color: #080E12; font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; cursor: pointer; transition: background .2s ease, color .2s ease, transform .15s ease; }
+.p2-fb:active { transform: scale(.95); }
+.p2-fb.on { background: rgba(249,250,250,.1); color: #F9FAFA; }
+</style>
 </head>
 <body>
 <img class="status" src="assets/img/status-bar.svg" alt="">
@@ -198,47 +267,44 @@ body.open .bub { opacity: 1; transform: none; }
   <span class="ib l" aria-label="More"><svg viewBox="0 0 16 16" fill="#F9FAFA"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></span>
   <span class="ib r" id="close" role="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></span>
   <div class="scr">
-    <div class="idn">
-      <div class="pav"><img src="assets/influencer/futcrunch.jpg" alt=""></div>
-      <div class="bub">I make fun football videos ❤️</div>
-      <div class="who"><h3>Futcrunch</h3><p><span class="crt"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l1.9 1.4 2.3-.1.7 2.2 1.9 1.3-.7 2.2.7 2.2-1.9 1.3-.7 2.2-2.3-.1L8 15.2l-1.9-1.4-2.3.1-.7-2.2L1.2 10.4l.7-2.2-.7-2.2 1.9-1.3.7-2.2 2.3.1z" fill="#FFFA00"/><path d="M5.2 8.1l1.9 1.9 3.8-3.8" fill="none" stroke="#0C1114" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Creator</span></p></div>
+    <div class="p2-me">
+      <span class="p2-av"><i></i><img src="assets/influencer/futcrunch.jpg" alt=""></span>
+      <div class="p2-nm"><div class="p2-bub"><svg class="tl" viewBox="0 0 28 24" aria-hidden="true"><path d="M18 20C23.5228 20 28 15.5228 28 10C28 4.47714 23.5229 0 18 0C13.16 0 9.12352 3.43848 8.19922 8.00586C8.13305 8.0037 8.06669 8 8 8C4.68629 8 2 10.6863 2 14C2 17.3137 4.68629 20 8 20C9.67698 20 11.1925 19.3113 12.2812 18.2021C13.9021 19.3343 15.8729 20 18 20ZM2 24C3.10457 24 4 23.1046 4 22C4 20.8954 3.10457 20 2 20C0.895431 20 0 20.8954 0 22C0 23.1046 0.895431 24 2 24Z" fill="#F9FAFA"/></svg>I make fun football videos ❤️</div>
+        <div class="p2-who"><h3>Futcrunch</h3><span class="p2-lab"><svg class="ci" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.8065 7.1989C15.2559 6.31093 14.8964 5.24922 13.9975 4.78594C13.4882 4.52534 13.1286 4.04274 13.0187 3.49259C12.839 2.5274 11.9001 1.86143 10.8914 2.0062C10.3121 2.08342 9.73284 1.90003 9.31336 1.51396C8.58427 0.82868 7.41573 0.82868 6.68664 1.51396C6.26716 1.90969 5.68788 2.08342 5.10861 2.0062C4.09986 1.87108 3.16104 2.5274 2.98126 3.49259C2.88138 4.04274 2.52183 4.52534 2.00248 4.78594C1.1036 5.24922 0.74405 6.31093 1.19349 7.1989C1.45317 7.70079 1.45317 8.29921 1.19349 8.8011C0.74405 9.68907 1.1036 10.7508 2.00248 11.2141C2.51184 11.4747 2.8714 11.9573 2.98126 12.5074C3.16104 13.4726 4.09986 14.1386 5.10861 13.9938C5.68788 13.9166 6.26716 14.1 6.68664 14.486C7.41573 15.1713 8.58427 15.1713 9.31336 14.486C9.73284 14.0903 10.3121 13.9166 10.8914 13.9938C11.9001 14.1289 12.839 13.4726 13.0187 12.5074C13.1186 11.9573 13.4782 11.4747 13.9975 11.2141C14.8964 10.7508 15.2559 9.68907 14.8065 8.8011C14.5468 8.29921 14.5468 7.70079 14.8065 7.1989ZM7.47565 10.191C7.36579 10.2971 7.22597 10.3551 7.08614 10.3551C6.94631 10.3551 6.80649 10.2971 6.69663 10.191L5.03869 8.58876C4.92883 8.48259 4.86891 8.34747 4.86891 8.21234C4.86891 8.07722 4.92883 7.94209 5.03869 7.83592C5.25842 7.62358 5.598 7.62358 5.82771 7.83592L7.08614 9.05205L10.3121 5.93451C10.5318 5.72217 10.8714 5.72217 11.1011 5.93451C11.211 6.04068 11.2709 6.1758 11.2709 6.31093C11.2709 6.44605 11.211 6.58118 11.1011 6.68735L7.47565 10.191Z" fill="#F7FF1A"/></svg>Creator</span></div></div>
     </div>
-    <div class="flw"><button type="button" class="fb" id="fb"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5 7 13l7.5-8"/></svg><span id="fbt">Follow Futcrunch</span></button>
-      <div class="ct"><span>Following <b>263</b> fans</span><i></i><span>Followed by <b id="fby">48,216</b> Fans</span></div></div>
-    <div class="tf">
-      <div class="mf"><span class="cr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5 1 5l4 3.2L8 2.5l3 5.7L15 5l-1 8.5z" fill="#F5B800"/></svg><i style="background:#A50044"><img src="assets/img/logo-barcelona.png" alt=""></i></span><span class="t"><small>Favorite</small><b>Barcelona</b></span></div>
-      <div class="fl"><span class="fs"><i style="background:#034694"><img src="assets/img/logo-chelsea.png" alt=""></i><i style="background:#A50044"><img src="assets/img/logo-barcelona.png" alt=""></i><i class="n">+3</i></span><b>Following</b></div>
+    <div class="p2-tf">
+      <div class="p2-fav"><span class="cr"><img src="assets/influencer/fz-fav.png" alt=""><svg class="cw" viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="p2cw" x1="1" y1="8" x2="15" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#F2AF3D"/><stop offset="1" stop-color="#FBED7D"/></linearGradient></defs><path d="M1.5 4.2 5 7.2 8 2.2l3 5 3.5-3-1.1 8.3H2.6z" fill="url(#p2cw)"/></svg></span><span class="t"><small>Favorite</small><b>Chelsea</b></span></div>
+      <div class="p2-fl"><span class="p2-fs"><img src="assets/influencer/fz-fav.png" alt=""><img src="assets/influencer/fz-intBarca.png" alt=""><span>+3</span></span><b>Following</b></div>
     </div>
-    <div class="bio" id="bio"><h4>About me</h4><div class="bx"><p class="tx">Hola! 👋 I’m Santiago, the face of football - fan - favorite Futcrunch. In 2019, I set off on a mission to build the most -subscribed, most-viewed football channel in the world. So far, it’s looked like:
+    <div class="bio" id="bio"><h4>About me</h4><div class="bx"><p class="tx"><span class="short">Hola! 👋 I’m Santiago, the face of football - fan - favorite Futcrunch. In 2019, I set off on a mission to build the most -subscribed, most-viewed football channel in the world. So far, it’s looked like:
 Starting the Futcrunch channel on Instagram in 2019, racking up 223k followers.
-Moving to TikTok, gaining 1.2M followers by March 2023.
-Twitch streaming in 2020, finishing with 176k followers.
-Heading all in on YouTube, hitting 1M subs in March 2023.
-And we’re only getting started.
+Moving to TikTok, gaining 1.2M followers by March 2023.</span><span class="full">Hola! 👋 I’m Santiago, the face of football - fan - favorite Futcrunch. In 2019, I set off on a mission to build the most -subscribed, most-viewed football channel in the world.
 
-Myself and Futcrunch’s sick team - Ricardo, Moises &amp; Luis - are throwing all the passion we’ve got into upping the quality of our content and the reach of our channel.
+223k followers on Instagram, 1.2M on TikTok and 1M subs on YouTube, and we’re only getting started.
 
-I’ll be sharing the lessons we learn during our football takeover &amp; the day-to-day fun of it all here. Why not tag along? 👀
-
-YouTube: youtube.com/@futcrunch
-TikTok: tiktok.com/@futcrunch
-Instagram: instagram.com/futcrunch
-
-Now, I’ll see you down the feed. Adiós!</p><button type="button" class="mo" id="bioMore">… more</button></div></div>
-    <div class="sec">Interests you share with Futcrunch</div>
-    <div class="chips">
-      <span class="chip"><img src="assets/img/logo-barcelona.png" alt="">F.C. Barcelona</span>
-      <span class="chip"><img src="assets/mycard/tile-inter.png" alt="">Inter Milan</span>
-      <span class="chip"><img src="assets/img/in-football.png" alt="">Football</span>
-      <span class="chip"><img src="assets/img/in-laliga.png" alt="">LaLiga</span>
-    </div>
-    <div class="sec">Recommended for both</div>
-    <div class="cards">
-      <div class="card"><img class="t" src="assets/home/tile0.jpg" alt=""><div><span class="when">TODAY 22:00</span><b>1. FC Köln - Gladbach</b><small>Bundesliga</small></div><span class="bell"><img src="assets/icons/reminder.svg" alt="" width="16" height="16"></span></div>
-      <div class="card"><img class="t" src="assets/home/tile4.jpg" alt=""><div><span class="when">SAT 18:30</span><b>Barcelona - Real Madrid</b><small>LaLiga</small></div><span class="bell"><img src="assets/icons/reminder.svg" alt="" width="16" height="16"></span></div>
-    </div>
-    <div class="sec">Futcrunch's most watched</div>
-    <div class="mw"><img src="assets/home/tile1.jpg" alt=""><img src="assets/home/tile3.jpg" alt=""><img src="assets/home/tile5.jpg" alt=""></div>
+Now, I’ll see you down the feed. Adiós!</span></p><button type="button" class="mo" id="bioMore">… more</button></div><button type="button" class="ls" id="bioLess">Show less</button></div>
+    <div class="p2-sec"><h4>Interests you share with Futcrunch</h4><div class="p2-chips">
+      <span class="p2-chip"><img src="assets/influencer/fz-intBarca.png" alt="">Barcelona</span>
+      <span class="p2-chip"><img src="assets/influencer/fz-intPL.png" alt="">Premier League</span>
+      <span class="p2-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2871 9.11816C13.5158 9.1487 13.7207 9.28338 13.8379 9.48633L15.0547 11.5928C15.1886 11.8247 15.1884 12.1108 15.0547 12.3428L13.8379 14.4502C13.704 14.6819 13.4561 14.8249 13.1885 14.8252H10.7539C10.4862 14.8251 10.2385 14.682 10.1045 14.4502L8.8877 12.3428C8.75381 12.1107 8.75367 11.8248 8.8877 11.5928L10.1045 9.48633C10.2385 9.25459 10.4862 9.11141 10.7539 9.11133H13.1885L13.2871 9.11816Z" fill="#F9FAFA"/><path d="M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM12 4C11.1612 4 10.3525 4.12877 9.59277 4.36816L8.6416 6.42871H8.63086C8.46493 6.78106 8.12274 7.02973 7.73926 7.07129L5.50977 7.32422C4.58126 8.61077 4.02676 10.1836 4.00293 11.8857L5.67578 13.4082L5.68555 13.4189C5.97581 13.6781 6.10082 14.0822 6.02832 14.4658L5.56445 16.751C6.50753 18.0263 7.8202 19.0105 9.34473 19.5469L11.4209 18.376C11.7631 18.179 12.1783 18.179 12.5205 18.376L14.6172 19.5596C16.1448 19.0308 17.463 18.0542 18.4121 16.7842L17.9443 14.4561H17.9346C17.862 14.0724 17.986 13.6778 18.2764 13.4082L19.9951 11.835C19.9612 10.1603 19.4143 8.61311 18.5029 7.34277L16.1504 7.07129C15.7565 7.02983 15.4248 6.78106 15.2588 6.42871L14.2852 4.33301C13.5609 4.11747 12.7942 4 12 4Z" fill-rule="evenodd" fill="#F9FAFA"/></svg>Football</span>
+      <span class="p2-chip"><svg viewBox="0 0 24 24" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.4876 4.1024C11.9487 2.64134 14.2475 2.59025 15.6371 3.96958L20.0305 8.36298C21.42 9.75252 21.3587 12.0514 19.9079 13.5125L15.3714 18.0489C14.2271 19.1932 12.4289 19.2341 11.3459 18.1511C8.79155 15.5968 6.8605 13.6657 4.29598 11.1114C4.11207 10.6823 2.78383 8.66949 4.70466 6.73844L6.23725 5.20586C7.33049 4.11262 8.74046 3.75501 9.78262 4.79717C10.8248 5.83933 10.457 7.2493 9.36371 8.34254L8.51569 9.19057"/><path d="M8.86299 20.5411L3.4683 15.1567C2.80418 14.4925 2.79397 13.5423 3.37635 12.9702C3.85656 12.49 4.88849 11.693 5.34827 12.1426L11.8771 18.6714C12.3368 19.1311 11.5297 20.1631 11.0495 20.6433C10.5488 21.1439 9.52711 21.2155 8.86299 20.5513V20.5411Z"/><path d="M19.9085 13.5126C18.8153 14.6058 17.0885 14.6467 16.0464 13.6147L12.9199 10.4883"/></svg>Boxing</span>
+    </div></div>
+    <div class="p2-sec rc"><h4>Recommended for both</h4><div class="p2-rail">
+      <div class="p2-card"><img src="assets/influencer/fz-rec1.jpg" alt=""><div class="d"><div class="st"><span class="lb">Today 22:00</span><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.00077 14.0392C7.69077 14.0392 7.38078 13.9592 7.12078 13.7992C6.85078 13.6392 6.63078 13.4192 6.47078 13.1492C6.28078 12.8192 6.39078 12.3892 6.73078 12.1892C7.06078 11.9992 7.49078 12.1092 7.69078 12.4492C7.72078 12.5092 7.77078 12.5492 7.83078 12.5892C7.94078 12.6492 8.09078 12.6492 8.20078 12.5892C8.25078 12.5592 8.30078 12.5092 8.34078 12.4492C8.53078 12.1192 8.96078 11.9992 9.30078 12.1992C9.63078 12.3892 9.75078 12.8192 9.55078 13.1592C9.39078 13.4292 9.17078 13.6492 8.90078 13.8092C8.63078 13.9692 8.32078 14.0492 8.01078 14.0492L8.00077 14.0392Z" fill="#F9FAFA"/><path d="M3.71078 11.3592C3.47078 11.3592 3.24078 11.2892 3.04078 11.1592C2.84078 11.0292 2.68078 10.8392 2.58078 10.6192C2.48078 10.3992 2.45078 10.1592 2.49078 9.91922C2.53078 9.67922 2.64078 9.45922 2.80078 9.28922C2.80078 9.28922 2.80078 9.27922 2.82078 9.26922C3.47078 8.59922 4.09078 7.95922 4.09078 5.82922C4.09078 4.77922 4.50078 3.79922 5.24078 3.05922C6.72078 1.57922 9.30078 1.57922 10.7708 3.05922C11.5108 3.79922 11.9208 4.77922 11.9208 5.82922C11.9208 7.95922 12.5408 8.58922 13.1908 9.26922C13.3708 9.46922 13.4708 9.67922 13.5108 9.91922C13.5508 10.1592 13.5108 10.3992 13.4208 10.6192C13.3208 10.8392 13.1708 11.0192 12.9608 11.1592C12.7508 11.2992 12.5308 11.3592 12.2908 11.3592H3.71078ZM8.00077 3.32922C7.33077 3.32922 6.70078 3.58922 6.22078 4.06922C5.74078 4.54922 5.48078 5.17922 5.48078 5.84922C5.48078 8.23922 4.75078 9.25922 4.07078 9.99922L11.8908 9.97922C11.2108 9.24922 10.5008 8.22922 10.5008 5.85922C10.5008 5.18922 10.2408 4.55922 9.76078 4.07922C9.28078 3.59922 8.67077 3.32922 8.00077 3.32922Z" fill="#F9FAFA"/></svg></span></div><div class="one"><b>Levante - Sevilla</b><small>La Liga 26/27</small></div></div></div>
+      <div class="p2-card"><img src="assets/influencer/fz-rec2.jpg" alt=""><div class="d"><div class="st"><span class="lb live">Live</span><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6c0 .5.55.8.97.53l7.2-4.8a.63.63 0 0 0 0-1.06l-7.2-4.8A.63.63 0 0 0 5 3.2z" fill="#F9FAFA"/></svg></span></div><div><b>Seibu Lions vs Nippon Ham (Pacific League Climax Series First Stage)</b><small>NPB 2026</small></div></div></div>
+    </div></div>
+    <div class="p2-sec wt"><h4>Futcrunch’s most watched</h4><div class="p2-wl">
+      <div class="p2-wi"><span class="lg" style="background:#8727E2"><img src="assets/influencer/fz-w1.png" alt=""></span><span class="tx"><b>Fiorentina</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#00239C"><img src="assets/influencer/fz-w2.png" alt=""></span><span class="tx"><b>Inter Milan</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#FFFFFF"><img src="assets/influencer/fz-w3.png" alt=""></span><span class="tx"><b>Serie A</b><small>Football</small></span><button type="button" class="p2-fb on">Following</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#DB0007"><img src="assets/influencer/fz-w4.png" alt=""></span><span class="tx"><b>Arsenal</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#FFCF01"><img src="assets/influencer/fz-w5.png" alt=""></span><span class="tx"><b>Parma Calcio</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#37003C"><img src="assets/influencer/fz-w6.png" alt=""></span><span class="tx"><b>Premier League</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#FFFFFF"><img src="assets/influencer/fz-w7.png" alt=""></span><span class="tx"><b>LaLiga</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#FFFFFF"><img src="assets/influencer/fz-w8.png" alt=""></span><span class="tx"><b>Bundesliga</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#085FFF"><img src="assets/influencer/fz-w9.png" alt=""></span><span class="tx"><b>Ligue 1</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+      <div class="p2-wi"><span class="lg" style="background:#00004B"><img src="assets/influencer/fz-w10.png" alt=""></span><span class="tx"><b>Champions League</b><small>Football</small></span><button type="button" class="p2-fb">Follow</button></div>
+    </div></div>
   </div>
 </section>
 <div class="home" style="z-index:7"></div>
@@ -248,11 +314,11 @@ Now, I’ll see you down the feed. Adiós!</p><button type="button" class="mo" i
   function open(on) { b.classList.toggle("open", on); }
   function reset() { T.forEach(clearTimeout); T = []; open(false); cr.classList.remove("ping"); if (window.__fbReset) __fbReset(); }
   cr.addEventListener("click", function () { open(true); });
-  // Follow the creator: you tap it; the count goes up by one
-  (function () { var fb = document.getElementById("fb"), n = document.getElementById("fby"), base = 48216;
-    function set(on) { fb.classList.toggle("on", on); document.getElementById("fbt").textContent = on ? "Following" : "Follow Futcrunch"; n.textContent = (base + (on ? 1 : 0)).toLocaleString("en-US"); n.classList.remove("tick"); void n.offsetWidth; if (on) n.classList.add("tick"); }
-    fb.addEventListener("click", function () { set(!fb.classList.contains("on")); });
-    window.__fbReset = function () { set(false); n.classList.remove("tick"); }; })();
+  // Follow on the most-watched rows: you tap it (Follow <-> Following)
+  (function () { var bs = [].slice.call(document.querySelectorAll(".p2-fb")), init = bs.map(function (x) { return x.classList.contains("on"); });
+    function set(x, on) { x.classList.toggle("on", on); x.textContent = on ? "Following" : "Follow"; }
+    bs.forEach(function (x) { x.addEventListener("click", function () { set(x, !x.classList.contains("on")); }); });
+    window.__fbReset = function () { bs.forEach(function (x, i) { set(x, init[i]); }); var bio = document.getElementById("bio"); if (bio) bio.classList.remove("open"); }; })();
   document.getElementById("close").addEventListener("click", function () { open(false); });
   document.getElementById("scrim").addEventListener("click", function () { open(false); });
   var start = /[?&]v=profile/.test(location.search) ? "profile" : "chat";
@@ -297,6 +363,6 @@ Now, I’ll see you down the feed. Adiós!</p><button type="button" class="mo" i
     setTimeout(function () { if (there(x, r)) close(x); }, 350); }, true);
 })();
 </script>
-<script>(function(){var b=document.getElementById("bio");document.getElementById("bioMore").addEventListener("click",function(e){e.stopPropagation();b.classList.add("open");});b.querySelector(".tx").addEventListener("click",function(){if(b.classList.contains("open"))b.classList.remove("open");});})();</script>
+<script>(function(){var b=document.getElementById("bio");document.getElementById("bioMore").addEventListener("click",function(e){e.stopPropagation();b.classList.add("open");});document.getElementById("bioLess").addEventListener("click",function(e){e.stopPropagation();b.classList.remove("open");});})();</script>
 </body>
 </html>
