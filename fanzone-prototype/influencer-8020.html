@@ -143,6 +143,16 @@ body.open .bub { opacity: 1; transform: none; }
 .panel { top: 282px !important; }  /* the FanZone drawer starts where the profile sheet does: same gap under the stream */
 .panel .head { margin-top: 0 !important; }
 .crt .ci { width: 15px; height: 15px; display: block; flex: none; }
+/* About me: the creator's bio, 3 lines with a fade and "… more" (Figma Influencer support 13454:86427) */
+.bio { padding: 8px 16px; margin-top: 4px; display: flex; flex-direction: column; gap: 8px; }
+.bio h4 { margin: 0; font-size: 16px; line-height: 21px; font-weight: 400; color: #F8F8F8; }
+.bio .bx { position: relative; }
+.bio .tx { margin: 0; font-size: 12px; line-height: 152%; color: #C5C7CA; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  -webkit-mask: linear-gradient(#000,#000) 0 0/100% 36.48px no-repeat, linear-gradient(90deg,#000 62%,transparent 87%) 0 36.48px/100% 18.24px no-repeat;
+          mask: linear-gradient(#000,#000) 0 0/100% 36.48px no-repeat, linear-gradient(90deg,#000 62%,transparent 87%) 0 36.48px/100% 18.24px no-repeat; }
+.bio .mo { all: unset; position: absolute; right: 0; bottom: 0; font-size: 12px; line-height: 18.24px; font-weight: 700; color: #F9FAFA; cursor: pointer; }
+.bio.open .tx { display: block; -webkit-line-clamp: none; -webkit-mask: none; mask: none; }
+.bio.open .mo { display: none; }
 </style>
 <style data-favfix>
 /* Favorite as on the FanZone fan card: crest in a club-colour circle, the crown above it (Ron) */
@@ -199,6 +209,22 @@ body.open .bub { opacity: 1; transform: none; }
       <div class="mf"><span class="cr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5 1 5l4 3.2L8 2.5l3 5.7L15 5l-1 8.5z" fill="#F5B800"/></svg><i style="background:#A50044"><img src="assets/img/logo-barcelona.png" alt=""></i></span><span class="t"><small>Favorite</small><b>Barcelona</b></span></div>
       <div class="fl"><span class="fs"><i style="background:#034694"><img src="assets/img/logo-chelsea.png" alt=""></i><i style="background:#A50044"><img src="assets/img/logo-barcelona.png" alt=""></i><i class="n">+3</i></span><b>Following</b></div>
     </div>
+    <div class="bio" id="bio"><h4>About me</h4><div class="bx"><p class="tx">Hola! 👋 I’m Santiago, the face of football - fan - favorite Futcrunch. In 2019, I set off on a mission to build the most -subscribed, most-viewed football channel in the world. So far, it’s looked like:
+Starting the Futcrunch channel on Instagram in 2019, racking up 223k followers.
+Moving to TikTok, gaining 1.2M followers by March 2023.
+Twitch streaming in 2020, finishing with 176k followers.
+Heading all in on YouTube, hitting 1M subs in March 2023.
+And we’re only getting started.
+
+Myself and Futcrunch’s sick team - Ricardo, Moises &amp; Luis - are throwing all the passion we’ve got into upping the quality of our content and the reach of our channel.
+
+I’ll be sharing the lessons we learn during our football takeover &amp; the day-to-day fun of it all here. Why not tag along? 👀
+
+YouTube: youtube.com/@futcrunch
+TikTok: tiktok.com/@futcrunch
+Instagram: instagram.com/futcrunch
+
+Now, I’ll see you down the feed. Adiós!</p><button type="button" class="mo" id="bioMore">… more</button></div></div>
     <div class="sec">Interests you share with Futcrunch</div>
     <div class="chips">
       <span class="chip"><img src="assets/img/logo-barcelona.png" alt="">F.C. Barcelona</span>
@@ -271,5 +297,6 @@ body.open .bub { opacity: 1; transform: none; }
     setTimeout(function () { if (there(x, r)) close(x); }, 350); }, true);
 })();
 </script>
+<script>(function(){var b=document.getElementById("bio");document.getElementById("bioMore").addEventListener("click",function(e){e.stopPropagation();b.classList.add("open");});b.querySelector(".tx").addEventListener("click",function(){if(b.classList.contains("open"))b.classList.remove("open");});})();</script>
 </body>
 </html>
