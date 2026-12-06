@@ -4771,7 +4771,7 @@ class Component extends DCLogic {
         if (d.fz === "sync") this._pinSynced = true;
         if (this._pinSynced && !(this._pinAt && Date.now() - this._pinAt < 1500)) { this._pinAt = Date.now(); this.pinBeat(); }
       }
-      if (d && d.fz === "fancard" && d.name) { this.openFanCard(String(d.name).slice(0, 40), String(d.avatar || "").slice(0, 120)); return; }
+      if (d && d.fz === "fancard" && d.name) { const av = String(d.avatar || ""); this.openFanCard(String(d.name).slice(0, 40), /^data:image\//.test(av) ? av.slice(0, 4000000) : av.slice(0, 1000)); return; }  // a published page sends its photos as data: URIs, keep them whole
       if (d && d.fz === "quiz") { if (d.on) this.startQuiz(); else this.closeQuiz(); return; }
       if (!d || d.fz !== "poll") return;
       if (d.on) { this._pollKind = (d.kind === "current" || d.kind === "v3") ? d.kind : "v2"; if (this.state.pinExpanded) this.setState({ pinExpanded: false }); this.pollStart(); } else this.pollEnd();
@@ -5574,7 +5574,8 @@ class Component extends DCLogic {
     if (i >= 0) return i;
     let h = 0; for (let k = 0; k < name.length; k++) h = (h * 31 + name.charCodeAt(k)) >>> 0;
     const team = h % 2 ? "bayern" : "bvb";
-    const img = item.img ? (item.img.indexOf("/") >= 0 ? item.img : "assets/avatars/" + item.img + ".png") : "";
+    const POOL = ["uploads/11.png", "uploads/12.png", "uploads/13.png", "uploads/14.png", "uploads/18.png", "uploads/19.png", "assets/avatars/avatar1.png", "assets/avatars/avatar2.png", "assets/avatars/avatar3.png", "assets/avatars/avatar4.png", "assets/avatars/avatar5.png", "assets/avatars/avatar6.png", "assets/avatars/avatar7.png"];
+    const img = item.img ? (item.img.indexOf("/") >= 0 || /^data:/.test(item.img) ? item.img : "assets/avatars/" + item.img + ".png") : POOL[h % POOL.length];  // every fan has a photo (Ron)
     const F = ["barcelona", "realmadrid", "mancity", "chelsea", "juventus", "inter"];
     // chat / comment fans get a join date spread over the four tenure ranks (New, 3+ months, 6+ months, 1+ year)
     OTHER_PROFILES.push({ name, since: TEN_SINCE[(h >> 2) % 4], avatar: img, initial: img ? "" : name.charAt(0).toUpperCase(), second: "bundesliga", status: fanStatusFor(team, h), team,
