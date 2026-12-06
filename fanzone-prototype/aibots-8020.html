@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>AI bots</title>
+<!-- New: AI bots. A bot posts in the FanZone chat and in comments, following the match (kick-off prompt, goals, cards, half-time, full-time).
+     It has a bot avatar and an "AI" label next to its name. Tap the bot to open its profile (Other Profile layout, no Follow or DM).
+     ?v=chat (default) FanZone chat · ?v=comments comments on a moment · ?v=profile the bot's profile open -->
+<style>
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Rg.ttf") format("truetype"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "DAZN Oscine"; src: url("uploads/DAZN_Oscine_Bd.ttf") format("truetype"); font-weight: 600 800; font-display: swap; }
+html, body { margin: 0; height: 100%; background: #000; }
+body { width: 375px; height: 812px; position: relative; overflow: hidden; font-family: "DAZN Oscine", sans-serif; color: #F9FAFA; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; }
+.status { position: absolute; left: 0; top: 0; width: 375px; display: block; z-index: 2; }
+.video { position: absolute; left: 0; top: 62px; width: 375px; height: 212px; object-fit: cover; display: block; background: #000; }
+.home { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #F9FAFA; z-index: 9; }
+
+/* FanZone panel */
+.panel { position: absolute; left: 0; right: 0; top: 282px; bottom: 0; background: #080E12; display: flex; flex-direction: column; }
+.head { flex: none; position: relative; height: 48px; background: #1B2326; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.2); }
+.head .l { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 16px; }
+.head .r { position: absolute; right: 16px; top: 0; bottom: 0; display: flex; align-items: center; }
+.head .sep { width: 1px; height: 17px; margin: 0 15px 0 10px; background: rgba(249,250,250,.6); }
+.chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 0 16px 16px; -webkit-mask-image: linear-gradient(transparent 0, #000 36px); mask-image: linear-gradient(transparent 0, #000 36px); }
+.chat > * { flex-shrink: 0; }
+.msg { display: flex; gap: 12px; align-items: flex-start; }
+.msg .av { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; }
+.msg .av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.msg .nm { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; line-height: 20px; }
+.msg .tx { margin-top: 2px; font-size: 14px; line-height: 1.5; color: #E1E3E4; }
+
+/* the bot: its own avatar, an AI label, and a light tint so it reads as separate without taking over */
+.bav { display: block; width: 100%; height: 100%; }
+.ai { display: inline-flex; align-items: center; gap: 2px; height: 18px; box-sizing: border-box; padding: 0 6px 0 4px; border-radius: 9999px; background: rgba(140,112,255,.2); color: #C9BCFF; font-size: 11px; font-weight: 700; letter-spacing: .12px; line-height: 1; }
+.ai svg { width: 12px; height: 12px; display: block; }
+.msg.bot { margin: 0 -8px; padding: 8px; border-radius: 12px; background: linear-gradient(90deg, rgba(140,112,255,.1), rgba(140,112,255,.03)); box-shadow: inset 2px 0 0 rgba(140,112,255,.55); }
+.msg.bot .av, .msg.bot .nm b { cursor: pointer; }
+.msg.bot .tx { color: #D7D9DB; }
+.ctx { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(249,250,250,.08); color: #F9FAFA; font-size: 11px; font-weight: 700; line-height: 16px; vertical-align: 1px; white-space: nowrap; }
+.ctx.gl { background: rgba(0,200,120,.18); color: #7CF0B8; }
+.ctx.yc i { width: 7px; height: 10px; border-radius: 1px; background: #FFD400; display: block; }
+.ping { animation: ping 1.6s ease-out 2; border-radius: 50%; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(140,112,255,.7); } 100% { box-shadow: 0 0 0 10px rgba(140,112,255,0); } }
+
+.bar { flex: none; position: relative; padding: 8px 12px 34px; }
+.compose { display: flex; align-items: center; gap: 12px; }
+.me { width: 40px; height: 40px; flex: none; }
+.me svg { display: block; width: 40px; height: 40px; }
+.compose .in { flex: 1 1 0; min-width: 0; height: 57px; box-sizing: border-box; border-radius: 24px; background: #242D33; border: 1px solid #3D4549; padding: 16px 12px; gap: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 16px; color: #CED0D2; }
+.compose .in img { width: 24px; height: 24px; display: block; flex: none; }
+.trx { all: unset; flex: none; width: 38px; height: 44px; display: flex; align-items: center; justify-content: center; }
+.trx img { width: 34px; height: 34px; display: block; object-fit: contain; }
+
+/* comments on a moment */
+.cm { position: absolute; left: 0; right: 0; top: 282px; bottom: 0; background: #0C161C; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14); display: none; flex-direction: column; }
+body.cmv .cm { display: flex; }
+body.cmv .panel { display: none; }
+.cm .hd { flex: none; padding: 14px 16px 12px; border-bottom: 1px solid rgba(249,250,250,.08); display: flex; align-items: center; justify-content: space-between; }
+.cm .hd b { font-size: 16px; line-height: 20px; }
+.cm .hd b span { color: #8D9295; font-weight: 400; margin-left: 4px; }
+.cm .hd small { display: block; margin-top: 2px; font-size: 12px; color: #A4A9AD; }
+.cm .hd .x { width: 20px; height: 20px; display: block; }
+.cl { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 12px; }
+.cl::-webkit-scrollbar { display: none; }
+.c { display: flex; gap: 10px; padding: 10px 0; }
+.c .av { flex: none; width: 32px; height: 32px; border-radius: 50%; overflow: hidden; }
+.c .av img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.c .bd { flex: 1; min-width: 0; }
+.c .nm { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 700; }
+.c .nm small { font-weight: 400; color: #8D9295; font-size: 12px; }
+.c p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: #E1E3E4; }
+.c .ac { margin-top: 6px; display: flex; align-items: center; gap: 18px; font-size: 12px; color: #A4A9AD; }
+.c .ac button { all: unset; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-weight: 700; }
+.c .ac .lk svg { width: 16px; height: 16px; display: block; transition: transform .2s cubic-bezier(.3,1.7,.5,1); }
+.c .ac .lk.on { color: #FF3B5C; }
+.c .ac .lk.on svg { transform: scale(1.15); }
+.c .ac .lk.on svg path { fill: #FF3B5C; stroke: #FF3B5C; }
+.c.bot .nm b { cursor: pointer; }
+.c.bot .av { cursor: pointer; }
+.c.bot > .bd > p { padding: 8px 10px; margin-top: 6px; border-radius: 4px 12px 12px 12px; background: linear-gradient(90deg, rgba(140,112,255,.12), rgba(140,112,255,.04)); }
+.rp { margin-left: 42px; }
+.rp .c { padding: 8px 0; }
+.rp .c .av { width: 24px; height: 24px; }
+.mine { animation: mine .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes mine { from { opacity: 0; transform: translateY(8px); } }
+.cbar { flex: none; padding: 8px 12px 34px; border-top: 1px solid rgba(249,250,250,.08); }
+.rto { display: none; align-items: center; justify-content: space-between; padding: 0 4px 8px; font-size: 12px; color: #A4A9AD; }
+.rto b { color: #F9FAFA; }
+.rto button { all: unset; cursor: pointer; width: 18px; height: 18px; display: grid; place-items: center; }
+.cbar.re .rto { display: flex; }
+.cbar .compose .in { height: 48px; padding: 0 6px 0 16px; }
+.snd { all: unset; width: 36px; height: 36px; border-radius: 50%; background: #F9FAFA; display: grid; place-items: center; cursor: pointer; flex: none; opacity: .35; transition: opacity .2s ease; }
+.cbar.re .snd { opacity: 1; }
+.snd svg { width: 16px; height: 16px; display: block; }
+
+/* the bot's profile: the Other Profile layout (as on the creator profile) */
+.scrim { position: absolute; inset: 0; z-index: 5; display: none; }
+body.open .scrim { display: block; }
+.sheet { position: absolute; left: 0; right: 0; top: 282px; bottom: 0; z-index: 6; border-radius: 16px 16px 0 0; overflow: hidden; background: linear-gradient(180deg, rgba(110,72,255,.5) 0, rgba(110,72,255,0) 224px), #0C161C; box-shadow: 0 -1px 0 rgba(249,250,250,.12); transform: translateY(100%); transition: transform .45s cubic-bezier(.32,.72,0,1); }
+body.open .sheet { transform: none; }
+.sheet .grab { position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
+.ib { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); display: grid; place-items: center; cursor: pointer; z-index: 2; }
+.ib svg { width: 16px; height: 16px; display: block; }
+.sheet .scr { position: absolute; inset: 60px 0 0; overflow-y: auto; scrollbar-width: none; padding: 0 0 40px; }  /* scrolled: header and colour stay, content clips under the top 60px (Figma 496:102108) */
+.sheet .scr::-webkit-scrollbar { display: none; }
+.p2-me { position: relative; display: flex; padding: 4px 16px 0; height: 100px; box-sizing: border-box; }
+.p2-av { position: relative; width: 96px; height: 96px; flex: none; }
+.p2-av::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; background: linear-gradient(180deg, rgba(110,72,255,0) 0, rgba(110,72,255,.7) 15%, #6E48FF 100%); opacity: .7; filter: blur(20px); }
+.p2-av i { position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 4px #6E48FF; }
+.p2-av .bav { position: absolute; left: 8px; top: 8px; width: 80px; height: 80px; }
+.p2-nm { position: relative; padding-top: 1px; display: flex; flex-direction: column; gap: 4px; }
+.p2-bub { position: relative; align-self: flex-start; height: 36px; box-sizing: border-box; padding: 12px; border-radius: 18px; background: linear-gradient(270deg, rgba(249,250,250,.6) 0, #F9FAFA 50%); box-shadow: inset 0 0 0 1px rgba(249,250,250,.2), 0 14px 14px rgba(0,0,0,.16), 0 4px 4px rgba(0,0,0,.12); color: #080E12; font-size: 12px; line-height: 12px; letter-spacing: .12px; white-space: nowrap; opacity: 0; transform: translateY(6px) scale(.9); transform-origin: 0 100%; transition: opacity .3s ease .25s, transform .4s cubic-bezier(.3,1.4,.5,1) .25s; }
+body.open .p2-bub { opacity: 1; transform: none; }
+.p2-bub .tl { position: absolute; left: -16px; top: 9px; width: 28px; height: 24px; display: block; }
+.p2-bub > span { position: relative; }
+.p2-who { padding-left: 12px; display: flex; flex-direction: column; gap: 8px; }
+.p2-who h3 { margin: 0; padding-left: 4px; font-size: 20px; line-height: 26px; font-weight: 700; }
+.p2-who .ai { align-self: flex-start; height: 20px; font-size: 12px; padding: 2px 8px 2px 6px; }
+.p2-who .ai svg { width: 14px; height: 14px; }
+.ab { padding: 16px 16px 8px; }
+.ab h4, .p2-sec h4 { margin: 0 0 8px; font-size: 16px; line-height: 21px; font-weight: 400; color: #F8F8F8; }
+.ab p { margin: 0; font-size: 12px; line-height: 152%; color: #C5C7CA; }
+.gen { margin: 12px 16px 4px; padding: 10px 12px; border-radius: 8px; background: rgba(249,250,250,.05); box-shadow: inset 0 0 0 1px rgba(249,250,250,.08); display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 16px; color: #C5C7CA; }
+.gen svg { width: 16px; height: 16px; flex: none; display: block; }
+.gen b { color: #F9FAFA; }
+.p2-sec { padding: 16px; }
+.p2-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.p2-chip { height: 32px; padding: 0 12px 0 4px; border-radius: 9999px; background: rgba(249,250,250,.08); display: flex; align-items: center; gap: 4px; font-size: 14px; }
+.p2-chip img { width: 24px; height: 24px; display: block; border-radius: 50%; }
+.rl { display: flex; flex-direction: column; }
+.ri { padding: 12px 0; border-bottom: 1px solid rgba(249,250,250,.06); }
+.ri:last-child { border-bottom: 0; }
+.ri .hd { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #A4A9AD; }
+.ri .hd svg { width: 16px; height: 16px; display: block; }
+.ri p { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: #E1E3E4; }
+.ri .ft { margin-top: 6px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #858B93; }
+.ri .ft span { display: inline-flex; align-items: center; gap: 4px; }
+.ri .ft svg { width: 14px; height: 14px; display: block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C70FF"/><stop offset="1" stop-color="#2A5BFF"/></linearGradient>
+    <symbol id="bot" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="url(#bg)"/><rect x="10" y="13" width="20" height="15" rx="6" fill="#F9FAFA"/><circle cx="16" cy="20.5" r="2.2" fill="#2E2A8F"/><circle cx="24" cy="20.5" r="2.2" fill="#2E2A8F"/><path d="M17 24.6c1.8 1.1 4.2 1.1 6 0" stroke="#2E2A8F" stroke-width="1.4" stroke-linecap="round" fill="none"/><path d="M20 13V9.6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="8.6" r="1.8" fill="#FFFA00"/><rect x="7.4" y="18" width="2.6" height="5" rx="1.3" fill="#F9FAFA"/><rect x="30" y="18" width="2.6" height="5" rx="1.3" fill="#F9FAFA"/></symbol>
+    <symbol id="spark" viewBox="0 0 16 16"><path d="M8 1.5l1.4 3.6c.3.8.9 1.4 1.7 1.7L14.5 8l-3.4 1.2c-.8.3-1.4.9-1.7 1.7L8 14.5l-1.4-3.6c-.3-.8-.9-1.4-1.7-1.7L1.5 8l3.4-1.2c.8-.3 1.4-.9 1.7-1.7z" fill="currentColor"/></symbol>
+    <symbol id="heart" viewBox="0 0 16 16"><path d="M8 13.6S2 10.2 2 6.1A3.1 3.1 0 0 1 8 4.9a3.1 3.1 0 0 1 6 1.2c0 4.1-6 7.5-6 7.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="bubble" viewBox="0 0 16 16"><path d="M2.5 7.5c0-2.8 2.5-4.8 5.5-4.8s5.5 2 5.5 4.8-2.5 4.8-5.5 4.8c-.7 0-1.4-.1-2-.3L3 13.2l.8-2.4c-.8-.9-1.3-2-1.3-3.3z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+<img class="status" src="assets/img/status-bar.svg" alt="">
+<video class="video" src="assets/video/fixture-bayern-bvb-lite.mp4" muted loop playsinline autoplay></video>
+
+<div class="panel">
+  <div class="head">
+    <div class="l">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M17 6L3 6" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round"/><path d="M14.67 15.67 10 11l-4.67 4.67" stroke="#F9FAFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="assets/icons/fz-logotype.svg" alt="FanZone" height="24" style="display:block;">
+    </div>
+    <div class="r"><img src="assets/icons/fz-leaderboard.svg" alt="" width="32" height="32"><span class="sep"></span><img src="assets/icons/fz-close.svg" alt="" width="20" height="20"></div>
+  </div>
+  <div class="chat" id="chat">
+    <div class="msg bot"><span class="av" data-bot><svg class="bav"><use href="#bot"/></svg></span><div><div class="nm"><b data-bot>MatchBot</b><span class="ai"><svg><use href="#spark"/></svg>AI</span></div><div class="tx"><span class="ctx">Kick-off</span>Bayern v Dortmund is underway! Who scores first? Drop your pick below 👇</div></div></div>
+    <div class="msg"><span class="av"><img src="uploads/13.png" alt=""></span><div><div class="nm">Chihiro</div><div class="tx">Bayern, easy. Header from a corner.</div></div></div>
+    <div class="msg"><span class="av"><img src="uploads/11.png" alt=""></span><div><div class="nm">Hikari</div><div class="tx">Dortmund on the break, watch.</div></div></div>
+    <div class="msg bot" id="bot1"><span class="av" data-bot><svg class="bav"><use href="#bot"/></svg></span><div><div class="nm"><b data-bot>MatchBot</b><span class="ai"><svg><use href="#spark"/></svg>AI</span></div><div class="tx"><span class="ctx yc"><i></i>34'</span>Yellow card for Dortmund’s #6 after a late tackle. Still 0-0.</div></div></div>
+    <div class="msg"><span class="av"><img src="uploads/18.png" alt=""></span><div><div class="nm">Yu</div><div class="tx">Deserved. That was late.</div></div></div>
+  </div>
+  <div class="bar">
+    <div class="compose">
+      <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC1"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="2" y="2" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC1)"/></svg></span>
+      <div class="in">Message<img src="assets/icons/face-sticker.svg" alt=""></div>
+      <button type="button" class="trx" aria-label="Cheer"><img src="assets/reactions-bar/r1.png" alt=""></button>
+      <button type="button" class="trx" aria-label="Like"><img src="assets/reactions-bar/r2.png" alt=""></button>
+    </div>
+  </div>
+</div>
+
+<div class="cm">
+  <div class="hd"><div><b>Comments<span>128</span></b><small>41' · Double save keeps it 0-0</small></div><img class="x" src="assets/icons/fz-close.svg" alt=""></div>
+  <div class="cl" id="cl">
+    <div class="c bot"><span class="av" data-bot><svg class="bav"><use href="#bot"/></svg></span><div class="bd">
+      <div class="nm"><b data-bot>MatchBot</b><span class="ai"><svg><use href="#spark"/></svg>AI</span><small>2m</small></div>
+      <p><span class="ctx">41' · FCB 0-0 BVB</span>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?</p>
+      <div class="ac"><button type="button" class="lk" data-n="214"><svg><use href="#heart"/></svg><span>214</span></button><button type="button" class="rb" data-to="MatchBot">Reply</button></div>
+      <div class="rp" id="rp1">
+        <div class="c"><span class="av"><img src="assets/lscore/av/r1.jpg" alt=""></span><div class="bd"><div class="nm">Lena K.<small>1m</small></div><p>Easily. The second one was unreal.</p><div class="ac"><button type="button" class="lk" data-n="18"><svg><use href="#heart"/></svg><span>18</span></button><button type="button" class="rb" data-to="Lena K." data-in="rp1">Reply</button></div></div></div>
+        <div class="c"><span class="av"><img src="assets/lscore/av/r4.jpg" alt=""></span><div class="bd"><div class="nm">Marco<small>1m</small></div><p>Nah, the one against Leipzig was better.</p><div class="ac"><button type="button" class="lk" data-n="6"><svg><use href="#heart"/></svg><span>6</span></button><button type="button" class="rb" data-to="Marco" data-in="rp1">Reply</button></div></div></div>
+        <div class="c bot"><span class="av" data-bot><svg class="bav"><use href="#bot"/></svg></span><div class="bd"><div class="nm"><b data-bot>MatchBot</b><span class="ai"><svg><use href="#spark"/></svg>AI</span><small>now</small></div><p>@Marco fair shout. That one came at 1-0 down, this one keeps it at 0-0. Which mattered more?</p><div class="ac"><button type="button" class="lk" data-n="31"><svg><use href="#heart"/></svg><span>31</span></button><button type="button" class="rb" data-to="MatchBot" data-in="rp1">Reply</button></div></div></div>
+      </div>
+    </div></div>
+    <div class="c"><span class="av"><img src="assets/lscore/av/r6.jpg" alt=""></span><div class="bd">
+      <div class="nm">Jonas<small>3m</small></div>
+      <p>Dortmund have to score from that rebound.</p>
+      <div class="ac"><button type="button" class="lk" data-n="42"><svg><use href="#heart"/></svg><span>42</span></button><button type="button" class="rb" data-to="Jonas" data-in="rp2">Reply</button></div>
+      <div class="rp" id="rp2">
+        <div class="c bot"><span class="av" data-bot><svg class="bav"><use href="#bot"/></svg></span><div class="bd"><div class="nm"><b data-bot>MatchBot</b><span class="ai"><svg><use href="#spark"/></svg>AI</span><small>2m</small></div><p><span class="ctx">41'</span>From 6 yards out, too. It’s Dortmund’s best chance of the half so far.</p><div class="ac"><button type="button" class="lk" data-n="12"><svg><use href="#heart"/></svg><span>12</span></button><button type="button" class="rb" data-to="MatchBot" data-in="rp2">Reply</button></div></div></div>
+      </div>
+    </div></div>
+    <div class="c"><span class="av"><img src="assets/lscore/av/r8.jpg" alt=""></span><div class="bd"><div class="nm">Aiko<small>4m</small></div><p>What a keeper 👏👏</p><div class="ac"><button type="button" class="lk" data-n="9"><svg><use href="#heart"/></svg><span>9</span></button><button type="button" class="rb" data-to="Aiko" data-in="">Reply</button></div></div></div>
+  </div>
+  <div class="cbar" id="cbar">
+    <div class="rto"><span>Replying to <b id="rtoN">MatchBot</b></span><button type="button" id="rtoX" aria-label="Cancel reply"><svg width="10" height="10" viewBox="0 0 10 10" stroke="#A4A9AD" stroke-width="1.6" stroke-linecap="round"><path d="M1 1l8 8M9 1L1 9"/></svg></button></div>
+    <div class="compose">
+      <span class="me"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="meC2"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="#080E12" fill-opacity=".8"/><image href="assets/mycard/avatar-charlie.png" x="2" y="2" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#meC2)"/></svg></span>
+      <div class="in"><span id="cin">Add a comment…</span><button type="button" class="snd" id="snd" aria-label="Send"><svg viewBox="0 0 16 16" fill="none" stroke="#080E12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button></div>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" aria-label="MatchBot profile">
+  <i class="grab"></i>
+  <span class="ib" id="close" role="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></span>
+  <div class="scr">
+    <div class="p2-me">
+      <span class="p2-av"><i></i><svg class="bav"><use href="#bot"/></svg></span>
+      <div class="p2-nm"><div class="p2-bub"><svg class="tl" viewBox="0 0 28 24" aria-hidden="true"><path d="M18 20C23.5228 20 28 15.5228 28 10C28 4.47714 23.5229 0 18 0C13.16 0 9.12352 3.43848 8.19922 8.00586C8.13305 8.0037 8.06669 8 8 8C4.68629 8 2 10.6863 2 14C2 17.3137 4.68629 20 8 20C9.67698 20 11.1925 19.3113 12.2812 18.2021C13.9021 19.3343 15.8729 20 18 20ZM2 24C3.10457 24 4 23.1046 4 22C4 20.8954 3.10457 20 2 20C0.895431 20 0 20.8954 0 22C0 23.1046 0.895431 24 2 24Z" fill="#F9FAFA"/></svg><span>Live on Bayern v Dortmund ⚡</span></div>
+        <div class="p2-who"><h3>MatchBot</h3><span class="ai"><svg><use href="#spark"/></svg>AI</span></div>
+      </div>
+    </div>
+    <div class="ab"><h4>About</h4><p>I follow every Bundesliga match live and post the key moments in FanZone and comments: goals, cards, half-time and full-time, plus a question before kick-off.</p></div>
+    <div class="gen"><svg viewBox="0 0 16 16" fill="none" stroke="#C9BCFF" stroke-width="1.3"><path d="M8 1.6 13.4 3.6v4c0 3.2-2.3 5.8-5.4 6.8-3.1-1-5.4-3.6-5.4-6.8v-4z" stroke-linejoin="round"/><path d="M5.6 8.1 7.3 9.8l3.2-3.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>AI-generated.</b> MatchBot’s messages are written by AI and moderated by DAZN.</span></div>
+    <div class="p2-sec"><h4>Covers</h4><div class="p2-chips"><span class="p2-chip"><img src="assets/img/in-football.png" alt="">Football</span><span class="p2-chip"><img src="assets/influencer/fz-w8.png" alt="">Bundesliga</span></div></div>
+    <div class="p2-sec"><h4>Recent in FanZone</h4><div class="rl">
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · now</div><p><span class="ctx yc"><i></i>34'</span>Yellow card for Dortmund’s #6 after a late tackle. Still 0-0.</p></div>
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · 34m</div><p><span class="ctx">Kick-off</span>Bayern v Dortmund is underway! Who scores first? Drop your pick below 👇</p></div>
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx">FT</span>Full-time: Leipzig 2-1 Stuttgart. Three points and up to 3rd. Who was your player of the match?</p></div>
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx gl">⚽ 67'</span>GOAL! Leipzig take the lead with a curler into the top corner. 2-1!</p></div>
+    </div></div>
+    <div class="p2-sec"><h4>Recent comments</h4><div class="rl">
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>On “Double save keeps it 0-0” · 2m</div><p>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?</p><div class="ft"><span><svg><use href="#heart"/></svg>214</span><span><svg><use href="#bubble"/></svg>3 replies</span></div></div>
+      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>On “Half-time: Leipzig 1-1 Stuttgart” · 1d</div><p>Level at the break. Stuttgart had 61% of the ball, Leipzig the better chances. What changes in the second half?</p><div class="ft"><span><svg><use href="#heart"/></svg>96</span><span><svg><use href="#bubble"/></svg>24 replies</span></div></div>
+    </div></div>
+  </div>
+</section>
+<i class="home"></i>
+
+<script>
+(function () {
+  var b = document.body, T = [];
+  function open(on) { b.classList.toggle("open", on); if (on) document.querySelector("#sheet .scr").scrollTop = 0; }
+  // tap the bot's avatar or name (chat or comments) to open its profile
+  [].slice.call(document.querySelectorAll("[data-bot]")).forEach(function (x) { x.addEventListener("click", function (e) { e.stopPropagation(); open(true); }); });
+  document.getElementById("close").addEventListener("click", function () { open(false); });
+  document.getElementById("scrim").addEventListener("click", function () { open(false); });
+
+  // comments: react (heart) and reply, both tapped by you
+  function like(x) { var on = !x.classList.contains("on"), n = +x.getAttribute("data-n") + (on ? 1 : 0); x.classList.toggle("on", on); x.querySelector("span").textContent = n; }
+  [].slice.call(document.querySelectorAll(".lk")).forEach(function (x) { x.addEventListener("click", function () { like(x); }); });
+  var bar = document.getElementById("cbar"), rto = null, cin = document.getElementById("cin");
+  function replyTo(x) { rto = x; document.getElementById("rtoN").textContent = x.getAttribute("data-to"); bar.classList.add("re"); cin.textContent = "Great save, no doubt 🙌"; cin.style.color = "#F9FAFA"; }
+  function clear() { rto = null; bar.classList.remove("re"); cin.textContent = "Add a comment…"; cin.style.color = ""; }
+  [].slice.call(document.querySelectorAll(".rb")).forEach(function (x) { x.addEventListener("click", function () { replyTo(x); }); });
+  document.getElementById("rtoX").addEventListener("click", clear);
+  document.getElementById("snd").addEventListener("click", function () {
+    if (!rto) return;
+    var host = rto.getAttribute("data-in") != null ? document.getElementById(rto.getAttribute("data-in")) : null;
+    if (!host) { host = rto.closest(".bd").querySelector(".rp"); }
+    if (!host) { host = document.createElement("div"); host.className = "rp"; rto.closest(".bd").appendChild(host); }
+    var who = rto.getAttribute("data-to"), c = document.createElement("div"); c.className = "c mine";
+    c.innerHTML = '<span class="av"><img src="assets/mycard/avatar-charlie.png" alt=""></span><div class="bd"><div class="nm">You<small>now</small></div><p></p><div class="ac"><button type="button" class="lk" data-n="0"><svg><use href="#heart"/></svg><span>0</span></button></div></div>';
+    c.querySelector("p").textContent = "@" + who + " " + cin.textContent;
+    c.querySelector(".lk").addEventListener("click", function () { like(this); });
+    host.appendChild(c); clear();
+    setTimeout(function () { c.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, 30);
+  });
+  var start0 = document.getElementById("cl").innerHTML;
+
+  function reset() { T.forEach(clearTimeout); T = []; open(false); clear();
+    var cl = document.getElementById("cl"); if (cl.innerHTML !== start0) { cl.innerHTML = start0; bind(); } cl.scrollTop = 0; }
+  function bind() {
+    [].slice.call(document.querySelectorAll("#cl [data-bot]")).forEach(function (x) { x.addEventListener("click", function (e) { e.stopPropagation(); open(true); }); });
+    [].slice.call(document.querySelectorAll("#cl .lk")).forEach(function (x) { x.addEventListener("click", function () { like(x); }); });
+    [].slice.call(document.querySelectorAll("#cl .rb")).forEach(function (x) { x.addEventListener("click", function () { replyTo(x); }); });
+  }
+  var m = location.search.match(/[?&]v=(\w+)/), start = m ? m[1] : "chat";
+  function show(id) { reset(); b.classList.toggle("cmv", id === "comments");
+    if (id === "profile") open(true);
+    else { var a = document.querySelector(id === "comments" ? "#cl .c.bot .av" : "#bot1 .av"); a.classList.remove("ping"); void a.offsetWidth; T.push(setTimeout(function () { a.classList.add("ping"); }, 900)); } }
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state") { start = d.id; show(d.id); } else if (d.fz === "shown" || d.fz === "sync") show(start); });
+  b.classList.toggle("cmv", start === "comments");
+  if (start === "profile") { var s = document.getElementById("sheet"); s.style.transition = "none"; open(true); requestAnimationFrame(function () { requestAnimationFrame(function () { s.style.transition = ""; }); }); }
+  else show(start);
+})();
+</script>
+</body>
+</html>
