@@ -164,6 +164,33 @@ body.open .p2-bub { opacity: 1; transform: none; }
 .ri .ft span { display: inline-flex; align-items: center; gap: 4px; }
 .ri .ft svg { width: 14px; height: 14px; display: block; }
 </style>
+<style data-adrw>
+/* the bot's recent messages and comments open a drawer over its profile (as Latest activity on the creator profile) */
+.ri { cursor: pointer; margin: 0 -8px; padding-left: 8px; padding-right: 8px; border-radius: 8px; transition: background .15s ease; }
+.ri:active { background: rgba(249,250,250,.05); }
+.ad-dim { position: absolute; inset: 0; z-index: 7; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.sheet.ad .ad-dim { opacity: 1; pointer-events: auto; }
+.ad-sh { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; max-height: calc(100% - 24px); display: flex; flex-direction: column; background: #1B2326; border-radius: 16px 16px 0 0; box-shadow: 0 -1px 0 rgba(249,250,250,.14), 0 -12px 32px rgba(0,0,0,.4); transform: translateY(105%); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+.sheet.ad .ad-sh { transform: none; }
+.ad-sh .gb { flex: none; height: 16px; position: relative; cursor: pointer; }
+.ad-sh .gb::after { content: ""; position: absolute; left: 50%; top: 5px; width: 36px; height: 5px; margin-left: -18px; border-radius: 100px; background: rgba(255,255,255,.2); }
+.ad-hd { flex: none; position: relative; display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 56px; }
+.ad-hd b { font-size: 16px; line-height: 21px; font-weight: 700; color: #F9FAFA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-x { all: unset; position: absolute; right: 16px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); display: grid; place-items: center; cursor: pointer; }
+.ad-x svg { width: 14px; height: 14px; display: block; }
+.ad-bd { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 16px 40px; }
+.ad-bd::-webkit-scrollbar { display: none; }
+.ad-sub { margin: 0 0 12px; font-size: 12px; line-height: 15px; color: #A4A9AD; text-align: center; }
+.ad-bd .msg { margin-bottom: 16px; }
+.ad-bd .msg.bot { margin-bottom: 16px; }
+.ad-bd .cmt { padding: 6px 0; }
+.ad-bd .rps { display: block; }
+.ad-bd .cav { background: linear-gradient(#1B2326, #1B2326) padding-box, var(--ring, #DC052D) border-box; }
+.ad-bd .cmt.bot .cav, .ad-bd .rpl.bot .cav { --ring: #8C70FF; }
+.ad-bd .rpl.dim { opacity: .9; }
+.ad-btn { all: unset; box-sizing: border-box; width: 100%; margin-top: 12px; height: 48px; border-radius: 16px; background: #F3F4F6; color: #060606; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ad-btn:active { transform: scale(.98); }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -224,16 +251,18 @@ body.open .p2-bub { opacity: 1; transform: none; }
     <div class="gen"><svg viewBox="0 0 16 16" fill="none" stroke="#C9BCFF" stroke-width="1.3"><path d="M8 1.6 13.4 3.6v4c0 3.2-2.3 5.8-5.4 6.8-3.1-1-5.4-3.6-5.4-6.8v-4z" stroke-linejoin="round"/><path d="M5.6 8.1 7.3 9.8l3.2-3.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>AI-generated.</b> MatchBot’s messages are written by AI and moderated by DAZN.</span></div>
     <div class="p2-sec"><h4>Covers</h4><div class="p2-chips"><span class="p2-chip"><img src="assets/img/in-football.png" alt="">Football</span><span class="p2-chip"><img src="assets/influencer/fz-w8.png" alt="">Bundesliga</span></div></div>
     <div class="p2-sec"><h4>Recent in FanZone</h4><div class="rl">
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · now</div><p><span class="ctx yc"><i></i>34'</span>Yellow card for Dortmund’s #6 after a late tackle. Still 0-0.</p></div>
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · 34m</div><p><span class="ctx">Kick-off</span>Bayern v Dortmund is underway! Who scores first? Drop your pick below 👇</p></div>
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx">FT</span>Full-time: Leipzig 2-1 Stuttgart. Three points and up to 3rd. Who was your player of the match?</p></div>
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx gl">⚽ 67'</span>GOAL! Leipzig take the lead with a curler into the top corner. 2-1!</p></div>
+      <div class="ri" data-k="f1"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · now</div><p><span class="ctx yc"><i></i>34'</span>Yellow card for Dortmund’s #6 after a late tackle. Still 0-0.</p></div>
+      <div class="ri" data-k="f2"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Bayern v Dortmund · 34m</div><p><span class="ctx">Kick-off</span>Bayern v Dortmund is underway! Who scores first? Drop your pick below 👇</p></div>
+      <div class="ri" data-k="f3"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx">FT</span>Full-time: Leipzig 2-1 Stuttgart. Three points and up to 3rd. Who was your player of the match?</p></div>
+      <div class="ri" data-k="f4"><div class="hd"><svg><use href="#bubble"/></svg>FanZone · Leipzig v Stuttgart · 1d</div><p><span class="ctx gl">⚽ 67'</span>GOAL! Leipzig take the lead with a curler into the top corner. 2-1!</p></div>
     </div></div>
     <div class="p2-sec"><h4>Recent comments</h4><div class="rl">
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>On “Double save keeps it 0-0” · 2m</div><p>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?</p><div class="ft"><span><svg><use href="#heart"/></svg>214</span><span><svg><use href="#bubble"/></svg>3 replies</span></div></div>
-      <div class="ri"><div class="hd"><svg><use href="#bubble"/></svg>On “Half-time: Leipzig 1-1 Stuttgart” · 1d</div><p>Level at the break. Stuttgart had 61% of the ball, Leipzig the better chances. What changes in the second half?</p><div class="ft"><span><svg><use href="#heart"/></svg>96</span><span><svg><use href="#bubble"/></svg>24 replies</span></div></div>
+      <div class="ri" data-k="c1"><div class="hd"><svg><use href="#bubble"/></svg>On “Double save keeps it 0-0” · 2m</div><p>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?</p><div class="ft"><span><svg><use href="#heart"/></svg>214</span><span><svg><use href="#bubble"/></svg>3 replies</span></div></div>
+      <div class="ri" data-k="c2"><div class="hd"><svg><use href="#bubble"/></svg>On “Half-time: Leipzig 1-1 Stuttgart” · 1d</div><p>Level at the break. Stuttgart had 61% of the ball, Leipzig the better chances. What changes in the second half?</p><div class="ft"><span><svg><use href="#heart"/></svg>96</span><span><svg><use href="#bubble"/></svg>24 replies</span></div></div>
     </div></div>
   </div>
+<div class="ad-dim" id="adDim"></div>
+<div class="ad-sh" id="adSh" role="dialog" aria-label="Bot activity"><i class="gb" id="adGb"></i><div class="ad-hd"><b id="adT"></b><button type="button" class="ad-x" id="adX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="#F9FAFA" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button></div><div class="ad-bd" id="adB"></div></div>
 </section>
 <i class="home"></i>
 
@@ -275,6 +304,42 @@ body.open .p2-bub { opacity: 1; transform: none; }
   b.classList.toggle("cmv", start === "comments");
   if (start === "profile") { var s = document.getElementById("sheet"); s.style.transition = "none"; open(true); requestAnimationFrame(function () { requestAnimationFrame(function () { s.style.transition = ""; }); }); }
   else show(start);
+})();
+</script>
+<script data-adrw>
+(function () {
+  var sh = document.getElementById("sheet"), body = document.getElementById("adB"), title = document.getElementById("adT");
+  var AI = '<span class="ai"><svg><use href="#spark"/></svg>AI</span>', BAV = '<svg class="bav"><use href="#bot"/></svg>';
+  var HEART = document.querySelector(".hrt").innerHTML;
+  function fan(img, n, t) { return '<div class="msg"><span class="av"><img src="' + img + '" alt=""></span><div><div class="nm">' + n + '</div><div class="tx">' + t + '</div></div></div>'; }
+  function bot(t) { return '<div class="msg bot"><span class="av">' + BAV + '</span><div><div class="nm"><b>MatchBot</b>' + AI + '</div><div class="tx">' + t + '</div></div></div>'; }
+  function rx(ic, n) { return '<span class="dv"></span><span class="rxs"><span>' + ic.map(function (x) { return '<i style="background-image:url(assets/reactions/' + x + '.png)"></i>'; }).join("") + '</span><b data-n="' + n + '">' + n + '</b></span>'; }
+  function cm(cls, av, ring, n, t, txt, ic, cnt, isBot) {
+    return '<div class="' + cls + '"><span class="cav"' + (ring ? ' style="--ring:' + ring + '"' : "") + '>' + (isBot ? BAV : '<img src="' + av + '" alt="">') + '</span><div class="cb"><div class="cn"><b>' + n + '</b>' + (isBot ? AI : "") + '<small>· ' + t + '</small></div><div class="ct">' + txt + '</div><div class="ca"><span class="hrt">' + HEART + '</span>' + rx(ic, cnt) + '</div></div></div>';
+  }
+  var D = {
+    f1: ["FanZone", "Bayern v Dortmund · Live", function () { return fan("uploads/13.png", "Chihiro", "That was a late one.") + bot('<span class="ctx yc"><i></i>34\'</span>Yellow card for Dortmund’s #6 after a late tackle. Still 0-0.') + fan("uploads/18.png", "Yu", "Deserved. That was late.") + fan("uploads/11.png", "Hikari", "He’s walking a tightrope now"); }],
+    f2: ["FanZone", "Bayern v Dortmund · Live", function () { return bot('<span class="ctx">Kick-off</span>Bayern v Dortmund is underway! Who scores first? Drop your pick below 👇') + fan("uploads/13.png", "Chihiro", "Bayern, easy. Header from a corner.") + fan("uploads/11.png", "Hikari", "Dortmund on the break, watch.") + fan("uploads/19.png", "Riku", "Kane in the first 20 minutes"); }],
+    f3: ["FanZone", "Leipzig v Stuttgart · Full-time", function () { return bot('<span class="ctx">FT</span>Full-time: Leipzig 2-1 Stuttgart. Three points and up to 3rd. Who was your player of the match?') + fan("uploads/12.png", "Jonas", "Has to be the keeper") + fan("uploads/14.png", "Lena", "That curler though 😍") + fan("uploads/18.png", "Yu", "Stuttgart deserved a point"); }],
+    f4: ["FanZone", "Leipzig v Stuttgart · 67'", function () { return fan("uploads/12.png", "Jonas", "Come on, one more push") + bot('<span class="ctx gl">⚽ 67\'</span>GOAL! Leipzig take the lead with a curler into the top corner. 2-1!') + fan("uploads/14.png", "Lena", "WHAT A GOAL 🔥") + fan("uploads/19.png", "Riku", "Top bins!"); }],
+    c1: ["Comments", "On “Double save keeps it 0-0” · Bayern v Dortmund", function () {
+      return '<div class="cmt bot">' + cm("r", "", "", "MatchBot", "2m", '<span class="ctx">41\' · FCB 0-0 BVB</span>Two saves in three seconds to keep it level 🧤 Best stop of the season so far?', ["like", "happy"], "214", 1) +
+        '<div class="rps">' + cm("rpl", "assets/others/av-mariana.png", "#E99C15", "Mariana", "1m", "Easily. The second one was unreal.", ["like"], "18") +
+        cm("rpl", "assets/others/av-mister.png", "#DC052D", "MisterFotball12", "1m", "Nah, the one against Leipzig was better.", ["like", "angry"], "6") +
+        cm("rpl bot", "", "", "MatchBot", "now", '<span class="mn">@MisterFotball12 </span>Fair shout. That one came at 1-0 down, this one keeps it at 0-0. Which mattered more?', ["like", "happy"], "31", 1) + '</div></div>';
+    }],
+    c2: ["Comments", "On “Half-time: Leipzig 1-1 Stuttgart”", function () {
+      return '<div class="cmt bot">' + cm("r", "", "", "MatchBot", "1d", '<span class="ctx">HT · RBL 1-1 VFB</span>Level at the break. Stuttgart had 61% of the ball, Leipzig the better chances. What changes in the second half?', ["like", "wow"], "96", 1) +
+        '<div class="rps">' + cm("rpl", "uploads/12.png", "#DC052D", "Jonas", "1d", "Leipzig need to press higher.", ["like"], "22") +
+        cm("rpl", "uploads/14.png", "#E99C15", "Lena", "1d", "Sub on the left wing, he’s on a yellow.", ["like", "happy"], "14") + '</div></div>';
+    }]
+  };
+  function open(k) { var d = D[k]; if (!d) return; title.textContent = d[0]; body.innerHTML = '<p class="ad-sub">' + d[1] + '</p>' + d[2](); body.scrollTop = 0; sh.classList.add("ad"); }
+  function close() { sh.classList.remove("ad"); }
+  sh.addEventListener("click", function (e) { var r = e.target.closest(".ri[data-k]"); if (r) { e.stopPropagation(); open(r.getAttribute("data-k")); } }, true);
+  ["adX", "adDim", "adGb"].forEach(function (id) { document.getElementById(id).addEventListener("click", function (e) { e.stopPropagation(); close(); }); });
+  document.getElementById("close").addEventListener("click", function () { setTimeout(close, 450); });
+  window.addEventListener("message", function (e) { var d = e.data || {}; if (d.fz === "state" || d.fz === "shown" || d.fz === "sync") close(); });
 })();
 </script>
 </body>
